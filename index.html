@@ -2,7 +2,9 @@
 <html lang="ja">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ひとふでヒント — かく・よむ 漢字あそび</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="child-ui.css"><link rel="stylesheet" href="shape-checks.css"><link rel="stylesheet" href="character-cards.css"><script src="assets/ort.wasm.min.js" defer></script><script type="module" src="app.mjs"></script><script type="module" src="settings-guide.mjs"></script><link rel="stylesheet" href="vertical-pages.css"><script type="module" src="vertical-controls.mjs"></script></head>
 <body class="vertical-ui">
-<header><a class="brand" href="./"><span class="brand-icon">✎</span><span>ひとふでヒント<small>ひとふでから、できた！へ。</small></span></a><nav aria-label="画面を選ぶ"><button id="handToggle" type="button" aria-pressed="false" aria-label="左利きに切り替える">右手でかく</button><button id="setupTab" class="tab active">あそぶ</button><button id="progressTab" class="tab">きろく</button></nav></header>
+<header><a class="brand" href="./"><span class="brand-icon">✎</span><span>ひとふでヒント<small>ひとふでから、できた！へ。</small></span></a><nav aria-label="画面を選ぶ"><button id="handToggle" type="button" aria-pressed="false" aria-label="左利きに切り替える">右手でかく</button><button id="setupTab" class="tab active">あそぶ</button><button id="progressTab" class="tab">きろく</button></nav>
+<span data-edu-feedback="edu-app-83" data-edu-title="ひとふでヒント" data-edu-version="a3c11ba"></span>
+</header>
 <main>
 <section id="setupView">
  <div class="intro welcome"><div><span class="eyebrow"><span class="copy-line">まいにち ちょっと、</span><span class="copy-line">かんじと なかよし。</span></span><h1 class="hero-title"><span class="hero-line">ひとふでで、</span><span class="hero-line">ぴん！と</span><span class="hero-line">ひらめく。</span></h1><p><span class="copy-line">かいて、よんで。</span><span class="copy-line">きょうは どっちで あそぶ？</span></p></div><div class="mascot" aria-hidden="true"><span class="mascot-star">✦</span><div class="bird"><i></i><i></i><b>▾</b></div><span class="mascot-message">いっしょに やろう！</span></div></div>
@@ -64,4 +66,6 @@
 <button id="quickStart" class="primary quick-start" disabled>あそびに いこう！ →</button><p id="fatal" role="alert" hidden></p>
 </main>
 <footer><span>ひとふでヒント</span><details><summary>教材・認識モデルの出典</summary><p>単元対応：ユーザー提供の東京書籍「新編 新しい国語」の教科書画面を転記。</p><p>筆順：<a href="https://kanjivg.tagaini.net/">KanjiVG</a> — Ulrich Apel · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。語彙・読み：<a href="https://www.edrdg.org/">EDRDG / JMdict・KANJIDIC2</a> · <a href="https://www.edrdg.org/edrdg/licence.html">CC BY-SA 4.0</a>。</p><p>Character recognition powered by machine learning from <a href="https://github.com/dariyooo/DaKanji-Single-Kanji-Recognition">Dariyooo (DaAppLab)</a> · MIT。<a href="assets/DAKANJI-LICENSE.txt">ライセンス</a> / <a href="assets/ONNXRUNTIME-LICENSE.txt">ONNX Runtime · MIT</a></p><p>自動判定は参考です。判定がはっきりしないときは、答えと比べて確認します。書いた画像は外部に送信しません。</p></details></footer>
+
+<script type="module" data-edu-feedback-loader src="https://yggdrasilw-spec.github.io/sonohoka/edu-feedback/v1/feedback.mjs"></script>
 </body></html>
