@@ -1,6 +1,7 @@
 import {STORAGE_KEY,selectScope,questionsFor,gradeCharacters,selectedCharacters,questionsForCharacters,updateRecord,buildQueue,summaryFor,validateProgress} from './core.mjs';
+import {createPracticeSound} from './practice-sound.mjs';
 import {balancedReference} from './shape/center-balance.mjs';
-import {createReading,readingQuestions} from './reading.mjs';
+import {createReading,readingQuestions} from './reading.mjs?v=20261208-2';
 import {normalizeShapeSettings,checkCharacterShape,configureShapeData,analyzeCharacterWriting,sanitizeOverrides,DEFAULT_SHAPE_SETTINGS,rulesForCharacter} from './shape-rules.mjs';
 const $=id=>document.getElementById(id);
 let kana,reader;
@@ -9,6 +10,20 @@ let store={version:1,records:{}},settings={grade:1,selections:{},multiple:true,l
 try{const raw=localStorage.getItem(STORAGE_KEY);if(raw)store=validateProgress(JSON.parse(raw));const saved=JSON.parse(localStorage.getItem(STORAGE_KEY+'-settings')||'null');if(saved&&[1,2,3,4,5,6].includes(+saved.grade)){settings={...settings,...saved};settings.selections=saved.selections&&typeof saved.selections==='object'?saved.selections:{};}}
 catch(e){storageAvailable=false;$('storageMessage').textContent='保存した記録を読み込めませんでした。練習はできますが、記録の保存状態を確認してください。';}
 settings.vertical=true;
+const sound = createPracticeSound(settings.sound !== false);
+function renderSoundToggle() {
+ const enabled = settings.sound !== false;
+ $('soundToggle').textContent = enabled ? '音あり' : '音なし';
+ $('soundToggle').setAttribute('aria-pressed', String(enabled));
+}
+renderSoundToggle();
+$('soundToggle').onclick = () => {
+ settings.sound = settings.sound === false;
+ sound.setEnabled(settings.sound);
+ renderSoundToggle();
+ persist();
+ if (settings.sound) sound.play('hint');
+};
 settings.hand=settings.hand==='left'?'left':'right';
 function renderHand(){document.body.dataset.hand=settings.hand;const left=settings.hand==='left';$('handToggle').textContent=left?'左手でかく':'右手でかく';$('handToggle').setAttribute('aria-pressed',String(left));$('handToggle').setAttribute('aria-label',left?'右利きに切り替える':'左利きに切り替える');}
 renderHand();
@@ -24,7 +39,7 @@ for(const control of document.querySelectorAll('[data-shape-setting]')){
 $('resetShapeSettings').onclick=()=>{settings.shapeChecks=normalizeShapeSettings();for(const control of document.querySelectorAll('[data-shape-setting]'))control.value=settings.shapeChecks[control.dataset.shapeSetting];persist();document.querySelector('.shape-settings').dispatchEvent(new CustomEvent('shape-settings-reset',{detail:settings.shapeChecks}));};
 const canvas=$('canvas'),ctx=canvas.getContext('2d');
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(store));localStorage.setItem(STORAGE_KEY+'-settings',JSON.stringify(settings));}catch(e){storageAvailable=false;$('storageMessage').textContent='記録を保存できません。学習後に「記録を書き出す」で保存してください。';}}
-function show(view){reader?.stop();shapeFocus=null;lastShape=null;activeShapePolicy=null;$('shapeFocus').replaceChildren();for(const id of ['setupView','drillView','recordView','resultView'])$(id).hidden=id!==view;$('setupTab').classList.toggle('active',view==='setupView');$('progressTab').classList.toggle('active',view==='recordView');window.scrollTo({top:0,behavior:'smooth'});}
+function show(view){sound.stop();reader?.stop();shapeFocus=null;lastShape=null;activeShapePolicy=null;$('shapeFocus').replaceChildren();for(const id of ['setupView','drillView','recordView','resultView'])$(id).hidden=id!==view;$('setupTab').classList.toggle('active',view==='setupView');$('progressTab').classList.toggle('active',view==='recordView');window.scrollTo({top:0,behavior:'smooth'});}
 function units(){return data.grades.find(g=>g.grade===+settings.grade).units;}
 function selected(){return settings.selections[settings.grade]||[];}
 function renderCharacterCards(){
@@ -110,7 +125,7 @@ function renderGuide(all=false){
 }
 function referenceStrokes(char=current.char){return data.glyphs[char].paths.map(d=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const len=p.getTotalLength();return Array.from({length:32},(_,i)=>{const pt=p.getPointAtLength(i*len/31);return{x:pt.x,y:pt.y};});});}
 function begin(){
- refreshScope();if(!questions.length)return;queue=buildQueue(questions,store.records,+settings.length);queueLimit=queue.length+4;queueIndex=0;results=[];show('drillView');loadQuestion();
+ refreshScope();if(!questions.length)return;sound.unlock();queue=buildQueue(questions,store.records,+settings.length);queueLimit=queue.length+4;queueIndex=0;results=[];show('drillView');loadQuestion();
 }
 function setCopy(id,parts){
  const el=$(id);el.replaceChildren();for(const [i,text] of parts.entries()){if(i)el.append(document.createElement('wbr'));const phrase=document.createElement('span');phrase.className='copy-chunk';phrase.textContent=text;el.append(phrase);}
@@ -128,8 +143,8 @@ function loadQuestion(){
  $('shapeFocus').replaceChildren();$('shapeIssues').replaceChildren();$('shapeIssues').hidden=true;$('shapeIssueText').textContent='';
  const isRead=current.mode==='read';$('readingControls').hidden=!isRead;$('writingBox').hidden=false;$('kanaTools').hidden=true;setCopy('questionInstruction',isRead?['ぶんを よんで、','いろの ついた',' ことばを よもう']:['ぶんを よんで、','□の かんじを',' かこう']);$('reading').hidden=true;
  $('reading').textContent=current.reading;renderSentence(current,isRead);setCopy('cue',['よみがなと ぶんを',' ヒントに、','□の かんじを',' かいてね。']);
- $('position').textContent=`${queueIndex+1} / ${queue.length}問`;$('sessionBadge').textContent=store.records[current.id]?.errors?'復習':'練習';$('progressFill').style.width=(queueIndex/queue.length*100)+'%';
- $('feedback').textContent='';$('feedback').className='feedback';$('next').hidden=true;$('confirmation').hidden=true;$('answer').disabled=false;$('clear').disabled=false;$('undo').disabled=false;$('check').textContent='できた！ たしかめる 🌸';if(isRead){setCopy('cue',['いろの ついた ぶぶんの',' よみを、','こたえてね。']);reader.unlock();reader.reset();}renderGuide();redraw();
+ $('sessionBadge').textContent=store.records[current.id]?.errors?'復習':'練習';renderProgress();
+ $('feedback').textContent='';$('feedback').className='feedback';delete $('feedback').dataset.cue;$('next').hidden=true;$('confirmation').hidden=true;$('answer').disabled=false;$('clear').disabled=false;$('undo').disabled=false;$('check').textContent='できた！ たしかめる 🌸';if(isRead){setCopy('cue',['いろの ついた ぶぶんの',' よみを、','こたえてね。']);reader.unlock();reader.reset();}renderGuide();redraw();
 }
 async function recognize(kind='kanji'){
  if(!modelReady)throw Error('Model unavailable');
@@ -143,14 +158,51 @@ async function recognize(kind='kanji'){
  return probs.map((confidence,i)=>({char:labels[i],confidence})).filter(p=>kind!=='kana'||/^[ぁ-ゖー]$/.test(p.char)).sort((a,b)=>b.confidence-a.confidence).slice(0,5);
 }
 const homographs={'ニ':'二','エ':'工','カ':'力','タ':'夕'};
-function feedback(text,style='review'){$('feedback').textContent=text;$('feedback').className='feedback '+style;}
-function record(outcome){reader?.stop();
- if(current.mode!=='read'){const policy=activeShapePolicy?.settings||settings.shapeChecks;outcome.shapePolicy='v2;'+Object.keys(DEFAULT_SHAPE_SETTINGS).map(k=>k+'='+policy[k]).join(';');if(lastShape){outcome.engineVersion=lastShape.engineVersion;outcome.ruleSetVersion=lastShape.ruleSetVersion;outcome.shapeResults=lastShape.results;outcome.policySnapshot=lastShape.policySnapshot;}}
- if(judged)return;judged=true;store.records[current.id]=updateRecord(store.records[current.id],outcome);persist();results.push({q:current,outcome});
- if((outcome.type!=='correct'||outcome.hints>0||outcome.answerSeen||outcome.needsReview)&&queue.length<queueLimit){const at=Math.min(queue.length,queueIndex+4);if(!queue.slice(queueIndex+1).some(q=>q.id===current.id))queue.splice(at,0,current);}
- $('next').hidden=false;$('confirmation').hidden=true;$('check').disabled=true;$('clear').disabled=true;$('undo').disabled=true;$('answer').disabled=true;$('hint').disabled=true;if(reader?.active())reader.lock();
+function renderProgress() {
+ const attempted = queueIndex + Number(judged);
+ $('position').textContent = `${queueIndex + 1} / ${queue.length}問`;
+ $('progressFill').style.width = `${attempted / queue.length * 100}%`;
+ $('progressTrack').setAttribute('aria-valuemax', queue.length);
+ $('progressTrack').setAttribute('aria-valuenow', attempted);
 }
-function offerConfirmation(text){feedback(text);answerSeen=true;renderGuide(true);$('confirmation').hidden=false;$('check').disabled=true;$('answer').disabled=true;}
+function feedback(text,style='review'){
+ $('feedback').textContent=text;
+ $('feedback').className='feedback '+style;
+}
+function presentFeedback(cue, title) {
+ const panel = $('feedback');
+ panel.dataset.cue = cue;
+ const heading = document.createElement('strong');
+ heading.textContent = title;
+ const message = document.createElement('span');
+ message.textContent = panel.textContent;
+ panel.replaceChildren(heading, message);
+ sound.play(cue);
+}
+function focusPracticeControl(control) {
+ control.focus({preventScroll: true});
+ control.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: 'instant'});
+}
+function record(outcome){if(judged)return;reader?.stop();
+ if(current.mode!=='read'){const policy=activeShapePolicy?.settings||settings.shapeChecks;outcome.shapePolicy='v2;'+Object.keys(DEFAULT_SHAPE_SETTINGS).map(k=>k+'='+policy[k]).join(';');if(lastShape){outcome.engineVersion=lastShape.engineVersion;outcome.ruleSetVersion=lastShape.ruleSetVersion;outcome.shapeResults=lastShape.results;outcome.policySnapshot=lastShape.policySnapshot;}}
+ judged=true;store.records[current.id]=updateRecord(store.records[current.id],outcome);persist();results.push({q:current,outcome});
+ if((outcome.type!=='correct'||outcome.hints>0||outcome.answerSeen||outcome.needsReview)&&queue.length<queueLimit){const at=Math.min(queue.length,queueIndex+4);if(!queue.slice(queueIndex+1).some(q=>q.id===current.id))queue.splice(at,0,current);}
+ const cue = outcome.type === 'correct' && outcome.reason === 'answer' ? 'compare' : outcome.type;
+ const isReading = current.mode === 'read';
+ const titles = {
+  correct: isReading ? 'はなまる！' : '正解！',
+  wrong: isReading ? 'おしい！' : 'もうすこし！',
+  compare: 'みくらべ できたね',
+  answer: 'おてほんを みよう',
+ };
+ presentFeedback(cue, titles[cue]);
+ renderProgress();
+ const next = $('next');
+ next.textContent = queueIndex + 1 === queue.length ? 'きろくを みる →' : 'つぎの もんだい →';
+ next.hidden=false;$('confirmation').hidden=true;$('check').disabled=true;$('clear').disabled=true;$('undo').disabled=true;$('answer').disabled=true;$('hint').disabled=true;if(reader?.active())reader.lock();
+ focusPracticeControl(next);
+}
+function offerConfirmation(text){feedback(text);answerSeen=true;renderGuide(true);$('confirmation').hidden=false;$('check').disabled=true;$('answer').disabled=true;presentFeedback('compare','おてほんと くらべよう');focusPracticeControl($('selfCorrect'));}
 let shapeFocus=null,lastShape=null,activeShapePolicy=null;
 function renderShapeFocus(){
  const overlay=$('shapeFocus');overlay.replaceChildren();if(!shapeFocus)return;
@@ -174,7 +226,7 @@ function showShapeIssues(shape){
  selectIssue(selected);renderPage();return issues.length?'いろの ついた ところを、ひとつずつ みよう。':'';
 }
 
-async function check(){if(reader?.active()){reader.judge();return;}
+async function check(){sound.unlock();if(reader?.active()){reader.judge();return;}
  if(!strokes.length||judged||busy)return;
  if(!modelReady){offerConfirmation('じが うまく よめなかったよ。こたえの おてほんと みくらべよう。');return;}
  activeShapePolicy={settings:{...settings.shapeChecks},overrides:sanitizeOverrides(settings.shapeOverrides)};lastShape=null;busy=true;$('check').textContent='じを よんでいるよ…';redraw();const requestToken=token;
@@ -185,7 +237,7 @@ async function check(){if(reader?.active()){reader.judge();return;}
   const shape=checkCharacterShape(current.char,strokes,reference,activeShapePolicy.settings,{overrides:activeShapePolicy.overrides});lastShape=shape;
   if(recognized===current.char){
    if(shape.status==='fail'){
-    feedback('もうすこし！\n'+showShapeIssues(shape));
+    feedback(showShapeIssues(shape)||shape.text);
     record({type:'wrong',hints,answerSeen,reason:shape.kind,recognized});return;
    }
    if(shape.status==='uncertain'){
@@ -198,7 +250,7 @@ async function check(){if(reader?.active()){reader.judge();return;}
    const beauty=[...(shape.beautyChecks||[]),...(shape.presentationHints||[])].filter(c=>!['pass','skipped','unavailable'].includes(c.status));
    const beautyText=beauty.length&&!referenceNotes.length?'\nもっと きれいに かく ヒントも あるよ。':'';
    const issues=[...writing,...beauty];if(issues.length)showShapeIssues({checks:issues,focus:issues[0].focus,ruleId:issues[0].id});
-   feedback(`正解！${hints||answerSeen?' ヒントで おもいだせたね。':' じぶんの ちからで かけたね。'}\n${analysis.text}${referenceText}${beautyText}`,analysis.type==='good'?'good':'review');
+   feedback(`${hints||answerSeen?'ヒントで おもいだせたね。':'じぶんの ちからで かけたね。'}\n${analysis.text}${referenceText}${beautyText}`,analysis.type==='good'?'good':'review');
    // Correct character with a stroke problem needs review; it is not counted as fluent mastery.
    const outcome={type:'correct',hints,answerSeen,reason:analysis.type==='good'?'':analysis.type,recognized,needsReview:analysis.type!=='good',beautyNotes:beauty.map(c=>c.id)};
    record(outcome);
@@ -210,7 +262,7 @@ async function check(){if(reader?.active()){reader.judge();return;}
  }catch(e){if(requestToken!==token)return;offerConfirmation('自動判定が止まりました。今回は、お手本と比べて確認しよう。');console.warn(e);}
  finally{if(requestToken===token){busy=false;$('check').textContent='できた！ たしかめる 🌸';redraw();renderShapeFocus();if(!$('confirmation').hidden)$('check').disabled=true;}}
 }
-function renderResults(){show('resultView');const independent=results.filter(r=>r.outcome.type==='correct'&&!r.outcome.hints&&!r.outcome.answerSeen&&!r.outcome.needsReview).length,helped=results.filter(r=>r.outcome.type==='correct'&&(r.outcome.hints||r.outcome.answerSeen||r.outcome.needsReview)).length,wrong=results.length-independent-helped;
+function renderResults(){show('resultView');sound.play('finish');focusPracticeControl($('resultTitle'));const independent=results.filter(r=>r.outcome.type==='correct'&&!r.outcome.hints&&!r.outcome.answerSeen&&!r.outcome.needsReview).length,helped=results.filter(r=>r.outcome.type==='correct'&&(r.outcome.hints||r.outcome.answerSeen||r.outcome.needsReview)).length,wrong=results.length-independent-helped;
  $('resultMessage').textContent=`${results.length}問練習しました。${storageAvailable?'記録はこの端末に保存しました。':'記録の保存ができません。学習の記録から書き出してください。'}`;metrics($('resultCounts'),[['自力で正解',independent],['ヒント・確認で正解',helped],['もう一度練習',wrong]]);$('resultItems').replaceChildren();
  const byChar=new Map();for(const r of results)byChar.set(r.q.char,r);for(const r of byChar.values()){const row=document.createElement('div');row.className='result-row';const c=document.createElement('strong');c.className='record-char';c.textContent=r.q.char;const text=document.createElement('div');text.textContent=r.q.word+'（'+r.q.reading+'）';const badge=document.createElement('span');badge.className='badge';badge.textContent=r.outcome.type==='correct'&&!r.outcome.hints&&!r.outcome.answerSeen&&!r.outcome.needsReview?'翌日以降に復習':'もう一度復習';row.append(c,text,badge);$('resultItems').append(row);}}
 function metrics(el,items){el.replaceChildren();for(const [label,n] of items){const div=document.createElement('div');div.className='metric';const strong=document.createElement('strong');strong.textContent=n;const span=document.createElement('span');span.textContent=label;div.append(strong,span);el.append(div);}}
@@ -233,10 +285,17 @@ $('characterSelectNone').onclick=()=>{settings.characters=[];persist();syncChara
 $('selectAll').onclick=()=>{settings.selections[settings.grade]=units().map(u=>u.id);persist();renderUnits();refreshScope();};$('selectNone').onclick=()=>{settings.selections[settings.grade]=[];persist();renderUnits();refreshScope();};$('start').onclick=$('quickStart').onclick=begin;
 $('setupTab').onclick=$('back').onclick=$('finish').onclick=()=>{token++;busy=false;show('setupView');refreshScope();};$('progressTab').onclick=()=>{token++;busy=false;renderRecords();show('recordView');};$('restart').onclick=begin;
 $('undo').onclick=()=>{if(judged||busy)return;strokes.pop();shapeFocus=null;lastShape=null;$('shapeIssues').hidden=true;$('shapeIssueText').textContent='';redraw();};$('clear').onclick=()=>{if(judged||busy)return;strokes=[];drawing=null;shapeFocus=null;lastShape=null;$('shapeIssues').hidden=true;$('shapeIssueText').textContent='';redraw();};
-$('hint').onclick=()=>{if(judged||busy)return;hints++;renderGuide();if(reader?.active()){feedback('ひらがなの ヒントを ひとふで ふやしたよ。');return;}feedback(`${hints}かくめまで みせたよ。つづきを かいてみよう。`);};
+$('hint').onclick=()=>{if(judged||busy)return;hints++;renderGuide();sound.play('hint');if(reader?.active()){feedback('ひらがなの ヒントを ひとふで ふやしたよ。');return;}feedback(`${hints}かくめまで みせたよ。つづきを かいてみよう。`);};
 $('answer').onclick=()=>{if(judged||busy)return;answerSeen=true;renderGuide(true);if(reader?.active()){feedback('こたえは「'+current.reading+'」。こえに だして よんでみよう。');record({type:'answer',hints,answerSeen:true,reason:'answer'});return;}feedback(`こたえは「${current.char}」。${data.glyphs[current.char].paths.length}かくだよ。\n1かくめから じゅんばんに みよう。`);record({type:'answer',hints,answerSeen:true,reason:'answer'});};$('check').onclick=check;
 $('selfCorrect').onclick=()=>{feedback('おてほんと みくらべられたね。つぎは ヒントなしで かこう。','good');record({type:'correct',hints,answerSeen:true,reason:'answer'});};$('selfWrong').onclick=()=>{feedback('また あとで、この じを れんしゅうしよう。');record({type:'wrong',hints,answerSeen:true,reason:'answer'});};
-$('next').onclick=()=>{queueIndex++;loadQuestion();};
+$('next').onclick=()=>{
+ sound.stop();
+ queueIndex++;
+ loadQuestion();
+ if (!$('drillView').hidden && document.activeElement !== $('readingInput')) {
+  focusPracticeControl($('questionInstruction'));
+ }
+};
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify(store,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ひとふでヒント-学習記録.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 $('import').onchange=async()=>{try{const file=$('import').files[0];if(!file)return;if(file.size>5e6)throw Error('記録ファイルが大きすぎます。');const incoming=validateProgress(JSON.parse(await file.text()));for(const [id,r] of Object.entries(incoming.records))if(!store.records[id]||(r.lastSeen||0)>(store.records[id].lastSeen||0))store.records[id]=r;persist();renderRecords();$('storageMessage').textContent='記録を読み込みました。新しい記録を優先してまとめています。';}catch(e){$('storageMessage').textContent='読み込めませんでした：'+e.message;}finally{$('import').value='';}};
 try{

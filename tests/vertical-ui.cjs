@@ -47,7 +47,8 @@ for(const width of [320,768,1366]){
 }
 await p.click('[data-input=keyboard]');
 const reading=await p.locator('#masked').getAttribute('data-question-id');
-await p.locator('#readingInput').fill(reading.split('|')[2]);await p.click('#check');
+await p.locator('#readingInput').fill(reading.split('|')[2]);await p.locator('#readingInput').press('Enter');
+assert.equal(await p.locator('#next').isVisible(),true);
 assert.match(await p.locator('#feedback').textContent(),/はなまる/);
 await p.click('#progressTab');assert.equal(await p.locator('#recordView').isVisible(),true);
 assert.deepEqual(errors,[]);await b.close();console.log('PASS setup 4 pages x4 widths, button bounds, right/left x4 widths, ink preservation and saved hand; screenshots in .cache/hitofude-ui');

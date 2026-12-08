@@ -1,0 +1,139 @@
+#soundToggle {
+  min-height: 44px;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+#soundToggle[aria-pressed="true"] {
+  background: #eee6fb;
+  border-color: #d7c6ef;
+  color: #563d91;
+}
+
+#progressFill {
+  background: linear-gradient(90deg, #a18adb, #7653b6);
+}
+
+#drillView .feedback-stack .feedback[data-cue] {
+  writing-mode: horizontal-tb;
+  width: 100%;
+  min-width: 0;
+  max-inline-size: none;
+  max-height: none;
+  padding: 12px;
+  border: 2px solid var(--cue-border);
+  border-radius: 16px;
+  background: var(--cue-paper);
+  color: var(--cue-ink);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  text-align: left;
+  animation: answer-in .25s ease-out both;
+}
+
+.feedback[data-cue] {
+  --cue-border: #d2c0ef;
+  --cue-paper: #f5effd;
+  --cue-ink: #513283;
+  --cue-icon: '◇';
+}
+
+.feedback[data-cue="correct"] {
+  --cue-border: #a8d9ba;
+  --cue-paper: #e8f8eb;
+  --cue-ink: #185a3a;
+  --cue-icon: '✿';
+}
+
+.feedback[data-cue="wrong"] {
+  --cue-border: #ecc18c;
+  --cue-paper: #fff3df;
+  --cue-ink: #79501d;
+  --cue-icon: '↻';
+}
+
+.feedback[data-cue="answer"] {
+  --cue-icon: '✎';
+}
+
+.feedback[data-cue] > strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: clamp(16px, 3vw, 23px);
+  line-height: 1.3;
+}
+
+.feedback[data-cue] > strong::before {
+  content: var(--cue-icon) / '';
+  display: grid;
+  flex: 0 0 1.6em;
+  height: 1.6em;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.feedback[data-cue="correct"] > strong::before {
+  animation: flower-turn .55s cubic-bezier(.2, .8, .3, 1.2) both;
+}
+
+#drillView #next {
+  min-height: 44px;
+  scroll-margin-block: 16px;
+}
+
+@keyframes answer-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flower-turn {
+  from { transform: rotate(-30deg) scale(.65); }
+  to { transform: rotate(0) scale(1); }
+}
+
+@media (max-width: 739px) {
+  body:has(#drillView:not([hidden])) footer {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  #drillView #readingHint {
+    width: 100%;
+    max-height: none;
+    flex-direction: row;
+    writing-mode: horizontal-tb;
+  }
+
+  #drillView .hint-panel:has(#next:not([hidden]), #confirmation:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  #drillView .hint-panel .feedback-stack {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  #drillView #next {
+    grid-column: 1;
+    grid-row: 3;
+    width: 100%;
+    writing-mode: horizontal-tb;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #drillView .feedback-stack .feedback[data-cue],
+  #drillView .feedback[data-cue] > strong::before {
+    animation: none;
+  }
+
+  #progressFill {
+    transition: none;
+  }
+}

@@ -50,7 +50,7 @@ body[data-hand=left] .drill-layout{grid-template-columns:minmax(0,2fr) minmax(0,
 .writing-area{width:100%;max-width:330px;margin:0 auto 12px}.canvas-tools{display:flex;justify-content:center;align-items:flex-start;gap:10px;margin:0;max-width:none}.canvas-tools button{font-size:12px;padding:9px 7px}.canvas-tools span{writing-mode:vertical-rl;margin:0;font-size:12px}.corner{max-height:110px;right:6px;bottom:6px}
 .vertical-ui .question-paper .sentence{font-size:23px;max-height:310px;line-height:1.8;white-space:normal}.question-paper :is(.masked,.reading){max-height:300px;margin:0}
 .hint-panel{display:flex;flex-direction:row-reverse;align-items:flex-start;justify-content:center;flex-wrap:wrap;padding:16px;gap:12px;min-width:0}.hint-panel>:is(h2,.eyebrow,p,.practice-note){display:none}.hint-panel :is(.hint-button,.answer-button,#next){width:auto;margin:0;font-size:14px}.hint-button small{display:none}.hint-button .hint-icon{font-size:22px}
-.feedback-stack{display:flex;flex-direction:row-reverse;gap:12px;max-width:100%;overflow:auto;align-items:flex-start}.feedback-stack .feedback{margin:0;max-height:290px;font-size:15px;padding:12px}.feedback:empty,#shapeIssueText:empty{display:none}#shapeIssueText{max-height:290px;font-size:14px;margin:0}.hint-panel:has(.feedback:not(:empty))>:is(.hint-button,.answer-button){display:none}
+.feedback-stack{display:flex;flex-direction:row-reverse;gap:12px;max-width:100%;overflow:auto;align-items:flex-start}.feedback-stack .feedback{margin:0;max-height:290px;font-size:15px;padding:12px}.feedback:empty,#shapeIssueText:empty{display:none}#shapeIssueText{max-height:290px;font-size:14px;margin:0}.hint-panel:has(#next:not([hidden]),#confirmation:not([hidden]))>:is(.hint-button,.answer-button){display:none}
 #shapeIssues{display:flex;flex-wrap:wrap;gap:8px;max-height:200px;overflow:auto}#shapeIssues button{font-size:12px;padding:8px}#shapeIssues [aria-pressed=true]{background:#ede3ff}.two-buttons{justify-content:center;gap:10px}.two-buttons button{min-width:44px;flex:none}#confirmation p{max-height:200px}
 #shapeFocus{stroke:#d81b37;stroke-width:2.5}#shapeFocus .focus-anchor{fill:#d81b37}#shapeFocus .focus-circle{fill:none;stroke-width:1.4}#shapeFocus.position-advice{stroke:#8062ac}#shapeFocus.position-advice .focus-anchor{fill:#8062ac}
 #readingControls{grid-column:2;grid-row:1;min-width:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}body[data-hand=left] #readingControls{grid-column:1}#readingInputLabel{max-height:190px}#readingInput{width:60px;height:220px;writing-mode:vertical-rl}#inputModes{display:flex;flex-direction:row-reverse;gap:6px}#inputModes button{font-size:13px}#kanaTools{grid-column:1/-1;grid-row:2}.reading-hint{writing-mode:vertical-rl;max-height:220px}
@@ -74,7 +74,7 @@ body[data-hand=left] .drill-layout{grid-template-columns:minmax(0,2fr) minmax(0,
 .vertical-ui :where(.unit-row small,.volume-heading,.record-row small,.result-row small,.metric span,#speechBox small,#kanaStatus,.reading-hint,.character-empty,#resultMessage){writing-mode:vertical-rl;text-orientation:mixed;max-height:240px;line-break:strict}
 .settings-page>label>small,.numeric-guide small{font-size:13px;line-height:1.8}
 @media(max-width:720px){
- .hint-panel:has(.feedback:not(:empty)){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px}
+ .hint-panel:has(#next:not([hidden]),#confirmation:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px}
  .hint-panel .feedback-stack{grid-column:1;grid-row:1;max-width:100%;min-width:0;justify-content:flex-start}
  .hint-panel #next{grid-column:2;grid-row:1;justify-self:center;font-size:14px}
  .hint-panel #shapeIssues,.hint-panel #confirmation{grid-column:1/-1;grid-row:2}
@@ -263,12 +263,6 @@ body[data-hand=left] .drill-layout{grid-template-columns:minmax(0,2fr) minmax(0,
  }
  body[data-hand=left] .exercise:has(#kanaTools:not([hidden])) > :is(#writingBox, #kanaTools) {
   grid-column: 1;
- }
- #drillView .hint-panel:has(#next[hidden]):has(#confirmation[hidden]) > .hint-button {
-  display: flex;
- }
- #drillView .hint-panel:has(#next[hidden]):has(#confirmation[hidden]) > .answer-button {
-  display: block;
  }
  body:has(#drillView:not([hidden])) footer {
   position: static;
