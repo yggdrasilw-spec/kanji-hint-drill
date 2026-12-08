@@ -87,3 +87,202 @@ body[data-hand=left] .drill-layout{grid-template-columns:minmax(0,2fr) minmax(0,
 .writing-area::before,.writing-area::after{content:'';position:absolute;pointer-events:none;z-index:0}
 .writing-area::before{left:0;right:0;top:50%;border-top:1px dashed #a99bb8}
 .writing-area::after{top:0;bottom:0;left:50%;border-left:1px dashed #a99bb8}
+
+/* Landscape laptops leave the height for the exercise rather than the navigation. */
+@media (min-width: 740px) and (orientation: landscape) {
+ .vertical-ui :is(header, .setup-pages, .scope-mode-picker, .character-filters, .character-selection-actions, .character-grade-top, .summary-panel) :is(button, label, h3),
+ .vertical-ui header .brand > span:last-child,
+ .vertical-ui #drillView :is(button, label, #position, .badge, .feedback, #shapeIssueText, #confirmation p, .corner, #strokeCount, #kanaStatus, .reading-hint, #speechBox small) {
+  writing-mode: horizontal-tb;
+  max-inline-size: none;
+ }
+
+ header {
+  height: auto;
+  min-height: 56px;
+  padding: 6px 20px;
+ }
+ header nav {
+  margin-left: auto;
+ }
+ .mode-picker :is(legend, label, strong, small),
+ .vertical-ui .summary-panel .big-count,
+ .vertical-ui #selectionSummary,
+ .character-filters input {
+  writing-mode: horizontal-tb;
+ }
+ .mode-picker label {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+ }
+ .character-filters {
+  align-items: center;
+ }
+ .character-filters label {
+  align-items: center;
+ }
+ .character-filters input {
+  width: min(170px, 16vw);
+  height: 44px;
+ }
+
+ .drill-top {
+  min-height: 44px;
+ }
+ .drill-top #back {
+  font-size: 14px;
+ }
+ #drillView .progress-track {
+  height: 6px;
+  margin: 4px 0 12px;
+ }
+ .drill-layout {
+  grid-template-columns: minmax(192px, 1fr) minmax(0, 3fr);
+  gap: 12px;
+ }
+ body[data-hand=left] .drill-layout {
+  grid-template-columns: minmax(0, 3fr) minmax(192px, 1fr);
+ }
+ .drill-layout .exercise {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 8px 14px;
+  padding: 14px;
+ }
+ body[data-hand=left] .exercise {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+ }
+ .exercise > .question-paper {
+  grid-row: 1 / span 2;
+  align-self: stretch;
+  min-height: clamp(216px, 42dvh, 300px);
+  max-height: none;
+ }
+ .vertical-ui .question-paper .sentence {
+  max-height: clamp(192px, 38dvh, 304px);
+  font-size: clamp(20px, 3.65dvh, 27px);
+ }
+ .exercise > #check {
+  grid-column: 2;
+  grid-row: 2;
+  width: min(100%, 330px);
+  min-height: 44px;
+  font-size: 15px;
+  white-space: normal;
+ }
+ body[data-hand=left] .exercise > #check {
+  grid-column: 1;
+ }
+
+ #drillView .writing-area {
+  width: min(100%, clamp(180px, calc(100dvh - 298px), 330px));
+  margin-bottom: 8px;
+ }
+ #drillView .canvas-tools {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+ }
+ #drillView .canvas-tools button {
+  min-height: 44px;
+ }
+ #drillView .hint-panel {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 12px;
+ }
+ #drillView .hint-panel button {
+  white-space: normal;
+ }
+ #drillView .hint-panel :is(.hint-button, .answer-button, #next) {
+  min-height: 44px;
+ }
+ #drillView .feedback-stack {
+  flex-direction: column;
+  align-items: stretch;
+  overflow: visible;
+ }
+ #drillView .feedback-stack :is(.feedback, #shapeIssueText) {
+  max-height: none;
+ }
+ #readingControls {
+  flex-direction: column;
+  align-items: stretch;
+ }
+ #inputModes {
+  flex-direction: row;
+  flex-wrap: wrap;
+ }
+ #readingInput {
+  width: 100%;
+  height: 44px;
+  writing-mode: horizontal-tb;
+ }
+ #drillView #inputModes {
+  margin-block: 0;
+ }
+ #drillView #inputModes button {
+  padding-inline: 6px;
+ }
+ #drillView :is(#kanaCommit, #deleteKana) {
+  min-height: 44px;
+  white-space: normal;
+ }
+ #drillView #readingHint {
+  max-block-size: 100px;
+  overflow-y: auto;
+ }
+ #drillView #readingHint .kana-hint-tile {
+  width: 40px;
+  height: 44px;
+ }
+ #drillView #kanaCommit {
+  width: 100%;
+  padding-block: 7px;
+ }
+ #drillView #kanaStatus {
+  margin-block: 6px;
+ }
+ #drillView .exercise:has(#kanaTools:not([hidden])) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+ }
+ .exercise:has(#kanaTools:not([hidden])) > :is(#readingControls, #check) {
+  grid-column: 2;
+ }
+ .exercise:has(#kanaTools:not([hidden])) > #writingBox {
+  grid-column: 3;
+  grid-row: 1;
+ }
+ .exercise:has(#kanaTools:not([hidden])) > #kanaTools {
+  grid-column: 3;
+  grid-row: 2;
+ }
+ body[data-hand=left] .exercise:has(#kanaTools:not([hidden])) > .question-paper {
+  grid-column: 3;
+ }
+ body[data-hand=left] .exercise:has(#kanaTools:not([hidden])) > :is(#writingBox, #kanaTools) {
+  grid-column: 1;
+ }
+ #drillView .hint-panel:has(#next[hidden]):has(#confirmation[hidden]) > .hint-button {
+  display: flex;
+ }
+ #drillView .hint-panel:has(#next[hidden]):has(#confirmation[hidden]) > .answer-button {
+  display: block;
+ }
+ body:has(#drillView:not([hidden])) footer {
+  position: static;
+  display: flex;
+  justify-content: flex-end;
+ }
+}
+
+@media (min-width: 740px) and (orientation: landscape) and (max-height: 700px) {
+ .drill-layout .exercise {
+  padding: 10px;
+ }
+ .vertical-ui #drillView .corner {
+  right: 8px;
+  bottom: 5px;
+ }
+}
