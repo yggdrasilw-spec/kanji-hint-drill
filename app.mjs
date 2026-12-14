@@ -1,7 +1,7 @@
 import {STORAGE_KEY,selectScope,questionsFor,gradeCharacters,selectedCharacters,questionsForCharacters,updateRecord,buildQueue,summaryFor,validateProgress} from './core.mjs';
 import {createPracticeSound} from './practice-sound.mjs';
 import {balancedReference} from './shape/center-balance.mjs';
-import {createReading,readingQuestions} from './reading.mjs?v=20261208-2';
+import {createReading,readingQuestions} from './reading.mjs?v=20261215-1';
 import {normalizeShapeSettings,checkCharacterShape,configureShapeData,analyzeCharacterWriting,sanitizeOverrides,DEFAULT_SHAPE_SETTINGS,rulesForCharacter} from './shape-rules.mjs';
 const $=id=>document.getElementById(id);
 let kana,reader;
@@ -116,10 +116,27 @@ canvas.addEventListener('pointerdown',e=>{if(judged||busy||drawing||!current||e.
 canvas.addEventListener('pointermove',e=>{if(!drawing||!canvas.hasPointerCapture(e.pointerId))return;e.preventDefault();for(const sample of (e.getCoalescedEvents?.()||[e])){const p=position(sample);if(Math.hypot(p.x-drawing.at(-1).x,p.y-drawing.at(-1).y)>.3)drawing.push(p);}redraw();});
 canvas.addEventListener('pointerup',e=>{if(!drawing||!canvas.hasPointerCapture(e.pointerId))return;drawing.push(position(e));strokes.push(drawing);drawing=null;canvas.releasePointerCapture(e.pointerId);redraw();});
 canvas.addEventListener('pointercancel',()=>{drawing=null;redraw();});
-function renderGuide(all=false){
- if(reader?.active()){$('guide').replaceChildren();reader.renderHint(all);return;}
+function renderGuide(all=false,animateHint=false){
+ if(reader?.active()){$('guide').replaceChildren();reader.renderHint(all,animateHint);return;}
  $('guide').replaceChildren();const paths=data.glyphs[current.char].paths;
- paths.slice(0,all?paths.length:hints).forEach((d,i)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);if(all){p.style.stroke=i===hints-1?'#d47637':'#d4a872';p.style.opacity='.7';}$('guide').append(p);if(all){const len=p.getTotalLength();p.style.strokeDasharray=String(len);p.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:220,delay:i*220,fill:'both'});const pt=p.getPointAtLength(0),n=document.createElementNS('http://www.w3.org/2000/svg','text');n.setAttribute('x',String(Math.max(3,pt.x-5)));n.setAttribute('y',String(Math.max(7,pt.y-3)));n.style.fill='#a26028';n.style.stroke='none';n.style.fontSize='6px';n.textContent=i+1;$('guide').append(n);}});
+ paths.slice(0,all?paths.length:hints).forEach((d,i)=>{
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',d);
+  $('guide').append(p);
+  if(!all){
+   if(animateHint&&i===hints-1){p.setAttribute('pathLength','1');p.classList.add('new-hint-stroke');}
+   return;
+  }
+  p.style.stroke=i===hints-1?'#d47637':'#d4a872';
+  p.style.opacity='.7';
+  const len=p.getTotalLength();
+  p.style.strokeDasharray=String(len);
+  p.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:220,delay:i*220,fill:'both'});
+  const pt=p.getPointAtLength(0),n=document.createElementNS('http://www.w3.org/2000/svg','text');
+  n.setAttribute('x',String(Math.max(3,pt.x-5)));n.setAttribute('y',String(Math.max(7,pt.y-3)));
+  n.style.fill='#a26028';n.style.stroke='none';n.style.fontSize='6px';n.textContent=i+1;
+  $('guide').append(n);
+ });
  const hintCount=data.glyphs[current.char].paths.length;$('hint').disabled=hints>=hintCount||judged||busy;
  $('hint').querySelector('span:nth-child(2)').firstChild.textContent=hints===0?'1かくめを みせて':hints>=hintCount?'ぜんぶ みせたよ':`${hints+1}かくめも みせて`;
 }
@@ -266,9 +283,34 @@ function renderResults(){show('resultView');sound.play('finish');focusPracticeCo
  $('resultMessage').textContent=`${results.length}問練習しました。${storageAvailable?'記録はこの端末に保存しました。':'記録の保存ができません。学習の記録から書き出してください。'}`;metrics($('resultCounts'),[['自力で正解',independent],['ヒント・確認で正解',helped],['もう一度練習',wrong]]);$('resultItems').replaceChildren();
  const byChar=new Map();for(const r of results)byChar.set(r.q.char,r);for(const r of byChar.values()){const row=document.createElement('div');row.className='result-row';const c=document.createElement('strong');c.className='record-char';c.textContent=r.q.char;const text=document.createElement('div');text.textContent=r.q.word+'（'+r.q.reading+'）';const badge=document.createElement('span');badge.className='badge';badge.textContent=r.outcome.type==='correct'&&!r.outcome.hints&&!r.outcome.answerSeen&&!r.outcome.needsReview?'翌日以降に復習':'もう一度復習';row.append(c,text,badge);$('resultItems').append(row);}}
 function metrics(el,items){el.replaceChildren();for(const [label,n] of items){const div=document.createElement('div');div.className='metric';const strong=document.createElement('strong');strong.textContent=n;const span=document.createElement('span');span.textContent=label;div.append(strong,span);el.append(div);}}
+function renderMasteredCharacters(entries){
+ if(!data)return;
+ const mastered={write:new Set(),read:new Set()};
+ for(const [id,record] of entries){
+  if(record.stage<3||record.streak<3)continue;
+  const [char]=id.split('|');
+  if(!Object.hasOwn(data.glyphs,char))continue;
+  mastered[id.endsWith('|read')?'read':'write'].add(char);
+ }
+ for(const [mode,id] of [['write','masteredWriting'],['read','masteredReading']]){
+  const list=$(id);
+  list.replaceChildren();
+  for(const {grade} of data.grades){
+   const chars=gradeCharacters(data,grade).filter(char=>mastered[mode].has(char));
+   if(!chars.length)continue;
+   const row=document.createElement('li');
+   const label=document.createElement('strong');label.textContent=`${grade}年生・${chars.length}字`;
+   row.append(label,document.createTextNode(chars.join('　')));
+   list.append(row);
+  }
+  list.hidden=mastered[mode].size===0;
+  $(id+'Empty').hidden=!list.hidden;
+ }
+}
 const reasonNames={internalBars:'囲みの中の横線',strokePresence:'必要な線の過不足',topology:'線の位置関係',lengthIdentity:'字を区別する線の長短',compactEnding:'短い終画の収まり',hookGeometry:'はねの形',sweepGeometry:'はらいの向き',risingStroke:'偏の払い上げ',boundedEndpoint:'縦線の上下',contact:'線のつながり',reading:'よみをもう一度', 'different-character':'別の字に似ていた',protrusion:'横線より上に出る線',containment:'金へんの縦線の上下',connection:'金へんの1・2画目のつながり',rise:'金へんの8画目の払い上げ',sweepEnd:'右払いの終わり',count:'画の数',direction:'書く向き',order:'書き順',shape:'画の位置・長さ',answer:'答えを見て確認'};
 function renderRecords(){
  const entries=Object.entries(store.records);metrics($('recordSummary'),[['練習したことば',entries.length],['復習の時期',entries.filter(([,r])=>r.due<=Date.now()).length],['自力で3回以上',entries.filter(([,r])=>r.stage>=3&&r.streak>=3).length]]);$('recordList').replaceChildren();
+ renderMasteredCharacters(entries);
  if(!entries.length){const p=document.createElement('p');p.textContent='まだ記録はありません。単元を選んで練習してみよう。';$('recordList').append(p);return;}
  for(const [id,r] of entries.sort((a,b)=>a[1].due-b[1].due).slice(0,100)){
   const [char,word,reading]=id.split('|');const mode=id.split('|').at(-1);const row=document.createElement('div');row.className='record-row';const c=document.createElement('strong');c.className='record-char';c.textContent=char;const detail=document.createElement('div');detail.className='record-detail';detail.textContent=`${word==='direct'?char:word}（${reading}）・${mode==='read'?'よむ':'かく'}`;const small=document.createElement('small');small.textContent=`自力 ${r.correct}回 · ヒント ${r.helped}回 · 練習し直し ${r.errors}回`;detail.append(small);
@@ -285,7 +327,7 @@ $('characterSelectNone').onclick=()=>{settings.characters=[];persist();syncChara
 $('selectAll').onclick=()=>{settings.selections[settings.grade]=units().map(u=>u.id);persist();renderUnits();refreshScope();};$('selectNone').onclick=()=>{settings.selections[settings.grade]=[];persist();renderUnits();refreshScope();};$('start').onclick=$('quickStart').onclick=begin;
 $('setupTab').onclick=$('back').onclick=$('finish').onclick=()=>{token++;busy=false;show('setupView');refreshScope();};$('progressTab').onclick=()=>{token++;busy=false;renderRecords();show('recordView');};$('restart').onclick=begin;
 $('undo').onclick=()=>{if(judged||busy)return;strokes.pop();shapeFocus=null;lastShape=null;$('shapeIssues').hidden=true;$('shapeIssueText').textContent='';redraw();};$('clear').onclick=()=>{if(judged||busy)return;strokes=[];drawing=null;shapeFocus=null;lastShape=null;$('shapeIssues').hidden=true;$('shapeIssueText').textContent='';redraw();};
-$('hint').onclick=()=>{if(judged||busy)return;hints++;renderGuide();sound.play('hint');if(reader?.active()){feedback('ひらがなの ヒントを ひとふで ふやしたよ。');return;}feedback(`${hints}かくめまで みせたよ。つづきを かいてみよう。`);};
+$('hint').onclick=()=>{if(judged||busy)return;hints++;renderGuide(false,true);sound.play('hint');if(reader?.active()){feedback('ひらがなの ヒントを ひとふで ふやしたよ。');return;}feedback(`${hints}かくめまで みせたよ。つづきを かいてみよう。`);};
 $('answer').onclick=()=>{if(judged||busy)return;answerSeen=true;renderGuide(true);if(reader?.active()){feedback('こたえは「'+current.reading+'」。こえに だして よんでみよう。');record({type:'answer',hints,answerSeen:true,reason:'answer'});return;}feedback(`こたえは「${current.char}」。${data.glyphs[current.char].paths.length}かくだよ。\n1かくめから じゅんばんに みよう。`);record({type:'answer',hints,answerSeen:true,reason:'answer'});};$('check').onclick=check;
 $('selfCorrect').onclick=()=>{feedback('おてほんと みくらべられたね。つぎは ヒントなしで かこう。','good');record({type:'correct',hints,answerSeen:true,reason:'answer'});};$('selfWrong').onclick=()=>{feedback('また あとで、この じを れんしゅうしよう。');record({type:'wrong',hints,answerSeen:true,reason:'answer'});};
 $('next').onclick=()=>{
@@ -310,7 +352,9 @@ try{
  for(const radio of document.querySelectorAll('input[name="mode"]')){radio.checked=radio.value===settings.mode;radio.onchange=()=>{settings.mode=radio.value;persist();refreshScope();};}
  $('grade').value=settings.grade;$('multiple').checked=settings.multiple;$('sessionLength').value=[5,10,20].includes(+settings.length)?settings.length:10;
  for(const g of data.grades)if(!Array.isArray(settings.selections[g.grade]))settings.selections[g.grade]=[g.units[0].id];
- settings.characters=selectedCharacters(data,settings.characters);renderCharacterCards();renderScopeMode();renderUnits();refreshScope();await loadModel();
+ settings.characters=selectedCharacters(data,settings.characters);renderCharacterCards();renderScopeMode();renderUnits();refreshScope();
+ if(!$('recordView').hidden)renderRecords();
+ await loadModel();
 }catch(e){$('fatal').hidden=false;$('fatal').textContent='漢字のデータを読み込めません。HTTPでアプリを開き直してください。';console.error(e);}
 
 function setupCharacterShapeSettings(){

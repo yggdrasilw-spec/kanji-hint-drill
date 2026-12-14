@@ -39,9 +39,9 @@
 }
 
 .feedback[data-cue="correct"] {
-  --cue-border: #a8d9ba;
-  --cue-paper: #e8f8eb;
-  --cue-ink: #185a3a;
+  --cue-border: #e3aaa2;
+  --cue-paper: #fff0ed;
+  --cue-ink: #982d26;
   --cue-icon: '✿';
 }
 
@@ -77,6 +77,30 @@
 
 .feedback[data-cue="correct"] > strong::before {
   animation: flower-turn .55s cubic-bezier(.2, .8, .3, 1.2) both;
+}
+
+#drillView .feedback[data-cue="correct"] > strong {
+  font-size: clamp(24px, 4vw, 35px);
+}
+
+.new-hint-stroke {
+  stroke-dasharray: 1;
+  animation: trace-hint-stroke .55s ease-out both;
+}
+
+.mastered-list > li {
+  margin-block: .5rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.mastered-list strong {
+  display: block;
+}
+
+@keyframes trace-hint-stroke {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
 }
 
 #drillView #next {

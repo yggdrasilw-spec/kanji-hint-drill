@@ -9,10 +9,23 @@ export function createReading({$,getCurrent,getState,setStrokes,setBusy,recogniz
  function refresh(){const s=getState();$('check').disabled=s.judged||s.busy||!canCheck();$('kanaCommit').disabled=s.judged||s.busy||!s.strokes.length||!!s.drawing;}
  function switchInput(mode){stop();inputMode=mode;for(const b of $('inputModes').querySelectorAll('button')){b.classList.toggle('selected',b.dataset.input===mode);b.setAttribute('aria-pressed',String(b.dataset.input===mode));}$('writingBox').hidden=mode!=='handwriting';$('kanaTools').hidden=mode!=='handwriting';$('speechBox').hidden=mode!=='voice';$('readingInputLabel').textContent=mode==='handwriting'?'かいた もじ → よみの こたえ':'よみを ひらがなで いれてね';if(mode==='keyboard')field.focus();refresh();}
  function reset(){stop();field.value='';$('speechCandidates').replaceChildren();$('speechStatus').textContent='ボタンを おして、ことばを よんでね。';$('kanaCandidates').replaceChildren();$('kanaStatus').textContent='ひらがなを １もじずつ かいてね。';switchInput(inputMode);}
- function renderHint(all=false){
+ function renderHint(all=false,animateHint=false){
   const q=getCurrent(),chars=[...normalizeReading(q.reading)],budget=all?Infinity:getState().hints;
   let remaining=budget,total=0;$('readingHint').replaceChildren();
-  for(const char of chars){const paths=kana.glyphs[char]?.paths||[];total+=paths.length;const tile=document.createElement('span');tile.className='kana-hint-tile';const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 109 109');svg.setAttribute('aria-hidden','true');for(const d of paths.slice(0,Math.max(0,remaining))){const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',d);svg.append(p);}remaining-=paths.length;if(all&&!paths.length)tile.textContent=char;else tile.append(svg);$('readingHint').append(tile);}
+  for(const char of chars){
+   const paths=kana.glyphs[char]?.paths||[];total+=paths.length;
+   const tile=document.createElement('span');tile.className='kana-hint-tile';
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   svg.setAttribute('viewBox','0 0 109 109');svg.setAttribute('aria-hidden','true');
+   for(const [index,d] of paths.slice(0,Math.max(0,remaining)).entries()){
+    const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',d);
+    if(animateHint&&!all&&index===remaining-1){p.setAttribute('pathLength','1');p.classList.add('new-hint-stroke');}
+    svg.append(p);
+   }
+   remaining-=paths.length;
+   if(all&&!paths.length)tile.textContent=char;else tile.append(svg);
+   $('readingHint').append(tile);
+  }
   $('readingHint').setAttribute('aria-label',all?'よみの答え：'+q.reading:'よみの一筆ヒント');$('hint').disabled=getState().judged||getState().busy||budget>=total;
   $('hint').querySelector('span:nth-child(2)').firstChild.textContent=budget===0?'ひらがなを ひとふで':budget>=total?'ヒントを ぜんぶ みたよ':'つぎの ひとふで';
  }
