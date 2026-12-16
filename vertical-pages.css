@@ -280,3 +280,21 @@ body[data-hand=left] .drill-layout{grid-template-columns:minmax(0,2fr) minmax(0,
   bottom: 5px;
  }
 }
+@font-face {
+ font-family:"Klee One";
+ src:url("assets/KleeOne-Regular.woff2") format("woff2");
+ font-weight:400;
+ font-display:swap;
+}
+.vertical-ui .question-paper :is(.sentence,.masked,.reading) {
+ font-family:"Klee One","Yu Kyokasho","Yu Gothic",serif;
+ line-height:2;
+}
+.vertical-ui .question-paper ruby rt { ruby-position:over; }
+.vertical-ui .question-paper .upright-figure { text-combine-upright:all; }
+.vertical-ui .recognition-first { display:block; margin:12px 0; writing-mode:horizontal-tb; max-inline-size:none; }
+.recognition-first span { display:block; font-size:.875em; }
+@media (min-width:840px) and (min-height:580px) and (orientation:landscape) {
+ .vertical-ui #drillView .exercise>#check,
+ .vertical-ui #drillView .hint-panel #next { min-height:60px; }
+}

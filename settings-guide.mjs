@@ -19,8 +19,8 @@ function render(page){body.replaceChildren();for(const b of tabs.children)b.setA
 }
 pages.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.title;b.dataset.page=i;b.onclick=()=>render(i);tabs.append(b);});
 for(const node of [...root.children])if(node.matches('.shape-setting-grid,h3,.shape-setting-note'))node.hidden=true;
-root.querySelector('summary').after(panel);render(0);
-const advanced=document.createElement('details');advanced.className='settings-advanced';const advancedTitle=document.createElement('summary');advancedTitle.textContent='この字の調整・対応状況';advanced.append(advancedTitle);for(const n of [...root.children])if(n!==panel&&!n.matches('summary,.shape-setting-grid,h3,.shape-setting-note,#resetShapeSettings'))advanced.append(n);root.append(advanced);
+root.querySelector('.recognition-first').after(panel);render(0);
+const advanced=document.createElement('details');advanced.className='settings-advanced';const advancedTitle=document.createElement('summary');advancedTitle.textContent='この字の調整・対応状況';advanced.append(advancedTitle);for(const n of [...root.children])if(n!==panel&&!n.matches('summary,.recognition-first,.shape-setting-grid,h3,.shape-setting-note,#resetShapeSettings'))advanced.append(n);root.append(advanced);
 root.addEventListener('shape-settings-reset',event=>{for(const control of controls)control.value=event.detail[control.dataset.shapeSetting];});
 document.getElementById('resetShapeSettings').addEventListener('click',()=>{render(0);});
 // Separate setup choices into short steps while keeping the start action reachable.

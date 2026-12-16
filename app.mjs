@@ -1,7 +1,7 @@
 import {STORAGE_KEY,selectScope,questionsFor,gradeCharacters,selectedCharacters,questionsForCharacters,updateRecord,buildQueue,summaryFor,validateProgress} from './core.mjs';
 import {createPracticeSound} from './practice-sound.mjs';
 import {balancedReference} from './shape/center-balance.mjs';
-import {createReading,readingQuestions} from './reading.mjs?v=20261215-1';
+import {createReading,readingQuestions} from './reading.mjs?v=20261217-1';
 import {normalizeShapeSettings,checkCharacterShape,configureShapeData,analyzeCharacterWriting,sanitizeOverrides,DEFAULT_SHAPE_SETTINGS,rulesForCharacter} from './shape-rules.mjs';
 const $=id=>document.getElementById(id);
 let kana,reader;
@@ -29,6 +29,10 @@ function renderHand(){document.body.dataset.hand=settings.hand;const left=settin
 renderHand();
 $('handToggle').onclick=()=>{settings.hand=settings.hand==='left'?'right':'left';renderHand();persist();};
 settings.shapeChecks=normalizeShapeSettings(settings.shapeChecks);
+settings.recognitionFirst=settings.recognitionFirst===true;
+const recognitionFirst=$('recognitionFirst');
+recognitionFirst.checked=settings.recognitionFirst;
+recognitionFirst.addEventListener('change',()=>{settings.recognitionFirst=recognitionFirst.checked;persist();});
 document.body.classList.add('vertical-ui');
 settings.shapeOverrides=sanitizeOverrides(settings.shapeOverrides);
 if(!['characters','units'].includes(settings.scopeMode))settings.scopeMode='characters';
@@ -147,12 +151,21 @@ function begin(){
 function setCopy(id,parts){
  const el=$(id);el.replaceChildren();for(const [i,text] of parts.entries()){if(i)el.append(document.createElement('wbr'));const phrase=document.createElement('span');phrase.className='copy-chunk';phrase.textContent=text;el.append(phrase);}
 }
+function appendVerticalText(container,text){
+ for(const part of text.split(/([0-9A-Za-z０-９Ａ-Ｚａ-ｚ]{1,3})/).filter(Boolean)){
+  if(/^[0-9A-Za-z０-９Ａ-Ｚａ-ｚ]+$/.test(part)){
+   const joined=document.createElement('span');joined.className='upright-figure';joined.textContent=part;container.append(joined);
+  }else container.append(part);
+ }
+}
 function renderSentence(q,isRead){
  const sentence=$('masked');sentence.replaceChildren();sentence.classList.add('sentence');sentence.dataset.questionId=q.id;
  const target=document.createElement(isRead?'span':'ruby');target.id='sentenceTarget';target.className='sentence-target';
- const base=document.createElement('span');base.className='target-text';base.textContent=isRead?q.displayWord:q.masked;target.append(base);
+ const base=document.createElement('span');base.className='target-text';appendVerticalText(base,isRead?q.displayWord:q.masked);target.append(base);
  if(!isRead){const rt=document.createElement('rt');rt.textContent=q.reading;target.append(rt);}
- sentence.append(document.createTextNode(q.before),target,document.createTextNode(q.after));
+ appendVerticalText(sentence,q.before);
+ sentence.append(target);
+ appendVerticalText(sentence,q.after);
 }
 function loadQuestion(){
  reader?.stop();token++;if(queueIndex>=queue.length){renderResults();return;}
@@ -250,6 +263,11 @@ async function check(){sound.unlock();if(reader?.active()){reader.judge();return
  try{
   const predictions=await recognize();if(requestToken!==token)return;const best=predictions[0],recognized=homographs[best.char]||best.char;
   if(best.confidence<.55){offerConfirmation('じが うまく よめなかったよ。まちがいには しないよ。おてほんと いっしょに たしかめよう。');return;}
+  if(settings.recognitionFirst&&recognized===current.char){
+   feedback(hints||answerSeen?'ヒントで おもいだせたね。':'じぶんの ちからで かけたね。','good');
+   record({type:'correct',hints,answerSeen,recognized});
+   return;
+  }
   const reference=referenceStrokes(),analysis=analyzeCharacterWriting(current.char,strokes,reference,activeShapePolicy.settings);
   const shape=checkCharacterShape(current.char,strokes,reference,activeShapePolicy.settings,{overrides:activeShapePolicy.overrides});lastShape=shape;
   if(recognized===current.char){
