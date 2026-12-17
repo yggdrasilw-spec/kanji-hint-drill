@@ -1,0 +1,168 @@
+@font-face {
+  font-family: Klee One;
+  src: url('../../assets/KleeOne-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+:root {
+  color: #213732;
+  background: #f6f4eb;
+  font: 17px/1.55 system-ui, sans-serif;
+  --muted: #43625b;
+  --accent: #11584d;
+  --border: #c9d6cc;
+  --ink-size: clamp(154px, 34vh, 272px);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.site-header { background: #fffdf6; border-bottom: 1px solid var(--border); }
+.header-inner, main, footer { max-width: 1120px; margin: auto; padding: 12px clamp(12px, 3.5vw, 34px); }
+.header-inner, .actions, .ink-tools, .field-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.header-inner { justify-content: space-between; }
+.suite-link { color: var(--accent); text-decoration: none; font-weight: 750; }
+button, select, input { font: inherit; color: inherit; }
+button, select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .45em .85em;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+button { cursor: pointer; font-weight: 650; }
+button:disabled { cursor: default; opacity: .52; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #ac641e; outline-offset: 3px; }
+button.primary, button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+a { color: var(--accent); }
+h1, h2, h3, p { margin: 0 0 .45em; }
+h1 { line-height: 1.18; }
+h2 { font-size: 1.3rem; }
+main { min-height: 68vh; }
+.welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 16px;
+  padding: clamp(13px, 3vw, 32px);
+  background: #dbead9;
+  border: 1px solid #c7dcc9;
+  border-radius: 18px;
+}
+.welcome h1 { font-size: clamp(1.45rem, 4.8vw, 3rem); }
+.welcome h1 span { color: #185d50; margin-inline: .22em; }
+.welcome p { color: var(--muted); margin-bottom: 0; }
+.welcome-glyph { width: clamp(60px, 11vw, 112px); flex: none; transform: rotate(6deg); }
+.home-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 12px; }
+.home-card { background: #fffef9; border: 1px solid var(--border); border-radius: 14px; padding: clamp(12px, 2vw, 20px); min-width: 0; }
+.mock-card { background: #fff4dd; }
+.weak-card { background: #edf1e8; }
+.home-card button { margin: 3px 0; }
+.field-row { align-items: end; margin: 6px 0; }
+.field-row label { min-width: 0; }
+label select { display: block; width: 100%; }
+#available, #progress, #instruction, footer { color: var(--muted); }
+#available { font-size: .88rem; }
+.records { margin-top: 14px; }
+.bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 6px 20px; }
+.bars label { font-size: .9rem; }
+meter, progress { display: block; width: 100%; accent-color: var(--accent); }
+.play-header { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.play-header h1 { font-size: clamp(1.15rem, 2.4vw, 1.55rem); margin: 0; }
+.play-header p { margin: 0; font-size: .9rem; }
+#timer-controls { margin-left: auto; }
+#timer { min-width: 4ch; font-variant-numeric: tabular-nums; font-weight: bold; }
+#instruction { margin: 8px 0; }
+.question {
+  background: #fffef9;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: clamp(10px, 2vw, 22px);
+}
+.problem-part { min-width: 0; }
+.question:has(.problem-pair) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.prompt {
+  font: 400 clamp(1.2rem, 3vw, 2rem)/1.65 'Klee One', 'Yu Kyokasho', serif;
+  overflow-wrap: anywhere;
+  margin-block: 0 .35em;
+}
+.prompt u { color: #11584d; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.prompt rt { font-size: .55em; }
+[data-vertical="true"] .prompt { writing-mode: vertical-rl; max-height: clamp(148px, 30vh, 285px); margin-inline: auto; }
+[data-vertical="true"] .prompt u { text-underline-position: right; }
+.fill-reading { display: block; color: #11584d; }
+.options, .jump-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.options button { min-width: 45px; }
+.options button, .reading-input { font-size: clamp(1rem, 2.3vw, 1.25rem); }
+.reading-input { width: min(100%, 285px); min-height: 44px; border: 1px solid var(--border); border-radius: 10px; padding: .4em; }
+.stroke-problem, .writing-problem { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 32px); }
+.stroke-problem .options { width: min(100%, 245px); }
+.stroke-problem .glyph { width: min(37%, 175px); flex: none; }
+.writing-problem > .prompt-group { flex: 1; min-width: 0; }
+[data-left="true"] .writing-problem > .writing-board { order: -1; }
+.writing-board { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.writing-board > div { min-width: 0; }
+.ink-frame {
+  width: min(var(--ink-size), 76vw);
+  border: 1px solid #73928b;
+  background-color: #fff;
+  background-image: linear-gradient(90deg, transparent 49.7%, #d3e0db 49.7% 50.3%, transparent 50.3%),
+    linear-gradient(transparent 49.7%, #d3e0db 49.7% 50.3%, transparent 50.3%);
+  position: relative;
+}
+.ink-frame canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+.ink-frame > .glyph { position: absolute; inset: 0; width: 100%; opacity: .27; pointer-events: none; }
+.ink-tools { margin-top: 4px; font-size: .82rem; }
+.ink-tools button { padding-inline: .45em; }
+.kana-writing .ink-frame { width: min(132px, 42vw); }
+.kana-writing .actions { margin: 4px 0; }
+.play-actions { margin: 8px 0; justify-content: flex-end; }
+#play-status, #storage-message { color: #953924; }
+#feedback:not(:empty) { border-left: 4px solid #7e9f8b; padding: 6px 10px; margin: 6px 0; background: #fffef9; }
+#feedback .glyph { width: 92px; }
+.result-overview { background: #e2ecdf; border-radius: 14px; padding: 14px; }
+#result-score { font-weight: 750; font-size: clamp(1.2rem, 4vw, 1.9rem); }
+.review { margin: 14px 0; }
+.review details, dialog { border: 1px solid var(--border); border-radius: 12px; background: #fffef9; padding: 10px 14px; }
+.review details { margin-block: 6px; }
+.review > details > .glyph { width: 110px; }
+.review summary, footer summary { cursor: pointer; }
+.review-images { display: flex; gap: 12px; flex-wrap: wrap; }
+.review-images figure { margin: 4px 0; }
+.review-images canvas, .review-images .glyph { display: block; width: 90px; border: 1px solid var(--border); background: #fff; }
+.mark-review { color: #8b4f0b; }
+.mark-wrong { color: #9c3440; }
+.mark-correct { color: var(--accent); }
+dialog { max-width: min(90vw, 620px); max-height: 88vh; overflow: auto; color: inherit; }
+dialog::backdrop { background: #19312a88; }
+dialog label { display: block; padding-block: 5px; }
+#jump-list section { margin-bottom: 10px; }
+#jump-list [data-answered] { border-bottom: 4px solid #32816a; }
+footer { font-size: .82rem; }
+@media (max-width: 845px) {
+  .home-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #timer-controls { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .home-grid, .question:has(.problem-pair) { grid-template-columns: 1fr; }
+  .writing-problem { flex-wrap: wrap; }
+  .writing-problem > .prompt-group { flex-basis: 100%; }
+  [data-left="true"] .writing-problem > .writing-board { justify-self: start; }
+  [data-vertical="true"] .writing-problem { flex-wrap: nowrap; align-items: flex-start; }
+  [data-vertical="true"] .writing-problem > .prompt-group { flex-basis: 0; }
+  [data-vertical="true"] .writing-problem .ink-frame { width: min(var(--ink-size), 46vw); }
+  [data-vertical="true"] .writing-problem .ink-tools { max-width: min(var(--ink-size), 46vw); }
+  .play-actions { justify-content: flex-start; }
+}
+
+
+@media (min-width: 846px) {
+  .field-row { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+}
+@media (min-width: 846px) and (max-height: 680px) {
+  .header-inner { padding-block: 6px; }
+  .welcome { padding-block: 14px; }
+  .welcome h1 { font-size: clamp(1.45rem, 4.2vw, 2.45rem); }
+  .welcome-glyph { width: 76px; }
+}

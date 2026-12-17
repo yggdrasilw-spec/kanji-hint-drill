@@ -1,3 +1,5 @@
+import {createRecognizer,canonicalKanji} from './shared/recognizer.mjs';
+import {referenceStrokes as sampleReference} from './shared/kanjivg-view.mjs';
 import {STORAGE_KEY,selectScope,questionsFor,gradeCharacters,selectedCharacters,questionsForCharacters,updateRecord,buildQueue,summaryFor,validateProgress} from './core.mjs';
 import {createPracticeSound} from './practice-sound.mjs';
 import {balancedReference} from './shape/center-balance.mjs';
@@ -5,7 +7,7 @@ import {createReading,readingQuestions} from './reading.mjs?v=20261217-1';
 import {normalizeShapeSettings,checkCharacterShape,configureShapeData,analyzeCharacterWriting,sanitizeOverrides,DEFAULT_SHAPE_SETTINGS,rulesForCharacter} from './shape-rules.mjs';
 const $=id=>document.getElementById(id);
 let kana,reader;
-let data,session,labels,modelError='',modelReady=false,questions=[],queue=[],queueIndex=0,queueLimit=0,results=[],strokes=[],drawing=null,current=null,answerSeen=false,hints=0,judged=false,busy=false,token=0;
+let data,recognizeCanvas,modelError='',modelReady=false,questions=[],queue=[],queueIndex=0,queueLimit=0,results=[],strokes=[],drawing=null,current=null,answerSeen=false,hints=0,judged=false,busy=false,token=0;
 let store={version:1,records:{}},settings={grade:1,selections:{},multiple:true,length:10,mode:'write',vertical:true,scopeMode:'characters',characters:[]},storageAvailable=true;
 try{const raw=localStorage.getItem(STORAGE_KEY);if(raw)store=validateProgress(JSON.parse(raw));const saved=JSON.parse(localStorage.getItem(STORAGE_KEY+'-settings')||'null');if(saved&&[1,2,3,4,5,6].includes(+saved.grade)){settings={...settings,...saved};settings.selections=saved.selections&&typeof saved.selections==='object'?saved.selections:{};}}
 catch(e){storageAvailable=false;$('storageMessage').textContent='保存した記録を読み込めませんでした。練習はできますが、記録の保存状態を確認してください。';}
@@ -101,10 +103,7 @@ function refreshScope(){
 }
 async function loadModel(){
  try{
-  if(!globalThis.ort)throw Error('実行ライブラリを読み込めません。');
-  ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=new URL('./assets/',location.href).href;
-  labels=await fetchJSON('./assets/labels.json');
-  session=await ort.InferenceSession.create('./assets/recognizer.onnx',{executionProviders:['wasm'],graphOptimizationLevel:'all'});
+  recognizeCanvas=await createRecognizer();
   modelReady=true;$('modelStatus').textContent='手書きの自動判定が使えます。';
  }catch(e){modelError=e.message;$('modelStatus').textContent='自動判定を読み込めませんでした。答えを見て確認する練習ができます。';console.warn('recognition unavailable',e);}
 }
@@ -144,7 +143,7 @@ function renderGuide(all=false,animateHint=false){
  const hintCount=data.glyphs[current.char].paths.length;$('hint').disabled=hints>=hintCount||judged||busy;
  $('hint').querySelector('span:nth-child(2)').firstChild.textContent=hints===0?'1かくめを みせて':hints>=hintCount?'ぜんぶ みせたよ':`${hints+1}かくめも みせて`;
 }
-function referenceStrokes(char=current.char){return data.glyphs[char].paths.map(d=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const len=p.getTotalLength();return Array.from({length:32},(_,i)=>{const pt=p.getPointAtLength(i*len/31);return{x:pt.x,y:pt.y};});});}
+function referenceStrokes(char=current.char){return sampleReference(data.glyphs[char].paths);}
 function begin(){
  refreshScope();if(!questions.length)return;sound.unlock();queue=buildQueue(questions,store.records,+settings.length);queueLimit=queue.length+4;queueIndex=0;results=[];show('drillView');loadQuestion();
 }
@@ -178,16 +177,8 @@ function loadQuestion(){
 }
 async function recognize(kind='kanji'){
  if(!modelReady)throw Error('Model unavailable');
- const sample=document.createElement('canvas');sample.width=sample.height=128;const c=sample.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,128,128);c.drawImage(canvas,0,0,128,128);
- // DaKanji v2 expects light ink on a dark background; grid and hints stay out of this image.
- const pixels=c.getImageData(0,0,128,128).data,values=new Float32Array(128*128);for(let i=0;i<values.length;i++)values[i]=255-(.299*pixels[i*4]+.587*pixels[i*4+1]+.114*pixels[i*4+2]);
- const outputs=await session.run({[session.inputNames[0]]:new ort.Tensor('float32',values,[1,1,128,128])});
- const raw=Array.from(outputs[session.outputNames[0]].data);if(raw.length!==labels.length||raw.some(x=>!Number.isFinite(x)))throw Error('認識結果を読み取れません。');
- const sum=raw.reduce((s,x)=>s+x,0);let probs=raw;
- if(raw.some(x=>x<0)||Math.abs(sum-1)>.1){const m=Math.max(...raw),exp=raw.map(x=>Math.exp(x-m)),s=exp.reduce((a,b)=>a+b,0);probs=exp.map(x=>x/s);}
- return probs.map((confidence,i)=>({char:labels[i],confidence})).filter(p=>kind!=='kana'||/^[ぁ-ゖー]$/.test(p.char)).sort((a,b)=>b.confidence-a.confidence).slice(0,5);
+ return recognizeCanvas(canvas,kind);
 }
-const homographs={'ニ':'二','エ':'工','カ':'力','タ':'夕'};
 function renderProgress() {
  const attempted = queueIndex + Number(judged);
  $('position').textContent = `${queueIndex + 1} / ${queue.length}問`;
@@ -261,7 +252,7 @@ async function check(){sound.unlock();if(reader?.active()){reader.judge();return
  if(!modelReady){offerConfirmation('じが うまく よめなかったよ。こたえの おてほんと みくらべよう。');return;}
  activeShapePolicy={settings:{...settings.shapeChecks},overrides:sanitizeOverrides(settings.shapeOverrides)};lastShape=null;busy=true;$('check').textContent='じを よんでいるよ…';redraw();const requestToken=token;
  try{
-  const predictions=await recognize();if(requestToken!==token)return;const best=predictions[0],recognized=homographs[best.char]||best.char;
+  const predictions=await recognize();if(requestToken!==token)return;const best=predictions[0],recognized=canonicalKanji(best.char);
   if(best.confidence<.55){offerConfirmation('じが うまく よめなかったよ。まちがいには しないよ。おてほんと いっしょに たしかめよう。');return;}
   if(settings.recognitionFirst&&recognized===current.char){
    feedback(hints||answerSeen?'ヒントで おもいだせたね。':'じぶんの ちからで かけたね。','good');
@@ -289,7 +280,7 @@ async function check(){sound.unlock();if(reader?.active()){reader.judge();return
    // Correct character with a stroke problem needs review; it is not counted as fluent mastery.
    const outcome={type:'correct',hints,answerSeen,reason:analysis.type==='good'?'':analysis.type,recognized,needsReview:analysis.type!=='good',beautyNotes:beauty.map(c=>c.id)};
    record(outcome);
-  }else if(predictions.some(p=>(homographs[p.char]||p.char)===current.char&&p.confidence>.12)){
+  }else if(predictions.some(p=>canonicalKanji(p.char)===current.char&&p.confidence>.12)){
    offerConfirmation('似ている字の候補がありました。お手本と比べて確認しよう。');
   }else{
    feedback(`「${recognized}」に みえたよ。\nこたえは「${current.char}」。${analysis.type==='good'?'おてほんと、どこが ちがうか みてみよう。':analysis.text}`);answerSeen=true;renderGuide(true);record({type:'wrong',hints,answerSeen:true,reason:recognized!==current.char?'different-character':analysis.type,recognized});
