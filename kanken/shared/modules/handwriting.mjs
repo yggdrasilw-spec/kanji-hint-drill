@@ -1,10 +1,11 @@
-import {paintInk} from '../../../shared/writing-judge.mjs';
+import {paintInk} from '../../../shared/writing-judge.mjs?v=20261217-2';
 
-export function inkCanvas(strokes = [], label = 'かいた 字') {
+export function inkCanvas(strokes = [], label = 'かいた 字', rows = 1) {
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 480;
+  canvas.width = 480;
+  canvas.height = 480 * rows;
   canvas.setAttribute('aria-label',label);
-  paintInk(canvas,strokes);
+  paintInk(canvas,strokes,rows);
   return canvas;
 }
 
@@ -16,7 +17,7 @@ function control(label, action) {
   return button;
 }
 
-export function handwriting(boxes, existing, change) {
+export function handwriting(boxes, existing, change, {rows = 1, label} = {}) {
   const board = document.createElement('div');
   board.className = 'writing-board';
   const saved = Array.from({length:boxes}, (_, i) => existing?.[i] || []);
@@ -25,14 +26,15 @@ export function handwriting(boxes, existing, change) {
     const tile = document.createElement('div');
     const frame = document.createElement('div');
     frame.className = 'ink-frame';
-    const canvas = inkCanvas(saved[index], boxes === 1 ? 'かん字を かく ます' : (index + 1) + 'もじめの ます');
+    if (rows > 1) frame.style.setProperty('--ink-row',100 / rows + '%');
+    const canvas = inkCanvas(saved[index], label ?? (boxes === 1 ? 'かん字を かく ます' : (index + 1) + 'もじめの ます'), rows);
     canvases.push(canvas);
     let active;
     const count = document.createElement('span');
     const undo = control('ひとつ もどす', () => commit(saved[index].slice(0,-1)));
     const clear = control('けす', () => commit([]));
     function refresh() {
-      paintInk(canvas, [...saved[index], ...(active ? [active.points] : [])]);
+      paintInk(canvas, [...saved[index], ...(active ? [active.points] : [])], rows);
       count.textContent = saved[index].length + 'かく';
       undo.disabled = clear.disabled = !saved[index].length;
     }
@@ -43,9 +45,9 @@ export function handwriting(boxes, existing, change) {
     }
     function point(event) {
       const rect = canvas.getBoundingClientRect();
-      const clamp = value => Math.max(0, Math.min(109, value));
-      return {x:clamp((event.clientX - rect.left) / rect.width * 109),
-        y:clamp((event.clientY - rect.top) / rect.height * 109)};
+      const clamp = value => Math.max(0, Math.min(1, value));
+      return {x:clamp((event.clientX - rect.left) / rect.width) * 109,
+        y:clamp((event.clientY - rect.top) / rect.height) * 109 * rows};
     }
     canvas.onpointerdown = event => {
       if (active || canvas.dataset.locked || event.button !== 0) return;

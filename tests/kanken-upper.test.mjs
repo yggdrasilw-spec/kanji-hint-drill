@@ -80,3 +80,22 @@ for (const [grade,[count,time,max,counts,points]] of Object.entries(reference)) 
     assert.ok(filtered.every(q => q.targetChars.every(char => firstScope.has(char))));
   });
 }
+
+test('漢字選びの文脈と熟語作りの手がかりが指定の答えを区別する',() => {
+  const seven = read('../kanken7/data/questions.json').questions;
+  for (const [before,after,answer] of [
+    ['放','後に図書室へ行く。','課'],['水道','を取りかえる。','管'],['','康のために歩く。','健']
+  ]) {
+    const q = seven.find(row => row.sectionId === 'kanji-choice' && row.before === before && row.after === after);
+    assert.equal(q.answer,answer);
+    assert.equal(q.revised,true);
+  }
+  assert.ok(seven.filter(q => q.sectionId === 'compound').every(q =>
+    q.items.every(part => /（[ぁ-ゖ]+）$/u.test(part.word))));
+  const six = read('../kanken6/data/questions.json').questions;
+  for (const [prefix,meaning] of [['□度（おんど）','熱さ'],['□員（いいん）','役目'],['□話（どうわ）','子ども向け']]) {
+    assert.ok(six.some(q => q.sectionId === 'compound' && q.word.startsWith(prefix) && q.word.includes(meaning)),prefix);
+  }
+  const five = read('../kanken5/data/questions.json').questions;
+  assert.ok(five.find(q => q.sectionId === 'compound' && q.answer === '記録').word.includes('きろく'));
+});

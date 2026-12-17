@@ -10304,15 +10304,16 @@
       "type": "reading-choice",
       "subtype": "one-kana-fill",
       "word": "火よう日",
-      "readingBefore": "かよ",
-      "readingAfter": "び",
-      "answer": "う",
+      "readingBefore": "",
+      "readingAfter": "ようび",
+      "answer": "か",
       "choices": [
-        "う",
-        "お",
-        "あ",
-        "い"
+        "か",
+        "が",
+        "ひ",
+        "ほ"
       ],
+      "revised": true,
       "explanation": "みんな つなげると「かようび」だよ。",
       "targetChars": [
         "火",
@@ -10370,15 +10371,16 @@
       "type": "reading-choice",
       "subtype": "one-kana-fill",
       "word": "山みち",
-      "readingBefore": "やま",
-      "readingAfter": "ち",
-      "answer": "み",
+      "readingBefore": "",
+      "readingAfter": "まみち",
+      "answer": "や",
       "choices": [
-        "み",
-        "め",
-        "に",
-        "ま"
+        "や",
+        "ゆ",
+        "よ",
+        "な"
       ],
+      "revised": true,
       "explanation": "みんな つなげると「やまみち」だよ。",
       "targetChars": [
         "山"
@@ -10413,15 +10415,16 @@
       "type": "reading-choice",
       "subtype": "one-kana-fill",
       "word": "花びら",
-      "readingBefore": "はな",
-      "readingAfter": "ら",
-      "answer": "び",
+      "readingBefore": "は",
+      "readingAfter": "びら",
+      "answer": "な",
       "choices": [
-        "び",
-        "ひ",
-        "ぴ",
-        "み"
+        "な",
+        "ま",
+        "ね",
+        "ら"
       ],
+      "revised": true,
       "explanation": "みんな つなげると「はなびら」だよ。",
       "targetChars": [
         "花"
@@ -10455,15 +10458,16 @@
       "type": "reading-choice",
       "subtype": "one-kana-fill",
       "word": "見つける",
-      "readingBefore": "み",
-      "readingAfter": "ける",
-      "answer": "つ",
+      "readingBefore": "",
+      "readingAfter": "つける",
+      "answer": "み",
       "choices": [
-        "つ",
-        "っ",
-        "す",
-        "く"
+        "み",
+        "め",
+        "に",
+        "ま"
       ],
+      "revised": true,
       "explanation": "みんな つなげると「みつける」だよ。",
       "targetChars": [
         "見"
@@ -10587,15 +10591,16 @@
       "type": "reading-choice",
       "subtype": "one-kana-fill",
       "word": "木かげ",
-      "readingBefore": "こか",
-      "readingAfter": "",
-      "answer": "げ",
+      "readingBefore": "",
+      "readingAfter": "かげ",
+      "answer": "こ",
       "choices": [
-        "げ",
-        "け",
-        "で",
-        "れ"
+        "こ",
+        "き",
+        "か",
+        "ご"
       ],
+      "revised": true,
       "explanation": "みんな つなげると「こかげ」だよ。",
       "targetChars": [
         "木"
@@ -10651,15 +10656,16 @@
       "type": "reading-choice",
       "subtype": "one-kana-fill",
       "word": "雨ぐつ",
-      "readingBefore": "あま",
-      "readingAfter": "つ",
-      "answer": "ぐ",
+      "readingBefore": "あ",
+      "readingAfter": "ぐつ",
+      "answer": "ま",
       "choices": [
-        "ぐ",
-        "く",
-        "ぎ",
-        "ご"
+        "ま",
+        "な",
+        "め",
+        "み"
       ],
+      "revised": true,
       "explanation": "みんな つなげると「あまぐつ」だよ。",
       "targetChars": [
         "雨"

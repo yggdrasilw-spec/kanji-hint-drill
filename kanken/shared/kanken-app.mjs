@@ -1,16 +1,16 @@
 import {normalizeReading} from '../../reading.mjs';
-import {gradePart} from './modules/grade-input.mjs';
+import {gradePart} from './modules/grade-input.mjs?v=20261217-2';
 import {createPracticeSound} from '../../practice-sound.mjs';
 import {configureShapeData} from '../../shape-rules.mjs';
 import {createRecognizer} from '../../shared/recognizer.mjs';
 import {kanjivgView} from '../../shared/kanjivg-view.mjs';
-import {judgeWriting} from '../../shared/writing-judge.mjs';
+import {judgeWriting} from '../../shared/writing-judge.mjs?v=20261217-2';
 import {mockQuestions, practiceQuestions, scoreRows, secondsLeft, shuffle} from './kanken-runner.mjs';
-import {createStorage} from './kanken-storage.mjs';
+import {createStorage} from './kanken-storage.mjs?v=20261217-2';
 import {questionsThrough, unitsFor} from './unit-filter.mjs';
-import {handwriting, inkCanvas} from './modules/handwriting.mjs';
-import {markReading, promptFor, readingControls} from './modules/reading-choice.mjs';
-import {strokeOrder} from './modules/stroke-order.mjs';
+import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=20261217-2';
+import {markReading, promptFor} from './modules/reading-choice.mjs?v=20261217-2';
+import {recognizeVerticalKana} from './modules/vertical-kana.mjs?v=20261217-2';
 
 const $ = id => document.getElementById(id);
 function element(tag,text = '',className = '') {
@@ -26,7 +26,7 @@ function button(text, action) {
   return node;
 }
 const symbols = {correct:'○',review:'△',wrong:'×',blank:'みかいとう',unavailable:'ようかくにん'};
-const hasAnswer = value => Array.isArray(value) ? value.some(part => Array.isArray(part) ? part.length : hasAnswer(part)) :
+const hasAnswer = value => Array.isArray(value) ? value.some(hasAnswer) :
   value != null && String(value).trim() !== '';
 const read = async path => {
   const response = await fetch(new URL(path,import.meta.url));
@@ -41,7 +41,7 @@ export function startKanken(bank,curriculum) {
   });
   const {state} = storage;
   const settings = state.settings;
-  if (!settings.kanaMode) settings.kanaMode = bank.defaultKanaMode || 'choice';
+  if (!settings.kanaMode) settings.kanaMode = bank.defaultKanaMode || 'auto';
   const sound = createPracticeSound(settings.sound);
   const byId = new Map(bank.questions.map(q => [q.id,q]));
   const sections = new Map(bank.sections.map(section => [section.id,section]));
@@ -49,6 +49,7 @@ export function startKanken(bank,curriculum) {
   const paths = char => curriculum.glyphs[char]?.paths || [];
   const questionTotal = bank.sections.reduce((sum,s) => sum + s.mockCount * s.parts,0);
   let recognitionPromise, shapePromise, session, result, busy = false, checked = null;
+  const kanaPredictions = new WeakMap();
 
   function recognition() {
     if (!recognitionPromise) recognitionPromise = createRecognizer().catch(error => {
@@ -56,6 +57,22 @@ export function startKanken(bank,curriculum) {
       throw error;
     });
     return recognitionPromise;
+  }
+
+  function readKana(strokes) {
+    if (!kanaPredictions.has(strokes)) {
+      kanaPredictions.set(strokes,recognition().then(recognize => recognizeVerticalKana(strokes,recognize)).catch(error => {
+        kanaPredictions.delete(strokes);
+        throw error;
+      }));
+    }
+    return kanaPredictions.get(strokes);
+  }
+
+  function kanaMode(q,choices) {
+    if (q.subtype === 'kana-spelling-2choice' || q.subtype === 'one-kana-fill') return 'choice';
+    if (settings.kanaMode === 'auto') return session.mock ? 'handwriting' : 'choice';
+    return settings.kanaMode === 'choice' && !choices?.length ? 'keyboard' : settings.kanaMode;
   }
 
   async function shapeReady() {
@@ -145,7 +162,7 @@ export function startKanken(bank,curriculum) {
     if (!items.length) return;
     const duration = bank.timeLimitMinutes * 60000;
     session = {id:crypto.randomUUID(),mock,ids:items.map(q => q.id),index:0,answers:{},rows:{},
-      remaining:duration,deadline:mock ? Date.now() + duration : null,choices:{}};
+      remaining:duration,deadline:mock ? Date.now() + duration : null,choices:{},kanaInk:{},reviewedBank:true};
     for (const q of items) {
       session.choices[q.id] = (q.items || q.pair || [q]).map(part => part.type === 'compound-build' ?
         [shuffle(part.firstChoices),shuffle(part.secondChoices)] : part.choices ? shuffle(part.choices) : null);
@@ -156,21 +173,42 @@ export function startKanken(bank,curriculum) {
   function openSession() {
     checked = null;
     busy = false;
+    session.kanaInk ??= {};
+    let revisedAnswer = false;
+    if (!session.reviewedBank) {
+      for (const id of session.ids) {
+        const q = byId.get(id);
+        if (!q.revised) continue;
+        session.choices[id] = [shuffle(q.choices)];
+        revisedAnswer ||= hasAnswer(session.answers[id]);
+        delete session.answers[id];
+        delete session.rows[id];
+      }
+      session.reviewedBank = true;
+    }
     sound.unlock();
-    if (session.ids.some(id => ['handwriting','correction'].includes(byId.get(id).type))) {
+    if (session.ids.some(id => {
+      const q = byId.get(id);
+      return (q.items || [q]).some(part => ['handwriting','correction'].includes(part.type));
+    })) {
       recognition().catch(() => {});
       shapeReady().catch(() => {});
     }
     show('play');
     persistTest();
     renderQuestion();
+    if (revisedAnswer) $('play-status').textContent = '問題を修正したため、一部の問題はもう一度答えてください。';
     tick();
   }
 
   function answerTo(q,value) {
     session.answers[q.id] = value;
     persistTest();
-    if (!session.mock) $('check').disabled = !hasAnswer(value);
+    if (!session.mock) $('check').disabled = !answered(q.id);
+  }
+
+  function answered(id) {
+    return hasAnswer(session.answers[id]) || Boolean(session.kanaInk[id]?.some(strokes => strokes?.length));
   }
 
   function numberAt(index) {
@@ -203,47 +241,34 @@ export function startKanken(bank,curriculum) {
     $('previous').disabled = session.index === 0;
     $('check').hidden = session.mock;
     $('reveal').hidden = session.mock;
-    $('check').disabled = !hasAnswer(answer);
+    $('check').disabled = !answered(q.id);
     $('next').hidden = !session.mock;
     $('next').disabled = session.mock && session.index === session.ids.length - 1;
     $('next').textContent = 'つぎへ';
-    if (bank.kankenGrade < 10) {
-      const values = q.items ? [...(answer || [])] : [answer];
-      for (const [index,part] of (q.items || [q]).entries()) {
-        const group = element('div','',q.items ? 'problem-part problem-pair' : 'problem-part');
-        group.append(gradePart(part,session.choices[q.id][index],values[index],value => {
-          values[index] = value;
-          answerTo(q,q.items ? values.slice() : value);
-        },{bank,paths,session,settings,recognition}));
-        $('question').append(group);
-      }
-    } else if (q.type === 'stroke-order') {
-      $('question').append(strokeOrder(q,paths(q.char),bank.digitMax,answer,value => answerTo(q,value),!session.mock && settings.color));
-    } else if (q.type === 'handwriting') {
-      const group = element('div','','writing-problem');
-      const text = element('div','','prompt-group');
-      if (q.cue) text.append(element('p',q.cue));
-      text.append(promptFor(q));
-      group.append(text,handwriting(q.boxes,answer,value => answerTo(q,value)).board);
+    const pair = q.items || q.pair;
+    const values = pair ? [...(answer || [])] : [answer];
+    let verticalInk = false;
+    for (const [index,part] of (pair || [q]).entries()) {
+      const group = element('div','',pair ? 'problem-part problem-pair' : 'problem-part');
+      const choices = session.choices[q.id][index];
+      const mode = kanaMode(q,choices);
+      verticalInk ||= (q.type === 'reading-choice' || part.type === 'reading-choice') && mode === 'handwriting';
+      const saveDraft = strokes => {
+        session.kanaInk[q.id] ??= [];
+        session.kanaInk[q.id][index] = strokes;
+      };
+      group.append(gradePart(part,choices,values[index],value => {
+        values[index] = value;
+        answerTo(q,pair ? values.slice() : value);
+      },{bank,paths,session,settings,mode,readKana,draft:session.kanaInk[q.id]?.[index],saveDraft}));
       $('question').append(group);
-    } else {
-      const parts = q.items || q.pair || [q];
-      const values = q.pair ? [...(answer || [])] : [answer];
-      for (const [index,part] of parts.entries()) {
-        const group = element('div','',q.pair ? 'problem-part problem-pair' : 'problem-part');
-        group.append(promptFor(part));
-        const mode = q.subtype === 'kana-spelling-2choice' ? 'choice' : settings.kanaMode;
-        group.append(readingControls(part,session.choices[q.id][index],values[index],value => {
-          values[index] = value;
-          answerTo(q,q.pair ? values.slice() : value);
-        },mode,recognition));
-        $('question').append(group);
-      }
     }
+    if (verticalInk) $('instruction').textContent += ' 上から 下へ かこう。';
     if (focus) $('play-title').focus({preventScroll:true});
   }
 
   async function evaluatePart(part,value) {
+    if (!hasAnswer(value)) return {status:'blank'};
     if (part.type === 'compound-build') return markReading(part,value?.join(''));
     if (part.type !== 'handwriting' && part.type !== 'correction') return markReading(part,value);
     const correction = part.type === 'correction';
@@ -274,13 +299,20 @@ export function startKanken(bank,curriculum) {
     return issue.status === 'blank' && hasAnswer(strokes) ? {status:'wrong',text:'すべての漢字を書きましょう。'} : issue;
   }
 
-  async function evaluate(q,value) {
+  async function evaluate(q,value,drafts) {
     const grouped = Boolean(q.items || q.pair);
+    const values = grouped ? [...(value || [])] : [value];
     const marks = [];
     for (const [i,part] of (q.items || q.pair || [q]).entries()) {
-      marks.push(await evaluatePart(part,grouped ? value?.[i] : value));
+      try {
+        if (!hasAnswer(values[i]) && drafts?.[i]?.length) [values[i]] = await readKana(drafts[i]);
+        marks.push(await evaluatePart(part,values[i]));
+      } catch {
+        marks.push({status:'unavailable',text:'ひらがなを よみとれませんでした。'});
+      }
     }
-    return {id:q.id,sectionId:q.sectionId,answer:value ?? null,marks};
+    const answer = grouped ? (values.length ? values : null) : values[0];
+    return {id:q.id,sectionId:q.sectionId,answer:answer ?? null,marks};
   }
 
   function lock(locked) {
@@ -293,10 +325,10 @@ export function startKanken(bank,curriculum) {
     if (busy || checked) return;
     const q = byId.get(session.ids[session.index]);
     const value = reveal ? undefined : session.answers[q.id];
-    if (!reveal && !hasAnswer(value)) return;
+    if (!reveal && !answered(q.id)) return;
     lock(true);
     $('play-status').textContent = 'こたえを みています…';
-    checked = await evaluate(q,value);
+    checked = await evaluate(q,value,reveal ? undefined : session.kanaInk[q.id]);
     session.rows[q.id] = checked;
     $('play-status').textContent = '';
     lock(false);
@@ -352,9 +384,9 @@ export function startKanken(bank,curriculum) {
       const rows = [];
       for (const id of session.ids) {
         const q = byId.get(id);
-        rows.push(session.rows[id] || await evaluate(q,session.answers[id]));
+        rows.push(session.rows[id] || await evaluate(q,session.answers[id],session.kanaInk[id]));
       }
-      result = {id:session.id,date:Date.now(),mock:session.mock,rows};
+      result = {id:session.id,date:Date.now(),mock:session.mock,rows,reviewedBank:true};
       tally();
       storage.finish(result);
       sound.play('finish');
@@ -365,14 +397,17 @@ export function startKanken(bank,curriculum) {
   }
 
   function tally() {
-    result.sections = scoreRows(result.rows,bank,result.mock);
+    result.sections = scoreRows(result.rows,bank,false);
     result.score = result.sections.reduce((sum,row) => sum + row.points,0);
+    result.pending = result.rows.reduce((count,row) => count + row.marks.filter(mark =>
+      mark.manual === undefined && ['review','unavailable'].includes(mark.status)).length,0);
   }
 
   function updateScore() {
     const possible = result.sections.reduce((sum,row) => sum + row.possible,0);
     $('result-score').textContent = result.score + ' / ' + possible + 'てん' +
       (result.mock && result.score >= bank.passScore ? '　ごうかくの めやすに とどいたよ！' : '');
+    if (result.pending) $('result-score').append(element('small','　要確認 ' + result.pending + '問（得点に未反映）'));
     $('result-bars').replaceChildren(...result.sections.filter(row => row.possible).map(row => formatBar(row.title,row.points,row.possible)));
   }
 
@@ -401,6 +436,11 @@ export function startKanken(bank,curriculum) {
         ((q.pair || q.items) ? '・' + (number + section.parts - 1) : '') + '　' + row.marks.map(statusText).join(' ');
       const summary = element('summary',summaryText());
       review.append(summary);
+      if (q.revised && !result.reviewedBank) {
+        review.append(element('p','この問題はその後に修正しました。表示の採点は修正前の記録です。'));
+        $('review').append(review);
+        continue;
+      }
       for (const [index,part] of (q.items || q.pair || [q]).entries()) {
         if (part.type === 'stroke-order') review.append(kanjivgView(paths(part.char),{highlight:part.highlightStroke}));
         else if (part.type === 'correction') review.append(element('p',part.text));
@@ -411,7 +451,13 @@ export function startKanken(bank,curriculum) {
         const userValue = q.pair || q.items ? row.answer?.[index] : row.answer;
         if (!written && hasAnswer(userValue)) review.append(element('p','あなたの こたえ　' + (Array.isArray(userValue) ? userValue.join('') : userValue)));
         if (part.kanaTail && userValue?.[part.boxes]) review.append(element('p','あなたの送り仮名　' + userValue[part.boxes]));
-        review.append(element('p',symbols[mark.status] + '　こたえは「' + answer + (part.kanaTail || '') + '」','mark-' + mark.status));
+        const verdict = element('p');
+        const renderVerdict = () => {
+          verdict.className = 'mark-' + (mark.manual === undefined ? mark.status : mark.manual ? 'correct' : 'wrong');
+          verdict.textContent = statusText(mark) + '　こたえは「' + answer + (part.kanaTail || '') + '」';
+        };
+        renderVerdict();
+        review.append(verdict);
         if (mark.text) review.append(element('p',mark.text));
         if (part.explanation && q.items) review.append(element('p',part.explanation));
         if (!written) continue;
@@ -426,6 +472,7 @@ export function startKanken(bank,curriculum) {
             if (select.value === 'auto') delete mark.manual;
             else mark.manual = select.value === 'yes';
             summary.textContent = summaryText();
+            renderVerdict();
             tally();
             updateScore();
             storage.finish(result,false);
@@ -513,7 +560,7 @@ export function startKanken(bank,curriculum) {
           persistTest();
           renderQuestion();
         });
-        if (hasAnswer(session.answers[id])) node.dataset.answered = '';
+        if (answered(id)) node.dataset.answered = '';
         node.setAttribute('aria-current',String(session.index === index));
         grid.append(node);
       });

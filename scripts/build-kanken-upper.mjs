@@ -44,7 +44,7 @@ const simple = rows(`
 調|しら|調子|ちょうし|楽器の調子を整える。|地図で場所を調べる。
 消|け|消火|しょうか|消火のために水を使う。|電気を消して帰る。
 深|ふか|深海|しんかい|深海の生き物を調べる。|井戸が深くて底が見えない。
-寒|さむ|寒冷|かんれい|寒冷な地方に雪が多い。|今朝は風が寒い。
+寒|さむ|寒冷|かんれい|寒冷な地方に雪が多い。|今朝は外が寒い。
 落|お|落下|らっか|ものが落下しないようにとめる。|木から実が落ちる。
 緑|みどり|緑茶|りょくちゃ|温かい緑茶をいれる。|緑の絵の具を使う。
 拾|ひろ|拾得|しゅうとく|拾得物をとどける。|落ちたごみを拾う。
@@ -71,27 +71,26 @@ const chooseRows = rows(`
 輪|和|わ|みんなで＊になっておどる。
 折|雪|お|色紙を半分に＊る。
 路|露|ろ|道＊を安全にわたる。
-果|課|か|放＊後に図書室へ行く。
+課|果|か|放＊後に図書室へ行く。
 静|清|せい|＊書の前に下書きを直す。
-官|管|かん|水道＊を取りかえる。
+管|官|かん|水道＊を取りかえる。
 象|像|ぞう|公園に銅＊を立てる。
 治|辞|じ|紙の＊書で意味を調べる。
-建|健|けん|＊康のために歩く。
+健|建|けん|＊康のために歩く。
 史|士|し|昔のことを歴＊で学ぶ。
 票|表|ひょう|表に印をつけて投＊する。
-賞|章|しょう|本の次の＊を読む。
+章|賞|しょう|本の次の＊を読む。
 航|候|こう|飛行機の＊路を調べる。
 議|義|ぎ|会＊で学校の行事を話し合う。
 芽|歯|め|種から＊が出る。
 初|所|しょ|最＊のページを読む。
-課|果|か|＊物を小さく切る。
 橋|教|はし|川にかかる＊をわたる。
 測|則|そく|温度の変化を観＊する。
-`).filter(([a,kana]) => !['計','合','答','楽','組','輪','島','親','静','象','治','課'].includes(a));
+`).filter(([a]) => !['計','合','答','楽','組','輪','島','親','静','象','治'].includes(a));
 
 const youngChoices = rows(`
 池|地|いけ|こうえんの＊に、かもが いた。
-場|馬|ば|ひろい 場しょで あそぶ あそび＊。
+場|馬|ば|みんなで あそぶ あそび＊。
 毎|海|まい|＊日、朝ごはんを 食べます。
 海|毎|うみ|夏休みに ＊で およぎました。
 星|生|ほし|よるの 空に ＊が 見えました。
@@ -153,6 +152,73 @@ const radicalCorrection = new Map([['病','疒']]);
 const normalizeRadical = glyph => radicalCorrection.get(glyph) || glyph;
 const categorize = {対:'反対・対になる',近:'似た意味',修:'上の字が下の字を説明',動:'下から上へ読むと意味が分かる'};
 const kanaPieces = ['き','し','つ','ち','ゆ','い','う','ん','っ','ゃ','ゅ','ょ','じ','び','ぽ'];
+const compoundReadings = Object.fromEntries(rows(`
+第一|だいいち
+一週|いっしゅう
+臣下|しんか
+下山|げざん
+通学|つうがく
+学校|がっこう
+意見|いけん
+見学|けんがく
+漢字|かんじ
+字典|じてん
+電車|でんしゃ
+車輪|しゃりん
+相手|あいて
+手本|てほん
+改正|かいせい
+正直|しょうじき
+昨日|きのう
+日記|にっき
+絵本|えほん
+本州|ほんしゅう
+望遠|ぼうえん
+遠足|えんそく
+司会|しかい
+会議|かいぎ
+記録|きろく
+時計|とけい
+計算|けいさん
+入場|にゅうじょう
+場所|ばしょ
+地図|ちず
+図書|としょ
+直径|ちょっけい
+交通|こうつう
+夕方|ゆうがた
+方法|ほうほう
+安全|あんぜん
+全体|ぜんたい
+反対|はんたい
+対話|たいわ
+運動|うんどう
+動物|どうぶつ
+児童|じどう
+童話|どうわ
+発表|はっぴょう
+表面|ひょうめん
+学問|がくもん
+問題|もんだい
+育成|いくせい
+成長|せいちょう
+季節|きせつ
+節約|せつやく
+希望|きぼう
+約束|やくそく
+`));
+const compoundClues = Object.fromEntries(rows(`
+委員|役目を引き受けた人
+温度|熱さや冷たさの度合い
+商品|店で売る品物
+栄養|体を育て、元気に保つのに必要なもの
+協力|力を合わせること
+衛生|健康を守るために清潔にすること
+本堂|寺の中心の建物
+版画|版にインクをつけて、紙などに写し取った絵
+内容|何が書かれているかなど、その中身
+童話|子ども向けの物語
+`));
 
 function bounds(text,marker = '＊') {
   const i = text.indexOf(marker);
@@ -310,7 +376,9 @@ function bankFor(format) {
       if (!third) return;
       options.push(third);
     }
-    add('kanji-choice',{...reading(kyu===9 ? kana : katakana(kana),answer,before,after),type:'choice-generic',choices:options},answer);
+    const revised = kyu === 7 && ['放＊後に図書室へ行く。','水道＊を取りかえる。','＊康のために歩く。','本の次の＊を読む。'].includes(before+'＊'+after);
+    add('kanji-choice',{...reading(kyu===9 ? kana : katakana(kana),answer,before,after),type:'choice-generic',choices:options,
+      ...(revised ? {revised} : {})},answer);
   }
   for (const [a,b,kana,template] of [...chooseRows,...youngChoices]) {
     if (!canRead(a+b+template) || !template.includes('＊')) continue;
@@ -374,9 +442,10 @@ function bankFor(format) {
       ![...dictionary,...compoundWords].includes(c+pivot) && ![...dictionary,...compoundWords].includes(pivot+c));
     const choices = unique([first[0],second[1],...extras]).slice(0,5);
     if (choices.length < 5) continue;
+    if (!compoundReadings[first] || !compoundReadings[second]) throw Error(first + ' / ' + second);
     add('compound',{type:'group',target:pivot,items:[
-      choice('□' + pivot,first[0],choices,'熟語　' + first),
-      choice(pivot + '□',second[1],choices,'熟語　' + second)
+      choice('□' + pivot + '（' + compoundReadings[first] + '）',first[0],choices,'熟語　' + first),
+      choice(pivot + '□（' + compoundReadings[second] + '）',second[1],choices,'熟語　' + second)
     ]},first+second);
   }
   if (kyu === 6) for (const word of compoundWords) {
@@ -390,49 +459,50 @@ function bankFor(format) {
     if (letters.length < 2) continue;
     const dictionary = glyphs[word[1-pos]].words.map(row => row.word);
     const alternatives = letters.filter(c => !dictionary.includes(pos===0 ? c+word[1] : word[0]+c)).slice(0,4);
-    if (alternatives.length >= 2) add('compound',choice(word.slice(0,pos)+'□'+word.slice(pos+1)+'（'+katakana(split[pos])+'）',
+    const clue = compoundClues[word] ? '　' + compoundClues[word] : '';
+    if (alternatives.length >= 2) add('compound',choice(word.slice(0,pos)+'□'+word.slice(pos+1)+'（'+normalizeReading(kana)+'）'+clue,
       word[pos],[word[pos],...alternatives],'熟語　'+word),word);
   }
   const definitions = rows(`
-読書|本を読むこと。
-造船|船を造ること。
-運転|車などを動かすこと。
-植林|山などに木を植えること。
-選曲|演奏する曲を選ぶこと。
-着席|指定の席にすわること。
-記録|あとで見返せるように書き残すこと。
-帰国|自分の国へ帰ること。
-消火|火事の火を消すこと。
-登校|授業を受けるために学校へ行くこと。
-開会|会を始めること。
-解散|集まっていた人が分かれて帰ること。
-帰宅|自分の家に帰ること。
-調整|ちょうどよいように整えること。
-貯金|お金をためること。
-採点|答案の点数をつけること。
-採集|見つけたものを集めること。
-折半|半分ずつに分けること。
-開封|封を開けること。
-録音|音をあとで聞けるように記録すること。
-読解|文章を読んで意味を理解すること。
-観測|様子を観察し、数値などを測ること。
-発芽|種などから芽が出ること。
-筆記|文字にして書き記すこと。
-寄付|ある目的のために金品をおくること。
-通訳|異なる言語を話す人どうしの会話を訳すこと。
-選挙|代表となる人を投票で選ぶこと。
-傷口|けがをした部分のうち、皮ふが切れたところ。
-防災|自然災害などによる被害を防ぐこと。
-納税|税を国や自治体に納めること。
-就任|ある役職に新しくつくこと。
-訳文|別の言語の文章を訳した文。
-誕生|新しく生まれること。
+読書|本を読むこと。|どくしょ
+造船|船を造ること。|ぞうせん
+運転|車などを動かすこと。|うんてん
+植林|山などに木を植えること。|しょくりん
+選曲|演奏する曲を選ぶこと。|せんきょく
+着席|指定の席にすわること。|ちゃくせき
+記録|あとで見返せるように書き残すこと。|きろく
+帰国|自分の国へ帰ること。|きこく
+消火|火事の火を消すこと。|しょうか
+登校|授業を受けるために学校へ行くこと。|とうこう
+開会|会を始めること。|かいかい
+解散|集まっていた人が分かれて帰ること。|かいさん
+帰宅|自分の家に帰ること。|きたく
+調整|ちょうどよいように整えること。|ちょうせい
+貯金|お金をためること。|ちょきん
+採点|答案の点数をつけること。|さいてん
+採集|見つけたものを集めること。|さいしゅう
+折半|半分ずつに分けること。|せっぱん
+開封|封を開けること。|かいふう
+録音|音をあとで聞けるように記録すること。|ろくおん
+読解|文章を読んで意味を理解すること。|どっかい
+観測|様子を観察し、数値などを測ること。|かんそく
+発芽|種などから芽が出ること。|はつが
+筆記|文字にして書き記すこと。|ひっき
+寄付|ある目的のために金品をおくること。|きふ
+通訳|異なる言語を話す人どうしの会話を訳すこと。|つうやく
+選挙|代表となる人を投票で選ぶこと。|せんきょ
+傷口|けがをした部分のうち、皮ふが切れたところ。|きずぐち
+防災|自然災害などによる被害を防ぐこと。|ぼうさい
+納税|税を国や自治体に納めること。|のうぜい
+就任|ある役職に新しくつくこと。|しゅうにん
+訳文|別の言語の文章を訳した文。|やくぶん
+誕生|新しく生まれること。|たんじょう
 `);
-  if (kyu === 5) for (const [word,meaning] of definitions) {
+  if (kyu === 5) for (const [word,meaning,kana] of definitions) {
     const pos = definitions.findIndex(row => row[0] === word);
     const extras = [...definitions.slice(pos+1),...definitions.slice(0,pos)].filter(([candidate,clue])=>canRead(candidate+clue)).slice(0,5);
     const common = unique([word[0],word[1],...extras.flatMap(([candidate])=>[...candidate])]).slice(0,8);
-    add('compound',{type:'compound-build',word:meaning,answer:word,firstChoices:common,secondChoices:common},word);
+    add('compound',{type:'compound-build',word:'（'+kana+'）'+meaning,answer:word,firstChoices:common,secondChoices:common},word);
   }
 
   for (const [word,kana] of three) {

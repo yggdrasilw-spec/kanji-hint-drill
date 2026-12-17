@@ -1,5 +1,5 @@
 import {normalizeReading} from '../../../reading.mjs';
-import {handwriting} from './handwriting.mjs';
+import {handwriting} from './handwriting.mjs?v=20261217-2';
 
 function el(tag,text,cls) {
   const node = document.createElement(tag);
@@ -47,50 +47,52 @@ function keyboard(value, change) {
   return input;
 }
 
-function kanaInput(value, change, recognition) {
+function kanaInput(value, change, readInk, draft, saveDraft, rows) {
   const container = el('div','','kana-writing');
-  let current = value || '', strokes = [], running = false;
-  const {board,canvases} = handwriting(1,[],parts => { strokes = parts[0]; });
-  const commit = el('button','ひらがなを よみとる');
-  const remove = el('button','さいごの もじを けす');
+  let strokes = draft || [];
+  const commit = el('button','まとめて よみとる');
   const hint = el('div','','kana-candidates');
+  hint.setAttribute('aria-live','polite');
   const update = next => {
-    current = next;
-    field.value = current;
-    change(current);
+    field.value = next;
+    change(next);
   };
-  remove.onclick = () => update([...current].slice(0,-1).join(''));
+  const {board} = handwriting(1,[strokes],parts => {
+    strokes = parts[0];
+    saveDraft(strokes);
+    update('');
+    hint.replaceChildren();
+    commit.disabled = !strokes.length;
+  },{rows,label:'ひらがなを 上から 下へ かく ところ'});
+  commit.disabled = !strokes.length;
   commit.onclick = async () => {
-    if (running || !strokes.length) return;
-    running = true;
+    const sample = strokes;
+    const typed = field.value;
     commit.disabled = true;
     hint.textContent = 'よみとり中…';
     try {
-      const predict = await recognition();
-      const candidates = await predict(canvases[0],'kana');
-      hint.replaceChildren(choicesUI(candidates.map(row => row.char),null,char => {
-        update(current + char);
-        hint.replaceChildren();
-        board.querySelector('.ink-tools button:last-child').click();
-      }));
+      const candidates = await readInk(sample);
+      if (!container.isConnected || strokes !== sample) return;
+      if (field.value === typed && candidates.length) update(candidates[0]);
+      if (!candidates.length) throw Error('no candidates');
+      hint.replaceChildren(choicesUI(candidates,field.value,update));
     } catch {
-      hint.textContent = 'よみとれませんでした。キーボードでも こたえられるよ。';
+      if (strokes === sample) hint.textContent = 'よみとれませんでした。キーボードでも こたえられるよ。';
     } finally {
-      commit.disabled = false;
-      running = false;
+      if (strokes === sample) commit.disabled = false;
     }
   };
-  const field = keyboard(current,update);
-  const row = el('div','','actions');
-  row.append(commit,remove);
-  // The typed field is also a fallback when the on-device model is unavailable.
-  container.append(field,board,row,hint);
+  const field = keyboard(value,change);
+  field.placeholder = 'よみとった こたえ';
+  const tools = el('div','','kana-tools');
+  tools.append(commit,field,board.querySelector('.ink-tools'),hint);
+  container.append(board,tools);
   return container;
 }
 
-export function readingControls(part, choices, selected, change, mode, recognition) {
+export function readingControls(choices, selected, change, mode, readInk, draft, saveDraft, rows) {
   if (mode === 'keyboard') return keyboard(selected,change);
-  if (mode === 'handwriting') return kanaInput(selected,change,recognition);
+  if (mode === 'handwriting') return kanaInput(selected,change,readInk,draft,saveDraft,rows);
   return choicesUI(choices,selected,change);
 }
 

@@ -2,11 +2,11 @@ import {analyzeCharacterWriting, checkCharacterShape} from '../shape-rules.mjs';
 import {canonicalKanji} from './recognizer.mjs';
 import {referenceStrokes} from './kanjivg-view.mjs';
 
-export function paintInk(canvas, strokes) {
+export function paintInk(canvas, strokes, rows = 1) {
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.save();
-  ctx.scale(canvas.width / 109, canvas.height / 109);
+  ctx.scale(canvas.width / 109, canvas.height / (109 * rows));
   ctx.lineWidth = 2.5;
   ctx.strokeStyle = ctx.fillStyle = '#263a32';
   ctx.lineCap = ctx.lineJoin = 'round';

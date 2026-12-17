@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=20261217-2';
 
 async function readJSON(url) {
   const response = await fetch(url);
@@ -7,7 +7,7 @@ async function readJSON(url) {
 }
 try {
   const [bank,curriculum] = await Promise.all([
-    readJSON(new URL('./data/kanken10-questions.json',import.meta.url)),
+    readJSON(new URL('./data/kanken10-questions.json?v=20261217-2',import.meta.url)),
     readJSON(new URL('../data/curriculum.json',import.meta.url))
   ]);
   startKanken(bank,curriculum);

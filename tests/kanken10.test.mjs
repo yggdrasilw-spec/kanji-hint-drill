@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {mockQuestions,scoreRows,secondsLeft} from '../kanken/shared/kanken-runner.mjs';
 import {questionsThrough,unitsFor} from '../kanken/shared/unit-filter.mjs';
+import {planVerticalKana,decodeVerticalKana} from '../kanken/shared/modules/vertical-kana.mjs';
 const json = relative => JSON.parse(readFileSync(new URL(relative,import.meta.url),'utf8'));
 const bank = json('../kanken10/data/kanken10-questions.json');
 const curriculum = json('../data/curriculum.json');
@@ -76,6 +77,31 @@ test('模試を繰り返し生成しても配点と書き取りの重複条件�
     assert.equal(scoreRows(rows,bank).reduce((sum,row) => sum + row.points,0),150);
   }
   assert.equal(signatures.size,150);
+});
+
+test('かな交じりの穴埋めは画面に出ている漢字の読みを問う',() => {
+  const expected = new Map([
+    ['火よう日','□ようび'],['山みち','□まみち'],['花びら','は□びら'],
+    ['見つける','□つける'],['木かげ','□かげ'],['雨ぐつ','あ□ぐつ']
+  ]);
+  const fills = bank.questions.filter(q => q.subtype === 'one-kana-fill');
+  for (const [word,pattern] of expected) {
+    const q = fills.find(q => q.word === word);
+    assert.equal(q.readingBefore + '□' + q.readingAfter,pattern,word);
+  }
+});
+
+test('縦の分割は筆順の入力順より上から下の位置を優先し、濁点を含む文字をまとめられる',() => {
+  const lower = [{x:24,y:137},{x:73,y:188}];
+  const upper = [{x:21,y:28},{x:73,y:75}];
+  const mark = [{x:74,y:18},{x:85,y:29}];
+  const plan = planVerticalKana([lower,upper,mark]);
+  const predictions = plan.segments.map(({strokes}) => {
+    if (strokes.length === 2 && strokes.includes(upper) && strokes.includes(mark)) return [{char:'が',confidence:.99}];
+    if (strokes.length === 1 && strokes[0] === lower) return [{char:'く',confidence:.99}];
+    return [{char:'し',confidence:.02}];
+  });
+  assert.equal(decodeVerticalKana(plan,predictions)[0],'がく');
 });
 
 test('単元フィルターは対象字と周囲の漢字をすべて照合する',() => {

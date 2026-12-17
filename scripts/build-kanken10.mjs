@@ -178,47 +178,58 @@ for (const [word,answer,wrong,category] of rows(`
   add(4,'kana-spelling-2choice',{word,answer,choices:[answer,wrong],category,explanation,targetChars:kanji(word)});
 }
 
-for (const [word,reading,pattern,options] of rows(`
-一本|いっぽん|いっ*ん|ぽぼほも
-六本|ろっぽん|ろっ*ん|ぽぼほこ
-三本|さんぼん|さん*ん|ぼぽほも
-学校|がっこう|が*こう|っつんく
-三百|さんびゃく|さん*ゃく|びひぴぎ
-六百|ろっぴゃく|ろっ*ゃく|ぴびひき
-八百|はっぴゃく|はっぴ*く|ゃやゅょ
-火力|かりょく|か*ょく|りきしち
-大小|だいしょう|だい*ょう|しちきり
-先生|せんせい|せんせ*|いうおえ
-千円|せんえん|せ*えん|んついな
-青空|あおぞら|あお*ら|ぞそどこ
-貝がら|かいがら|*いがら|かがこう
-子犬|こいぬ|こい*|ぬねのめ
-月よう日|げつようび|*つようび|げけでて
-火よう日|かようび|かよ*び|うおあい
-水よう日|すいようび|す*ようび|いみうえ
-金よう日|きんようび|き*ようび|んいっつ
-山道|やまみち|やま*ち|みめにま
-小石|こいし|*いし|こおちし
-花びら|はなびら|はな*ら|びひぴみ
-白い|しろい|し*い|ろらるれ
-見つける|みつける|み*ける|つっすく
-男の子|おとこのこ|お*このこ|とたどち
-一年生|いちねんせい|い*ねんせい|ちつとき
-学校へ|がっこうへ|がっこ*へ|うおえい
-出入り|でいり|*いり|でてだた
-手足|てあし|て*し|あいおえ
-木かげ|こかげ|こか*|げけでれ
-大人|おとな|お*な|とどたて
-夕方|ゆうがた|ゆ*がた|うおわあ
-雨ぐつ|あまぐつ|あま*つ|ぐくぎご
+// Align the written word with its reading. Mark the kana to hide with a preceding *.
+for (const [written,marked,options] of rows(`
+一/本|いっ/*ぽん|ぽぼほも
+六/本|ろっ/*ぽん|ぽぼほこ
+三/本|さん/*ぼん|ぼぽほも
+学/校|が*っ/こう|っつんく
+三/百|さん/*びゃく|びひぴぎ
+六/百|ろっ/*ぴゃく|ぴびひき
+八/百|はっ/ぴ*ゃく|ゃやゅょ
+火/力|か/*りょく|りきしち
+大/小|だい/*しょう|しちきり
+先/生|せん/せ*い|いうおえ
+千/円|せ*ん/えん|んついな
+青/空|あお/*ぞら|ぞそどこ
+貝/がら|*かい/がら|かがこう
+子/犬|こ/い*ぬ|ぬねのめ
+月/よう/日|*げつ/よう/び|げけでて
+火/よう/日|*か/よう/び|かがひほ
+水/よう/日|す*い/よう/び|いみうえ
+金/よう/日|き*ん/よう/び|んいっつ
+山/みち|*やま/みち|やゆよな
+小/石|*こ/いし|こおちし
+花/びら|は*な/びら|なまねら
+白/い|し*ろ/い|ろらるれ
+見/つける|*み/つける|みめにま
+男/の/子|お*とこ/の/こ|とたどち
+一/年/生|い*ち/ねん/せい|ちつとき
+学/校/へ|がっ/こ*う/へ|うおえい
+出/入/り|*で/い/り|でてだた
+手/足|て/*あし|あいおえ
+木/かげ|*こ/かげ|こきかご
+大人|お*とな|とどたて
+夕/がた|ゆ*う/がた|うおわあ
+雨/ぐつ|あ*ま/ぐつ|まなめみ
 `)) {
-  // Kana choices are individual Unicode characters.
-  const {before:readingBefore,after:readingAfter} = bounds(pattern,'*');
-  const answer = reading[readingBefore.length];
-  if (readingBefore + answer + readingAfter !== reading) throw Error(word);
-  const display = word.replace('道','みち').replace('方','がた');
-  add(5,'one-kana-fill',{word:display,readingBefore,readingAfter,answer,choices:[...new Set([...options])].slice(0,4),
-    explanation:'みんな つなげると「' + reading + '」だよ。',targetChars:kanji(display)});
+  const forms = written.split('/');
+  const readings = marked.split('/');
+  const targetIndex = readings.findIndex(part => part.includes('*'));
+  if (forms.length !== readings.length || !/^\p{Unified_Ideograph}+$/u.test(forms[targetIndex] || '') ||
+      !/^[ぁ-ゖ]+$/.test(marked.replace(/[*/]/g,'')) || !/\*[ぁ-ゖ]/.test(readings[targetIndex]) ||
+      marked.split('*').length !== 2 || forms.some((form,i) =>
+        !/^\p{Unified_Ideograph}+$/u.test(form) && form !== readings[i])) throw Error(written);
+  const word = forms.join('');
+  const {before:readingBefore,after} = bounds(readings.join(''),'*');
+  const [answer,...rest] = after;
+  const readingAfter = rest.join('');
+  const reading = readingBefore + answer + readingAfter;
+  const choices = [...options];
+  if (new Set(choices).size !== 4 || choices.length !== 4 || !choices.includes(answer)) throw Error(written);
+  const revised = ['火よう日','山みち','花びら','見つける','木かげ','雨ぐつ'].includes(word);
+  add(5,'one-kana-fill',{word,readingBefore,readingAfter,answer,choices,...(revised ? {revised} : {}),
+    explanation:'みんな つなげると「' + reading + '」だよ。',targetChars:kanji(word)});
 }
 
 for (const [answer,reading,word,cue] of rows(`

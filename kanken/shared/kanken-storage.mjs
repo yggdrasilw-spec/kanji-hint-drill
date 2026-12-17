@@ -1,13 +1,19 @@
-const defaults = {vertical:false,left:false,sound:false,color:false,hideTime:false};
+const defaults = {vertical:true,left:false,sound:false,color:false,hideTime:false};
 export const storageKey = grade => 'kanken-drill-v1-grade' + grade;
 
 export function createStorage(grade, onError) {
   const key = storageKey(grade);
-  const fresh = () => ({version:1,settings:{...defaults},history:[],weak:{},attempts:{},saved:null,lastResult:null});
+  const fresh = () => ({version:1,settingsVersion:2,settings:{...defaults},history:[],weak:{},attempts:{},saved:null,lastResult:null});
   let state = fresh();
   try {
     const value = JSON.parse(localStorage.getItem(key));
     if (value?.version === 1) state = {...state,...value,settings:{...defaults,...value.settings}};
+    if (grade === 10 && value?.version === 1 && value.settingsVersion !== 2 &&
+        value.settings?.vertical === false && value.settings.kanaMode === 'choice') {
+      state.settings.vertical = true;
+      state.settings.kanaMode = 'auto';
+    }
+    state.settingsVersion = 2;
   } catch {
     onError();
   }

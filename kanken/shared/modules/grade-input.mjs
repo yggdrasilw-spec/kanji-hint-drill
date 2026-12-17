@@ -1,5 +1,5 @@
-import {handwriting} from './handwriting.mjs';
-import {choicesUI, promptFor, readingControls} from './reading-choice.mjs';
+import {handwriting} from './handwriting.mjs?v=20261217-2';
+import {choicesUI, promptFor, readingControls} from './reading-choice.mjs?v=20261217-2';
 import {strokeOrder} from './stroke-order.mjs';
 
 function node(tag,text = '',className) {
@@ -12,7 +12,7 @@ function node(tag,text = '',className) {
 export function gradeWriting(q,value,change) {
   const group = node('div','','writing-problem');
   const text = node('div','','prompt-group');
-  if (q.cue) text.append(node('p',q.cue));
+  if (q.cue) text.append(node('p',q.cue,'prompt writing-cue'));
   text.append(promptFor(q));
   group.append(text);
   const board = handwriting(q.boxes,value,strokes => {
@@ -66,7 +66,7 @@ export function correctionInput(q,value,change) {
   return group;
 }
 
-export function gradePart(q,choices,value,change,{paths,bank,session,settings,recognition}) {
+export function gradePart(q,choices,value,change,{paths,bank,session,settings,mode,readKana,draft,saveDraft}) {
   if (q.type === 'handwriting') return gradeWriting(q,value,change);
   if (q.type === 'correction') return correctionInput(q,value,change);
   if (q.type === 'compound-build') {
@@ -90,12 +90,12 @@ export function gradePart(q,choices,value,change,{paths,bank,session,settings,re
     return strokeOrder(q,paths(q.char),bank.digitMax,value,change,!session.mock && settings.color);
   }
   const group = node('div');
+  group.className = 'answer-part';
   group.append(promptFor(q));
   if (q.type === 'choice-generic') {
     group.append(choicesUI(choices,value,change));
   } else {
-    const mode = settings.kanaMode === 'choice' && !choices?.length ? 'keyboard' : settings.kanaMode;
-    group.append(readingControls(q,choices,value,change,mode,recognition));
+    group.append(readingControls(choices,value,change,mode,readKana,draft,saveDraft,bank.kankenGrade === 10 ? 3 : 7));
   }
   return group;
 }

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>かんけん10きゅうたいさく</title>
-  <link rel="stylesheet" href="../kanken/shared/kanken-ui.css">
+  <link rel="stylesheet" href="../kanken/shared/kanken-ui.css?v=20261217-2">
   <script defer src="../assets/ort.wasm.min.js"></script>
-  <script type="module" src="./main.mjs"></script>
+  <script type="module" src="./main.mjs?v=20261217-2"></script>
 </head>
 <body>
   <header class="site-header">
@@ -89,8 +89,10 @@
         </div>
       </div>
       <progress id="progress-bar" aria-label="もんだいの すすみぐあい"></progress>
-      <p id="instruction"></p>
-      <div id="question" class="question"></div>
+      <div class="exercise-panel">
+        <p id="instruction"></p>
+        <div id="question" class="question"></div>
+      </div>
       <div id="feedback" aria-live="polite"></div>
       <div class="play-actions actions">
         <button id="previous">まえ</button>
@@ -120,6 +122,7 @@
       <label><input type="checkbox" data-setting="color"> れんしゅうの ふとい せんを 赤に</label>
       <label>よみの こたえ方
         <select id="kana-mode">
+          <option value="auto">もぎテストでは かく・れんしゅうでは えらぶ</option>
           <option value="choice">えらぶ</option><option value="keyboard">キーボード</option><option value="handwriting">ひらがなを かく</option>
         </select>
       </label>
@@ -153,9 +156,8 @@
         ONNX Runtime Web（<a href="../assets/ONNXRUNTIME-LICENSE.txt">MIT</a>）。
         問題文の書体は Klee One（<a href="../assets/KleeOne-OFL.txt">SIL OFL 1.1</a>）。</p>
     </details>
-  <span data-edu-feedback="edu-app-172" data-edu-title="漢検10級対策" data-edu-version="20261217-k10-1"></span>
+  <span data-edu-feedback="edu-app-172" data-edu-title="漢検10級対策" data-edu-version="20261217-k10-2"></span>
   </footer>
 <script type="module" data-edu-feedback-loader src="https://yggdrasilw-spec.github.io/sonohoka/edu-feedback/v1/feedback.mjs"></script>
 </body>
 </html>
-

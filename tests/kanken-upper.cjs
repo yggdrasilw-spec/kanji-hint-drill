@@ -56,11 +56,18 @@ async function ink(page,canvas,char) {
       await page.click('#confirm-ok');
       await page.locator('#result-title').waitFor();
       assert.match(await page.locator('#result-score').innerText(),new RegExp('1 / '+bank.maxScore+'てん'));
+      const result = await page.evaluate(grade => JSON.parse(localStorage.getItem('kanken-drill-v1-grade'+grade)).lastResult,grade);
+      assert.equal(result.rows[0].marks[0].status,'correct');
+      assert.ok(result.rows.slice(1).flatMap(row=>row.marks).every(mark=>mark.status==='blank'));
       await page.click('#result-home');
       const section = grade === 9 ? 'kana-fill' : grade === 8 ? 'okurigana' : grade === 7 ? 'stroke-pair' : grade === 6 ? 'radical-pair' : 'compound';
       await page.selectOption('#section',section);
       await page.click('#start-practice');
       const question = byId.get(await page.locator('#question').getAttribute('data-question'));
+      for (const [width,height] of [[320,700],[390,844],[768,1024],[1024,600]]) {
+        await page.setViewportSize({width,height});
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),grade + '級 ' + width);
+      }
       if (grade === 9) await page.locator('#question .reading-input').fill(question.answer);
       if (grade === 8) {
         await ink(page,page.locator('#question canvas'),question.answer);
