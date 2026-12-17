@@ -126,6 +126,8 @@ node tests/shape-details-browser.cjs
 
 先に字形データ生成器で `qa/shape/reference-fixtures.json` を用意します。網羅用の分類表は `data/shape-detail-reference.mjs`、字別の棚卸しは `data/shape-detail-coverage.json`、全件の測定結果は `data/shape-detail-validation.json` に出力します。生成器・幾何処理・原データのSHA-256を記録します。KanjiVG由来の分類表もCC BY-SA 3.0です。ブラウザ検証は8898番のサーバーを先に起動し、認識モデルを固定応答に置き換えて細部・操作・赤表示を検証します。
 
-## 漢検10級対策
+## 漢検10〜5級対策
 
-一筆と手書き認識・筆順データを共有する別アプリです。ローカルサーバーの `/kanken10/` から開けます。問題の更新と検証は [漢検10級の README](kanken10/README.md) を参照してください。
+一筆と手書き認識・筆順データを共有する別アプリです。ローカルサーバーの `/kanken10/` から各級へ移動できます。[級別の出題構成と参照資料](docs/kanken/06-PUBLIC-FORMATS.md) と [10級の README](kanken10/README.md) を参照してください。
+
+9〜5級の原稿は `scripts/kanken-content.mjs` と `scripts/kanken-vocabulary.mjs` にあります。`node scripts/build-kanken-upper.mjs` で配信用データを生成し、`node --test tests/kanken*.test.mjs` で検証します。

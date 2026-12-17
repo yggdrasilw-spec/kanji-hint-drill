@@ -6,9 +6,11 @@ export function unitsFor(curriculum, schoolGrade) {
 
 export function questionsThrough(questions, curriculum, schoolGrade, unitId) {
   if (!unitId) return questions;
-  const units = unitsFor(curriculum, schoolGrade);
+  const units = curriculum.grades.filter(grade => grade.grade <= schoolGrade).flatMap(grade =>
+    grade.units.map(unit => ({...unit,schoolGrade:grade.grade})));
   const index = units.findIndex(unit => unit.id === unitId);
-  const chars = new Set(selectScope(curriculum, schoolGrade, units.slice(0,index + 1).map(unit => unit.id)));
+  const past = units.slice(0,index + 1);
+  const chars = new Set(curriculum.grades.filter(grade => grade.grade <= schoolGrade).flatMap(grade =>
+    selectScope(curriculum,grade.grade,past.filter(unit => unit.schoolGrade === grade.grade).map(unit => unit.id))));
   return questions.filter(question => question.targetChars.every(char => chars.has(char)));
 }
-

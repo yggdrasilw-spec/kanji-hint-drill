@@ -1,0 +1,139 @@
+<template id="grade-main">
+    <p id="storage-message" role="status" hidden></p>
+    <p id="boot" role="status">もんだいを よみこんでいます…</p>
+    <section id="home" hidden>
+      <div class="welcome">
+        <div>
+          <h1 id="grade-title"></h1>
+          <p id="grade-scope"></p>
+        </div>
+        <svg class="welcome-glyph" viewBox="0 0 116 116" aria-hidden="true">
+          <rect x="8" y="8" width="100" height="100" rx="16" fill="#fff"/>
+          <path d="M58 13v90M13 58h90" stroke="#d7dcd4" stroke-dasharray="4 4"/>
+          <path d="M55 31v48M34 57l-4 24 52-2M85 54l-3 29" fill="none" stroke="#16443d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="home-grid">
+        <section class="home-card practice-card">
+          <h2>ぶんやべつ れんしゅう</h2>
+          <label>れんしゅうする ぶんや<select id="section"></select></label>
+          <div class="field-row">
+            <label>なんもん？<select id="count">
+              <option value="5">5もん</option><option value="10">10もん</option><option value="all">ぜんぶ</option>
+            </select></label>
+            <label>東京書籍の たんげん<select id="unit"></select></label>
+          </div>
+          <p id="available" role="status"></p>
+          <button class="primary" id="start-practice">れんしゅうを はじめる</button>
+        </section>
+        <section class="home-card mock-card">
+          <h2>そっくり もぎテスト</h2>
+          <p id="mock-details"></p>
+          <button class="primary" id="start-mock">もぎテストを はじめる</button>
+          <button id="resume-mock" hidden>つづきから</button>
+          <button id="discard-mock" hidden>中だんした テストを けす</button>
+        </section>
+        <section class="home-card weak-card">
+          <h2>にがて とっくん</h2>
+          <p id="weak-description"></p>
+          <button id="start-weak">もういちど とく</button>
+        </section>
+      </div>
+      <details class="home-card exam-format">
+        <summary>出題範囲と模擬テストの構成</summary>
+        <p>模擬テストは2026年度第1回の問題例に合わせた構成です。出題内容は回によって変わります。</p>
+        <ol id="exam-outline"></ol>
+        <p><a href="https://www.kanken.or.jp/kanken/grades/overview/">漢検協会の級別概要</a>・<a href="https://www.kanken.or.jp/kanken/grades/sample/">公開問題例</a></p>
+      </details>
+      <section class="home-card records">
+        <h2>これまでの きろく</h2>
+        <p id="summary"></p>
+        <div id="accuracy" class="bars"></div>
+        <div class="actions">
+          <button id="last-result" hidden>さいごの ふりかえり</button>
+          <button id="export-records">きろくを ほぞん</button>
+        </div>
+      </section>
+    </section>
+    <section id="play" hidden aria-labelledby="play-title">
+      <div class="play-header">
+        <button id="leave-play">ホーム</button>
+        <div>
+          <h1 id="play-title" tabindex="-1"></h1>
+          <p id="progress"></p>
+        </div>
+        <div id="timer-controls" class="actions">
+          <output id="timer" aria-label="のこり じかん"></output>
+          <button id="toggle-timer"></button>
+          <button id="toggle-clock"></button>
+          <button id="jump">もんだい 一らん</button>
+        </div>
+      </div>
+      <progress id="progress-bar" aria-label="もんだいの すすみぐあい"></progress>
+      <p id="instruction"></p>
+      <div id="question" class="question"></div>
+      <div id="feedback" aria-live="polite"></div>
+      <div class="play-actions actions">
+        <button id="previous">まえ</button>
+        <button id="reveal">こたえを 見る</button>
+        <button id="check" class="primary">こたえあわせ</button>
+        <button id="next" class="primary">つぎへ</button>
+        <button id="submit">テストを おえる</button>
+      </div>
+      <p id="play-status" role="status"></p>
+    </section>
+    <section id="result" hidden aria-labelledby="result-title">
+      <h1 id="result-title" tabindex="-1">ふりかえり</h1>
+      <div class="result-overview">
+        <p id="result-score"></p>
+        <div id="result-bars" class="bars"></div>
+      </div>
+      <div id="review" class="review"></div>
+      <button id="result-home">ホームへ</button>
+    </section>
+  </template>
+<template id="grade-dialogs">
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>せってい</h2>
+      <label><input type="checkbox" data-setting="vertical"> もんだいを たて書きに する</label>
+      <label><input type="checkbox" data-setting="left"> 左きき（かく ところを 左に）</label>
+      <label><input type="checkbox" data-setting="sound"> おとを ならす</label>
+      <label><input type="checkbox" data-setting="color"> れんしゅうの ふとい せんを 赤に</label>
+      <label>よみの こたえ方
+        <select id="kana-mode">
+          <option value="choice">えらぶ</option><option value="keyboard">キーボード</option><option value="handwriting">ひらがなを かく</option>
+        </select>
+      </label>
+      <p>かいた 字や きろくは、この ブラウザーに ほぞんします。</p>
+      <button class="primary">とじる</button>
+    </form>
+  </dialog>
+  <dialog id="jump-dialog" aria-labelledby="jump-title">
+    <h2 id="jump-title">もんだい 一らん</h2>
+    <div id="jump-list"></div>
+    <form method="dialog"><button>とじる</button></form>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <form method="dialog" class="actions">
+      <button value="cancel" autofocus>もどる</button><button value="ok" class="primary" id="confirm-ok"></button>
+    </form>
+  </dialog>
+  <dialog id="retry-dialog" aria-labelledby="retry-title">
+    <h2 id="retry-title">もういちど かこう</h2>
+    <div id="retry-area"></div>
+    <form method="dialog"><button>とじる</button></form>
+  </dialog>
+  </template>
+<template id="grade-credits">
+    <details>
+      <summary>この アプリに ついて</summary>
+      <p>漢検の学習用に作った非公式アプリです。問題はオリジナルです。手書きの判定は学習の目安です。</p>
+      <p>筆順・部品データは <a href="https://kanjivg.tagaini.net/">KanjiVG</a>（Ulrich Apel / CC BY-SA 3.0）。
+        辞書データは <a href="https://www.edrdg.org/">EDRDG JMdict・KANJIDIC2</a>（CC BY-SA 4.0）。
+        文字認識は DaKanji v2.0（Dariyooo / DaAppLab、<a href="../assets/DAKANJI-LICENSE.txt">MIT</a>）と
+        ONNX Runtime Web（<a href="../assets/ONNXRUNTIME-LICENSE.txt">MIT</a>）。
+        問題文の書体は Klee One（<a href="../assets/KleeOne-OFL.txt">SIL OFL 1.1</a>）。</p>
+    </details>
+  </template>

@@ -1,4 +1,4 @@
-const defaults = {vertical:false,left:false,sound:false,color:false,hideTime:false,kanaMode:'choice'};
+const defaults = {vertical:false,left:false,sound:false,color:false,hideTime:false};
 export const storageKey = grade => 'kanken-drill-v1-grade' + grade;
 
 export function createStorage(grade, onError) {

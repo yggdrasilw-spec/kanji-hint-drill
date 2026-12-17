@@ -1,3 +1,5 @@
+import {normalizeReading} from '../../reading.mjs';
+import {gradePart} from './modules/grade-input.mjs';
 import {createPracticeSound} from '../../practice-sound.mjs';
 import {configureShapeData} from '../../shape-rules.mjs';
 import {createRecognizer} from '../../shared/recognizer.mjs';
@@ -39,6 +41,7 @@ export function startKanken(bank,curriculum) {
   });
   const {state} = storage;
   const settings = state.settings;
+  if (!settings.kanaMode) settings.kanaMode = bank.defaultKanaMode || 'choice';
   const sound = createPracticeSound(settings.sound);
   const byId = new Map(bank.questions.map(q => [q.id,q]));
   const sections = new Map(bank.sections.map(section => [section.id,section]));
@@ -144,8 +147,8 @@ export function startKanken(bank,curriculum) {
     session = {id:crypto.randomUUID(),mock,ids:items.map(q => q.id),index:0,answers:{},rows:{},
       remaining:duration,deadline:mock ? Date.now() + duration : null,choices:{}};
     for (const q of items) {
-      if (q.type === 'handwriting' || q.type === 'stroke-order') continue;
-      session.choices[q.id] = (q.pair || [q]).map(part => shuffle(part.choices));
+      session.choices[q.id] = (q.items || q.pair || [q]).map(part => part.type === 'compound-build' ?
+        [shuffle(part.firstChoices),shuffle(part.secondChoices)] : part.choices ? shuffle(part.choices) : null);
     }
     openSession();
   }
@@ -154,7 +157,7 @@ export function startKanken(bank,curriculum) {
     checked = null;
     busy = false;
     sound.unlock();
-    if (session.ids.some(id => byId.get(id).type === 'handwriting')) {
+    if (session.ids.some(id => ['handwriting','correction'].includes(byId.get(id).type))) {
       recognition().catch(() => {});
       shapeReady().catch(() => {});
     }
@@ -204,7 +207,17 @@ export function startKanken(bank,curriculum) {
     $('next').hidden = !session.mock;
     $('next').disabled = session.mock && session.index === session.ids.length - 1;
     $('next').textContent = 'つぎへ';
-    if (q.type === 'stroke-order') {
+    if (bank.kankenGrade < 10) {
+      const values = q.items ? [...(answer || [])] : [answer];
+      for (const [index,part] of (q.items || [q]).entries()) {
+        const group = element('div','',q.items ? 'problem-part problem-pair' : 'problem-part');
+        group.append(gradePart(part,session.choices[q.id][index],values[index],value => {
+          values[index] = value;
+          answerTo(q,q.items ? values.slice() : value);
+        },{bank,paths,session,settings,recognition}));
+        $('question').append(group);
+      }
+    } else if (q.type === 'stroke-order') {
       $('question').append(strokeOrder(q,paths(q.char),bank.digitMax,answer,value => answerTo(q,value),!session.mock && settings.color));
     } else if (q.type === 'handwriting') {
       const group = element('div','','writing-problem');
@@ -214,7 +227,7 @@ export function startKanken(bank,curriculum) {
       group.append(text,handwriting(q.boxes,answer,value => answerTo(q,value)).board);
       $('question').append(group);
     } else {
-      const parts = q.pair || [q];
+      const parts = q.items || q.pair || [q];
       const values = q.pair ? [...(answer || [])] : [answer];
       for (const [index,part] of parts.entries()) {
         const group = element('div','',q.pair ? 'problem-part problem-pair' : 'problem-part');
@@ -230,22 +243,43 @@ export function startKanken(bank,curriculum) {
     if (focus) $('play-title').focus({preventScroll:true});
   }
 
-  async function evaluate(q,value) {
-    let marks;
-    if (q.type === 'handwriting') {
-      marks = [];
-      for (const [i,char] of [...q.answer].entries()) {
-        try {
-          if (value?.[i]?.length) {
-            await shapeReady();
-            marks.push(await judgeWriting(char,value[i],paths(char),await recognition()));
-          } else marks.push({status:'blank'});
-        } catch {
-          marks.push({status:'unavailable',text:'じどうで よみとれませんでした。おてほんと くらべてね。'});
-        }
+  async function evaluatePart(part,value) {
+    if (part.type === 'compound-build') return markReading(part,value?.join(''));
+    if (part.type !== 'handwriting' && part.type !== 'correction') return markReading(part,value);
+    const correction = part.type === 'correction';
+    const strokes = correction ? [value?.[1]] : value;
+    const tail = part.kanaTail && String(value?.[part.boxes] || '');
+    const marks = [];
+    for (const [index,char] of [...part.answer].entries()) {
+      if (!strokes?.[index]?.length) {
+        marks.push({status:'blank'});
+        continue;
       }
-    } else if (q.pair) marks = q.pair.map((part,i) => markReading(part,value?.[i]));
-    else marks = [markReading(q,value)];
+      try {
+        await shapeReady();
+        marks.push(await judgeWriting(char,strokes[index],paths(char),await recognition()));
+      } catch {
+        marks.push({status:'unavailable',text:'読み取れませんでした。お手本と比べてください。'});
+      }
+    }
+    if (part.kanaTail && normalizeReading(tail) !== part.kanaTail) {
+      return {status:'wrong',text:'送り仮名は「' + part.kanaTail + '」です。'};
+    }
+    if (correction && value?.[0] !== part.position) {
+      return {status:'wrong',text:'直すのは「' + [...part.text][part.position] + '」です。'};
+    }
+    if (marks.length === 1) return marks[0];
+    const issue = ['wrong','blank','unavailable','review'].map(status => marks.find(mark => mark.status === status)).find(Boolean);
+    if (!issue) return {status:'correct'};
+    return issue.status === 'blank' && hasAnswer(strokes) ? {status:'wrong',text:'すべての漢字を書きましょう。'} : issue;
+  }
+
+  async function evaluate(q,value) {
+    const grouped = Boolean(q.items || q.pair);
+    const marks = [];
+    for (const [i,part] of (q.items || q.pair || [q]).entries()) {
+      marks.push(await evaluatePart(part,grouped ? value?.[i] : value));
+    }
     return {id:q.id,sectionId:q.sectionId,answer:value ?? null,marks};
   }
 
@@ -271,11 +305,13 @@ export function startKanken(bank,curriculum) {
 
   function showFeedback(q,row) {
     const correct = row.marks.every(mark => mark.status === 'correct');
-    const text = row.marks.map((mark,i) => symbols[mark.status] + ' ' +
-      (mark.text || 'こたえは「' + (q.pair?.[i].answer ?? q.answer) + '」')).join('　');
+    const text = row.marks.map((mark,i) => {
+      const part = (q.items || q.pair || [q])[i];
+      return symbols[mark.status] + ' ' + (mark.text || 'こたえは「' + part.answer + (part.kanaTail || '') + '」');
+    }).join('　');
     $('feedback').append(element('p',correct ? '○ ばっちり！' : text));
     if (q.explanation) $('feedback').append(element('p',q.explanation));
-    if (q.type === 'stroke-order') $('feedback').append(kanjivgView(paths(q.char),{animate:true}));
+    if (q.type === 'stroke-order' || q.items?.[0].type === 'stroke-order') $('feedback').append(kanjivgView(paths(q.char || q.items[0].char),{animate:true}));
     if (q.type === 'handwriting' && !correct) {
       [...q.answer].forEach((char,i) => {
         const frame = $('question').querySelectorAll('.ink-frame')[i];
@@ -288,9 +324,7 @@ export function startKanken(bank,curriculum) {
     $('reveal').hidden = true;
     $('next').hidden = false;
     $('next').textContent = session.index === session.ids.length - 1 ? 'ふりかえりへ' : 'つぎへ';
-    if (q.type === 'handwriting' && !correct) {
-      $('feedback').append(button('かきなおす',() => retry(q)));
-    }
+    if (q.type === 'handwriting' && !correct) $('feedback').append(button('かきなおす',() => retry(q)));
     sound.play(correct ? 'correct' : 'compare');
   }
 
@@ -364,20 +398,25 @@ export function startKanken(bank,curriculum) {
       const review = element('details');
       const statusText = mark => mark.manual === undefined ? symbols[mark.status] : mark.manual ? '○' : '×';
       const summaryText = () => 'だいもん ' + section.sectionNo + ' ・ ' + number +
-        (q.pair ? '・' + (number + 1) : '') + '　' + row.marks.map(statusText).join(' ');
+        ((q.pair || q.items) ? '・' + (number + section.parts - 1) : '') + '　' + row.marks.map(statusText).join(' ');
       const summary = element('summary',summaryText());
       review.append(summary);
-      if (q.type === 'stroke-order') review.append(kanjivgView(paths(q.char),{highlight:q.highlightStroke}));
-      for (const [index,part] of (q.pair || [q]).entries()) {
-        review.append(promptFor(part));
+      for (const [index,part] of (q.items || q.pair || [q]).entries()) {
+        if (part.type === 'stroke-order') review.append(kanjivgView(paths(part.char),{highlight:part.highlightStroke}));
+        else if (part.type === 'correction') review.append(element('p',part.text));
+        else review.append(promptFor(part));
         const mark = row.marks[index];
-        const answer = q.type === 'handwriting' ? [...q.answer][index] : part.answer;
-        const userValue = q.pair ? row.answer?.[index] : row.answer;
-        if (q.type !== 'handwriting' && hasAnswer(userValue)) review.append(element('p','えらんだ こたえ　' + userValue));
-        review.append(element('p',symbols[mark.status] + '　こたえは「' + answer + '」','mark-' + mark.status));
-        if (q.type !== 'handwriting') continue;
+        const written = ['handwriting','correction'].includes(part.type);
+        const answer = part.answer;
+        const userValue = q.pair || q.items ? row.answer?.[index] : row.answer;
+        if (!written && hasAnswer(userValue)) review.append(element('p','あなたの こたえ　' + (Array.isArray(userValue) ? userValue.join('') : userValue)));
+        if (part.kanaTail && userValue?.[part.boxes]) review.append(element('p','あなたの送り仮名　' + userValue[part.boxes]));
+        review.append(element('p',symbols[mark.status] + '　こたえは「' + answer + (part.kanaTail || '') + '」','mark-' + mark.status));
         if (mark.text) review.append(element('p',mark.text));
-        review.append(comparison(answer,row.answer?.[index]));
+        if (part.explanation && q.items) review.append(element('p',part.explanation));
+        if (!written) continue;
+        if (part.type === 'correction') review.append(comparison(answer,userValue?.[1]));
+        else [...answer].forEach((char,position) => review.append(comparison(char,userValue?.[position])));
         if (result.mock && ['review','unavailable'].includes(mark.status)) {
           const label = element('label','先生や おうちの 人と たしかめる');
           const select = document.createElement('select');
@@ -404,10 +443,13 @@ export function startKanken(bank,curriculum) {
 
   function retry(q) {
     let strokes = [];
-    const {board} = handwriting(q.boxes,[],value => {
+    const changed = value => {
       strokes = value;
       check.disabled = !hasAnswer(strokes);
-    });
+    };
+    const board = bank.kankenGrade < 10 ?
+      gradePart(q,null,null,changed,{bank,paths,session,settings,recognition}) :
+      handwriting(q.boxes,[],changed).board;
     const response = element('p');
     response.setAttribute('role','status');
     const check = button('こたえあわせ',async () => {
@@ -424,7 +466,7 @@ export function startKanken(bank,curriculum) {
       }
     });
     check.disabled = true;
-    $('retry-area').replaceChildren(promptFor(q),board,check,response);
+    $('retry-area').replaceChildren(...(bank.kankenGrade === 10 ? [promptFor(q)] : []),board,check,response);
     $('retry-dialog').showModal();
   }
 
@@ -483,10 +525,22 @@ export function startKanken(bank,curriculum) {
 
   for (const section of bank.sections) $('section').add(new Option(section.sectionNo + '　' + section.title,section.id));
   $('unit').add(new Option('ぜんぶの たんげん',''));
-  for (const unit of unitsFor(curriculum,bank.schoolGrade)) {
-    $('unit').add(new Option(unit.volume + '・' + unit.title + ' まで',unit.id));
+  for (const grade of curriculum.grades.filter(row => row.grade <= bank.schoolGrade)) {
+    if (bank.kankenGrade === 10 && grade.grade !== bank.schoolGrade) continue;
+    for (const unit of unitsFor(curriculum,grade.grade)) {
+      $('unit').add(new Option((bank.kankenGrade < 10 ? grade.grade + '年・' : '') +
+        unit.volume + '・' + unit.title + ' まで',unit.id));
+    }
   }
   $('section').onchange = $('unit').onchange = refreshPool;
+  const outline = $('exam-outline');
+  if (outline) {
+    for (const section of bank.sections) {
+      const line = section.mockCount ? '第' + section.sectionNo + '問　' + section.title + '　' +
+        section.mockCount * section.parts + '欄・' + section.mockCount * section.parts * section.pointsPerQuestion + '点' : section.title + '（分野別練習）';
+      outline.append(element('li',line));
+    }
+  }
   $('mock-details').textContent = questionTotal + 'もん ・ ' + bank.timeLimitMinutes + 'ぷん ・ ' + bank.maxScore + 'てん';
   $('start-practice').onclick = () => begin(practiceQuestions(poolForPractice(),Number($('count').value)));
   $('start-mock').onclick = () => begin(mockQuestions(bank),true);

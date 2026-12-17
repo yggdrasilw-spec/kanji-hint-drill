@@ -25,9 +25,22 @@ function weightedStrokeSample(items, random) {
 
 export function mockQuestions(bank, random = Math.random) {
   const usedWriting = new Set();
-  return bank.sections.flatMap(section => {
+  return bank.sections.filter(section => section.mockCount > 0).flatMap(section => {
     const pool = bank.questions.filter(q => q.sectionId === section.id && !q.practiceOnly);
     const items = section.module === 'stroke-order' ? weightedStrokeSample(pool, random) : shuffle(pool, random);
+    if (bank.kankenGrade < 10) {
+      const sampleFrom = (candidates,count) => {
+        const emphasis = candidates.filter(q => q.focusGrade === bank.schoolGrade);
+        const other = candidates.filter(q => q.focusGrade !== bank.schoolGrade);
+        const limit = Math.ceil(count * .8);
+        return uniqueTargets([...emphasis.slice(0,limit),...other,...emphasis.slice(limit)]).slice(0,count);
+      };
+      const sample = section.id === 'relations' ? ['対義語','類義語'].flatMap(kind =>
+        sampleFrom(items.filter(q => q.sampleGroup === kind),section.mockCount / 2)) :
+        sampleFrom(items,section.mockCount);
+      if (sample.length !== section.mockCount) throw Error('もぎテストの もんだいが たりません。');
+      return sample;
+    }
     const candidates = uniqueTargets(items).filter(q => q.type !== 'handwriting' || ![...q.answer].some(char => usedWriting.has(char)));
     const sample = [];
     for (const q of candidates) {

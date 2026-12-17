@@ -1,0 +1,82 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {mockQuestions,scoreRows} from '../kanken/shared/kanken-runner.mjs';
+import {questionsThrough} from '../kanken/shared/unit-filter.mjs';
+
+const read = path => JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
+const curriculum = read('../data/curriculum.json');
+const reference = {
+  9:[240,40,150,[26,10,8,10,6,10,10,25],[1,1,1,1,1,2,2,2]],
+  8:[440,40,150,[30,10,5,10,10,5,10,20],[1,1,2,2,2,2,1,2]],
+  7:[642,60,200,[20,10,10,10,10,5,7,10,8,10,20],[1,1,2,1,2,2,2,2,2,2,2]],
+  6:[835,60,200,[20,5,10,10,10,10,10,6,10,9,20],[1,2,1,1,2,2,2,2,2,2,2]],
+  5:[1026,60,200,[20,10,10,5,10,10,10,5,10,10,20],[1,1,1,2,2,2,2,2,2,2,2]]
+};
+const glyphs = curriculum.glyphs;
+const han = text => (text || '').match(/\p{Unified_Ideograph}/gu) || [];
+
+for (const [grade,[count,time,max,counts,points]] of Object.entries(reference)) {
+  const bank = read('../kanken' + grade + '/data/questions.json');
+  const scope = Object.keys(glyphs).filter(char => glyphs[char].grade <= bank.schoolGrade).sort();
+  const sections = bank.sections.filter(s => s.mockCount);
+  test(grade + '級の解答欄・配点・試験時間は2026年度第1回の形式に一致',() => {
+    assert.equal(bank.targetCount,count);
+    assert.equal(bank.timeLimitMinutes,time);
+    assert.equal(bank.maxScore,max);
+    assert.equal(bank.passScore,max === 150 ? 120 : 140);
+    assert.deepEqual(sections.map(s => s.mockCount * s.parts),counts);
+    assert.deepEqual(sections.map(s => s.pointsPerQuestion),points);
+    const signature = new Set();
+    for (let n = 0; n < 80; n++) {
+      const selected = mockQuestions(bank);
+      signature.add(selected.map(q => q.id).join());
+      const rows = selected.map(q => ({sectionId:q.sectionId,marks:(q.items || [q]).map(() => ({status:'correct'}))}));
+      assert.equal(scoreRows(rows,bank).reduce((sum,s) => sum + s.points,0),max);
+      assert.equal(rows.flatMap(row => row.marks).length,counts.reduce((sum,c) => sum + c,0));
+      if (Number(grade) <= 6) {
+        assert.equal(selected.filter(q => q.sampleGroup === '対義語').length,5);
+        assert.equal(selected.filter(q => q.sampleGroup === '類義語').length,5);
+      }
+    }
+    assert.equal(signature.size,80);
+  });
+  test(grade + '級の問題データは配当漢字すべてを読み・書きで扱う',() => {
+    assert.equal(scope.length,count);
+    const reading = new Set(bank.questions.filter(q => q.sectionId === 'reading').flatMap(q => [...q.target]));
+    const writing = new Set(bank.questions.filter(q => q.sectionId === 'sentence-writing').flatMap(q => [...q.answer]));
+    assert.deepEqual([...reading].sort(),scope);
+    assert.deepEqual([...writing].sort(),scope);
+    const unique = new Set();
+    for (const q of bank.questions) {
+      assert.ok(!unique.has(q.id),q.id);
+      unique.add(q.id);
+      assert.equal((q.items || [q]).length,bank.sections.find(s => s.id === q.sectionId).parts,q.id);
+      assert.ok(q.targetChars.every(char => scope.includes(char)),q.id);
+      for (const part of q.items || [q]) {
+        for (const char of han([part.word,part.target,part.before,part.after,part.char].filter(Boolean).join(''))) {
+          assert.ok(q.targetChars.includes(char),q.id + ' ' + char);
+        }
+        if (part.choices) {
+          assert.equal(new Set(part.choices).size,part.choices.length,q.id);
+          assert.ok(part.choices.includes(part.answer),q.id);
+        }
+        if (part.type === 'stroke-order') {
+          assert.equal(part.totalStrokes,glyphs[part.char].paths.length,q.id);
+          assert.ok(part.answer >= 1 && part.answer <= part.totalStrokes,q.id);
+        } else if (part.type === 'handwriting') {
+          assert.equal(part.boxes,[...part.answer].length,q.id);
+          assert.ok([...part.answer].every(char => scope.includes(char)),q.id);
+          if (part.kanaTail) assert.match(part.kanaTail,/^[ぁ-ゖ]+$/u);
+        } else if (part.type === 'compound-build') {
+          assert.ok(part.firstChoices.includes(part.answer[0]) && part.secondChoices.includes(part.answer[1]),q.id);
+        }
+      }
+    }
+    const firstUnit = curriculum.grades[0].units[0];
+    const firstScope = new Set(firstUnit.newCharacters.map(char => char.text));
+    const filtered = questionsThrough(bank.questions,curriculum,bank.schoolGrade,firstUnit.id);
+    assert.ok(filtered.length > 0 && filtered.length < bank.questions.length);
+    assert.ok(filtered.every(q => q.targetChars.every(char => firstScope.has(char))));
+  });
+}
