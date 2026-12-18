@@ -33,7 +33,7 @@ export function createStorage(grade, onError) {
         old.attempted += row.marks.length;
         old.correct += row.marks.filter(mark => mark.status === 'correct').length;
         state.attempts[row.sectionId] = old;
-        if (row.marks.some(mark => grade === 10 ? mark.status === 'wrong' : mark.status !== 'correct')) {
+        if (row.marks.some(mark => mark.status === 'wrong')) {
           state.weak[row.id] = (state.weak[row.id] || 0) + 1;
         } else if (state.weak[row.id] && row.marks.every(mark => mark.status === 'correct')) {
           state.weak[row.id]--;

@@ -99,3 +99,25 @@ test('漢字選びの文脈と熟語作りの手がかりが指定の答えを�
   const five = read('../kanken5/data/questions.json').questions;
   assert.ok(five.find(q => q.sectionId === 'compound' && q.answer === '記録').word.includes('きろく'));
 });
+
+test('5〜8級の読み問題に正答の露出・選択肢の欠落・同文の採点矛盾がない', () => {
+  for (const grade of [5,6,7,8]) {
+    const bank = JSON.parse(readFileSync(new URL('../kanken'+grade+'/data/questions.json',import.meta.url),'utf8'));
+    const seen = new Map();
+    for (const q of bank.questions) for (const p of q.items || q.pair || [q]) {
+      if (p.type !== 'reading-choice') continue;
+      const id = 'grade '+grade+': '+q.id;
+      assert.ok(p.target || p.word || p.readingBefore !== undefined,id);
+      assert.ok(p.target || !p.reading,id+'　答えをルビで表示しない');
+      assert.ok(!p.word || p.readingBefore !== undefined || /\p{Unified_Ideograph}/u.test(p.word),id);
+      assert.ok(p.answer && [...p.answer].length <= 7,id+'　手書きの枠に収まる');
+      if (p.choices) {
+        assert.ok(p.choices.includes(p.answer),id);
+        assert.equal(new Set(p.choices).size,p.choices.length,id);
+      }
+      const display = JSON.stringify([p.target,p.before,p.after,p.word,p.readingBefore,p.readingAfter]);
+      if (seen.has(display)) assert.equal(seen.get(display),p.answer,id);
+      seen.set(display,p.answer);
+    }
+  }
+});

@@ -50,6 +50,23 @@ const kana = require('../data/kana.json').glyphs;
     assert.equal(await field.inputValue(),'てがき','automatic recognition must not overwrite keyboard edits');
     await page.click('#next');
     assert.notEqual(await page.locator('#question').getAttribute('data-question'),q10.id);
+    for (const grade of [5,6,7,8]) {
+      await page.setViewportSize({width:1024,height:600});
+      await start(grade);
+      for (const [width,height] of [[1024,600],[390,844],[320,650]]) {
+        await page.setViewportSize({width,height});
+        await page.evaluate(()=>scrollTo(0,0));
+        assert.equal(await page.locator('#question .kana-wrap canvas').count(),2);
+        const next=await page.locator('#next').boundingBox();
+        assert.ok(next.y>=0 && next.y+next.height<=height+1,'grade '+grade+' next visible at '+width);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'grade '+grade+' fits at '+width);
+      }
+      if (grade === 5) {
+        await page.setViewportSize({width:1024,height:600});
+        await write('あ',0,4);
+        await page.waitForFunction(()=>document.querySelector('#question .reading-input').value==='あ');
+      }
+    }
     const q9 = await start(9);
     const boxes = page.locator('#question .kana-wrap canvas');
     assert.equal(await boxes.count(),2);
@@ -77,6 +94,6 @@ const kana = require('../data/kana.json').glyphs;
     await page.click('#next');
     assert.notEqual(await page.locator('#question').getAttribute('data-question'),q9.id);
     assert.deepEqual(errors,[]);
-    console.log('PASS: grade 10 real-model debounce and manual edits; grade 9 two-column real recognition and visible next at four sizes');
+    console.log('PASS: grades 5–10 real-model handwriting; grades 5–9 two-column input and visible next at narrow and wide sizes');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

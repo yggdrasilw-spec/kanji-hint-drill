@@ -95,7 +95,7 @@ export function gradePart(q,choices,value,change,{paths,bank,session,settings,mo
   if (q.type === 'choice-generic') {
     group.append(choicesUI(choices,value,change));
   } else {
-    group.append(readingControls(choices,value,change,mode,readKana,draft,saveDraft,bank.kankenGrade === 10 ? 3 : 7,{autoRead:bank.kankenGrade === 10, wrap:bank.kankenGrade === 9}));
+    group.append(readingControls(choices,value,change,mode,readKana,draft,saveDraft,bank.kankenGrade === 10 ? 3 : 7,{autoRead:true, wrap:bank.kankenGrade < 10}));
   }
   return group;
 }

@@ -178,7 +178,8 @@ export function startKanken(bank,curriculum) {
     if (!session.reviewedBank || (session.reviewRevision || 0) < 2) {
       for (const id of session.ids) {
         const q = byId.get(id);
-        if (!(!session.reviewedBank && q.revised) && !(q.reviewRevision > (session.reviewRevision || 0))) continue;
+        const wasRevised = !session.reviewedBank && q.revised;
+        if (!wasRevised && !(q.reviewRevision > (session.reviewRevision || 0))) continue;
         session.choices[id] = [shuffle(q.choices)];
         revisedAnswer ||= hasAnswer(session.answers[id]);
         delete session.kanaInk[id];
@@ -265,7 +266,7 @@ export function startKanken(bank,curriculum) {
       },{bank,paths,session,settings,mode,readKana,draft:session.kanaInk[q.id]?.[index],saveDraft}));
       $('question').append(group);
     }
-    if (verticalInk) $('instruction').textContent += bank.kankenGrade === 9 ? ' 右のれつから、上から下へ かきます。' : ' うえから かいて ください。';
+    if (verticalInk) $('instruction').textContent += bank.kankenGrade < 10 ? ' 右のれつから、上から下へ かきます。' : ' 上から下へ かこう。';
     if (focus) $('play-title').focus({preventScroll:true});
   }
 
@@ -284,7 +285,7 @@ export function startKanken(bank,curriculum) {
       }
       try {
         await shapeReady();
-        marks.push(await judgeWriting(char,strokes[index],paths(char),await recognition(),{childFriendly:bank.kankenGrade === 10}));
+        marks.push(await judgeWriting(char,strokes[index],paths(char),await recognition(),{childFriendly:true}));
       } catch {
         marks.push({status:'unavailable',text:'読み取れませんでした。お手本と比べてください。'});
       }
