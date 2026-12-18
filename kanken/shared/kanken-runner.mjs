@@ -23,11 +23,32 @@ function weightedStrokeSample(items, random) {
     .sort((a,b) => b.key - a.key).map(row => row.item);
 }
 
-export function mockQuestions(bank, random = Math.random) {
+export function examSections(bank, format) {
+  const active = bank.sections.filter(section => section.mockCount > 0);
+  if (bank.kankenGrade !== 9 || format !== 'stroke-ending') return active;
+  const ending = bank.sections.find(section => section.id === 'stroke-ending');
+  const sections = [{...active[0],mockCount:22},...active.slice(1,3),{...ending,mockCount:4},...active.slice(3)];
+  return sections.map((section,index) => ({...section,sectionNo:index + 1}));
+}
+
+export function mockQuestions(bank, random = Math.random, format) {
   const usedWriting = new Set();
-  return bank.sections.filter(section => section.mockCount > 0).flatMap(section => {
-    const pool = bank.questions.filter(q => q.sectionId === section.id && !q.practiceOnly);
+  return examSections(bank,format).flatMap(section => {
+    const pool = bank.questions.filter(q => q.sectionId === section.id && !q.practiceOnly && !q.retired && !q.examLegacy);
     const items = section.module === 'stroke-order' ? weightedStrokeSample(pool, random) : shuffle(pool, random);
+    if (section.id === 'stroke-ending') return ['とめ','はね'].flatMap(label => items.filter(q => q.answer === label).slice(0,2));
+    if (section.id === 'compound' && (bank.kankenGrade === 5 || bank.kankenGrade === 6)) {
+      const groups = Map.groupBy(items.filter(q => q.examGroup),q => q.examGroup);
+      if (groups.size) return shuffle([...groups.values()],random).slice(0,bank.kankenGrade === 6 ? 2 : 1).flat();
+    }
+    if (section.id === 'stroke-pair' && bank.kankenGrade === 7) {
+      const used = new Set();
+      return items.filter(q => {
+        if (q.items.some(part => used.has(part.char))) return false;
+        q.items.forEach(part => used.add(part.char));
+        return true;
+      }).slice(0,section.mockCount);
+    }
     if (bank.kankenGrade < 10) {
       const sampleFrom = (candidates,count) => {
         const emphasis = candidates.filter(q => q.focusGrade === bank.schoolGrade);
@@ -35,6 +56,12 @@ export function mockQuestions(bank, random = Math.random) {
         const limit = Math.ceil(count * .8);
         return uniqueTargets([...emphasis.slice(0,limit),...other,...emphasis.slice(limit)]).slice(0,count);
       };
+      if (section.id === 'sentence-writing' && bank.kankenGrade <= 6) {
+        const single = sampleFrom(items.filter(q => q.boxes === 1),10);
+        const triple = sampleFrom(items.filter(q => q.boxes === 3),bank.kankenGrade === 5 ? 1 : 0);
+        const double = sampleFrom(items.filter(q => q.boxes === 2),10-triple.length);
+        if (single.length+double.length+triple.length === section.mockCount) return shuffle([...single,...double,...triple],random);
+      }
       const sample = section.id === 'relations' ? ['対義語','類義語'].flatMap(kind =>
         sampleFrom(items.filter(q => q.sampleGroup === kind),section.mockCount / 2)) :
         sampleFrom(items,section.mockCount);

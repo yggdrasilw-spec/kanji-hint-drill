@@ -20,13 +20,14 @@ const quad = ['four-kanji','四字熟語','カタカナの位置に入る漢字�
 const write = ['sentence-writing','文の中の書き取り','示された読みに合う漢字を書きましょう。'];
 const correction = ['correction','誤字訂正','まちがった漢字を選び、正しい漢字を書きましょう。'];
 const total = ['total-strokes','総画数','この漢字は全部で何画ですか。'];
+const ending = ['stroke-ending','とめ・はね','丸のところに、線の終わりを書き足しましょう。'];
 
 const schedule = {
-  9: [[read,26,1],[strokes,10,1],[fill,8,1],[paired,5,1,2],[choice,6,1],[radicalWriting,10,2],[vocabulary,10,2],[write,25,2],[total,0,1]],
+  9: [[read,26,1],[strokes,10,1],[fill,8,1],[paired,5,1,2],[choice,6,1],[radicalWriting,10,2],[vocabulary,10,2],[write,25,2],[ending,0,1],[total,0,1]],
   8: [[read,30,1],[strokes,10,1],[opposite,5,2],[radicalWriting,10,2],[homophone,5,2,2],[okuri,5,2],[paired,5,1,2],[write,20,2],[total,0,1]],
   7: [[read,20,1],[paired,5,1,2],[choice,10,2],[counts,5,1,2],[onkun,10,2],[opposite,5,2],
     [okuri,7,2],[radicalWriting,10,2],[homophone,4,2,2],[compounds,5,2,2],[write,20,2],[triple,0,2]],
-  6: [[read,20,1],[okuri,5,2],[radicals,5,1,2],[counts,5,1,2],[structure,10,2],[triple,10,2],
+  6: [[read,20,1],[okuri,5,2],[['radical-pair','部首名と部首','二字に共通する部首名を選び、部首の形を書きましょう。'],5,1,2],[counts,5,1,2],[structure,10,2],[triple,10,2],
     [relations,10,2],[compounds,6,2],[soundPair,10,2],[homophone,9,2],[write,20,2]],
   5: [[read,20,1],[radicals,5,1,2],[counts,5,1,2],[okuri,5,2],[soundPair,10,2],[quad,10,2],
     [relations,10,2],[compounds,5,2],[structure,10,2],[homophone,5,2,2],[write,20,2],[correction,0,2]]
@@ -35,10 +36,12 @@ export const gradeFormats = Object.fromEntries(Object.entries(schedule).map(([ky
   const kankenGrade = Number(kyu);
   const schoolGrade = 11 - kankenGrade;
   const sections = rows.map(([[id,title,instruction],mockCount,pointsPerQuestion,parts = 1],index) => ({
-    id,sectionNo:index + 1,title,instruction,mockCount,pointsPerQuestion,parts
+    id,sectionNo:index + 1,title:kankenGrade === 9 && id === 'radical-writing' ? '同じなかまの漢字' : title,
+    instruction:kankenGrade === 9 && id === 'radical-writing' ? '形と読みを手がかりに、同じなかまの漢字を書きましょう。' : instruction,
+    mockCount,pointsPerQuestion,parts
   }));
   return [kyu,{version:1,kankenGrade,schoolGrade,title:'漢検' + kyu + '級対策',
     targetCount:[0,80,240,440,642,835,1026][schoolGrade],maxScore:kankenGrade >= 8 ? 150 : 200,
     passScore:kankenGrade >= 8 ? 120 : 140,timeLimitMinutes:kankenGrade >= 8 ? 40 : 60,
-    digitMax:23,defaultKanaMode:'keyboard',sections}];
+    digitMax:23,defaultKanaMode:'auto',sections}];
 }));

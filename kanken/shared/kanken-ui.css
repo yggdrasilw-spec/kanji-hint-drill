@@ -137,6 +137,9 @@ meter, progress { display: block; width: 100%; accent-color: var(--accent); }
 }
 .ink-frame canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
 .ink-frame > .glyph { position: absolute; inset: 0; width: 100%; opacity: .27; pointer-events: none; }
+.ink-frame > .exam-ink-guide { opacity: .72; }
+.ink-frame > .exam-ink-guide + canvas { position: relative; }
+.stroke-number { display: inline-block; width: 4em; margin-inline-start: .5em; text-align: center; }
 .ink-tools { margin-top: 4px; font-size: .82rem; }
 .ink-tools button { padding-inline: .45em; }
 .kana-writing { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
@@ -148,6 +151,16 @@ meter, progress { display: block; width: 100%; accent-color: var(--accent); }
   background-size: 100% var(--ink-row);
 }
 .kana-writing .ink-tools { gap: 4px; }
+.okurigana-pane .kana-writing .writing-board { width: clamp(52px, 12vh, 75px); }
+.okurigana-pane p { margin-block: 0 .35em; }
+@media (max-width: 570px) {
+  .writing-problem:has(.okurigana-pane) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .writing-problem:has(.okurigana-pane) > .prompt-group { grid-column: 1 / -1; justify-self: center; }
+  .writing-problem:has(.okurigana-pane) > .writing-board { order: 0; align-self: start; }
+  .writing-problem:has(.okurigana-pane) > .writing-board .ink-frame { width: min(var(--ink-size),35vw); }
+  .okurigana-pane .kana-writing { flex-wrap: wrap; }
+  .writing-problem:has(.okurigana-pane) .okurigana-pane .ink-frame { width: 100%; }
+}
 .kana-wrap .writing-board {
   width: auto;
   display: grid;
@@ -156,7 +169,7 @@ meter, progress { display: block; width: 100%; accent-color: var(--accent); }
   align-items: start;
 }
 .kana-wrap .ink-tools { direction: ltr; }
-#play:has(.kana-wrap) .play-actions {
+#play:has(.kana-wrap, .okurigana-pane) .play-actions {
   position: sticky;
   bottom: 0;
   z-index: 2;

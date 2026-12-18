@@ -35,7 +35,7 @@ async function ink(page,canvas,char) {
       await page.locator('#home h1').waitFor();
       assert.match(await page.locator('#grade-scope').innerText(),new RegExp(String(bank.targetCount)));
       assert.match(await page.locator('#mock-details').innerText(),new RegExp(String(bank.maxScore)));
-      assert.equal(await page.locator('#exam-outline li').count(),bank.sections.length);
+      assert.equal(await page.locator('#exam-outline li').count(),bank.sections.filter(s=>s.mockCount).length);
       await page.setViewportSize({width:390,height:844});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
       await page.setViewportSize({width:1024,height:600});
@@ -60,6 +60,33 @@ async function ink(page,canvas,char) {
       assert.equal(result.rows[0].marks[0].status,'correct');
       assert.ok(result.rows.slice(1).flatMap(row=>row.marks).every(mark=>mark.status==='blank'));
       await page.click('#result-home');
+      if (grade === 9) {
+        await page.selectOption('#mock-format','stroke-ending');
+        assert.match(await page.locator('#exam-outline li').nth(3).textContent(),/とめ・はね/);
+        await page.click('#start-mock');
+        await page.click('#jump');
+        await page.locator('#jump-list section').nth(3).getByRole('button').first().click();
+        const ending = byId.get(await page.locator('#question').getAttribute('data-question'));
+        assert.equal(ending.type,'exam-ink');
+        assert.equal(await page.locator('#question .exam-ink-guide circle').count(),1);
+        const canvas = page.locator('#question canvas');
+        await canvas.click();
+        await page.click('#leave-play');
+        await page.reload();
+        await page.click('#resume-mock');
+        assert.equal(await page.locator('#question').getAttribute('data-question'),ending.id);
+        await page.click('#submit');
+        await page.click('#confirm-ok');
+        await page.locator('#result-title').waitFor();
+        assert.match(await page.locator('#result-score').innerText(),/0 \/ 150.*要確認 1問/);
+        await page.locator('#review details').filter({hasText:'だいもん 4 ・ 1'}).locator('summary').click();
+        await page.locator('#review select').selectOption('yes');
+        assert.match(await page.locator('#result-score').innerText(),/1 \/ 150/);
+        await page.click('#result-home');
+        await page.click('#open-settings');
+        await page.selectOption('#kana-mode','keyboard');
+        await page.locator('#settings button.primary').click();
+      }
       const section = grade === 9 ? 'kana-fill' : grade === 8 ? 'okurigana' : grade === 7 ? 'stroke-pair' : grade === 6 ? 'radical-pair' : 'compound';
       await page.selectOption('#section',section);
       await page.click('#start-practice');
@@ -73,14 +100,32 @@ async function ink(page,canvas,char) {
         await ink(page,page.locator('#question canvas'),question.answer);
         await page.locator('#question').getByRole('textbox',{name:'送り仮名',exact:true}).fill(question.kanaTail);
       }
-      if (grade === 7 || grade === 6) {
+      if (grade === 7) {
         for (const [i,part] of question.items.entries()) {
           await page.locator('#question .problem-part').nth(i).getByRole('button',{name:String(part.answer),exact:true}).click();
         }
       }
+      if (grade === 6) {
+        const [name,shape] = question.items;
+        await page.locator('#question .problem-part').first().getByRole('button',{name:name.answer,exact:true}).click();
+        const samples = await page.evaluate(async ({paths,url}) => {
+          const {referenceStrokes} = await import(url);
+          return referenceStrokes(paths);
+        },{url:new URL('shared/kanjivg-view.mjs',base).href,paths:shape.indices.map(i=>glyphs[shape.char].paths[i-1])});
+        const canvas = page.locator('#question canvas');
+        const box = await canvas.boundingBox();
+        for (const stroke of samples) {
+          const move = p => page.mouse.move(box.x+p.x*box.width/109,box.y+p.y*box.height/109);
+          await move(stroke[0]);
+          await page.mouse.down();
+          for (const point of stroke.slice(1)) await move(point);
+          await page.mouse.up();
+        }
+      }
       if (grade === 5) {
         for (const [i,char] of [...question.answer].entries()) {
-          await page.locator('#question .options').nth(i).getByRole('button',{name:char,exact:true}).click();
+          if (question.examGroup) await page.locator('#question .options').last().getByRole('button',{name:new RegExp(char+'$')}).click();
+          else await page.locator('#question .options').nth(i).getByRole('button',{name:char,exact:true}).click();
         }
       }
       await page.click('#check');

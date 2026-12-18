@@ -1,6 +1,7 @@
-import {handwriting} from './handwriting.mjs?v=20261218-1';
-import {choicesUI, promptFor, readingControls} from './reading-choice.mjs?v=20261218-1';
-import {strokeOrder} from './stroke-order.mjs';
+import {handwriting} from './handwriting.mjs?v=20261218-2';
+import {choicesUI, promptFor, readingControls} from './reading-choice.mjs?v=20261218-2';
+import {strokeOrder} from './stroke-order.mjs?v=20261218-2';
+import {examInkInput} from './exam-ink.mjs?v=20261218-2';
 
 function node(tag,text = '',className) {
   const element = document.createElement(tag);
@@ -9,35 +10,32 @@ function node(tag,text = '',className) {
   return element;
 }
 
-export function gradeWriting(q,value,change) {
+export function gradeWriting(q,value,change,{handwriteTail,readKana,draft,saveDraft} = {}) {
   const group = node('div','','writing-problem');
   const text = node('div','','prompt-group');
   if (q.cue) text.append(node('p',q.cue,'prompt writing-cue'));
-  text.append(promptFor(q));
+  if (q.givenKanji) text.append(node('p','○ ' + q.givenKanji,'prompt writing-cue'));
+  text.append(promptFor(q.kanaTail ? {...q,target:q.reading} : q));
   group.append(text);
-  const board = handwriting(q.boxes,value,strokes => {
-    if (q.kanaTail) change([...strokes,suffix.value]);
-    else change(strokes);
-  }).board;
-  const suffix = node('input');
-  if (q.kanaTail) {
-    suffix.className = 'reading-input';
+  let written = Array.from({length:q.boxes},(_,index) => value?.[index] || []);
+  let tail = value?.[q.boxes] || '';
+  const update = () => change(q.kanaTail ? [...written,tail] : written);
+  const board = handwriting(q.boxes,written,strokes => { written = strokes; update(); }).board;
+  group.append(board);
+  if (q.kanaTail && handwriteTail) {
+    const tailPane = node('div','','okurigana-pane');
+    tailPane.append(node('p','送り仮名'),readingControls(null,tail,next => {tail = next; update();},
+      'handwriting',readKana,draft,saveDraft,4,{autoRead:true}));
+    group.append(tailPane);
+  } else if (q.kanaTail) {
+    const suffix = node('input','','reading-input');
     suffix.autocomplete = 'off';
-    suffix.value = value?.[q.boxes] || '';
+    suffix.value = tail;
+    suffix.oninput = () => { tail = suffix.value; update(); };
     const label = node('label','送り仮名');
     label.append(suffix);
-    suffix.oninput = () => {
-      const saved = Array.isArray(value) ? value.slice(0,q.boxes) : Array(q.boxes).fill(null);
-      change([...saved,suffix.value]);
-    };
     text.append(label);
-    const notify = change;
-    change = next => {
-      value = next;
-      notify(next);
-    };
   }
-  group.append(board);
   return group;
 }
 
@@ -67,21 +65,74 @@ export function correctionInput(q,value,change) {
 }
 
 export function gradePart(q,choices,value,change,{paths,bank,session,settings,mode,readKana,draft,saveDraft}) {
-  if (q.type === 'handwriting') return gradeWriting(q,value,change);
+  if (q.type === 'handwriting') return gradeWriting(session?.mock && q.practiceCue ? {...q,cue:null} : q,value,change,
+    {handwriteTail:session?.mock && session.examRevision && settings.kanaMode !== 'keyboard',readKana,draft,saveDraft});
   if (q.type === 'correction') return correctionInput(q,value,change);
+  if (q.type === 'exam-ink') {
+    const pane = node('div');
+    if (q.word) pane.append(promptFor(q));
+    pane.append(examInkInput(q,value,change,paths));
+    return pane;
+  }
+  const code = (option,index) => 'アイウエオカキクケコサシスセソ'[index] + '　' + option;
   if (q.type === 'compound-build') {
     const pane = node('div');
     pane.append(promptFor(q));
     const parts = [...(value || [])];
+    if (q.examGroup && choices[0].every((letter,index) => letter === choices[1][index])) {
+      let active = parts[0] && !parts[1] ? 1 : 0;
+      const slots = node('div','','options');
+      const bank = node('div');
+      const redraw = () => {
+        for (const [index,slot] of [...slots.children].entries()) {
+          const option = choices[0].indexOf(parts[index]);
+          slot.textContent = `${index+1}字目　${option < 0 ? '□' : code(parts[index],option)}`;
+          slot.setAttribute('aria-pressed',String(index===active));
+        }
+        bank.replaceChildren(choicesUI(choices[0],parts[active],(letter) => {
+          parts[active] = letter;
+          if (active===0 && !parts[1]) active=1;
+          change(parts.slice());
+          redraw();
+          slots.children[active].focus();
+        },code));
+      };
+      for (let i=0;i<2;i++) {
+        const slot = node('button');
+        slot.type = 'button';
+        slot.onclick = () => { active=i; redraw(); };
+        slots.append(slot);
+      }
+      redraw();
+      pane.append(slots,bank);
+      return pane;
+    }
     for (const [i,options] of choices.entries()) {
       pane.append(node('p',(i + 1) + '字目'),choicesUI(options,parts[i],letter => {
         parts[i] = letter;
         change(parts.slice());
-      }));
+      },session.mock ? code : undefined));
     }
     return pane;
   }
   if (q.type === 'stroke-order') {
+    if (session.mock && session.examRevision) {
+      const wrapper = node('div');
+      const label = node('label',q.subtype === 'total-strokes' ? '総画数' : '何画目');
+      const input = node('input','','stroke-number');
+      input.inputMode = 'numeric';
+      input.size = 3;
+      input.maxLength = 2;
+      input.value = value ?? '';
+      input.oninput = () => {
+        const digits = input.value.normalize('NFKC').replace(/[^0-9]/gu,'').slice(0,2);
+        input.value = digits;
+        change(digits ? Number(digits) : null);
+      };
+      label.append(input);
+      wrapper.append(strokeOrder(q,paths(q.char),bank.digitMax,value,change,false,{diagramOnly:true}),label);
+      return wrapper;
+    }
     if (q.subtype === 'total-strokes' && q.label) {
       const wrapper = node('div');
       wrapper.append(node('p',q.label),strokeOrder(q,paths(q.char),bank.digitMax,value,change,false));
@@ -91,11 +142,21 @@ export function gradePart(q,choices,value,change,{paths,bank,session,settings,mo
   }
   const group = node('div');
   group.className = 'answer-part';
-  group.append(promptFor(q));
+  const numbered = q.subtype === 'kana-spelling-2choice' || Boolean(q.choiceContext);
+  const display = q.choiceContext && session.mock ? {...q,before:q.choiceContext.before,after:q.choiceContext.after} :
+    session.mock && q.examWord ? {...q,word:q.examWord} : q;
+  group.append(promptFor(display));
   if (q.type === 'choice-generic') {
-    group.append(choicesUI(choices,value,change));
+    group.append(choicesUI(choices,value,change,(option,index) => {
+      if (session.mock && q.choiceContext) return `${index+1}　${q.choiceContext.before}${option}${q.choiceContext.after}`;
+      return session.mock ? numbered ? `${index+1}　${option}` : code(option,index) : option;
+    }));
+  } else if (q.subtype === 'kana-spelling-2choice') {
+    group.append(choicesUI(choices,value,change,session.mock ? (option,index)=>`${index+1}　${option}` : undefined));
   } else {
-    group.append(readingControls(choices,value,change,mode,readKana,draft,saveDraft,bank.kankenGrade === 10 ? 3 : 7,{autoRead:true, wrap:bank.kankenGrade < 10}));
+    const fill = q.readingBefore !== undefined;
+    group.append(readingControls(choices,value,change,mode,readKana,draft,saveDraft,fill ? 1 : bank.kankenGrade === 10 ? 3 : 7,
+      {autoRead:true,wrap:!fill && bank.kankenGrade < 10}));
   }
   return group;
 }

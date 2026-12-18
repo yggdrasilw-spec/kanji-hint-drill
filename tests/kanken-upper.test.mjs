@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {mockQuestions,scoreRows} from '../kanken/shared/kanken-runner.mjs';
+import {examSections,mockQuestions,scoreRows} from '../kanken/shared/kanken-runner.mjs';
 import {questionsThrough} from '../kanken/shared/unit-filter.mjs';
 
 const read = path => JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
@@ -119,5 +119,38 @@ test('5〜8級の読み問題に正答の露出・選択肢の欠落・同文の
       if (seen.has(display)) assert.equal(seen.get(display),p.answer,id);
       seen.set(display,p.answer);
     }
+  }
+});
+
+test('9級は現行型ととめ・はね型で同じ満点に達し、旧形式の出題順も再現する',() => {
+  const bank = read('../kanken9/data/questions.json');
+  const sections = examSections(bank,'stroke-ending');
+  assert.deepEqual(sections.map(s => s.mockCount*s.parts),[22,10,8,4,10,6,10,10,25]);
+  for (let run = 0; run < 30; run++) {
+    const questions = mockQuestions(bank,Math.random,'stroke-ending');
+    const endings = questions.filter(q => q.sectionId === 'stroke-ending');
+    assert.deepEqual(endings.map(q => q.answer).sort(),['とめ','とめ','はね','はね']);
+    assert.ok(endings.every(q => q.type === 'exam-ink' && q.stroke > 0));
+    const rows = questions.map(q => ({sectionId:q.sectionId,marks:(q.items || [q]).map(() => ({status:'correct'}))}));
+    assert.equal(scoreRows(rows,bank,false).reduce((sum,s)=>sum+s.points,0),150);
+  }
+});
+
+test('模試の筆順、部首、熟語は級ごとに該当する回答形式を使う',() => {
+  const banks = Object.fromEntries([5,6,7,8,9].map(grade=>[grade,read('../kanken'+grade+'/data/questions.json')]));
+  for (let run = 0; run < 40; run++) {
+    const sample = (grade,section) => mockQuestions(banks[grade]).filter(q=>q.sectionId===section);
+    const sevenStrokes = sample(7,'stroke-pair');
+    assert.equal(new Set(sevenStrokes.flatMap(q=>q.items.map(p=>p.char))).size,10);
+    assert.ok(sample(7,'compound').every(q=>q.items.every(p=>!p.examWord.includes('（'))));
+    assert.ok(sample(6,'radical-pair').every(q=>q.items[1].type==='exam-ink' && [...q.target].length===2));
+    assert.ok(sample(5,'radical-pair').every(q=>q.items.every(p=>p.type==='choice-generic')));
+    assert.ok(sample(8,'okurigana').every(q=>q.givenKanji===q.answer));
+    assert.ok(sample(5,'okurigana').every(q=>!q.givenKanji));
+    assert.ok(sample(9,'kanji-choice').every(q=>q.choiceContext));
+    assert.equal(new Set(sample(6,'compound').map(q=>q.examGroup)).size,2);
+    const five = sample(5,'compound');
+    assert.equal(new Set(five.map(q=>q.examGroup)).size,1);
+    assert.ok(five.every(q=>!q.word.startsWith('（') && q.firstChoices.length===10));
   }
 });

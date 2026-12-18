@@ -5,7 +5,7 @@ export function inkCanvas(strokes = [], label = 'かいた 字', rows = 1) {
   canvas.width = 480;
   canvas.height = 480 * rows;
   canvas.setAttribute('aria-label',label);
-  paintInk(canvas,strokes,rows);
+  paintInk(canvas,strokes ?? [],rows);
   return canvas;
 }
 

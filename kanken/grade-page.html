@@ -29,6 +29,13 @@
         <section class="home-card mock-card">
           <h2>そっくり もぎテスト</h2>
           <p id="mock-details"></p>
+          <label id="mock-format-label" hidden>出題形式
+            <select id="mock-format">
+              <option value="current">2026年度型</option>
+              <option value="stroke-ending">とめ・はねあり（過去の形式）</option>
+            </select>
+          </label>
+          <p>始めるたびに問題が変わります。</p>
           <button class="primary" id="start-mock">もぎテストを はじめる</button>
           <button id="resume-mock" hidden>つづきから</button>
           <button id="discard-mock" hidden>中だんした テストを けす</button>
@@ -41,7 +48,7 @@
       </div>
       <details class="home-card exam-format">
         <summary>出題範囲と模擬テストの構成</summary>
-        <p>模擬テストは2026年度第1回の問題例に合わせた構成です。出題内容は回によって変わります。</p>
+        <p>複数回の公開過去問を参考にした構成です。出題内容は回によって変わります。</p>
         <ol id="exam-outline"></ol>
         <p><a href="https://www.kanken.or.jp/kanken/grades/overview/">漢検協会の級別概要</a>・<a href="https://www.kanken.or.jp/kanken/grades/sample/">公開問題例</a></p>
       </details>
@@ -104,6 +111,7 @@
       <label><input type="checkbox" data-setting="color"> れんしゅうの ふとい せんを 赤に</label>
       <label>よみの こたえ方
         <select id="kana-mode">
+          <option value="auto">模試は手書き・練習は問題に合わせる</option>
           <option value="choice">えらぶ</option><option value="keyboard">キーボード</option><option value="handwriting">ひらがなを かく</option>
         </select>
       </label>

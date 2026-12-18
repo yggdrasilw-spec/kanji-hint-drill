@@ -1,5 +1,5 @@
 import {normalizeReading} from '../../../reading.mjs';
-import {handwriting} from './handwriting.mjs?v=20261218-1';
+import {handwriting} from './handwriting.mjs?v=20261218-2';
 
 function el(tag,text,cls) {
   const node = document.createElement(tag);
@@ -21,10 +21,10 @@ export function promptFor(question) {
   return prompt;
 }
 
-export function choicesUI(options, selected, onChange) {
+export function choicesUI(options, selected, onChange, label = option => option) {
   const group = el('div','','options');
-  for (const option of options) {
-    const button = el('button',option);
+  for (const [index,option] of options.entries()) {
+    const button = el('button',label(option,index));
     button.type = 'button';
     button.setAttribute('aria-pressed',String(option === selected));
     button.onclick = () => {
