@@ -10,7 +10,7 @@ const grade = Number(document.body.dataset.kankenGrade);
 try {
   const [markup,bank,curriculum] = await Promise.all([
     download('grade-page.html?v=20261218-2').then(response => response.text()),
-    download('../kanken' + grade + '/data/questions.json?v=20261218-2').then(response => response.json()),
+    download('../kanken' + grade + '/data/questions.json?v=' + (grade === 5 ? '20261218-3' : '20261218-2')).then(response => response.json()),
     download('../data/curriculum.json').then(response => response.json())
   ]);
   const shell = new DOMParser().parseFromString(markup,'text/html');

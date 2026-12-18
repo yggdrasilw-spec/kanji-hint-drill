@@ -554,11 +554,10 @@ function bankFor(format) {
     add('compound',{type:'compound-build',word:'（'+kana+'）'+meaning,answer:word,firstChoices:common,secondChoices:common,practiceOnly:true},word);
   }
   if (kyu === 5) for (const [index,set] of definitionSets.entries()) {
-    const common = [...set.join('')];
+    const common = set.flatMap(([word])=>[...word]);
     if (new Set(common).size !== common.length) throw Error('5級熟語の候補が重複しています: ' + set);
-    for (const word of set) {
-      const [,meaning] = definitions.find(([candidate]) => candidate === word);
-      if (!canRead(word+meaning)) throw Error('5級熟語 ' + word);
+    for (const [word,meaning] of set) {
+      if (!canRead(word+meaning) || [...word].some(char=>meaning.includes(char))) throw Error('5級熟語 ' + word);
       add('compound',{type:'compound-build',word:meaning,answer:word,firstChoices:common,secondChoices:common,examGroup:index+1},word);
     }
   }

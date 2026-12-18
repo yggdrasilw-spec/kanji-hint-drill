@@ -151,6 +151,7 @@ test('模試の筆順、部首、熟語は級ごとに該当する回答形式�
     assert.equal(new Set(sample(6,'compound').map(q=>q.examGroup)).size,2);
     const five = sample(5,'compound');
     assert.equal(new Set(five.map(q=>q.examGroup)).size,1);
-    assert.ok(five.every(q=>!q.word.startsWith('（') && q.firstChoices.length===10));
+    assert.ok(five.every(q=>!q.word.startsWith('（') && q.firstChoices.length===10 &&
+      [...q.answer].every(char=>!q.word.includes(char))));
   }
 });
