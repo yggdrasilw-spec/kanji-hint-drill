@@ -151,22 +151,22 @@ for (const [word,answer,wrong,category] of rows(`
 学校|がっこう|がっこお|ou
 校ちょう|こうちょう|こおちょう|ou
 大きい|おおきい|おうきい|ou
-おお雨|おおあめ|おうあめ|ou
+大雨|おおあめ|おうあめ|ou
 大そうじ|おおそうじ|おうそうじ|ou
 夕日|ゆうひ|ゆーひ|small
 青空|あおぞら|あおそら|voice
 六名|ろくめい|ろくめえ|ei
 先生|せんせい|せんせえ|ei
-水えい|すいえい|すいええ|ei
+正月|しょうがつ|しようがつ|small
 名人|めいじん|めえじん|ei
 一年生|いちねんせい|いちねんせえ|ei
 正かい|せいかい|せえかい|ei
 女子|じょし|ぢょし|ji
 みか月|みかづき|みかずき|ji
 字てん|じてん|ぢてん|ji
-赤ちゃん|あかちゃん|あかちやん|small
+小学校|しょうがっこう|しようがっこう|small
 こん虫|こんちゅう|こんちゅー|small
-ちゅう文|ちゅうもん|ちゆうもん|small
+一年中|いちねんじゅう|いちねんじゆう|small
 百円|ひゃくえん|ひやくえん|small
 出ぱつ|しゅっぱつ|しゅつぱつ|small
 十ぷん|じゅっぷん|じゅつぷん|small
@@ -175,7 +175,8 @@ for (const [word,answer,wrong,category] of rows(`
 空気|くうき|くーき|small
 `)) {
   const explanation = '「' + word + '」は「' + answer + '」と かくよ。';
-  add(4,'kana-spelling-2choice',{word,answer,choices:[answer,wrong],category,explanation,targetChars:kanji(word)});
+  add(4,'kana-spelling-2choice',{word,answer,choices:[answer,wrong],category,explanation,targetChars:kanji(word),
+    ...(['大雨','正月','小学校','一年中'].includes(word) ? {reviewRevision:2} : {})});
 }
 
 // Align the written word with its reading. Mark the kana to hide with a preceding *.

@@ -9566,17 +9566,19 @@
       "grade": 1,
       "type": "reading-choice",
       "subtype": "kana-spelling-2choice",
-      "word": "おお雨",
+      "word": "大雨",
       "answer": "おおあめ",
       "choices": [
         "おおあめ",
         "おうあめ"
       ],
       "category": "ou",
-      "explanation": "「おお雨」は「おおあめ」と かくよ。",
+      "explanation": "「大雨」は「おおあめ」と かくよ。",
       "targetChars": [
+        "大",
         "雨"
-      ]
+      ],
+      "reviewRevision": 2
     },
     {
       "id": "k10-s4-664",
@@ -9678,17 +9680,19 @@
       "grade": 1,
       "type": "reading-choice",
       "subtype": "kana-spelling-2choice",
-      "word": "水えい",
-      "answer": "すいえい",
+      "word": "正月",
+      "answer": "しょうがつ",
       "choices": [
-        "すいえい",
-        "すいええ"
+        "しょうがつ",
+        "しようがつ"
       ],
-      "category": "ei",
-      "explanation": "「水えい」は「すいえい」と かくよ。",
+      "category": "small",
+      "explanation": "「正月」は「しょうがつ」と かくよ。",
       "targetChars": [
-        "水"
-      ]
+        "正",
+        "月"
+      ],
+      "reviewRevision": 2
     },
     {
       "id": "k10-s4-670",
@@ -9808,17 +9812,20 @@
       "grade": 1,
       "type": "reading-choice",
       "subtype": "kana-spelling-2choice",
-      "word": "赤ちゃん",
-      "answer": "あかちゃん",
+      "word": "小学校",
+      "answer": "しょうがっこう",
       "choices": [
-        "あかちゃん",
-        "あかちやん"
+        "しょうがっこう",
+        "しようがっこう"
       ],
       "category": "small",
-      "explanation": "「赤ちゃん」は「あかちゃん」と かくよ。",
+      "explanation": "「小学校」は「しょうがっこう」と かくよ。",
       "targetChars": [
-        "赤"
-      ]
+        "小",
+        "学",
+        "校"
+      ],
+      "reviewRevision": 2
     },
     {
       "id": "k10-s4-677",
@@ -9844,17 +9851,20 @@
       "grade": 1,
       "type": "reading-choice",
       "subtype": "kana-spelling-2choice",
-      "word": "ちゅう文",
-      "answer": "ちゅうもん",
+      "word": "一年中",
+      "answer": "いちねんじゅう",
       "choices": [
-        "ちゅうもん",
-        "ちゆうもん"
+        "いちねんじゅう",
+        "いちねんじゆう"
       ],
       "category": "small",
-      "explanation": "「ちゅう文」は「ちゅうもん」と かくよ。",
+      "explanation": "「一年中」は「いちねんじゅう」と かくよ。",
       "targetChars": [
-        "文"
-      ]
+        "一",
+        "年",
+        "中"
+      ],
+      "reviewRevision": 2
     },
     {
       "id": "k10-s4-679",

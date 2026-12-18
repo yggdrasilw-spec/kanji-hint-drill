@@ -148,6 +148,22 @@ meter, progress { display: block; width: 100%; accent-color: var(--accent); }
   background-size: 100% var(--ink-row);
 }
 .kana-writing .ink-tools { gap: 4px; }
+.kana-wrap .writing-board {
+  width: auto;
+  display: grid;
+  grid-template-columns: repeat(2, clamp(72px, 17vh, 108px));
+  direction: rtl;
+  align-items: start;
+}
+.kana-wrap .ink-tools { direction: ltr; }
+#play:has(.kana-wrap) .play-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: #f6f4eb;
+  border-top: 1px solid var(--border);
+  padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+}
 .kana-writing .ink-tools span { display: none; }
 .kana-tools { display: grid; align-items: start; justify-items: start; gap: 6px; min-width: 0; }
 .kana-tools .reading-input { width: min(100%, 15ch); }
@@ -217,4 +233,10 @@ footer { font-size: .82rem; }
 @media (max-width: 560px) {
   .grade-nav { order: 3; width: 100%; }
   .grade-nav a { padding-inline: .45em; }
+}
+
+@media (max-width: 560px) {
+  #play .answer-part:has(.kana-wrap) { flex-direction: column; }
+  #play .answer-part:has(.kana-wrap) > .prompt { writing-mode: horizontal-tb; }
+  #play .kana-wrap { flex-wrap: wrap; }
 }

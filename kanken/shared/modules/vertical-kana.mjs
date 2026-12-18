@@ -1,4 +1,4 @@
-import {inkCanvas} from './handwriting.mjs?v=20261217-2';
+import {inkCanvas} from './handwriting.mjs?v=20261218-1';
 
 // Adapted from the shiritori word handwriting engine. Order and split strokes
 // on the vertical axis, then classify each segment in its original orientation.

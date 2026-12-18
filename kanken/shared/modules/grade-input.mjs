@@ -1,5 +1,5 @@
-import {handwriting} from './handwriting.mjs?v=20261217-2';
-import {choicesUI, promptFor, readingControls} from './reading-choice.mjs?v=20261217-2';
+import {handwriting} from './handwriting.mjs?v=20261218-1';
+import {choicesUI, promptFor, readingControls} from './reading-choice.mjs?v=20261218-1';
 import {strokeOrder} from './stroke-order.mjs';
 
 function node(tag,text = '',className) {
@@ -95,7 +95,7 @@ export function gradePart(q,choices,value,change,{paths,bank,session,settings,mo
   if (q.type === 'choice-generic') {
     group.append(choicesUI(choices,value,change));
   } else {
-    group.append(readingControls(choices,value,change,mode,readKana,draft,saveDraft,bank.kankenGrade === 10 ? 3 : 7));
+    group.append(readingControls(choices,value,change,mode,readKana,draft,saveDraft,bank.kankenGrade === 10 ? 3 : 7,{autoRead:bank.kankenGrade === 10, wrap:bank.kankenGrade === 9}));
   }
   return group;
 }

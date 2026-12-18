@@ -1,16 +1,16 @@
 import {normalizeReading} from '../../reading.mjs';
-import {gradePart} from './modules/grade-input.mjs?v=20261217-2';
+import {gradePart} from './modules/grade-input.mjs?v=20261218-1';
 import {createPracticeSound} from '../../practice-sound.mjs';
 import {configureShapeData} from '../../shape-rules.mjs';
 import {createRecognizer} from '../../shared/recognizer.mjs';
 import {kanjivgView} from '../../shared/kanjivg-view.mjs';
-import {judgeWriting} from '../../shared/writing-judge.mjs?v=20261217-2';
+import {judgeWriting} from '../../shared/writing-judge.mjs?v=20261218-1';
 import {mockQuestions, practiceQuestions, scoreRows, secondsLeft, shuffle} from './kanken-runner.mjs';
-import {createStorage} from './kanken-storage.mjs?v=20261217-2';
+import {createStorage} from './kanken-storage.mjs?v=20261218-1';
 import {questionsThrough, unitsFor} from './unit-filter.mjs';
-import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=20261217-2';
-import {markReading, promptFor} from './modules/reading-choice.mjs?v=20261217-2';
-import {recognizeVerticalKana} from './modules/vertical-kana.mjs?v=20261217-2';
+import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=20261218-1';
+import {markReading, promptFor} from './modules/reading-choice.mjs?v=20261218-1';
+import {recognizeVerticalKana} from './modules/vertical-kana.mjs?v=20261218-1';
 
 const $ = id => document.getElementById(id);
 function element(tag,text = '',className = '') {
@@ -162,7 +162,7 @@ export function startKanken(bank,curriculum) {
     if (!items.length) return;
     const duration = bank.timeLimitMinutes * 60000;
     session = {id:crypto.randomUUID(),mock,ids:items.map(q => q.id),index:0,answers:{},rows:{},
-      remaining:duration,deadline:mock ? Date.now() + duration : null,choices:{},kanaInk:{},reviewedBank:true};
+      remaining:duration,deadline:mock ? Date.now() + duration : null,choices:{},kanaInk:{},reviewedBank:true,reviewRevision:2};
     for (const q of items) {
       session.choices[q.id] = (q.items || q.pair || [q]).map(part => part.type === 'compound-build' ?
         [shuffle(part.firstChoices),shuffle(part.secondChoices)] : part.choices ? shuffle(part.choices) : null);
@@ -175,16 +175,18 @@ export function startKanken(bank,curriculum) {
     busy = false;
     session.kanaInk ??= {};
     let revisedAnswer = false;
-    if (!session.reviewedBank) {
+    if (!session.reviewedBank || (session.reviewRevision || 0) < 2) {
       for (const id of session.ids) {
         const q = byId.get(id);
-        if (!q.revised) continue;
+        if (!(!session.reviewedBank && q.revised) && !(q.reviewRevision > (session.reviewRevision || 0))) continue;
         session.choices[id] = [shuffle(q.choices)];
         revisedAnswer ||= hasAnswer(session.answers[id]);
+        delete session.kanaInk[id];
         delete session.answers[id];
         delete session.rows[id];
       }
       session.reviewedBank = true;
+      session.reviewRevision = 2;
     }
     sound.unlock();
     if (session.ids.some(id => {
@@ -263,7 +265,7 @@ export function startKanken(bank,curriculum) {
       },{bank,paths,session,settings,mode,readKana,draft:session.kanaInk[q.id]?.[index],saveDraft}));
       $('question').append(group);
     }
-    if (verticalInk) $('instruction').textContent += ' 上から 下へ かこう。';
+    if (verticalInk) $('instruction').textContent += bank.kankenGrade === 9 ? ' 右のれつから、上から下へ かきます。' : ' うえから かいて ください。';
     if (focus) $('play-title').focus({preventScroll:true});
   }
 
@@ -282,7 +284,7 @@ export function startKanken(bank,curriculum) {
       }
       try {
         await shapeReady();
-        marks.push(await judgeWriting(char,strokes[index],paths(char),await recognition()));
+        marks.push(await judgeWriting(char,strokes[index],paths(char),await recognition(),{childFriendly:bank.kankenGrade === 10}));
       } catch {
         marks.push({status:'unavailable',text:'読み取れませんでした。お手本と比べてください。'});
       }
@@ -341,7 +343,7 @@ export function startKanken(bank,curriculum) {
       const part = (q.items || q.pair || [q])[i];
       return symbols[mark.status] + ' ' + (mark.text || 'こたえは「' + part.answer + (part.kanaTail || '') + '」');
     }).join('　');
-    $('feedback').append(element('p',correct ? '○ ばっちり！' : text));
+    $('feedback').append(element('p',correct && !row.marks.some(mark => mark.text && mark.text !== 'はなまる！') ? '○ ばっちり！' : text));
     if (q.explanation) $('feedback').append(element('p',q.explanation));
     if (q.type === 'stroke-order' || q.items?.[0].type === 'stroke-order') $('feedback').append(kanjivgView(paths(q.char || q.items[0].char),{animate:true}));
     if (q.type === 'handwriting' && !correct) {
@@ -386,7 +388,7 @@ export function startKanken(bank,curriculum) {
         const q = byId.get(id);
         rows.push(session.rows[id] || await evaluate(q,session.answers[id],session.kanaInk[id]));
       }
-      result = {id:session.id,date:Date.now(),mock:session.mock,rows,reviewedBank:true};
+      result = {id:session.id,date:Date.now(),mock:session.mock,rows,reviewedBank:true,reviewRevision:2};
       tally();
       storage.finish(result);
       sound.play('finish');
@@ -436,7 +438,7 @@ export function startKanken(bank,curriculum) {
         ((q.pair || q.items) ? '・' + (number + section.parts - 1) : '') + '　' + row.marks.map(statusText).join(' ');
       const summary = element('summary',summaryText());
       review.append(summary);
-      if (q.revised && !result.reviewedBank) {
+      if ((q.revised && !result.reviewedBank) || q.reviewRevision > (result.reviewRevision || 0)) {
         review.append(element('p','この問題はその後に修正しました。表示の採点は修正前の記録です。'));
         $('review').append(review);
         continue;

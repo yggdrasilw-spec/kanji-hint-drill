@@ -1,4 +1,4 @@
-import {paintInk} from '../../../shared/writing-judge.mjs?v=20261217-2';
+import {paintInk} from '../../../shared/writing-judge.mjs?v=20261218-1';
 
 export function inkCanvas(strokes = [], label = 'かいた 字', rows = 1) {
   const canvas = document.createElement('canvas');
@@ -17,12 +17,13 @@ function control(label, action) {
   return button;
 }
 
-export function handwriting(boxes, existing, change, {rows = 1, label} = {}) {
+export function handwriting(boxes, existing, change, {rows: rowCounts = 1, label, onStart} = {}) {
   const board = document.createElement('div');
   board.className = 'writing-board';
   const saved = Array.from({length:boxes}, (_, i) => existing?.[i] || []);
   const canvases = [];
   for (let index = 0; index < boxes; index++) {
+    const rows = Array.isArray(rowCounts) ? rowCounts[index] : rowCounts;
     const tile = document.createElement('div');
     const frame = document.createElement('div');
     frame.className = 'ink-frame';
@@ -52,6 +53,7 @@ export function handwriting(boxes, existing, change, {rows = 1, label} = {}) {
     canvas.onpointerdown = event => {
       if (active || canvas.dataset.locked || event.button !== 0) return;
       event.preventDefault();
+      onStart?.();
       canvas.setPointerCapture(event.pointerId);
       active = {id:event.pointerId,points:[point(event)]};
       refresh();

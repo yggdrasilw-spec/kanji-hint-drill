@@ -1,3 +1,4 @@
+import {createStorage} from '../kanken/shared/kanken-storage.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -126,3 +127,32 @@ test('△は模試で仮得点、確認切替・読みペアは個別採点',() 
   assert.equal(secondsLeft({deadline:null,remaining:61000},7000),61);
 });
 
+
+test('修正した二択は見えている仮名をそのまま比べる問題にしない',() => {
+  const corrected = bank.questions.filter(q => q.reviewRevision === 2);
+  assert.deepEqual(corrected.map(q=>[q.word,q.answer]),[
+    ['大雨','おおあめ'],['正月','しょうがつ'],['小学校','しょうがっこう'],['一年中','いちねんじゅう']
+  ]);
+  assert.ok(corrected.every(q => /^\p{Unified_Ideograph}+$/u.test(q.word)));
+  assert.ok(!bank.questions.some(q=>q.word==='ちゅう文'));
+});
+
+test('10級は要確認や認識失敗を苦手に追加せず、本当の誤答だけを数える',() => {
+  const data = new Map();
+  const old = Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+    getItem:key=>data.get(key) ?? null,setItem:(key,value)=>data.set(key,value)
+  }});
+  try {
+    const {state,finish} = createStorage(10,()=>assert.fail('local storage'));
+    const finishWith = status=>finish({rows:[{id:'sample',sectionId:'writing',marks:[{status}]}]});
+    finishWith('review'); finishWith('unavailable');
+    assert.equal(state.weak.sample,undefined);
+    finishWith('wrong'); assert.equal(state.weak.sample,1);
+    finishWith('review'); assert.equal(state.weak.sample,1);
+    finishWith('correct'); assert.equal(state.weak.sample,0);
+  } finally {
+    if (old) Object.defineProperty(globalThis,'localStorage',old);
+    else delete globalThis.localStorage;
+  }
+});

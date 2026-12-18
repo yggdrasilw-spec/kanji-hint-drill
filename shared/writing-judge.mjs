@@ -25,7 +25,7 @@ export function paintInk(canvas, strokes, rows = 1) {
   ctx.restore();
 }
 
-export async function judgeWriting(char, strokes, paths, recognize) {
+export async function judgeWriting(char, strokes, paths, recognize, {childFriendly = false} = {}) {
   if (!strokes?.length) return {status:'blank', text:'こたえが かいて いないよ。'};
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 480;
@@ -37,6 +37,11 @@ export async function judgeWriting(char, strokes, paths, recognize) {
   const analysis = analyzeCharacterWriting(char, strokes, reference);
   if (rank < 0 || shape.layers?.identity === 'fail') {
     return {status:'wrong', text:shape.text || 'おてほんと くらべて みよう。'};
+  }
+  if (childFriendly && rank === 0 && !['count','shape'].includes(analysis.type)) {
+    const advice = analysis.type !== 'good' ? analysis.text :
+      shape.writingChecks.find(check => check.status === 'fail')?.text;
+    return {status:'correct', text:advice ? 'はなまる！ ' + advice : 'はなまる！'};
   }
   if (rank === 0 && analysis.type === 'good' && shape.layers?.identity === 'pass' &&
       !shape.writingChecks.some(check => check.status === 'fail')) {
