@@ -432,7 +432,7 @@ function bankFor(format) {
     if (kyu === 6) {
       add('homophone',{...one,...updated},a);
       add('homophone',{...two,...updated},b);
-      add('homophone',{id:'k6-homophone-pair-'+a+b,type:'group',examOnly:true,groupKey:kana,items:[one,two]},a+b);
+      add('homophone',{id:'k6-homophone-pair-'+a+b,type:'group',examOnly:true,groupKey:normalizeReading(kana),items:[one,two]},a+b);
     } else {
       add('homophone',{type:'group',items:[one,two],...updated},a+b);
     }
@@ -574,7 +574,7 @@ function bankFor(format) {
       items:entries.map(([word,answer])=>choice(word,answer,choices)),distractors},entries.map(([,answer])=>answer).join(''));
   }
   if (kyu === 6) for (const [kana,...entries] of homophoneTriples) {
-    add('homophone',{id:'k6-homophone-triple-'+kana,type:'group',examOnly:true,groupKey:kana,items:entries.map(entry => {
+    add('homophone',{id:'k6-homophone-triple-'+kana,type:'group',examOnly:true,groupKey:normalizeReading(kana),items:entries.map(entry => {
       const [answer,template] = entry.split(':');
       return written(answer,kana,...template.split('□'));
     })},entries.map(entry=>entry[0]).join(''));

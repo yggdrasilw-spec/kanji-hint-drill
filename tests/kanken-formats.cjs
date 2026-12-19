@@ -4,7 +4,7 @@ try { playwright = require('playwright'); }
 catch { playwright = require('C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'); }
 
 const base = new URL(process.env.APP_URL || 'http://127.0.0.1:8897/');
-const version = grade => '20261219-k'+grade+'-3';
+const version = grade => '20261219-k'+grade+(grade === 6 ? '-4' : '-3');
 
 (async () => {
   const browser = await playwright.chromium.launch({headless:true,channel:'msedge'});

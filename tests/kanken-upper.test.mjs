@@ -221,6 +221,8 @@ test('本番のまとまりと共有候補を維持し、答えの漢字を表�
       for (const [id,sizes] of Object.entries(sections)) {
         assert.deepEqual(selected.filter(q=>q.sectionId===id).map(q=>q.items.length),sizes);
       }
+      if (grade === '6') assert.equal(new Set(selected.filter(q=>q.sectionId==='homophone')
+        .map(q=>q.items[0].reading)).size,4);
       for (const q of selected) {
         for (const [index,part] of (q.items || q.pair || [q]).entries()) {
           const text = q.context ? q.context.filter(item => typeof item === 'string').join('') :
