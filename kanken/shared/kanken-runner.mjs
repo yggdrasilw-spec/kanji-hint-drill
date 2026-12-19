@@ -28,27 +28,62 @@ export function examSections(bank, format) {
   const active = bank.sections.filter(section => section.mockCount > 0);
   if (bank.kankenGrade !== 9 || format !== 'stroke-ending') return active;
   const ending = bank.sections.find(section => section.id === 'stroke-ending');
-  const sections = [{...active[0],mockCount:22},...active.slice(1,3),{...ending,mockCount:4},...active.slice(3)];
+  const sections = [{...active[0],mockCount:22,examSizes:[2,3,3,3,4,3,4]},...active.slice(1,3),{...ending,mockCount:4},...active.slice(3)];
   return sections.map((section,index) => ({...section,sectionNo:index + 1}));
 }
 
 export function mockQuestions(bank, random = Math.random, format) {
-  const usedWriting = new Set();
+  const writingSection = bank.kankenGrade === 10 ? bank.sections.find(section => section.id === 'sec7-sentence-write') : null;
+  // Both writing sections must preserve distinct answers in a grade-ten test.
+  const gradeTenWriting = writingSection?.examSizes &&
+    selectWritingContexts(shuffle(bank.questions.filter(q => q.sectionId === writingSection.id && q.examOnly),random),writingSection.examSizes);
+  const usedWriting = new Set((gradeTenWriting || []).flatMap(q => q.items.map(part => part.answer)));
   return examSections(bank,format).flatMap(section => {
+    if (section === writingSection && gradeTenWriting) return gradeTenWriting;
     const pool = bank.questions.filter(q => q.sectionId === section.id && !q.practiceOnly && !q.retired && !q.examLegacy);
     const items = section.module === 'stroke-order' ? weightedStrokeSample(pool, random) : shuffle(pool, random);
-    if (section.id === 'stroke-ending') return ['とめ','はね'].flatMap(label => items.filter(q => q.answer === label).slice(0,2));
-    if (section.id === 'compound' && (bank.kankenGrade === 5 || bank.kankenGrade === 6)) {
-      const groups = Map.groupBy(items.filter(q => q.examGroup),q => q.examGroup);
-      if (groups.size) return shuffle([...groups.values()],random).slice(0,bank.kankenGrade === 6 ? 2 : 1).flat();
-    }
-    if (section.id === 'stroke-pair' && bank.kankenGrade === 7) {
+    if (section.examSizes) {
       const used = new Set();
+      const selected = [];
+      for (const size of section.examSizes) {
+        const q = items.find(item => (item.examOnly || item.radical) && item.items?.length === size &&
+          !used.has(item.radical || item.groupKey || item.id) &&
+          (section.id !== 'stroke-pair' || (item.items[0].subtype === (selected.length ? 'total-strokes' : 'which-stroke') &&
+            item.items.every(part => !used.has(part.char)))));
+        if (!q) throw Error('もぎテストの もんだいが たりません。');
+        used.add(q.radical || q.groupKey || q.id);
+        if (section.id === 'stroke-pair') q.items.forEach(part=>used.add(part.char));
+        selected.push(q);
+      }
+      return selected;
+    }
+    if (section.id === 'stroke-ending') return ['とめ','はね'].flatMap(label => items.filter(q => q.answer === label).slice(0,2));
+    if (section.id === 'compound' && bank.kankenGrade === 5) {
+      const groups = Map.groupBy(items.filter(q => q.examGroup),q => q.examGroup);
+      if (groups.size) return shuffle([...groups.values()],random)[0];
+    }
+    if (section.id === 'radical-pair') {
+      const seen = new Set();
       return items.filter(q => {
-        if (q.items.some(part => used.has(part.char))) return false;
-        q.items.forEach(part => used.add(part.char));
+        const name = q.items[bank.kankenGrade === 5 ? 1 : 0].answer;
+        if (seen.has(name)) return false;
+        seen.add(name);
         return true;
       }).slice(0,section.mockCount);
+    }
+    if (section.id === 'relations' || (section.id === 'antonym' && bank.kankenGrade === 7)) {
+      const kinds = section.id === 'relations' ? ['対義語','類義語'] : ['反対のことば'];
+      return kinds.flatMap(kind => {
+        const seen = new Set();
+        const candidates = items.filter(q => {
+          if (q.sampleGroup !== kind || (q.before+q.answer+q.after).length !== 2 ||
+              seen.has(q.reading)) return false;
+          seen.add(q.reading);
+          return true;
+        });
+        if (candidates.length < 5) throw Error('対義語・類義語の候補がたりません。');
+        return candidates.slice(0,5);
+      });
     }
     if (bank.kankenGrade < 10) {
       const sampleFrom = (candidates,count) => {
@@ -63,9 +98,7 @@ export function mockQuestions(bank, random = Math.random, format) {
         const double = sampleFrom(items.filter(q => q.boxes === 2),10-triple.length);
         if (single.length+double.length+triple.length === section.mockCount) return shuffle([...single,...double,...triple],random);
       }
-      const sample = section.id === 'relations' ? ['対義語','類義語'].flatMap(kind =>
-        sampleFrom(items.filter(q => q.sampleGroup === kind),section.mockCount / 2)) :
-        sampleFrom(items,section.mockCount);
+      const sample = sampleFrom(items,section.mockCount);
       if (sample.length !== section.mockCount) throw Error('もぎテストの もんだいが たりません。');
       return sample;
     }
@@ -80,6 +113,47 @@ export function mockQuestions(bank, random = Math.random, format) {
     if (sample.length !== section.mockCount) throw Error('もぎテストの もんだいが たりません。');
     return sample;
   });
+}
+
+function selectWritingContexts(items,sizes) {
+  const choose = (index,used) => {
+    if (index === sizes.length) return [];
+    for (const item of items) {
+      if (item.items.length !== sizes[index]) continue;
+      const answers = item.items.map(part => part.answer);
+      if (answers.some(answer => used.has(answer)) || new Set(answers).size !== answers.length) continue;
+      const rest = choose(index+1,new Set([...used,...answers]));
+      if (rest) return [item,...rest];
+    }
+    return null;
+  };
+  const selected = choose(0,new Set());
+  if (!selected) throw Error('重複しない書き取りの組がたりません。');
+  return selected;
+}
+
+export function sharedExamChoices(items, bank, random = Math.random) {
+  const grade = bank.kankenGrade;
+  const shared = new Map();
+  const shelf = (parts,pool) => shuffle([...new Set([...parts.map(part => part.answer),...pool])].slice(0,10),random);
+  const radicals = items.filter(q => q.sectionId === 'radical-pair');
+  if (radicals.length) {
+    const available = bank.questions.filter(q => q.sectionId === 'radical-pair' && !q.examLegacy && !q.retired);
+    const partCount = grade === 5 ? 2 : 1;
+    const options = Array.from({length:partCount},(_,index) => {
+      const parts = radicals.map(q => q.items[index]);
+      return shelf(parts,available.map(q => q.items[index].answer));
+    });
+    for (const q of radicals) shared.set(q.id,options);
+  }
+  if (grade === 6) {
+    const compounds = items.filter(q => q.sectionId === 'compound' && q.sharedReading);
+    if (compounds.length) {
+      const options = shelf(compounds.flatMap(q => q.items),compounds.flatMap(q => q.distractors));
+      for (const q of compounds) shared.set(q.id,q.items.map(() => options));
+    }
+  }
+  return shared;
 }
 
 export function practiceQuestions(pool, limit) {

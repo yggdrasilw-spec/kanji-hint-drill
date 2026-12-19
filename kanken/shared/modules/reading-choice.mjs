@@ -10,7 +10,8 @@ function el(tag,text,cls) {
 
 export function promptFor(question) {
   const prompt = el('p','','prompt');
-  if (question.target) prompt.append(question.before,el('u',question.target),question.after);
+  if (question.blankWithoutReading) prompt.textContent = question.before + '□' + question.after;
+  else if (question.target) prompt.append(question.before,el('u',question.target),question.after);
   else if (question.reading) {
     const ruby = el('ruby','□');
     ruby.append(el('rt',question.reading));

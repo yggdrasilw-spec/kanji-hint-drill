@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {examSections,mockQuestions,scoreRows} from '../kanken/shared/kanken-runner.mjs';
+import {examSections,mockQuestions,scoreRows,sharedExamChoices} from '../kanken/shared/kanken-runner.mjs';
 import {questionsThrough} from '../kanken/shared/unit-filter.mjs';
+import {markReading} from '../kanken/shared/modules/reading-choice.mjs';
 
 const read = path => JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const curriculum = read('../data/curriculum.json');
@@ -43,17 +44,17 @@ for (const [grade,[count,time,max,counts,points]] of Object.entries(reference)) 
   });
   test(grade + '級の問題データは配当漢字すべてを読み・書きで扱う',() => {
     assert.equal(scope.length,count);
-    const reading = new Set(bank.questions.filter(q => q.sectionId === 'reading').flatMap(q => [...q.target]));
-    const writing = new Set(bank.questions.filter(q => q.sectionId === 'sentence-writing').flatMap(q => [...q.answer]));
+    const reading = new Set(bank.questions.filter(q => q.sectionId === 'reading').flatMap(q => (q.items || [q]).flatMap(part => [...part.target])));
+    const writing = new Set(bank.questions.filter(q => q.sectionId === 'sentence-writing').flatMap(q => (q.items || [q]).flatMap(part => [...part.answer])));
     assert.deepEqual([...reading].sort(),scope);
     assert.deepEqual([...writing].sort(),scope);
     const unique = new Set();
     for (const q of bank.questions) {
       assert.ok(!unique.has(q.id),q.id);
       unique.add(q.id);
-      const parts = q.examLegacy && q.sectionId === 'radical-writing' ? 1 :
-        bank.sections.find(s => s.id === q.sectionId).parts;
-      assert.equal((q.items || [q]).length,parts,q.id);
+      const section = bank.sections.find(s => s.id === q.sectionId);
+      assert.ok([section.parts,...(section.examSizes || []),...(q.examLegacy ? [1] : [])]
+        .includes((q.items || [q]).length),q.id);
       assert.ok(q.targetChars.every(char => scope.includes(char)),q.id);
       for (const part of q.items || [q]) {
         for (const char of han([part.word,part.target,part.before,part.after,part.char].filter(Boolean).join(''))) {
@@ -92,7 +93,7 @@ test('漢字選びの文脈と熟語作りの手がかりが指定の答えを�
     assert.equal(q.answer,answer);
     assert.equal(q.revised,true);
   }
-  assert.ok(seven.filter(q => q.sectionId === 'compound').every(q =>
+  assert.ok(seven.filter(q => q.sectionId === 'compound' && !q.examOnly).every(q =>
     q.items.every(part => /（[ぁ-ゖ]+）$/u.test(part.word))));
   const six = read('../kanken6/data/questions.json').questions;
   for (const [prefix,meaning] of [['□度（おんど）','熱さ'],['□員（いいん）','役目'],['□話（どうわ）','子ども向け']]) {
@@ -165,22 +166,110 @@ test('9級の同じなかまの漢字は共通の形につき短いことば2つ
   }
 });
 
+test('5〜8級の対義語・類義語は、空欄に書く字がヒントに含まれない',() => {
+  for (const grade of [5,6,7,8]) {
+    const bank = read('../kanken'+grade+'/data/questions.json');
+    const questions = bank.questions.filter(q => ['antonym','relations'].includes(q.sectionId) && !q.retired);
+    assert.ok(questions.length > 0);
+    for (const q of questions) {
+      assert.ok(!(q.cue+q.before+q.after).includes(q.answer),q.id);
+    }
+    if (grade === 7) {
+      const lowest = questions.find(q => q.cue.endsWith('最低'));
+      assert.equal(lowest.before+'□'+lowest.after,'最□');
+      assert.equal(lowest.answer,'高');
+      assert.equal(lowest.reading,'こう');
+      assert.equal(lowest.reviewRevision,3);
+    }
+  }
+});
+
 test('模試の筆順、部首、熟語は級ごとに該当する回答形式を使う',() => {
   const banks = Object.fromEntries([5,6,7,8,9].map(grade=>[grade,read('../kanken'+grade+'/data/questions.json')]));
   for (let run = 0; run < 40; run++) {
     const sample = (grade,section) => mockQuestions(banks[grade]).filter(q=>q.sectionId===section);
     const sevenStrokes = sample(7,'stroke-pair');
     assert.equal(new Set(sevenStrokes.flatMap(q=>q.items.map(p=>p.char))).size,10);
-    assert.ok(sample(7,'compound').every(q=>q.items.every(p=>!p.examWord.includes('（'))));
+    assert.ok(sample(7,'compound').every(q=>q.items.every(p=>!p.word.includes('（'))));
     assert.ok(sample(6,'radical-pair').every(q=>q.items[1].type==='exam-ink' && [...q.target].length===2));
     assert.ok(sample(5,'radical-pair').every(q=>q.items.every(p=>p.type==='choice-generic')));
     assert.ok(sample(8,'okurigana').every(q=>q.givenKanji===q.answer));
     assert.ok(sample(5,'okurigana').every(q=>!q.givenKanji));
     assert.ok(sample(9,'kanji-choice').every(q=>q.choiceContext));
-    assert.equal(new Set(sample(6,'compound').map(q=>q.examGroup)).size,2);
+    assert.equal(new Set(sample(6,'compound').map(q=>q.sharedReading)).size,2);
     const five = sample(5,'compound');
     assert.equal(new Set(five.map(q=>q.examGroup)).size,1);
     assert.ok(five.every(q=>!q.word.startsWith('（') && q.firstChoices.length===10 &&
       [...q.answer].every(char=>!q.word.includes(char))));
+  }
+});
+
+test('本番のまとまりと共有候補を維持し、答えの漢字を表示しない',() => {
+  const formats = {
+    10:{'sec1-reading':[4,2,4,4,2,4],'sec5-fill':[1,1,1,1,2],'sec7-sentence-write':[2,1,3,2,2,3,3,4]},
+    9:{reading:[2,3,3,3,4,3,4,4],'kana-fill':[1,2,2,2,1],'sentence-writing':[2,2,2,2,2,3,3,5,4]},
+    8:{'radical-writing':[2,2,2,2,2],'sentence-writing':[2,2,2,2,2,2,2,2,2,2]},
+    7:{'radical-writing':[3,3,4],'stroke-pair':[5,5]},
+    6:{compound:[3,3],homophone:[2,2,2,3]},
+    5:{}
+  };
+  for (const [grade,sections] of Object.entries(formats)) {
+    const bank = read(grade === '10' ? '../kanken10/data/kanken10-questions.json' : '../kanken'+grade+'/data/questions.json');
+    for (let run = 0; run < 100; run++) {
+      const selected = mockQuestions(bank);
+      const shared = sharedExamChoices(selected,bank);
+      for (const [id,sizes] of Object.entries(sections)) {
+        assert.deepEqual(selected.filter(q=>q.sectionId===id).map(q=>q.items.length),sizes);
+      }
+      for (const q of selected) {
+        for (const [index,part] of (q.items || q.pair || [q]).entries()) {
+          const text = q.context ? q.context.filter(item => typeof item === 'string').join('') :
+            (part.before || '') + (part.after || '') + (part.practiceCue ? '' : part.cue || '');
+          if (part.type === 'handwriting' && !part.givenKanji) assert.ok(!text.includes(part.answer),q.id);
+          if (shared.has(q.id) && part.choices) {
+            const choices = shared.get(q.id)[index];
+            assert.equal(new Set(choices).size,10,q.id);
+            assert.ok(choices.includes(part.answer),q.id);
+          }
+        }
+      }
+      const readings = Map.groupBy(selected.filter(q => q.sectionId === 'relations' ||
+        (grade === '7' && q.sectionId === 'antonym')),q=>q.sampleGroup);
+      for (const rows of readings.values()) assert.equal(new Set(rows.map(q => q.reading)).size,5);
+      if (grade === '5') assert.ok(selected.filter(q=>q.sectionId==='sound-pair').every(q=>/^\p{Script=Han}{2}$/u.test(q.word)));
+    }
+  }
+});
+
+test('7級の熟語は各候補を両側に当てはめても別の既知語が成立しない',() => {
+  const bank = read('../kanken7/data/questions.json');
+  const dictionary = new Set(Object.values(glyphs).flatMap(glyph => glyph.words.map(word=>word.word)));
+  for (const word of ['遠望','望遠','算計','雪球','千手','本島']) dictionary.add(word);
+  for (const q of bank.questions.filter(q=>q.sectionId==='compound' && q.examOnly)) {
+    for (const part of q.items) {
+      dictionary.add(part.word.replace('□',part.answer));
+      const candidates = part.choices.filter(letter=>dictionary.has(part.word.replace('□',letter)));
+      assert.deepEqual(candidates,[part.answer],q.id+' '+part.word);
+      assert.equal(markReading(part,part.answer).status,'correct');
+    }
+  }
+});
+
+test('6級の熟語は二組のどの組み合わせでも同音の別解を候補に入れない',() => {
+  const bank = read('../kanken6/data/questions.json');
+  const groups = bank.questions.filter(q => q.sectionId === 'compound' && q.sharedReading);
+  const alternative = new Map([
+    ['カン',['感光']],['シン',['前信']],['セイ',['性理']],['セン',['千手']],['トウ',['本島']]
+  ]);
+  for (const [index,first] of groups.entries()) for (const second of groups.slice(index+1)) {
+    const shared = sharedExamChoices([first,second],bank);
+    for (const group of [first,second]) for (const [partIndex,part] of group.items.entries()) {
+      const options = shared.get(group.id)[partIndex];
+      const formed = options.map(letter => part.word.replace('□',letter));
+      assert.equal(new Set(options).size,10,group.id);
+      assert.ok(options.includes(part.answer),group.id);
+      assert.ok(formed.every(word => !(alternative.get(group.sharedReading) || []).includes(word)),group.id);
+      assert.equal(markReading(part,part.answer).status,'correct');
+    }
   }
 });

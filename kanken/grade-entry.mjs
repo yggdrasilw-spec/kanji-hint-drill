@@ -1,4 +1,4 @@
-import {startKanken} from './shared/kanken-app.mjs?v=20261219-1';
+import {startKanken} from './shared/kanken-app.mjs?v=20261219-3';
 
 async function download(path) {
   const response = await fetch(new URL(path,import.meta.url));
@@ -10,7 +10,7 @@ const grade = Number(document.body.dataset.kankenGrade);
 try {
   const [markup,bank,curriculum] = await Promise.all([
     download('grade-page.html?v=20261218-2').then(response => response.text()),
-    download('../kanken' + grade + '/data/questions.json?v=' + (grade === 9 ? '20261219-1' : grade === 5 ? '20261218-3' : '20261218-2')).then(response => response.json()),
+    download('../kanken' + grade + '/data/questions.json?v=20261219-3').then(response => response.json()),
     download('../data/curriculum.json').then(response => response.json())
   ]);
   const shell = new DOMParser().parseFromString(markup,'text/html');

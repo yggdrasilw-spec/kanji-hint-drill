@@ -5,6 +5,7 @@ import {gradeFormats} from '../kanken/grade-formats.mjs';
 import {opposing,similar,association,radicalFamilies,excludedRadicals,homophones,rows} from './kanken-content.mjs';
 import {definitionSets,gradeNineRadicalWords,radicalPairs,sameSoundCompounds,spellingPairs,strokeEndings,threeCharacterWriting} from './kanken-exam-items.mjs';
 import {formations,construction,three,quadParts,soundWords,correctionRows} from './kanken-vocabulary.mjs';
+import {fillExamContexts,gradeFiveSoundWords,gradeSevenCompounds,homophoneTriples,upperRadicalWords} from './kanken-format-items.mjs';
 
 const root = new URL('../',import.meta.url);
 const {glyphs} = JSON.parse(await readFile(new URL('data/curriculum.json',root),'utf8'));
@@ -136,14 +137,14 @@ const extraHomophones = rows(`
 こう|コウ園へ散歩に行く。|公|コウ通量の多い道をさける。|交
 かい|本のあらすじを紹カイする。|介|屋上へカイ段で上がる。|階
 かい|カイがらで遊ぶ。|貝|三カイの教室に行く。|階
-せん|紙に太いセンを引いた。|線|セン長が船を安全に進める。|船
+せん|紙に太いセンを引いた。|線|港に着くと、セン長があいさつをした。|船
 しょう|小学校の先生になる。|小|商店で果物を買う。|商
 どう|ドウ物を観察する。|動|ドウ路をわたる。|道
 じ|ジ間をしらべてから出る。|時|ジ分の服をたたむ。|自
 かん|感想を図書カンで書く。|館|新しい望遠鏡で月をカン察する。|観
 はん|夕ハンのしたくをする。|飯|言葉の意味がハン対です。|反
 く|家族で市内の西クに住む。|区|小説の主人公がク労を重ねる。|苦
-こう|学校のコウ門の前に集合する。|校|コウ園の池に鳥が来た。|公
+こう|先生がコウ門で子どもをむかえる。|校|コウ園の池に鳥が来た。|公
 じょう|野球ジヨウで試合をする。|場|子犬がジヨウ手におすわりした。|上
 くん|野球の特クンをして帰る。|訓|絶滅した恐竜は地上にクン臨した。|君
 さん|おやつを買う前に計サンする。|算|夕方に家族でサン歩に行く。|散
@@ -262,16 +263,17 @@ function bankFor(format) {
   const canRead = text => highest(text) <= grade;
   function add(section,payload,anchor) {
     if (!sections.has(section)) return;
+    const {contextText,...question} = payload;
     const parts = payload.items || [payload];
-    const data = parts.flatMap(part => [part.word, part.target, part.before,part.after,part.char,
+    const data = (contextText || '') + parts.flatMap(part => [part.word, part.target, part.before,part.after,part.char,
       part.text,part.type === 'handwriting' || part.type === 'choice-generic' || part.type === 'correction' || part.type === 'compound-build' ? part.answer : '',
       ...(part.choices || []), ...(part.firstChoices || []), ...(part.secondChoices || [])]).join('');
     if (!canRead(data) && !payload.allowWrongGlyph) return;
     const id = (counts.get(section) || 0) + 1;
-    counts.set(section,id);
+    if (!payload.id) counts.set(section,id);
     questions.push({id:'k' + kyu + '-' + section + '-' + id,sectionId:section,
       targetChars:unique(extract(data).filter(c => gradeFor(c) <= grade)),
-      focusGrade:anchor ? highest(anchor) : Math.min(grade,highest(data)),...payload});
+      focusGrade:anchor ? highest(anchor) : Math.min(grade,highest(data)),...question});
   }
 
   const used = new Set();
@@ -289,7 +291,10 @@ function bankFor(format) {
       if (used.has(signature)) continue;
       used.add(signature);
       add('reading',reading(part.text,readingOf(part),start,end),part.text);
-      add('sentence-writing',written(part.text,readingOf(part),start,end),part.text);
+      const oneCharacterWord = source.word.length === 1 || !source.word.split('').some((char,i) =>
+        i !== index && isHan(char));
+      add('sentence-writing',written(part.text,readingOf(part),start,end,
+        kyu <= 7 && !oneCharacterWord ? {practiceOnly:true} : {}),part.text);
       const suffix = end.match(/^[ぁ-ゖ]{1,5}/u)?.[0];
       // Match the reading and the literal suffix against a dictionary entry.
       if (suffix && !'一二三四五六七八九十百千万'.includes(part.text) && glyphs[part.text].readings.some(r => {
@@ -308,7 +313,7 @@ function bankFor(format) {
       const word = source.word, kana = normalizeReading(source.reading);
       words.push(word);
       add('reading',reading(word,kana,before,after),word);
-      if (kyu <= 6 && word.length === 2) add('sentence-writing',written(word,katakana(kana),before,after),word);
+      if (kyu <= 7 && word.length === 2) add('sentence-writing',written(word,katakana(kana),before,after),word);
       for (const [i,kanaChar] of [...kana].entries()) {
         if (!kanaPieces.includes(kanaChar) || kana.length < 3) continue;
         add('kana-fill',{type:'reading-choice',word,answer:kanaChar,readingBefore:kana.slice(0,i),
@@ -356,6 +361,14 @@ function bankFor(format) {
       const other = eligible[(index + Math.floor(eligible.length / 2)) % eligible.length];
       add('stroke-pair',{type:'group',char:q.char,items:[q.items[0],other.items[1]],examOnly:true},q.char+other.char);
     }
+    for (const [index,q] of eligible.entries()) {
+      if (index+10 > eligible.length) break;
+      for (const [part,label] of ['太い画は 何画目？','全部で 何画？'].entries()) {
+        const items = eligible.slice(index+part*5,index+part*5+5).map(item => item.items[part]);
+        add('stroke-pair',{id:'k7-exam-stroke-'+part+'-'+q.char,type:'group',examOnly:true,
+          groupKey:label,groupInstruction:label,items},items.map(item=>item.char).join(''));
+      }
+    }
   }
   if (kyu === 9) for (const [char,stroke,answer] of strokeEndings) {
     add('stroke-ending',{type:'exam-ink',inkKind:'ending',char,stroke:Number(stroke),answer},char);
@@ -367,12 +380,18 @@ function bankFor(format) {
     for (const [clue,word,kana] of list) {
       if (!canRead(clue+word)) continue;
       const points = splitReading(word,kana);
-      const pos = points ? [...word].reduce((best,char,i) => gradeFor(char) > gradeFor(word[best]) ? i : best,0) : 0;
-      const answer = word[pos];
-      if (!isHan(answer)) continue;
-      const answerReading = points?.[pos] || kana.slice(0,kana.length - word.slice(1).length);
+      const previous = points ? [...word].reduce((best,char,i) => gradeFor(char) > gradeFor(word[best]) ? i : best,0) : 0;
+      if (!isHan(word[previous])) continue;
       if (!points && !/^[ぁ-ゖ]+$/.test(word.slice(1))) continue;
-      add(section,written(answer,answerReading,word.slice(0,pos),word.slice(pos + 1),{cue:kind + '　' + clue,sampleGroup:kind}),word);
+      const canHide = (char,index) => isHan(char) && (points || index === 0) &&
+        !(clue+word.slice(0,index)+word.slice(index+1)).includes(char);
+      const pos = canHide(word[previous],previous) ? previous : [...word].findIndex(canHide);
+      // Keep the original ID so old results and paused tests can still be loaded.
+      const index = pos === -1 ? previous : pos;
+      const flags = pos === -1 ? {retired:true} : pos === previous ? {} : {reviewRevision:3};
+      const answerReading = points?.[index] || kana.slice(0,kana.length - word.slice(1).length);
+      add(section,written(word[index],answerReading,word.slice(0,index),word.slice(index+1),
+        {cue:kind + '　' + clue,sampleGroup:kind,...flags}),word);
     }
   }
   relation('antonym',opposing,'反対のことば');
@@ -409,11 +428,13 @@ function bankFor(format) {
     if (a === b || !canRead(textA+textB+a+b) || !canonical(textA).includes(key) || !canonical(textB).includes(key)) continue;
     const one = written(a,katakana(kana),...Object.values(bounds(canonical(textA),key)));
     const two = written(b,katakana(kana),...Object.values(bounds(canonical(textB),key)));
+    const updated = ['船','校','細'].includes(b) ? {reviewRevision:4} : {};
     if (kyu === 6) {
-      add('homophone',one,a);
-      add('homophone',two,b);
+      add('homophone',{...one,...updated},a);
+      add('homophone',{...two,...updated},b);
+      add('homophone',{id:'k6-homophone-pair-'+a+b,type:'group',examOnly:true,groupKey:kana,items:[one,two]},a+b);
     } else {
-      add('homophone',{type:'group',items:[one,two]},a+b);
+      add('homophone',{type:'group',items:[one,two],...updated},a+b);
     }
     selectKanji(a,b,kana,one.before,one.after);
     selectKanji(b,a,kana,two.before,two.after);
@@ -432,7 +453,7 @@ function bankFor(format) {
       // The dictionary classifies these by a different component than the old bank did.
       const retired = '助字初'.includes(char);
       const cue = kyu === 9 ? shown : shown + '（' + name + '）';
-      const writingFlags = kyu === 9 ? {cue,retired,examLegacy:true} : {cue,retired};
+      const writingFlags = kyu >= 7 ? {cue,retired,examLegacy:true} : {cue,retired};
       const context = questions.find(q => q.sectionId === 'sentence-writing' && q.answer === char && q.reading === hint);
       if (context) {
         add('radical-writing',written(char,hint,context.before,context.after,writingFlags),char);
@@ -462,6 +483,24 @@ function bankFor(format) {
       add('radical-writing',{id:'k9-radical-pair-'+answers,type:'group',radical,items:[first,second]},answers);
     }
   }
+  for (const [radical,radicalName,...words] of upperRadicalWords[kyu] || []) {
+    const items = words.map(word => {
+      const [answer,reading,template] = word.split(':');
+      const [before,after] = template.split('□');
+      if (!canRead(answer+before+after) || !shapeCharacters[answer].components.some(({attributes}) =>
+        attributes.radical && [attributes.element,attributes.original].includes(radical))) throw Error(word);
+      return written(answer,reading,before,after);
+    });
+    for (const size of kyu === 8 ? [2] : [3,4]) {
+      for (let start = 0; start+size <= items.length; start++) {
+        const group = items.slice(start,start+size);
+        const answers = group.map(item => item.answer);
+        if (group.some(item => answers.some(answer => (item.before+item.after).includes(answer)))) continue;
+        add('radical-writing',{id:'k'+kyu+'-radical-group-'+answers.join(''),type:'group',
+          radical,radicalName,items:group},answers.join(''));
+      }
+    }
+  }
   if (kyu === 6) for (const [glyph,name,pair] of radicalPairs) {
     const [char] = pair;
     const svgGlyph = glyph === '阝' ? '⻖' : glyph;
@@ -477,7 +516,8 @@ function bankFor(format) {
   }
 
   for (const [word,kana,kind] of soundWords) {
-    add('sound-pair',choice(word + '（' + kana + '）',kind,['音・音','音・訓','訓・音','訓・訓']),word);
+    add('sound-pair',{...choice(word + '（' + kana + '）',kind,['音・音','音・訓','訓・訓','訓・音']),
+      ...(kyu === 5 ? {practiceOnly:true} : {})},word);
   }
   for (const [word,kind] of construction) {
     if (!categorize[kind]) continue;
@@ -495,10 +535,16 @@ function bankFor(format) {
     const choices = unique([first[0],second[1],...extras]).slice(0,5);
     if (choices.length < 5) continue;
     if (!compoundReadings[first] || !compoundReadings[second]) throw Error(first + ' / ' + second);
-    const crossAnswer = dictionary.includes(second[1]+pivot) || dictionary.includes(pivot+first[0]);
-    add('compound',{type:'group',target:pivot,sameChoices:true,practiceOnly:crossAnswer,items:[
+    add('compound',{type:'group',target:pivot,sameChoices:true,practiceOnly:true,items:[
       {...choice('□' + pivot + '（' + compoundReadings[first] + '）',first[0],choices,'熟語　' + first),examWord:'□' + pivot},
       {...choice(pivot + '□（' + compoundReadings[second] + '）',second[1],choices,'熟語　' + second),examWord:pivot + '□'}
+    ]},first+second);
+  }
+  if (kyu === 7) for (const [pivot,first,second,distractors] of gradeSevenCompounds) {
+    const choices = [first[0],second[1],...distractors];
+    if (!canRead(first+second+distractors) || new Set(choices).size !== 5) throw Error(pivot);
+    add('compound',{id:'k7-exam-compound-'+pivot,type:'group',target:pivot,sameChoices:true,examOnly:true,items:[
+      choice('□'+pivot,first[0],choices),choice(pivot+'□',second[1],choices)
     ]},first+second);
   }
   if (kyu === 6) for (const word of compoundWords) {
@@ -522,8 +568,16 @@ function bankFor(format) {
     const choices = [...entries.map(([,answer])=>answer),...distractors];
     if (!canRead(entries.flat().join('')+choices.join('')) || new Set(choices).size !== choices.length) throw Error('6級熟語 ' + kana);
     for (const [word,answer] of entries) {
-      add('compound',{...choice(word+'（□の読み：'+kana+'）',answer,choices,'熟語　'+word.replace('□',answer)),examGroup:kana},word.replace('□',answer));
+      add('compound',{...choice(word+'（□の読み：'+kana+'）',answer,choices,'熟語　'+word.replace('□',answer)),practiceOnly:true},word.replace('□',answer));
     }
+    add('compound',{id:'k6-exam-compound-'+kana,type:'group',examOnly:true,groupKey:kana,sharedReading:kana,
+      items:entries.map(([word,answer])=>choice(word,answer,choices)),distractors},entries.map(([,answer])=>answer).join(''));
+  }
+  if (kyu === 6) for (const [kana,...entries] of homophoneTriples) {
+    add('homophone',{id:'k6-homophone-triple-'+kana,type:'group',examOnly:true,groupKey:kana,items:entries.map(entry => {
+      const [answer,template] = entry.split(':');
+      return written(answer,kana,...template.split('□'));
+    })},entries.map(entry=>entry[0]).join(''));
   }
   const definitions = rows(`
 読書|本を読むこと。|どくしょ
@@ -588,7 +642,11 @@ function bankFor(format) {
       ? (row[1].match(/^[ぁ-ゖ]/u) ? ['',row[0],row[1],row[2],row[3]] : [row[0],row[1],row[2],'',row[3]])
       : row;
     const word = before + char + after;
-    if (word.length === 4) add('four-kanji',written(char,katakana(kana),before,after,{cue:meaning,practiceCue:true}),word);
+    if (word.length === 4) {
+      const retired = (before+after).includes(char);
+      const cue = meaning?.includes(char) ? undefined : meaning;
+      add('four-kanji',written(char,katakana(kana),before,after,{cue,practiceCue:true,retired}),word);
+    }
   }
   for (const [sentence,right,wrong] of correctionRows) {
     const position = [...sentence].indexOf(right);
@@ -601,6 +659,12 @@ function bankFor(format) {
   if (kyu === 5) for (const [word,kana,template] of threeCharacterWriting) {
     const [before,after] = template.split('{}');
     add('sentence-writing',written(word,kana,before,after),word);
+  }
+  fillExamContexts(kyu,(section,payload) => {
+    if (format.sections.find(row => row.id === section)?.examSizes?.includes(payload.items.length)) add(section,payload);
+  },canRead);
+  if (kyu === 5) for (const [word,kana,kind] of gradeFiveSoundWords) {
+    add('sound-pair',{...choice(word,kind,['音・音','音・訓','訓・訓','訓・音']),examOnly:true,referenceReading:kana},word);
   }
   return {...format,questions};
 }

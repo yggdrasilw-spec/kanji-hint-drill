@@ -1,5 +1,5 @@
 import {handwriting} from './handwriting.mjs?v=20261218-2';
-import {choicesUI, promptFor, readingControls} from './reading-choice.mjs?v=20261218-2';
+import {choicesUI, promptFor, readingControls} from './reading-choice.mjs?v=20261219-3';
 import {strokeOrder} from './stroke-order.mjs?v=20261218-2';
 import {examInkInput} from './exam-ink.mjs?v=20261218-2';
 
@@ -10,13 +10,51 @@ function node(tag,text = '',className) {
   return element;
 }
 
+const choiceCodes = 'アイウエオカキクケコサシスセソ';
+
+export function sharedWordChoices(q,options,values,save,first) {
+  const panel = node('div','','shared-word-choices');
+  const slots = node('div','','options word-slots');
+  const shelf = node('div');
+  let active = q.items.findIndex((_,index) => !values[index]);
+  if (active < 0) active = 0;
+  const redraw = () => {
+    for (const [index,slot] of [...slots.children].entries()) {
+      const option = options.indexOf(values[index]);
+      slot.textContent = (first+index)+'　'+q.items[index].word+(option < 0 ? '' : '　'+choiceCodes[option]);
+      slot.setAttribute('aria-pressed',String(index === active));
+    }
+    shelf.replaceChildren(choicesUI(options,values[active],option => {
+      values[active] = option;
+      const next = q.items.findIndex((_,index) => index > active && !values[index]);
+      if (next >= 0) active = next;
+      save(values.slice());
+      redraw();
+      slots.children[active].focus();
+    },(option,index) => choiceCodes[index]+'　'+option));
+  };
+  q.items.forEach((_,index) => {
+    const slot = node('button');
+    slot.type = 'button';
+    slot.onclick = () => { active = index; redraw(); };
+    slots.append(slot);
+  });
+  panel.append(slots,shelf);
+  redraw();
+  return panel;
+}
+
 export function gradeWriting(q,value,change,{handwriteTail,readKana,draft,saveDraft} = {}) {
   const group = node('div','','writing-problem');
   const text = node('div','','prompt-group');
   if (q.cue) text.append(node('p',q.cue,'prompt writing-cue'));
   if (q.givenKanji) text.append(node('p','○ ' + q.givenKanji,'prompt writing-cue'));
-  text.append(promptFor(q.kanaTail ? {...q,target:q.reading} : q));
-  group.append(text);
+  if (!q.hidePrompt) {
+    const target = q.underlineReading ? q.reading.replace(/[ぁ-ゖ]/gu,char =>
+      String.fromCharCode(char.charCodeAt(0)+96)) : q.kanaTail ? q.reading : q.target;
+    text.append(promptFor(target ? {...q,target} : q));
+  }
+  if (text.childElementCount) group.append(text);
   let written = Array.from({length:q.boxes},(_,index) => value?.[index] || []);
   let tail = value?.[q.boxes] || '';
   const update = () => change(q.kanaTail ? [...written,tail] : written);
@@ -74,7 +112,7 @@ export function gradePart(q,choices,value,change,{paths,bank,session,settings,mo
     pane.append(examInkInput(q,value,change,paths));
     return pane;
   }
-  const code = (option,index) => 'アイウエオカキクケコサシスセソ'[index] + '　' + option;
+  const code = (option,index) => choiceCodes[index] + '　' + option;
   if (q.type === 'compound-build') {
     const pane = node('div');
     pane.append(promptFor(q));
@@ -145,7 +183,7 @@ export function gradePart(q,choices,value,change,{paths,bank,session,settings,mo
   const numbered = q.subtype === 'kana-spelling-2choice' || Boolean(q.choiceContext);
   const display = q.choiceContext && session.mock ? {...q,before:q.choiceContext.before,after:q.choiceContext.after} :
     session.mock && q.examWord ? {...q,word:q.examWord} : q;
-  group.append(promptFor(display));
+  if (!q.hidePrompt) group.append(promptFor(display));
   if (q.type === 'choice-generic') {
     group.append(choicesUI(choices,value,change,(option,index) => {
       if (session.mock && q.choiceContext) return `${index+1}　${q.choiceContext.before}${option}${q.choiceContext.after}`;
@@ -154,9 +192,10 @@ export function gradePart(q,choices,value,change,{paths,bank,session,settings,mo
   } else if (q.subtype === 'kana-spelling-2choice') {
     group.append(choicesUI(choices,value,change,session.mock ? (option,index)=>`${index+1}　${option}` : undefined));
   } else {
-    const fill = q.readingBefore !== undefined;
-    group.append(readingControls(choices,value,change,mode,readKana,draft,saveDraft,fill ? 1 : bank.kankenGrade === 10 ? 3 : 7,
-      {autoRead:true,wrap:!fill && bank.kankenGrade < 10}));
+    const fill = q.readingBefore !== undefined || q.subtype === 'single-kana';
+    const rows = fill ? 1 : bank.kankenGrade === 10 ? 3 : q.hidePrompt ? 4 : 7;
+    group.append(readingControls(choices,value,change,mode,readKana,draft,saveDraft,rows,
+      {autoRead:true,wrap:!fill && !q.hidePrompt && bank.kankenGrade < 10}));
   }
   return group;
 }

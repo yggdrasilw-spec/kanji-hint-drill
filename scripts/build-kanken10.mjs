@@ -1,4 +1,5 @@
 import {readFile, writeFile} from 'node:fs/promises';
+import {fillExamContexts} from './kanken-format-items.mjs';
 const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const {glyphs} = await read('../data/curriculum.json');
 const sections = [
@@ -11,6 +12,9 @@ const sections = [
   ['sentence-write','ぶんの 中の かん字','□の よみを 見て、かん字で かこう。','handwriting',2,20]
 ].map(([key,title,instruction,module,pointsPerQuestion,mockCount,parts = 1], i) =>
   ({sectionNo:i + 1,id:'sec' + (i + 1) + '-' + key,title,instruction,module,pointsPerQuestion,mockCount,parts}));
+sections[0].examSizes = [4,2,4,4,2,4];
+sections[4].examSizes = [1,1,1,1,2];
+sections[6].examSizes = [2,1,3,2,2,3,3,4];
 const questions = [];
 const rows = text => text.trim().split('\n').map(row => row.split('|'));
 const add = (section, subtype, payload, key = questions.length + 1) => {
@@ -302,6 +306,14 @@ for (const [answer,reading,word,cue] of rows(`
   const display = word.replace('時','じ').replace('元','げん');
   add(6,'word-write',{...bounds(display,'*'),reading,answer,boxes:1,cue,targetChars:kanji(answer,display,cue)},answer);
 }
+const contextSections = {'reading':0,'kana-fill':4,'sentence-writing':6};
+fillExamContexts(10,(section,payload) => {
+  const format = sections[contextSections[section]];
+  if (!format.examSizes.includes(payload.items.length)) return;
+  const {contextText,...question} = payload;
+  questions.push({...question,sectionId:format.id,grade:1,targetChars:kanji(contextText)});
+},text => kanji(text).every(char => glyphs[char]?.grade === 1));
+
 questions.sort((a,b) => a.sectionId.localeCompare(b.sectionId, 'en'));
 const bank = {version:1,kankenGrade:10,schoolGrade:1,title:'かんけん 10きゅう たいさく',
   maxScore:150,passScore:120,timeLimitMinutes:40,digitMax:12,sections,questions};

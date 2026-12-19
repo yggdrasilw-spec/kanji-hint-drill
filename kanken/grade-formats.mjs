@@ -22,6 +22,23 @@ const correction = ['correction','誤字訂正','まちがった漢字を選び�
 const total = ['total-strokes','総画数','この漢字は全部で何画ですか。'];
 const ending = ['stroke-ending','とめ・はね','丸のところに、線の終わりを書き足しましょう。'];
 
+const examSizes = {
+  9:{reading:[2,3,3,3,4,3,4,4],'kana-fill':[1,2,2,2,1],'sentence-writing':[2,2,2,2,2,3,3,5,4]},
+  8:{'radical-writing':[2,2,2,2,2],'sentence-writing':[2,2,2,2,2,2,2,2,2,2]},
+  7:{'radical-writing':[3,3,4],'stroke-pair':[5,5]},
+  6:{homophone:[2,2,2,3],compound:[3,3]}
+};
+
+const examInstructions = {
+  9:{'radical-writing':'上の形を手がかりに、同じなかまの漢字を一字ずつ書きましょう。'},
+  8:{'radical-writing':'部首の形と名前を見て、二つのことばに入る漢字を一字ずつ書きましょう。'},
+  7:{antonym:'共通のひらがなを一回ずつ使い、反対の意味になる漢字を書きましょう。',
+    compound:'基準の漢字の前と後ろに一字ずつ選び、二つの熟語を作りましょう。'},
+  6:{relations:'共通のひらがなを一回ずつ使い、対義語・類義語になる漢字を書きましょう。',
+    compound:'示された読みに合う漢字を共通の候補から選び、三つの熟語を作りましょう。'},
+  5:{relations:'共通のひらがなを一回ずつ使い、対義語・類義語になる漢字を書きましょう。'}
+};
+
 const schedule = {
   9: [[read,26,1],[strokes,10,1],[fill,8,1],[paired,5,1,2],[choice,6,1],[radicalWriting,5,2,2],[vocabulary,10,2],[write,25,2],[ending,0,1],[total,0,1]],
   8: [[read,30,1],[strokes,10,1],[opposite,5,2],[radicalWriting,10,2],[homophone,5,2,2],[okuri,5,2],[paired,5,1,2],[write,20,2],[total,0,1]],
@@ -37,8 +54,8 @@ export const gradeFormats = Object.fromEntries(Object.entries(schedule).map(([ky
   const schoolGrade = 11 - kankenGrade;
   const sections = rows.map(([[id,title,instruction],mockCount,pointsPerQuestion,parts = 1],index) => ({
     id,sectionNo:index + 1,title:kankenGrade === 9 && id === 'radical-writing' ? '同じなかまの漢字' : title,
-    instruction:kankenGrade === 9 && id === 'radical-writing' ? '上の形を手がかりに、同じなかまの漢字を一字ずつ書きましょう。' : instruction,
-    mockCount,pointsPerQuestion,parts
+    instruction:examInstructions[kyu]?.[id] || instruction,
+    mockCount,pointsPerQuestion,parts,...(examSizes[kyu]?.[id] ? {examSizes:examSizes[kyu][id]} : {})
   }));
   return [kyu,{version:1,kankenGrade,schoolGrade,title:'漢検' + kyu + '級対策',
     targetCount:[0,80,240,440,642,835,1026][schoolGrade],maxScore:kankenGrade >= 8 ? 150 : 200,

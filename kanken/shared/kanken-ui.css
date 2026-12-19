@@ -109,10 +109,57 @@ meter, progress { display: block; width: 100%; accent-color: var(--accent); }
   font: 600 clamp(2.25rem, 6vh, 3.25rem)/1.25 'Klee One', 'Yu Kyokasho', serif;
   text-align: center;
 }
+.radical-name {
+  display: block;
+  padding: .12em .5em .35em;
+  font: 600 clamp(.85rem, 2vw, 1rem)/1.4 sans-serif;
+}
+.question.context-question,
+.question.exam-group-question,
+.question.radical-pair-question {
+  grid-template-columns: repeat(var(--answer-columns), minmax(0,1fr));
+}
+.shared-exam-clue, .exam-context {
+  grid-column: 1 / -1;
+  direction: ltr;
+  margin: 0;
+  padding: .4rem .55rem;
+  border-block-end: 1px solid var(--border);
+}
+.shared-exam-clue { font-weight: 700; }
+.exam-context { display: flex; justify-content: center; gap: 1rem; }
+.question.context-question .context-prompt {
+  max-height: none;
+  overflow-wrap: normal;
+}
+.exam-context .context-number {
+  font: 600 .62em/1.3 sans-serif;
+  color: #14594a;
+  margin-inline: .1em;
+}
+.answer-slot-number {
+  margin: 0 0 .25rem;
+  font-weight: 700;
+  text-align: center;
+}
+.context-question .problem-part { --ink-size: clamp(86px, 22vh, 146px); }
+.context-question .problem-part .ink-frame,
+.context-question .reading-input { max-width: 100%; }
+.context-question .reading-input { box-sizing: border-box; }
+.context-question .kana-writing { flex-wrap: wrap; justify-content: center; }
+.context-question .kana-writing .writing-board { width: min(92px, 100%); }
+.exam-group-question .options { justify-content: center; }
+.shared-word-choices {
+  grid-column: 1 / -1;
+  direction: ltr;
+}
+.word-slots { margin-bottom: .65rem; }
+.word-slots button { font-family: 'Klee One', 'Yu Kyokasho', serif; }
 .radical-pair-question .problem-pair {
-  --ink-size: clamp(112px, 26vh, 194px);
+  --ink-size: clamp(90px, min(26vh, (100vw - 170px) / var(--answer-columns) - 38px), 194px);
   padding: 6px;
 }
+.radical-pair-question .writing-problem { gap: clamp(6px, 1.3vw, 16px); }
 .radical-pair-question .writing-problem > .prompt-group { flex: 0 0 auto; }
 .prompt {
   font: 400 clamp(1.2rem, 3vw, 2rem)/1.65 'Klee One', 'Yu Kyokasho', serif;
@@ -187,7 +234,7 @@ meter, progress { display: block; width: 100%; accent-color: var(--accent); }
   align-items: start;
 }
 .kana-wrap .ink-tools { direction: ltr; }
-#play:has(.kana-wrap, .okurigana-pane) .play-actions {
+#play:has(.kana-wrap, .okurigana-pane, .context-question, .radical-pair-question) .play-actions {
   position: sticky;
   bottom: 0;
   z-index: 2;
@@ -230,7 +277,10 @@ footer { font-size: .82rem; }
 }
 @media (max-width: 560px) {
   .home-grid, .question:has(.problem-pair) { grid-template-columns: 1fr; }
-  .question.radical-pair-question { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .question.context-question, .question.exam-group-question, .question.radical-pair-question {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 6px;
+  }
   [data-vertical="true"] .radical-pair-question .writing-problem,
   .radical-pair-question .writing-problem { flex-direction: column; align-items: center; gap: 6px; }
   [data-vertical="true"] .radical-pair-question .writing-problem > .prompt-group { min-height: 5rem; }

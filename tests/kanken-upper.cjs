@@ -41,9 +41,10 @@ async function ink(page,canvas,char) {
       await page.setViewportSize({width:1024,height:600});
       await page.click('#start-mock');
       const first = byId.get(await page.locator('#question').getAttribute('data-question'));
-      await page.locator('#question .reading-input').fill(first.answer);
+      const firstAnswer = first.items?.[0].answer ?? first.answer;
+      await page.locator('#question .reading-input').first().fill(firstAnswer);
       await page.click('#jump');
-      const slots = bank.sections.filter(s=>s.mockCount).reduce((sum,s)=>sum+s.mockCount,0);
+      const slots = bank.sections.filter(s=>s.mockCount).reduce((sum,s)=>sum+(s.examSizes?.length ?? s.mockCount),0);
       assert.equal(await page.locator('#jump-list button').count(),slots);
       if (grade === 9) {
         const section = page.locator('#jump-list section').filter({hasText:'同じなかまの漢字'});
@@ -78,7 +79,7 @@ async function ink(page,canvas,char) {
       await page.click('#resume-mock');
       await page.click('#jump');
       await page.locator('#jump-list button').first().click();
-      assert.equal(await page.locator('#question .reading-input').inputValue(),first.answer);
+      assert.equal(await page.locator('#question .reading-input').first().inputValue(),firstAnswer);
       await page.click('#submit');
       await page.click('#confirm-ok');
       await page.locator('#result-title').waitFor();
@@ -87,6 +88,36 @@ async function ink(page,canvas,char) {
       assert.equal(result.rows[0].marks[0].status,'correct');
       assert.ok(result.rows.slice(1).flatMap(row=>row.marks).every(mark=>mark.status==='blank'));
       await page.click('#result-home');
+      if (grade === 7 || grade === 6) {
+        const example = grade === 7 ? bank.questions.find(q => q.cue?.endsWith('最低')) :
+          bank.questions.find(q => q.sectionId === 'relations' && q.retired && q.sampleGroup === '類義語');
+        await page.click('#start-mock');
+        await page.click('#leave-play');
+        await page.evaluate(({grade,example}) => {
+          const key = 'kanken-drill-v1-grade'+grade;
+          const state = JSON.parse(localStorage.getItem(key));
+          const saved = state.saved;
+          saved.reviewRevision = 2;
+          saved.examRevision = 1;
+          saved.ids[0] = example.id;
+          saved.choices[example.id] = [null];
+          saved.answers[example.id] = [[[{x:12,y:15}]]];
+          localStorage.setItem(key,JSON.stringify(state));
+        },{grade,example});
+        await page.reload();
+        await page.click('#resume-mock');
+        const shown = byId.get(await page.locator('#question').getAttribute('data-question'));
+        const saved = await page.evaluate(grade => JSON.parse(localStorage.getItem('kanken-drill-v1-grade'+grade)).saved,grade);
+        assert.equal(saved.answers[example.id],undefined);
+        if (grade === 7) {
+          assert.equal(shown.id,example.id);
+          assert.equal(await page.locator('#question .prompt').last().textContent(),'最□こう');
+        } else {
+          assert.notEqual(shown.id,example.id);
+          assert.equal(shown.sampleGroup,'類義語');
+        }
+        await page.click('#leave-play');
+      }
       if (grade === 9) {
         await page.selectOption('#mock-format','stroke-ending');
         assert.match(await page.locator('#exam-outline li').nth(3).textContent(),/とめ・はね/);

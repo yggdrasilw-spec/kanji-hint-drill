@@ -29,11 +29,11 @@ test('必須項目、選択肢、配当80字、問題バンク数と筆順デー
   const numbers = bank.sections.map(() => 0);
   for (const q of bank.questions) {
     const s = sections.get(q.sectionId);
-    assert.ok(s?.module === q.type && q.grade === 1 && q.subtype && q.targetChars.length,q.id);
+    assert.ok(s && q.grade === 1 && (q.examOnly || s.module === q.type && q.subtype) && q.targetChars.length,q.id);
     numbers[s.sectionNo - 1]++;
     for (const char of q.targetChars) assert.ok(scope.has(char),q.id + ' ' + char);
-    const parts = q.pair || [q];
-    assert.equal(parts.length,s.parts);
+    const parts = q.items || q.pair || [q];
+    assert.ok(q.examOnly ? s.examSizes.includes(parts.length) : parts.length === s.parts);
     for (const part of parts) {
       for (const key of keys) {
         if (typeof part[key] !== 'string') continue;
@@ -70,10 +70,10 @@ test('模試を繰り返し生成しても配点と書き取りの重複条件�
   for (let n = 0; n < 150; n++) {
     const sample = mockQuestions(bank);
     signatures.add(sample.map(q => q.id).join());
-    const write = sample.filter(q => q.type === 'handwriting');
+    const write = sample.flatMap(q => q.items || [q]).filter(q => q.type === 'handwriting');
     assert.equal(new Set(write.map(q => q.answer)).size,30);
     assert.equal(new Set(sample.filter(q => q.type === 'stroke-order').map(q => q.char)).size,12);
-    const rows = sample.map(q => ({sectionId:q.sectionId,marks:(q.pair || [q]).map(() => ({status:'correct'}))}));
+    const rows = sample.map(q => ({sectionId:q.sectionId,marks:(q.items || q.pair || [q]).map(() => ({status:'correct'}))}));
     assert.equal(rows.flatMap(row => row.marks).length,81);
     assert.equal(scoreRows(rows,bank).reduce((sum,row) => sum + row.points,0),150);
   }

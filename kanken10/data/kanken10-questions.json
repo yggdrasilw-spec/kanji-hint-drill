@@ -16,7 +16,15 @@
       "module": "reading-choice",
       "pointsPerQuestion": 2,
       "mockCount": 20,
-      "parts": 1
+      "parts": 1,
+      "examSizes": [
+        4,
+        2,
+        4,
+        4,
+        2,
+        4
+      ]
     },
     {
       "sectionNo": 2,
@@ -56,7 +64,14 @@
       "module": "reading-choice",
       "pointsPerQuestion": 2,
       "mockCount": 6,
-      "parts": 1
+      "parts": 1,
+      "examSizes": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
     },
     {
       "sectionNo": 6,
@@ -76,7 +91,17 @@
       "module": "handwriting",
       "pointsPerQuestion": 2,
       "mockCount": 20,
-      "parts": 1
+      "parts": 1,
+      "examSizes": [
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        3,
+        4
+      ]
     }
   ],
   "questions": [
@@ -1711,6 +1736,530 @@
         "六",
         "五",
         "七"
+      ]
+    },
+    {
+      "id": "k10-exam-reading-1",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "reading",
+      "context": [
+        "山の ",
+        {
+          "slot": 0,
+          "text": "上"
+        },
+        "で ",
+        {
+          "slot": 1,
+          "text": "空"
+        },
+        "を 見上げた。"
+      ],
+      "items": [
+        {
+          "type": "reading-choice",
+          "target": "上",
+          "answer": "うえ",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "空",
+          "answer": "そら",
+          "before": "",
+          "after": ""
+        }
+      ],
+      "sectionId": "sec1-reading",
+      "grade": 1,
+      "targetChars": [
+        "山",
+        "上",
+        "空",
+        "見"
+      ]
+    },
+    {
+      "id": "k10-exam-reading-2",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "reading",
+      "context": [
+        "小川の ",
+        {
+          "slot": 0,
+          "text": "水"
+        },
+        "に ",
+        {
+          "slot": 1,
+          "text": "月"
+        },
+        "が うつる。"
+      ],
+      "items": [
+        {
+          "type": "reading-choice",
+          "target": "水",
+          "answer": "みず",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "月",
+          "answer": "つき",
+          "before": "",
+          "after": ""
+        }
+      ],
+      "sectionId": "sec1-reading",
+      "grade": 1,
+      "targetChars": [
+        "小",
+        "川",
+        "水",
+        "月"
+      ]
+    },
+    {
+      "id": "k10-exam-reading-3",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "reading",
+      "context": [
+        "夕がた、",
+        {
+          "slot": 0,
+          "text": "赤"
+        },
+        "い ",
+        {
+          "slot": 1,
+          "text": "花"
+        },
+        "を 見た。"
+      ],
+      "items": [
+        {
+          "type": "reading-choice",
+          "target": "赤",
+          "answer": "あか",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "花",
+          "answer": "はな",
+          "before": "",
+          "after": ""
+        }
+      ],
+      "sectionId": "sec1-reading",
+      "grade": 1,
+      "targetChars": [
+        "夕",
+        "赤",
+        "花",
+        "見"
+      ]
+    },
+    {
+      "id": "k10-exam-reading-4",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "reading",
+      "context": [
+        "",
+        {
+          "slot": 0,
+          "text": "白"
+        },
+        "い ",
+        {
+          "slot": 1,
+          "text": "犬"
+        },
+        "が はしる。"
+      ],
+      "items": [
+        {
+          "type": "reading-choice",
+          "target": "白",
+          "answer": "しろ",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "犬",
+          "answer": "いぬ",
+          "before": "",
+          "after": ""
+        }
+      ],
+      "sectionId": "sec1-reading",
+      "grade": 1,
+      "targetChars": [
+        "白",
+        "犬"
+      ]
+    },
+    {
+      "id": "k10-exam-reading-5",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "reading",
+      "context": [
+        "",
+        {
+          "slot": 0,
+          "text": "女"
+        },
+        "の 子が ",
+        {
+          "slot": 1,
+          "text": "糸"
+        },
+        "を はりに とおす。"
+      ],
+      "items": [
+        {
+          "type": "reading-choice",
+          "target": "女",
+          "answer": "おんな",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "糸",
+          "answer": "いと",
+          "before": "",
+          "after": ""
+        }
+      ],
+      "sectionId": "sec1-reading",
+      "grade": 1,
+      "targetChars": [
+        "女",
+        "子",
+        "糸"
+      ]
+    },
+    {
+      "id": "k10-exam-reading-6",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "reading",
+      "context": [
+        "",
+        {
+          "slot": 0,
+          "text": "林"
+        },
+        "の 中で ",
+        {
+          "slot": 1,
+          "text": "虫"
+        },
+        "を さがす。"
+      ],
+      "items": [
+        {
+          "type": "reading-choice",
+          "target": "林",
+          "answer": "はやし",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "虫",
+          "answer": "むし",
+          "before": "",
+          "after": ""
+        }
+      ],
+      "sectionId": "sec1-reading",
+      "grade": 1,
+      "targetChars": [
+        "林",
+        "中",
+        "虫"
+      ]
+    },
+    {
+      "id": "k10-exam-reading-13",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "reading",
+      "context": [
+        "",
+        {
+          "slot": 0,
+          "text": "女"
+        },
+        "の ",
+        {
+          "slot": 1,
+          "text": "子"
+        },
+        "が ",
+        {
+          "slot": 2,
+          "text": "白"
+        },
+        "い ",
+        {
+          "slot": 3,
+          "text": "犬"
+        },
+        "を なでる。"
+      ],
+      "items": [
+        {
+          "type": "reading-choice",
+          "target": "女",
+          "answer": "おんな",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "子",
+          "answer": "こ",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "白",
+          "answer": "しろ",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "犬",
+          "answer": "いぬ",
+          "before": "",
+          "after": ""
+        }
+      ],
+      "sectionId": "sec1-reading",
+      "grade": 1,
+      "targetChars": [
+        "女",
+        "子",
+        "白",
+        "犬"
+      ]
+    },
+    {
+      "id": "k10-exam-reading-14",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "reading",
+      "context": [
+        "",
+        {
+          "slot": 0,
+          "text": "田"
+        },
+        "の そばの ",
+        {
+          "slot": 1,
+          "text": "小"
+        },
+        "さな ",
+        {
+          "slot": 2,
+          "text": "石"
+        },
+        "を ",
+        {
+          "slot": 3,
+          "text": "手"
+        },
+        "に とる。"
+      ],
+      "items": [
+        {
+          "type": "reading-choice",
+          "target": "田",
+          "answer": "た",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "小",
+          "answer": "ちい",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "石",
+          "answer": "いし",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "手",
+          "answer": "て",
+          "before": "",
+          "after": ""
+        }
+      ],
+      "sectionId": "sec1-reading",
+      "grade": 1,
+      "targetChars": [
+        "田",
+        "小",
+        "石",
+        "手"
+      ]
+    },
+    {
+      "id": "k10-exam-reading-15",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "reading",
+      "context": [
+        "",
+        {
+          "slot": 0,
+          "text": "青"
+        },
+        "い 空の ",
+        {
+          "slot": 1,
+          "text": "下"
+        },
+        "で ",
+        {
+          "slot": 2,
+          "text": "男"
+        },
+        "の 子が ",
+        {
+          "slot": 3,
+          "text": "虫"
+        },
+        "を さがす。"
+      ],
+      "items": [
+        {
+          "type": "reading-choice",
+          "target": "青",
+          "answer": "あお",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "下",
+          "answer": "した",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "男",
+          "answer": "おとこ",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "虫",
+          "answer": "むし",
+          "before": "",
+          "after": ""
+        }
+      ],
+      "sectionId": "sec1-reading",
+      "grade": 1,
+      "targetChars": [
+        "青",
+        "空",
+        "下",
+        "男",
+        "子",
+        "虫"
+      ]
+    },
+    {
+      "id": "k10-exam-reading-16",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "reading",
+      "context": [
+        "",
+        {
+          "slot": 0,
+          "text": "雨"
+        },
+        "が やむと ",
+        {
+          "slot": 1,
+          "text": "山"
+        },
+        "の ",
+        {
+          "slot": 2,
+          "text": "上"
+        },
+        "に ",
+        {
+          "slot": 3,
+          "text": "日"
+        },
+        "が さした。"
+      ],
+      "items": [
+        {
+          "type": "reading-choice",
+          "target": "雨",
+          "answer": "あめ",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "山",
+          "answer": "やま",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "上",
+          "answer": "うえ",
+          "before": "",
+          "after": ""
+        },
+        {
+          "type": "reading-choice",
+          "target": "日",
+          "answer": "ひ",
+          "before": "",
+          "after": ""
+        }
+      ],
+      "sectionId": "sec1-reading",
+      "grade": 1,
+      "targetChars": [
+        "雨",
+        "山",
+        "上",
+        "日"
       ]
     },
     {
@@ -10682,6 +11231,398 @@
       ]
     },
     {
+      "id": "k10-exam-kana-1",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "kana",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "い",
+        {
+          "slot": 1
+        },
+        ""
+      ],
+      "word": "小石",
+      "items": [
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "こ"
+        },
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "し"
+        }
+      ],
+      "sectionId": "sec5-fill",
+      "grade": 1,
+      "targetChars": [
+        "小",
+        "石"
+      ]
+    },
+    {
+      "id": "k10-exam-kana-2",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "kana",
+      "context": [
+        "あ",
+        {
+          "slot": 0
+        },
+        "",
+        {
+          "slot": 1
+        },
+        "ら"
+      ],
+      "word": "青空",
+      "items": [
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "お"
+        },
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "ぞ"
+        }
+      ],
+      "sectionId": "sec5-fill",
+      "grade": 1,
+      "targetChars": [
+        "青",
+        "空"
+      ]
+    },
+    {
+      "id": "k10-exam-kana-3",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "kana",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "な",
+        {
+          "slot": 1
+        },
+        ""
+      ],
+      "word": "花火",
+      "items": [
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "は"
+        },
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "び"
+        }
+      ],
+      "sectionId": "sec5-fill",
+      "grade": 1,
+      "targetChars": [
+        "花",
+        "火"
+      ]
+    },
+    {
+      "id": "k10-exam-kana-4",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "kana",
+      "context": [
+        "あ",
+        {
+          "slot": 0
+        },
+        "つ",
+        {
+          "slot": 1
+        },
+        ""
+      ],
+      "word": "赤土",
+      "items": [
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "か"
+        },
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "ち"
+        }
+      ],
+      "sectionId": "sec5-fill",
+      "grade": 1,
+      "targetChars": [
+        "赤",
+        "土"
+      ]
+    },
+    {
+      "id": "k10-exam-kana-5",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "kana",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "さ",
+        {
+          "slot": 1
+        },
+        "な"
+      ],
+      "word": "草花",
+      "items": [
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "く"
+        },
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "ば"
+        }
+      ],
+      "sectionId": "sec5-fill",
+      "grade": 1,
+      "targetChars": [
+        "草",
+        "花"
+      ]
+    },
+    {
+      "id": "k10-exam-kana-6",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "kana",
+      "context": [
+        "や",
+        {
+          "slot": 0
+        },
+        "みち"
+      ],
+      "word": "山みち",
+      "items": [
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "ま"
+        }
+      ],
+      "sectionId": "sec5-fill",
+      "grade": 1,
+      "targetChars": [
+        "山"
+      ]
+    },
+    {
+      "id": "k10-exam-kana-7",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "kana",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "た",
+        {
+          "slot": 1
+        },
+        "ち"
+      ],
+      "word": "下町",
+      "items": [
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "し"
+        },
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "ま"
+        }
+      ],
+      "sectionId": "sec5-fill",
+      "grade": 1,
+      "targetChars": [
+        "下",
+        "町"
+      ]
+    },
+    {
+      "id": "k10-exam-kana-8",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "kana",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "がみ"
+      ],
+      "word": "手がみ",
+      "items": [
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "て"
+        }
+      ],
+      "sectionId": "sec5-fill",
+      "grade": 1,
+      "targetChars": [
+        "手"
+      ]
+    },
+    {
+      "id": "k10-exam-kana-9",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "kana",
+      "context": [
+        "い",
+        {
+          "slot": 0
+        },
+        "ぐ",
+        {
+          "slot": 1
+        },
+        ""
+      ],
+      "word": "入口",
+      "items": [
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "り"
+        },
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "ち"
+        }
+      ],
+      "sectionId": "sec5-fill",
+      "grade": 1,
+      "targetChars": [
+        "入",
+        "口"
+      ]
+    },
+    {
+      "id": "k10-exam-kana-10",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "kana",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "まお",
+        {
+          "slot": 1
+        },
+        ""
+      ],
+      "word": "雨音",
+      "items": [
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "あ"
+        },
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "と"
+        }
+      ],
+      "sectionId": "sec5-fill",
+      "grade": 1,
+      "targetChars": [
+        "雨",
+        "音"
+      ]
+    },
+    {
+      "id": "k10-exam-kana-11",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "kana",
+      "context": [
+        "ゆ",
+        {
+          "slot": 0
+        },
+        "がた"
+      ],
+      "word": "夕がた",
+      "items": [
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "う"
+        }
+      ],
+      "sectionId": "sec5-fill",
+      "grade": 1,
+      "targetChars": [
+        "夕"
+      ]
+    },
+    {
+      "id": "k10-exam-kana-12",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "kana",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "のは"
+      ],
+      "word": "木のは",
+      "items": [
+        {
+          "type": "reading-choice",
+          "subtype": "single-kana",
+          "answer": "き"
+        }
+      ],
+      "sectionId": "sec5-fill",
+      "grade": 1,
+      "targetChars": [
+        "木"
+      ]
+    },
+    {
       "id": "k10-s6-一",
       "sectionId": "sec6-word-write",
       "grade": 1,
@@ -12972,6 +13913,715 @@
         "六",
         "五",
         "一"
+      ]
+    },
+    {
+      "id": "k10-exam-sentence-writing-1",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "writing",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "",
+        {
+          "slot": 1
+        },
+        "へ いく。"
+      ],
+      "items": [
+        {
+          "type": "handwriting",
+          "answer": "学",
+          "reading": "がっ",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "校",
+          "reading": "こう",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        }
+      ],
+      "sectionId": "sec7-sentence-write",
+      "grade": 1,
+      "targetChars": [
+        "学",
+        "校"
+      ]
+    },
+    {
+      "id": "k10-exam-sentence-writing-2",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "writing",
+      "context": [
+        "え",
+        {
+          "slot": 0
+        },
+        "を ",
+        {
+          "slot": 1
+        },
+        "に とる。"
+      ],
+      "items": [
+        {
+          "type": "handwriting",
+          "answer": "本",
+          "reading": "ほん",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "手",
+          "reading": "て",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        }
+      ],
+      "sectionId": "sec7-sentence-write",
+      "grade": 1,
+      "targetChars": [
+        "本",
+        "手"
+      ]
+    },
+    {
+      "id": "k10-exam-sentence-writing-3",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "writing",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "やけで そらが ",
+        {
+          "slot": 1
+        },
+        "く そまった。"
+      ],
+      "items": [
+        {
+          "type": "handwriting",
+          "answer": "夕",
+          "reading": "ゆう",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "赤",
+          "reading": "あか",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        }
+      ],
+      "sectionId": "sec7-sentence-write",
+      "grade": 1,
+      "targetChars": [
+        "夕",
+        "赤"
+      ]
+    },
+    {
+      "id": "k10-exam-sentence-writing-4",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "writing",
+      "context": [
+        "さかなが 小",
+        {
+          "slot": 0
+        },
+        "を ",
+        {
+          "slot": 1
+        },
+        "へ およぐ。"
+      ],
+      "items": [
+        {
+          "type": "handwriting",
+          "answer": "川",
+          "reading": "かわ",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "上",
+          "reading": "うえ",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        }
+      ],
+      "sectionId": "sec7-sentence-write",
+      "grade": 1,
+      "targetChars": [
+        "小",
+        "川",
+        "上"
+      ]
+    },
+    {
+      "id": "k10-exam-sentence-writing-5",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "writing",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "",
+        {
+          "slot": 1
+        },
+        "の 下で あそんだ。"
+      ],
+      "items": [
+        {
+          "type": "handwriting",
+          "answer": "青",
+          "reading": "あお",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "空",
+          "reading": "ぞら",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        }
+      ],
+      "sectionId": "sec7-sentence-write",
+      "grade": 1,
+      "targetChars": [
+        "青",
+        "空",
+        "下"
+      ]
+    },
+    {
+      "id": "k10-exam-sentence-writing-6",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "writing",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "",
+        {
+          "slot": 1
+        },
+        "の そばを とおった。"
+      ],
+      "items": [
+        {
+          "type": "handwriting",
+          "answer": "水",
+          "reading": "すい",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "田",
+          "reading": "でん",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        }
+      ],
+      "sectionId": "sec7-sentence-write",
+      "grade": 1,
+      "targetChars": [
+        "水",
+        "田"
+      ]
+    },
+    {
+      "id": "k10-exam-sentence-writing-7",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "writing",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "",
+        {
+          "slot": 1
+        },
+        "の えを かいた。"
+      ],
+      "items": [
+        {
+          "type": "handwriting",
+          "answer": "火",
+          "reading": "か",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "山",
+          "reading": "ざん",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        }
+      ],
+      "sectionId": "sec7-sentence-write",
+      "grade": 1,
+      "targetChars": [
+        "火",
+        "山"
+      ]
+    },
+    {
+      "id": "k10-exam-sentence-writing-8",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "writing",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "の ",
+        {
+          "slot": 1
+        },
+        "に ",
+        {
+          "slot": 2
+        },
+        "を のせる。"
+      ],
+      "items": [
+        {
+          "type": "handwriting",
+          "answer": "左",
+          "reading": "ひだり",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "手",
+          "reading": "て",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "石",
+          "reading": "いし",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        }
+      ],
+      "sectionId": "sec7-sentence-write",
+      "grade": 1,
+      "targetChars": [
+        "左",
+        "手",
+        "石"
+      ]
+    },
+    {
+      "id": "k10-exam-sentence-writing-9",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "writing",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "みちで ",
+        {
+          "slot": 1
+        },
+        "と ",
+        {
+          "slot": 2
+        },
+        "を 見た。"
+      ],
+      "items": [
+        {
+          "type": "handwriting",
+          "answer": "山",
+          "reading": "やま",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "竹",
+          "reading": "たけ",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "草",
+          "reading": "くさ",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        }
+      ],
+      "sectionId": "sec7-sentence-write",
+      "grade": 1,
+      "targetChars": [
+        "山",
+        "竹",
+        "草",
+        "見"
+      ]
+    },
+    {
+      "id": "k10-exam-sentence-writing-10",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "writing",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "を ",
+        {
+          "slot": 1
+        },
+        "さつ かばんに ",
+        {
+          "slot": 2
+        },
+        "れる。"
+      ],
+      "items": [
+        {
+          "type": "handwriting",
+          "answer": "本",
+          "reading": "ほん",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "三",
+          "reading": "さん",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "入",
+          "reading": "い",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        }
+      ],
+      "sectionId": "sec7-sentence-write",
+      "grade": 1,
+      "targetChars": [
+        "本",
+        "三",
+        "入"
+      ]
+    },
+    {
+      "id": "k10-exam-sentence-writing-11",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "writing",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "が やんで ",
+        {
+          "slot": 1
+        },
+        "が さし、",
+        {
+          "slot": 2
+        },
+        "が ひらいた。"
+      ],
+      "items": [
+        {
+          "type": "handwriting",
+          "answer": "雨",
+          "reading": "あめ",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "日",
+          "reading": "ひ",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "花",
+          "reading": "はな",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        }
+      ],
+      "sectionId": "sec7-sentence-write",
+      "grade": 1,
+      "targetChars": [
+        "雨",
+        "日",
+        "花"
+      ]
+    },
+    {
+      "id": "k10-exam-sentence-writing-12",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "writing",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "の ",
+        {
+          "slot": 1
+        },
+        "が ",
+        {
+          "slot": 2
+        },
+        "と あそぶ。"
+      ],
+      "items": [
+        {
+          "type": "handwriting",
+          "answer": "男",
+          "reading": "おとこ",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "子",
+          "reading": "こ",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "犬",
+          "reading": "いぬ",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        }
+      ],
+      "sectionId": "sec7-sentence-write",
+      "grade": 1,
+      "targetChars": [
+        "男",
+        "子",
+        "犬"
+      ]
+    },
+    {
+      "id": "k10-exam-sentence-writing-13",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "writing",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "の ",
+        {
+          "slot": 1
+        },
+        "が ",
+        {
+          "slot": 2
+        },
+        "で よごれた。"
+      ],
+      "items": [
+        {
+          "type": "handwriting",
+          "answer": "右",
+          "reading": "みぎ",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "足",
+          "reading": "あし",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "土",
+          "reading": "つち",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        }
+      ],
+      "sectionId": "sec7-sentence-write",
+      "grade": 1,
+      "targetChars": [
+        "右",
+        "足",
+        "土"
+      ]
+    },
+    {
+      "id": "k10-exam-sentence-writing-14",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "writing",
+      "context": [
+        "",
+        {
+          "slot": 0
+        },
+        "を つんだ。"
+      ],
+      "items": [
+        {
+          "type": "handwriting",
+          "answer": "花",
+          "reading": "はな",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        }
+      ],
+      "sectionId": "sec7-sentence-write",
+      "grade": 1,
+      "targetChars": [
+        "花"
+      ]
+    },
+    {
+      "id": "k10-exam-sentence-writing-15",
+      "type": "group",
+      "examOnly": true,
+      "contextKind": "writing",
+      "context": [
+        "おおきな ",
+        {
+          "slot": 0
+        },
+        "の ",
+        {
+          "slot": 1
+        },
+        "で ",
+        {
+          "slot": 2
+        },
+        "い ",
+        {
+          "slot": 3
+        },
+        "が ねている。"
+      ],
+      "items": [
+        {
+          "type": "handwriting",
+          "answer": "木",
+          "reading": "き",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "下",
+          "reading": "した",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "白",
+          "reading": "しろ",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        },
+        {
+          "type": "handwriting",
+          "answer": "犬",
+          "reading": "いぬ",
+          "before": "",
+          "after": "",
+          "boxes": 1
+        }
+      ],
+      "sectionId": "sec7-sentence-write",
+      "grade": 1,
+      "targetChars": [
+        "木",
+        "下",
+        "白",
+        "犬"
       ]
     }
   ]
