@@ -3,7 +3,7 @@ import {sentenceBank} from '../sentences.mjs';
 import {normalizeReading} from '../reading.mjs';
 import {gradeFormats} from '../kanken/grade-formats.mjs';
 import {opposing,similar,association,radicalFamilies,excludedRadicals,homophones,rows} from './kanken-content.mjs';
-import {definitionSets,radicalPairs,sameSoundCompounds,spellingPairs,strokeEndings,threeCharacterWriting} from './kanken-exam-items.mjs';
+import {definitionSets,gradeNineRadicalWords,radicalPairs,sameSoundCompounds,spellingPairs,strokeEndings,threeCharacterWriting} from './kanken-exam-items.mjs';
 import {formations,construction,three,quadParts,soundWords,correctionRows} from './kanken-vocabulary.mjs';
 
 const root = new URL('../',import.meta.url);
@@ -432,12 +432,13 @@ function bankFor(format) {
       // The dictionary classifies these by a different component than the old bank did.
       const retired = '助字初'.includes(char);
       const cue = kyu === 9 ? shown : shown + '（' + name + '）';
+      const writingFlags = kyu === 9 ? {cue,retired,examLegacy:true} : {cue,retired};
       const context = questions.find(q => q.sectionId === 'sentence-writing' && q.answer === char && q.reading === hint);
       if (context) {
-        add('radical-writing',written(char,hint,context.before,context.after,{cue,retired}),char);
+        add('radical-writing',written(char,hint,context.before,context.after,writingFlags),char);
       } else {
         const example = questions.find(q => q.sectionId === 'sentence-writing' && q.answer === char);
-        if (example) add('radical-writing',written(char,example.reading,example.before,example.after,{cue,retired}),char);
+        if (example) add('radical-writing',written(char,example.reading,example.before,example.after,writingFlags),char);
       }
       const alternatives = radicalFamilies.filter(([other]) => other !== glyph).map(([other,otherName]) => [normalizeRadical(other),otherName]);
       const shift = char.codePointAt(0) % (alternatives.length - 5);
@@ -446,6 +447,19 @@ function bankFor(format) {
         choice(char + ' の部首',shown,[shown,...selected.map(row => row[0])]),
         choice(char + ' の部首名',name,[name,...selected.map(row => row[1])])
       ]},char);
+    }
+  }
+  if (kyu === 9) for (const [radical,...words] of gradeNineRadicalWords) {
+    const clues = words.map(word => {
+      const [answer,reading,template] = word.split(':');
+      const [before,after] = template.split('□');
+      if (!canRead(answer+before+after) || (before+after).includes(answer)) throw Error('9級の同じなかまの漢字: ' + word);
+      return written(answer,reading,before,after);
+    });
+    for (const [index,first] of clues.entries()) for (const second of clues.slice(index+1)) {
+      if ((first.before+first.after).includes(second.answer) || (second.before+second.after).includes(first.answer)) continue;
+      const answers = first.answer+second.answer;
+      add('radical-writing',{id:'k9-radical-pair-'+answers,type:'group',radical,items:[first,second]},answers);
     }
   }
   if (kyu === 6) for (const [glyph,name,pair] of radicalPairs) {

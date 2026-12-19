@@ -1,5 +1,20 @@
 import {rows} from './kanken-content.mjs';
 
+// Each grade-nine clue is a word, with one character replaced by the answer box.
+export const gradeNineRadicalWords = rows(`
+氵|池:いけ:電□|海:うみ:□べ|活:かつ:□どう|汽:き:□車
+言|話:わ:電□|読:どく:□書|計:けい:時□|記:き:日□|語:ご:国□
+亻|体:たい:□そう|休:きゅう:□日|作:さく:□文
+木|村:むら:□人|林:りん:山□|校:こう:学□
+⻌|近:ちか:□く|遠:えん:□足|通:つう:交□|道:どう:車□|週:しゅう:毎□
+艹|花:はな:□火|草:くさ:□むら|茶:ちゃ:お□
+宀|家:か:□ぞく|室:しつ:教□
+雨|雪:ゆき:□国|雲:ぐも:雨□|電:でん:□気
+女|妹:いもうと:□さん|姉:ねえ:お□さん
+土|地:ち:□図|場:じょう:工□
+日|明:めい:せつ□|時:じ:□間|晴:は:□れ
+`);
+
 // The grade-six pairs share the dictionary radical and the printed component.
 export const radicalPairs = rows(`
 氵|さんずい|河浅

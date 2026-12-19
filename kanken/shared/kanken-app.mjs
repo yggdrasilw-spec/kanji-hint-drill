@@ -5,7 +5,7 @@ import {configureShapeData} from '../../shape-rules.mjs';
 import {createRecognizer} from '../../shared/recognizer.mjs';
 import {kanjivgView} from '../../shared/kanjivg-view.mjs';
 import {judgeWriting} from '../../shared/writing-judge.mjs?v=20261218-2';
-import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, shuffle} from './kanken-runner.mjs?v=20261218-2';
+import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, shuffle} from './kanken-runner.mjs?v=20261219-1';
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=20261218-2';
 import {createStorage} from './kanken-storage.mjs?v=20261218-2';
 import {questionsThrough, unitsFor} from './unit-filter.mjs';
@@ -27,6 +27,7 @@ function button(text, action) {
   return node;
 }
 const symbols = {correct:'○',review:'△',wrong:'×',blank:'みかいとう',unavailable:'ようかくにん'};
+const partCount = q => (q.items || q.pair)?.length ?? 1;
 const hasAnswer = value => Array.isArray(value) ? value.some(hasAnswer) :
   value != null && String(value).trim() !== '';
 const read = async path => {
@@ -120,7 +121,7 @@ export function startKanken(bank,curriculum) {
 
   function refreshPool() {
     const pool = poolForPractice();
-    const count = pool.reduce((sum,q) => sum + sectionFor(q).parts,0);
+    const count = pool.reduce((sum,q) => sum + partCount(q),0);
     $('available').textContent = count ? count + 'もん あります。' : 'この たんげんには もんだいが ありません。';
     $('start-practice').disabled = !pool.length;
   }
@@ -257,15 +258,16 @@ export function startKanken(bank,curriculum) {
       const first = positions.length + 1;
       return {first,last:first + sectionFor(q).mockCount};
     }
-    const first = positions.reduce((sum,item) => sum + sectionFor(item).parts,1);
-    return {first,last:first + sectionFor(q).parts - 1};
+    const first = positions.reduce((sum,item) => sum + partCount(item),1);
+    return {first,last:first + partCount(q) - 1};
   }
 
   function renderQuestion(focus = true) {
     const q = byId.get(session.ids[session.index]);
     const section = sectionFor(q,session.format);
     const {first,last} = numberAt(session.index);
-    const count = session.ids.filter(id => byId.get(id).sectionId === q.sectionId).length * section.parts;
+    const count = session.ids.map(id => byId.get(id)).filter(item => item.sectionId === q.sectionId)
+      .reduce((sum,item) => sum + partCount(item),0);
     const answer = session.answers[q.id];
     $('play-title').textContent = 'だいもん ' + section.sectionNo + '　' + section.title;
     $('progress').textContent = (last > first ? first + '・' + last : first) + ' / ' + count + 'もん';
@@ -274,7 +276,13 @@ export function startKanken(bank,curriculum) {
     $('instruction').textContent = q.subtype === 'total-strokes' ? 'ぜんぶで なんかく あるかな？' : section.instruction;
     $('question').inert = false;
     $('question').dataset.question = q.id;
+    $('question').classList.toggle('radical-pair-question',Boolean(q.radical));
     $('question').replaceChildren();
+    if (q.radical) {
+      const clue = element('p',q.radical,'shared-radical');
+      clue.id = 'shared-radical';
+      $('question').append(clue);
+    }
     $('feedback').replaceChildren();
     $('play-status').textContent = '';
     $('timer-controls').hidden = !session.mock;
@@ -292,6 +300,11 @@ export function startKanken(bank,curriculum) {
     let verticalInk = false;
     for (const [index,part] of (pair || [q]).entries()) {
       const group = element('div','',pair ? 'problem-part problem-pair' : 'problem-part');
+      if (q.radical) {
+        group.setAttribute('role','group');
+        group.setAttribute('aria-label',(first + index) + '問目');
+        group.setAttribute('aria-describedby','shared-radical');
+      }
       const choices = session.choices[q.id][index];
       const mode = kanaMode(part.type ? part : q,choices);
       verticalInk ||= (q.type === 'reading-choice' || part.type === 'reading-choice') && mode === 'handwriting';
@@ -486,11 +499,11 @@ export function startKanken(bank,curriculum) {
       const section = sectionFor(q,result.format);
       const number = (counter.get(section.id) || 0) + 1;
       const splitCounts = result.mock && q.examOnly && q.sectionId === 'stroke-pair';
-      counter.set(section.id,splitCounts ? number : number + section.parts - 1);
+      counter.set(section.id,splitCounts ? number : number + partCount(q) - 1);
       const review = element('details');
       const statusText = mark => mark.manual === undefined ? symbols[mark.status] : mark.manual ? '○' : '×';
       const summaryText = () => 'だいもん ' + section.sectionNo + ' ・ ' + number +
-        ((q.pair || q.items) ? '・' + (number + (splitCounts ? section.mockCount : section.parts - 1)) : '') + '　' + row.marks.map(statusText).join(' ');
+        ((q.pair || q.items) ? '・' + (number + (splitCounts ? section.mockCount : partCount(q) - 1)) : '') + '　' + row.marks.map(statusText).join(' ');
       const summary = element('summary',summaryText());
       review.append(summary);
       if (q.retired || (q.revised && !result.reviewedBank) || q.reviewRevision > (result.reviewRevision || 0)) {
@@ -498,6 +511,7 @@ export function startKanken(bank,curriculum) {
         $('review').append(review);
         continue;
       }
+      if (q.radical) review.append(element('p',q.radical,'shared-radical'));
       for (const [index,part] of (q.items || q.pair || [q]).entries()) {
         if (part.type === 'stroke-order') review.append(kanjivgView(paths(part.char),{highlight:part.highlightStroke}));
         else if (part.type === 'correction') review.append(element('p',part.text));

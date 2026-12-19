@@ -51,7 +51,9 @@ for (const [grade,[count,time,max,counts,points]] of Object.entries(reference)) 
     for (const q of bank.questions) {
       assert.ok(!unique.has(q.id),q.id);
       unique.add(q.id);
-      assert.equal((q.items || [q]).length,bank.sections.find(s => s.id === q.sectionId).parts,q.id);
+      const parts = q.examLegacy && q.sectionId === 'radical-writing' ? 1 :
+        bank.sections.find(s => s.id === q.sectionId).parts;
+      assert.equal((q.items || [q]).length,parts,q.id);
       assert.ok(q.targetChars.every(char => scope.includes(char)),q.id);
       for (const part of q.items || [q]) {
         for (const char of han([part.word,part.target,part.before,part.after,part.char].filter(Boolean).join(''))) {
@@ -133,6 +135,33 @@ test('9級は現行型ととめ・はね型で同じ満点に達し、旧形式�
     assert.ok(endings.every(q => q.type === 'exam-ink' && q.stroke > 0));
     const rows = questions.map(q => ({sectionId:q.sectionId,marks:(q.items || [q]).map(() => ({status:'correct'}))}));
     assert.equal(scoreRows(rows,bank,false).reduce((sum,s)=>sum+s.points,0),150);
+  }
+});
+
+test('9級の同じなかまの漢字は共通の形につき短いことば2つを出す',() => {
+  const bank = read('../kanken9/data/questions.json');
+  const {characters} = read('../data/shape-components.json');
+  const pairs = bank.questions.filter(q => q.sectionId === 'radical-writing' && !q.examLegacy);
+  for (const q of pairs) {
+    const answers = q.items.map(part => part.answer);
+    assert.equal(new Set(answers).size,2,q.id);
+    for (const part of q.items) {
+      const clue = part.before + part.after;
+      assert.equal(part.type,'handwriting');
+      assert.equal(part.boxes,1);
+      assert.match(clue,/^[\p{Script=Han}\p{Script=Hiragana}]{1,3}$/u);
+      assert.ok(answers.every(answer => !clue.includes(answer)));
+      assert.ok(characters[part.answer].components.some(({attributes}) =>
+        attributes.radical && attributes.element === q.radical),q.id);
+    }
+  }
+  for (const format of [undefined,'stroke-ending']) {
+    for (let run = 0; run < 80; run++) {
+      const sampled = mockQuestions(bank,Math.random,format).filter(q => q.sectionId === 'radical-writing');
+      assert.equal(sampled.length,5);
+      assert.equal(new Set(sampled.map(q => q.radical)).size,5);
+      assert.ok(sampled.every(q => pairs.includes(q)));
+    }
   }
 });
 

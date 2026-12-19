@@ -10,7 +10,8 @@ export function shuffle(items, random = Math.random) {
 function uniqueTargets(items) {
   const seen = new Set();
   return items.filter(q => {
-    const target = q.char || (q.type === 'handwriting' ? q.answer : q.target || q.id);
+    const target = q.radical ? 'radical:' + q.radical :
+      q.char || (q.type === 'handwriting' ? q.answer : q.target || q.id);
     if (seen.has(target)) return false;
     seen.add(target);
     return true;

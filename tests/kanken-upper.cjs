@@ -45,6 +45,33 @@ async function ink(page,canvas,char) {
       await page.click('#jump');
       const slots = bank.sections.filter(s=>s.mockCount).reduce((sum,s)=>sum+s.mockCount,0);
       assert.equal(await page.locator('#jump-list button').count(),slots);
+      if (grade === 9) {
+        const section = page.locator('#jump-list section').filter({hasText:'同じなかまの漢字'});
+        assert.deepEqual(await section.getByRole('button').allTextContents(),['1・2','3・4','5・6','7・8','9・10']);
+        await section.getByRole('button').first().click();
+        const question = byId.get(await page.locator('#question').getAttribute('data-question'));
+        assert.equal(await page.locator('#question .shared-radical').textContent(),question.radical);
+        const canvases = page.locator('#question canvas');
+        assert.equal(await canvases.count(),2);
+        for (const [width,height] of [[320,700],[1024,600]]) {
+          await page.setViewportSize({width,height});
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+          const first = await canvases.first().boundingBox();
+          const second = await canvases.last().boundingBox();
+          assert.ok(first.x > second.x + second.width);
+          assert.equal(first.y,second.y);
+        }
+        await canvases.first().click();
+        await page.click('#leave-play');
+        await page.reload();
+        await page.click('#resume-mock');
+        assert.equal(await page.locator('#question').getAttribute('data-question'),question.id);
+        const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('kanken-drill-v1-grade9')).saved);
+        assert.ok(saved.answers[question.id][0][0].length > 0);
+        assert.ok(saved.answers[question.id][1] == null);
+        await page.locator('#question .ink-tools button').first().click();
+        await page.click('#jump');
+      }
       await page.locator('#jump-list button').last().click();
       await page.click('#leave-play');
       await page.reload();

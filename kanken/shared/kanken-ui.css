@@ -96,6 +96,24 @@ meter, progress { display: block; width: 100%; accent-color: var(--accent); }
 }
 .problem-part { min-width: 0; }
 .question:has(.problem-pair) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.shared-radical {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: fit-content;
+  min-width: 1.5em;
+  margin: 0 auto;
+  border: 2px solid #457d70;
+  border-radius: 10px;
+  background: #eaf6ee;
+  color: #17493c;
+  font: 600 clamp(2.25rem, 6vh, 3.25rem)/1.25 'Klee One', 'Yu Kyokasho', serif;
+  text-align: center;
+}
+.radical-pair-question .problem-pair {
+  --ink-size: clamp(112px, 26vh, 194px);
+  padding: 6px;
+}
+.radical-pair-question .writing-problem > .prompt-group { flex: 0 0 auto; }
 .prompt {
   font: 400 clamp(1.2rem, 3vw, 2rem)/1.65 'Klee One', 'Yu Kyokasho', serif;
   overflow-wrap: anywhere;
@@ -212,6 +230,12 @@ footer { font-size: .82rem; }
 }
 @media (max-width: 560px) {
   .home-grid, .question:has(.problem-pair) { grid-template-columns: 1fr; }
+  .question.radical-pair-question { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  [data-vertical="true"] .radical-pair-question .writing-problem,
+  .radical-pair-question .writing-problem { flex-direction: column; align-items: center; gap: 6px; }
+  [data-vertical="true"] .radical-pair-question .writing-problem > .prompt-group { min-height: 5rem; }
+  .radical-pair-question .problem-pair { --ink-size: min(125px, 31vw); }
+  [data-left="true"] .radical-pair-question .writing-problem > .writing-board { order: 0; }
   .writing-problem { flex-wrap: wrap; }
   .writing-problem > .prompt-group { flex-basis: 100%; }
   [data-left="true"] .writing-problem > .writing-board { justify-self: start; }

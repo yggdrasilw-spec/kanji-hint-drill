@@ -23,7 +23,7 @@ const total = ['total-strokes','総画数','この漢字は全部で何画です
 const ending = ['stroke-ending','とめ・はね','丸のところに、線の終わりを書き足しましょう。'];
 
 const schedule = {
-  9: [[read,26,1],[strokes,10,1],[fill,8,1],[paired,5,1,2],[choice,6,1],[radicalWriting,10,2],[vocabulary,10,2],[write,25,2],[ending,0,1],[total,0,1]],
+  9: [[read,26,1],[strokes,10,1],[fill,8,1],[paired,5,1,2],[choice,6,1],[radicalWriting,5,2,2],[vocabulary,10,2],[write,25,2],[ending,0,1],[total,0,1]],
   8: [[read,30,1],[strokes,10,1],[opposite,5,2],[radicalWriting,10,2],[homophone,5,2,2],[okuri,5,2],[paired,5,1,2],[write,20,2],[total,0,1]],
   7: [[read,20,1],[paired,5,1,2],[choice,10,2],[counts,5,1,2],[onkun,10,2],[opposite,5,2],
     [okuri,7,2],[radicalWriting,10,2],[homophone,4,2,2],[compounds,5,2,2],[write,20,2],[triple,0,2]],
@@ -37,7 +37,7 @@ export const gradeFormats = Object.fromEntries(Object.entries(schedule).map(([ky
   const schoolGrade = 11 - kankenGrade;
   const sections = rows.map(([[id,title,instruction],mockCount,pointsPerQuestion,parts = 1],index) => ({
     id,sectionNo:index + 1,title:kankenGrade === 9 && id === 'radical-writing' ? '同じなかまの漢字' : title,
-    instruction:kankenGrade === 9 && id === 'radical-writing' ? '形と読みを手がかりに、同じなかまの漢字を書きましょう。' : instruction,
+    instruction:kankenGrade === 9 && id === 'radical-writing' ? '上の形を手がかりに、同じなかまの漢字を一字ずつ書きましょう。' : instruction,
     mockCount,pointsPerQuestion,parts
   }));
   return [kyu,{version:1,kankenGrade,schoolGrade,title:'漢検' + kyu + '級対策',
