@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {firstGrade3Paper,grade3Practice} from '../kanken3/questions.mjs';
+import {secondGrade3Paper} from '../kanken3/paper2.mjs';
 
 const require = createRequire(import.meta.url);
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -22,8 +23,9 @@ const current = async pool => {
   return pool.find(q=>q.id===id);
 };
 const ready = () => page.locator('#home h1').waitFor();
-const paper = firstGrade3Paper.questions;
-const paths = require('../kanken3/data/kanjivg-paths.json');
+const selectedPaper = process.env.GRADE3_PAPER==='2' ? secondGrade3Paper : firstGrade3Paper;
+const paper = selectedPaper.questions;
+const paths = {...require('../kanken3/data/kanjivg-paper2-paths.json'),...require('../kanken3/data/kanjivg-paths.json')};
 const curriculum = require('../data/curriculum.json');
 const kanaPaths = require('../data/kana.json');
 
@@ -128,7 +130,36 @@ try {
     await fits();
   }
   await page.setViewportSize({width:320,height:740});
+  await fits();
+  await page.setViewportSize({width:360,height:740});
+  assert.deepEqual(await page.locator('#mock-format option').evaluateAll(options=>options.map(option=>option.value)),
+    [firstGrade3Paper.id,secondGrade3Paper.id]);
+  let firstResultId;
+  if (selectedPaper===secondGrade3Paper) {
+    await page.selectOption('#mock-format',firstGrade3Paper.id);
+    await page.click('#start-mock');
+    const firstReading = firstGrade3Paper.questions[0];
+    await question.locator('input').fill(firstReading.answer);
+    await page.click('#leave-play');
+    await page.reload();
+    await ready();
+    assert.match(await page.locator('#resume-mock').textContent(),/第1回/u);
+    assert.equal(await page.locator('#mock-format').isVisible(),false);
+    await page.click('#resume-mock');
+    assert.equal(await question.getAttribute('data-question'),firstReading.id);
+    assert.equal(await question.locator('input').inputValue(),firstReading.answer);
+    await page.click('#submit');
+    await page.click('#confirm-ok');
+    await page.locator('#result h1').waitFor();
+    const firstResult = (await state()).lastMockResult;
+    assert.equal(firstResult.format,firstGrade3Paper.id);
+    firstResultId = firstResult.id;
+    await page.click('#result-home');
+  }
+  await page.selectOption('#mock-format',selectedPaper.id);
   await page.click('#start-mock');
+  assert.equal((await state()).saved.format,selectedPaper.id);
+  assert.deepEqual((await state()).saved.ids,paper.map(q=>q.id));
   assert.match(await page.locator('#timer').innerText(),/^(60:00|59:59)$/u);
   assert.equal(await page.locator('#reveal').isVisible(),false);
 
@@ -178,6 +209,7 @@ try {
   assert.equal((await state()).saved.deadline,null);
   await page.reload();
   await ready();
+  assert.ok((await page.locator('#resume-mock').textContent()).includes(selectedPaper.label));
   await page.click('#resume-mock');
   assert.equal((await current(paper)).id,writing.id);
   assert.equal(await question.locator('.ink-tools span').first().textContent(),'1かく');
@@ -204,6 +236,7 @@ try {
   await page.clock.fastForward(61*60*1000);
   await page.locator('#result h1').waitFor();
   const result = (await state()).lastMockResult;
+  assert.equal(result.format,selectedPaper.id);
   assert.equal(result.kanjiReviewTimedOut,true);
   assert.equal((await state()).saved,null);
   assert.equal(result.sections.reduce((sum,row)=>sum+row.possible,0),200);
@@ -233,8 +266,39 @@ try {
   assert.equal(await page.locator('#retry-area canvas').count(),1);
   await page.locator('#retry-area input').fill(okuri.kanaTail);
   await page.keyboard.press('Escape');
+  if (selectedPaper===secondGrade3Paper) {
+    await page.click('#result-home');
+    await page.click('#open-settings');
+    await page.selectOption('#kana-mode','keyboard');
+    await page.locator('#settings button.primary').click();
+    await page.selectOption('#mock-format',selectedPaper.id);
+    await page.click('#start-mock');
+    for (const [index,q] of paper.entries()) {
+      assert.equal(await question.getAttribute('data-question'),q.id);
+      await fits();
+      if (q.type==='reading-choice') await question.locator('input').fill(q.answer);
+      else if (q.items) {
+        for (const [i,part] of q.items.entries()) await choose(part,question.locator('.problem-pair').nth(i));
+      } else if (q.choices) await choose(q);
+      else assert.equal(await question.locator('canvas').count(),q.boxes);
+      if (index<paper.length-1) await page.click('#next');
+    }
+    await page.click('#submit');
+    await page.click('#confirm-ok');
+    await page.locator('#result h1').waitFor();
+    const submitted = (await state()).lastMockResult;
+    assert.equal(submitted.format,selectedPaper.id);
+    assert.equal(submitted.kanjiReviewTimedOut,false);
+    assert.equal(submitted.rows.reduce((n,row)=>n+row.marks.length,0),120);
+    assert.equal(submitted.sections.reduce((n,row)=>n+row.possible,0),200);
+    assert.equal(submitted.rows.flatMap(row=>row.marks).filter(mark=>mark.status==='correct').length,70);
+    assert.equal(submitted.score,100);
+    const history = (await state()).history;
+    assert.equal(history.length,3);
+    assert.ok(history.some(row=>row.id===firstResultId && row.score===1));
+  }
   assert.deepEqual(errors,[]);
-  console.log('3級の練習・復習、模試10形式、手書き認識、複数欄の採点、中断から再開、時間切れ、級別保存、320/390/768/1024px表示を確認');
+  console.log(selectedPaper.label+'、練習・復習、模試10形式、手書き認識、複数欄の採点、中断から再開、時間切れ、級別保存、320/390/768/1024px表示を確認');
 } finally {
   await browser.close();
 }

@@ -2,6 +2,7 @@ import {startKanken} from '../kanken/shared/kanken-app.mjs?v=grade3-review-1';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
 import {grade3,grade3Scope,mockSections,practiceSections} from './format.mjs';
 import {firstGrade3Paper,grade3Practice} from './questions.mjs';
+import {secondGrade3Paper} from './paper2.mjs';
 
 const $ = id => document.getElementById(id);
 const fetchFromHere = async (path,format = 'json') => {
@@ -22,16 +23,18 @@ function layoutKanaBank(root) {
 }
 
 try {
-  const [markup,curriculum,prior,allocation,references] = await Promise.all([
+  const mockPage = document.body.hasAttribute('data-grade3-mock');
+  const [markup,curriculum,prior,allocation,references,secondReferences] = await Promise.all([
     fetchFromHere('../kanken/grade-page.html?v=20261218-2','text'),
     fetchFromHere('../data/curriculum.json'),
     fetchFromHere('../kanken/data/upper-allocation.json'),
     fetchFromHere('./data/allocation.json'),
     fetchFromHere('./data/kanjivg-paths.json'),
+    mockPage ? fetchFromHere('./data/kanjivg-paper2-paths.json') : {},
   ]);
   const {added} = grade3Scope(Object.keys(curriculum.glyphs),prior['4'],allocation);
-  const paths = char => curriculum.glyphs[char]?.paths || references[char] || [];
-  const mockPage = document.body.hasAttribute('data-grade3-mock');
+  const paths = char => curriculum.glyphs[char]?.paths || references[char] || secondReferences[char] || [];
+  const availablePapers = [firstGrade3Paper,secondGrade3Paper];
   const shell = new DOMParser().parseFromString(markup,'text/html');
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));
   document.querySelector('footer').prepend(shell.getElementById('grade-credits').content.cloneNode(true));
@@ -56,10 +59,10 @@ try {
 
   if (mockPage) {
     document.querySelector('.practice-card').hidden = true;
-    document.querySelector('.mock-card h2').textContent = '第1回を受ける';
+    document.querySelector('.mock-card h2').textContent = '模試を選ぶ';
     const format = $('mock-format');
-    format.replaceChildren(new Option(firstGrade3Paper.label,firstGrade3Paper.id));
-    format.closest('label').classList.add('single-paper');
+    format.labels[0].firstChild.data = '受ける回';
+    format.replaceChildren(...availablePapers.map(paper => new Option(paper.label,paper.id)));
     document.querySelector('.mock-card p:nth-of-type(2)').textContent =
       '「ホームへ」で中断すると、解答と残り時間を保存します。画面を閉じるだけの場合は時計が進みます。';
     $('start-mock').textContent = '模試を始める';
@@ -73,12 +76,12 @@ try {
   }
   const {paper} = grade3;
   const bank = {
-    kankenGrade:3,title:$('grade-title').textContent,questions:mockPage ? firstGrade3Paper.questions : grade3Practice,
+    kankenGrade:3,title:$('grade-title').textContent,questions:mockPage ? availablePapers.flatMap(paper => paper.questions) : grade3Practice,
     sections:mockPage ? mockSections : practiceSections,
     defaultKanaMode:'keyboard',timeLimitMinutes:paper.timeLimitMinutes,maxScore:paper.maxScore,
     passScore:paper.maxScore*paper.passPercent/100,
   };
-  const papers = mockPage ? new Map([[firstGrade3Paper.id,firstGrade3Paper]]) : undefined;
+  const papers = mockPage ? new Map(availablePapers.map(paper => [paper.id,paper])) : undefined;
   startKanken(bank,curriculum,{prototype:{
     grade:grade3,paths,newCharacters:added,judgeWriting,acceptedForms:{},papers,formatPrompt:layoutKanaBank,
   }});

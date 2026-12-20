@@ -1,5 +1,5 @@
 import {practiceSource} from './practice-source.mjs';
-import * as paper from './paper-source.mjs';
+import * as firstPaperSource from './paper-source.mjs';
 
 const katakana = text => text.replace(/[ぁ-ゖ]/gu,char => String.fromCharCode(char.charCodeAt(0)+96));
 const choice = (answer,choices,fields) => ({type:'choice-generic',answer,choices,...fields});
@@ -7,7 +7,6 @@ const ink = (answer,fields) => ({type:'handwriting',answer,boxes:[...answer].len
 const item = (pool,sectionId,index,fields) => ({
   id:`k3-${pool}-${sectionId}-${String(index+1).padStart(2,'0')}`,gradeId:'3',sectionId,...fields,
 });
-const mock = (section,index,fields) => item('m1',section,index,{examOnly:true,...fields});
 const practice = (section,index,fields) => item('p1',section,index,{practiceOnly:true,...fields});
 
 const structureOptions = [
@@ -25,45 +24,50 @@ function idiomFields([word,position,reading,before,after]) {
   };
 }
 
-const relationsBank = paper.relations.map(row=>row[3]).sort((a,b)=>a.localeCompare(b,'ja'));
+export function buildGrade3Paper(number,paper) {
+  const mock = (section,index,fields) => item('m'+number,section,index,{examOnly:true,...fields});
+  const relationsBank = paper.relations.map(row=>row[3]).sort((a,b)=>a.localeCompare(b,'ja'));
 
-export const firstGrade3Paper = {
-  id:'k3-paper-1',label:'第1回・本番形式',
-  questions:[
-    ...paper.reading.map(([target,answer,before,after,alternate],i) =>
-      mock('reading',i,{type:'reading-choice',target,answer,before,after,requireHiragana:true,acceptedReadings:alternate?.split('、')})),
-    ...paper.homophones.map(({reading,choices,rows},i) =>
-      mock('homophone',i,{sameChoices:true,items:rows.map(([answer,before,after]) =>
-        choice(answer,[...choices],{target:katakana(reading),reading,before,after}))})),
-    ...paper.identification.map(([answer,...words],i) =>
-      mock('kanji-identification',i,choice(answer,[...paper.identificationChoices],{
-        words,word:words.join('・'),examGroup:'k3-m1-identification',
-      }))),
-    ...paper.structures.map(([word,category],i) =>
-      mock('structure',i,choice(structureOptions[category],structureOptions,{word,examGroup:'k3-m1-structure'}))),
-    ...paper.radicals.map(([word,answer,...options],i) =>
-      mock('radical-pair',i,choice(answer,options,{word,targetChar:word}))),
-    ...paper.relations.map(([word,answer,shown,reading,sampleGroup,position],i) =>
-      mock('relations',i,ink(answer,{word,sampleGroup,reading,sharedKanaBank:relationsBank,
-        groupInstruction:sampleGroup+'を完成させる漢字を一字書きましょう。',
-        before:word+' ― '+(position==='後' ? shown : ''),after:position==='後' ? '' : shown,
-      }))),
-    ...paper.okurigana.map(([answer,stem,kanaTail,before,after],i) => {
-      const reading = stem+kanaTail;
-      return mock('okurigana',i,ink(answer,{reading,kanaTail,before,after,requireHiragana:true,requireWholeAnswer:true}));
-    }),
-    ...paper.idioms.map((row,i) => {
-      const fields = idiomFields(row);
-      return mock('four-kanji',i,ink(fields.answer,fields));
-    }),
-    ...paper.correction.map(([word,wrong,correct],i) =>
-      mock('correction',i,ink(wrong+correct,{word,boxLabels:['誤字','正字'],explanation:`「${wrong}」を「${correct}」に訂正。`}))),
-    ...paper.writing.map(([word,reading,before,after],i) => {
-      const [answer] = word.match(/^\p{Unified_Ideograph}+/u);
-      return mock('sentence-writing',i,ink(answer,{reading,before,after:word.slice(answer.length)+after,word}));
-    }),
-  ],
-};
+  return {
+    id:`k3-paper-${number}`,label:`第${number}回・本番形式`,
+    questions:[
+      ...paper.reading.map(([target,answer,before,after,alternate],i) =>
+        mock('reading',i,{type:'reading-choice',target,answer,before,after,requireHiragana:true,acceptedReadings:alternate?.split('、')})),
+      ...paper.homophones.map(({reading,choices,rows},i) =>
+        mock('homophone',i,{sameChoices:true,items:rows.map(([answer,before,after]) =>
+          choice(answer,[...choices],{target:katakana(reading),reading,before,after}))})),
+      ...paper.identification.map(([answer,...words],i) =>
+        mock('kanji-identification',i,choice(answer,[...paper.identificationChoices],{
+          words,word:words.join('・'),examGroup:`k3-m${number}-identification`,
+        }))),
+      ...paper.structures.map(([word,category],i) =>
+        mock('structure',i,choice(structureOptions[category],structureOptions,{word,examGroup:`k3-m${number}-structure`}))),
+      ...paper.radicals.map(([word,answer,...options],i) =>
+        mock('radical-pair',i,choice(answer,options,{word,targetChar:word}))),
+      ...paper.relations.map(([word,answer,shown,reading,sampleGroup,position],i) =>
+        mock('relations',i,ink(answer,{word,sampleGroup,reading,sharedKanaBank:relationsBank,
+          groupInstruction:sampleGroup+'を完成させる漢字を一字書きましょう。',
+          before:word+' ― '+(position==='後' ? shown : ''),after:position==='後' ? '' : shown,
+        }))),
+      ...paper.okurigana.map(([answer,stem,kanaTail,before,after],i) => {
+        const reading = stem+kanaTail;
+        return mock('okurigana',i,ink(answer,{reading,kanaTail,before,after,requireHiragana:true,requireWholeAnswer:true}));
+      }),
+      ...paper.idioms.map((row,i) => {
+        const fields = idiomFields(row);
+        return mock('four-kanji',i,ink(fields.answer,fields));
+      }),
+      ...paper.correction.map(([word,wrong,correct],i) =>
+        mock('correction',i,ink(wrong+correct,{word,boxLabels:['誤字','正字'],explanation:`「${wrong}」を「${correct}」に訂正。`}))),
+      ...paper.writing.map(([word,reading,before,after],i) => {
+        const [answer] = word.match(/^\p{Unified_Ideograph}+/u);
+        return mock('sentence-writing',i,ink(answer,{reading,before,after:word.slice(answer.length)+after,word}));
+      }),
+    ],
+  };
+}
+
+export const firstGrade3Paper = buildGrade3Paper(1,firstPaperSource);
 
 function lessonQuestions(source) {
   const questions = [];
