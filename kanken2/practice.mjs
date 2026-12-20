@@ -5,6 +5,10 @@ import {firstContextsC} from './practice-first-c.mjs';
 import {secondContextsA} from './practice-second-a.mjs';
 import {secondContextsB} from './practice-second-b.mjs';
 import {secondContextsC} from './practice-second-c.mjs';
+import {secondContextsD} from './practice-second-d.mjs';
+import {secondContextsE} from './practice-second-e.mjs';
+import {secondContextsF} from './practice-second-f.mjs';
+import {secondContextsG} from './practice-second-g.mjs';
 import {extras} from './practice-formats.mjs';
 import {fourKanji,question} from './items.mjs';
 
@@ -49,5 +53,9 @@ export const practiceItems = [
   ...contextualQuestions(secondContextsA,21,'second-a'),
   ...contextualQuestions(secondContextsB,24,'second-b'),
   ...contextualQuestions(secondContextsC,26,'second-c'),
+  ...contextualQuestions(secondContextsD,29,'second-d'),
+  ...contextualQuestions(secondContextsE,33,'second-e'),
+  ...contextualQuestions(secondContextsF,37,'second-f'),
+  ...contextualQuestions(secondContextsG,41,'second-g'),
   ...supplemental.flatMap(([section,items])=>items.map((fields,index)=>practice(section,'format-'+(index+1),1,fields))),
 ];

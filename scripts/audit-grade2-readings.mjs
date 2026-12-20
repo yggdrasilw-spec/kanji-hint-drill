@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {practiceItems} from '../kanken2/practice.mjs';
-import {paper1} from '../kanken2/paper-1.mjs';
+import {paperSources} from '../kanken2/papers.mjs';
 import {extras} from '../kanken2/practice-formats.mjs';
 
 const raw = readFileSync(process.argv[2]);
@@ -18,12 +18,13 @@ const isOn = value=>/^[ァ-ヺ]/u.test(value);
 const spell = value=>value.replace(/[ぁ-ゖ]/gu,c=>String.fromCharCode(c.charCodeAt(0)+96))
   .normalize('NFD').replace(/[\u3099\u309a]/gu,'').replace(/ッ/gu,'ツ');
 const issues = [];
+const indexFor = word=>index.get(word) || [];
 for (const q of practiceItems) {
   if (q.sectionId!=='reading' || !q.lessonWord) continue;
   if (q.focusKind==='word') continue;
   if (!index.get(q.targetChar)?.includes(q.focusReading)) issues.push([q.id,q.targetChar,q.focusReading,index.get(q.targetChar)]);
 }
-for (const source of [paper1,extras]) {
+for (const source of [...paperSources,extras]) {
   for (const [char,word,on,kun,tail] of source.onkun) {
     const canonical = index.get(char) || [];
     if (!canonical.some(r=>isOn(r) && spell(on).includes(spell(r)))) issues.push([word,char,on,canonical]);
@@ -37,6 +38,15 @@ for (const source of [paper1,extras]) {
   for (const [word,wrong,right] of source.correction) {
     if (!(index.get(wrong) || []).some(r=>isOn(r) && (index.get(right) || []).includes(r))) {
       issues.push([word,wrong,right,index.get(wrong),index.get(right)]);
+    }
+  }
+}
+for (const [index,source] of paperSources.entries()) {
+  const cues = [...source.reading,...source.writing,...source.homophones.flat()];
+  for (const [word,kana] of cues.filter(([word])=>[...word].length===1)) {
+    const readings = indexFor(word);
+    if (!readings.some(r=>isOn(r) ? spell(r)===spell(kana) : r.startsWith(kana))) {
+      issues.push(['paper-'+(index+1),word,kana,readings]);
     }
   }
 }

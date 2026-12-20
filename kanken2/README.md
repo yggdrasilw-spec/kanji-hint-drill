@@ -20,7 +20,7 @@
 
 四字熟語の補充は二字がそろって2点。意味は補充とは独立に2点。誤字訂正と送り仮名も各欄をそろえて2点になります。手書きが曖昧な場合は共通の要確認扱いとし、弱点の誤答回数には直ちに加算しません。
 
-2024年度第3回Gの第2大問は部首10問でした。2級の通常練習には部首を収録しています。第1回模試は2026年度の構成を採用しました。問題本文・選択肢・設問の組み合わせは独自作問です。
+2024年度第3回Gの第2大問は部首10問でした。2級の通常練習には部首を収録しています。模試3回は2026年度A・E・Fの構成を採用しました。問題本文・選択肢・設問の組み合わせは独自作問です。
 
 - [各級の概要と対象文字数](https://www.kanken.or.jp/kanken/grades/overview/) ・ [公式問題例の案内](https://www.kanken.or.jp/kanken/grades/sample/)
 - [2026年度第1回A 問題](https://www.kanken.or.jp/kanken/grades/sample/data/outline_degree_example_2m_3.pdf) ・ [標準解答](https://www.kanken.or.jp/kanken/grades/sample/data/outline_degree_example_2k_3.pdf)
@@ -42,7 +42,11 @@ node scripts/audit-grade2-readings.mjs /path/to/joyo-index.html
 APP_URL=http://127.0.0.1:9052/ node tests/kanken2-browser.mjs
 ```
 
-配当監査には PyMuPDF が必要です。ブラウザーテストは Playwright または `PLAYWRIGHT_MODULE` で指定した同等のモジュールを使います。第2・3回模試の追加と、すべての新出字へ第2文脈をそろえる作業が残っています。
+配当監査には PyMuPDF が必要です。ブラウザーテストは Playwright または `PLAYWRIGHT_MODULE` で指定した同等のモジュールを使います。練習は798採点単位です。新出185字すべてを読みと書き取りの各2文脈以上で扱い、46字で異なる常用音訓も収録しています。四字熟語は2級内および準2級・3〜10級と語単位で照合します。
 
 読み練習の「憧憬」には慣用読みも許容しています。読みの両形は [デジタル大辞泉の憧](https://kotobank.jp/word/%E6%86%A7-530435) を参照しました。
 「錦上添花」の語義は [イミダスの四字熟語辞典](https://imidas.jp/fourchars/detail/X-01-S-07-A-0014.html) も参照しました。
+
+初版レビューを反映し、「顎骨」「青嵐」「下顎」には別読みを追加。「乞う」「臆断」は書き取りの文脈で答えを絞れるよう修正しました。初版の「試行錯誤」など、下級で同じ語を問う四字熟語は差し替えました。
+
+[顎骨 JMdict](https://www.edrdg.org/jmdemo/entr.py?g=1577510.1~1945526&svc=jmdemo) ・ [青嵐 漢字ペディア](https://www.kanjipedia.jp/kotoba/0003866500) ・ [下顎 大辞泉](https://kotobank.jp/word/%E4%B8%8B%E9%A1%8E-459231) ・ [請う・乞う 漢字ペディア](https://www.kanjipedia.jp/sakuin/doukunigi/items/0002339200)

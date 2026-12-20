@@ -15,7 +15,8 @@ const sentinel = JSON.stringify({version:1,history:[{score:123}],saved:{id:'pre2
 const state = () => page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
 const question = page.locator('#question');
 const ready = () => page.locator('#home h1').waitFor();
-const [mock] = papers;
+const mock = papers[Number(process.env.GRADE2_PAPER || 1)-1];
+assert.ok(mock,'GRADE2_PAPER');
 const paths = {...require('../kanken-pre2/data/paths.json'),...require('../kanken2/data/paths.json')};
 const curriculum = require('../data/curriculum.json');
 const errors = [];

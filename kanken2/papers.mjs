@@ -1,12 +1,18 @@
 import {correction,okurigana,onkun,reading,relations,structure,writing} from '../kanken-pre2/items.mjs';
 import {fourKanji,question} from './items.mjs';
 import {paper1} from './paper-1.mjs';
+import {paper2} from './paper-2.mjs';
+import {paper3} from './paper-3.mjs';
 
 export function buildPaper(number,source) {
   const key='m'+number;
   const rows = [
     ['reading',source.reading.map(row=>reading(row))],
-    ['onkun',source.onkun.map(onkun)],
+    ['onkun',source.onkun.map(row=>{
+      const pair = onkun(row);
+      if (row[5]) pair.items[0].acceptedReadings = row[5];
+      return pair;
+    })],
     ['structure',source.structure.map(row=>({...structure(row),examGroup:key+'-structure'}))],
     ['four-kanji',fourKanji(source.idioms,key+'-idiom')],
     ['relations',relations(source.relations)],
@@ -21,4 +27,5 @@ export function buildPaper(number,source) {
       question(section,key+'-'+String(index+1).padStart(2,'0'),{...fields,examOnly:true}))),
   };
 }
-export const papers = [buildPaper(1,paper1)];
+export const paperSources = [paper1,paper2,paper3];
+export const papers = paperSources.map((source,index)=>buildPaper(index+1,source));

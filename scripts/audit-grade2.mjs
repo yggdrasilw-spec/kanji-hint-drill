@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {grade2,mockSections} from '../kanken2/format.mjs';
 import {practiceItems} from '../kanken2/practice.mjs';
-import {papers} from '../kanken2/papers.mjs';
-import {paper1} from '../kanken2/paper-1.mjs';
+import {papers,paperSources} from '../kanken2/papers.mjs';
 import {practiceItems as pre2Practice} from '../kanken-pre2/practice.mjs';
 import {papers as pre2Papers} from '../kanken-pre2/papers.mjs';
 import {firstGrade3Paper,grade3Practice} from '../kanken3/questions.mjs';
@@ -24,6 +23,12 @@ import {practiceSets31To35} from '../kanken4/grade4-practice-sets-31-35.mjs';
 import {practiceSets36To43} from '../kanken4/grade4-practice-sets-36-43.mjs';
 import {finishingPracticeSets} from '../kanken4/grade4-practice-finish.mjs';
 import {grade4SelectionPractice} from '../kanken4/grade4-practice-selection.mjs';
+import {addPracticeContent} from '../kanken/shared/kanken-practice-content.mjs';
+import {expandMockBank} from '../kanken/shared/kanken-mock-content.mjs';
+import {expandGradePools} from '../kanken/shared/kanken-grade-pools.mjs';
+import {expandWritingPools} from '../kanken/shared/kanken-writing-pools.mjs';
+import {expandFinalQuestions} from '../kanken/shared/kanken-final-questions.mjs';
+import {expandDedicatedSections} from '../kanken/shared/kanken-dedicated-sections.mjs';
 import {scoreRows} from '../kanken/shared/kanken-runner.mjs';
 import {context,exact,han,near,parts} from '../tests/kanken3-paper-audit.mjs';
 
@@ -45,6 +50,7 @@ assert(items.every(q=>q.id.startsWith('k2-') && q.gradeId==='grade2'));
 const paths = {...json('kanken-pre2/data/paths.json'),...json('kanken2/data/paths.json')};
 const labels = new Set(Object.values(json('assets/labels.json')));
 const complaints = [];
+const bodyOutsideAllocation = [];
 const complain = (q,reason,value)=>complaints.push({id:q.id,reason,value});
 for (const q of items.flatMap(parts)) {
   for (const key of ['target','answer','word','idiomWord']) {
@@ -64,10 +70,19 @@ for (const q of items.flatMap(parts)) {
       complain(q,'written answer shown',q.answer);
     }
   }
-  if (q.targetChar && q.lessonWord && !q.lessonWord.includes(q.targetChar)) complain(q,'uncovered target',q.targetChar);
+  if (q.targetChar && q.lessonWord) {
+    const asked = q.type==='reading-choice' ? q.target : q.answer;
+    if (!asked?.includes(q.targetChar)) complain(q,'uncovered target',q.targetChar);
+  }
+  if (q.sectionId!=='radical-pair') {
+    for (const field of ['before','after','word','explanation']) {
+      const outside = [...new Set(han(q[field] || '').filter(char=>!allowed.has(char)))];
+      if (outside.length) bodyOutsideAllocation.push([q.id,field,outside]);
+    }
+  }
 }
 const pointsFor = rows=>scoreRows(rows,{sections:mockSections}).reduce((sum,row)=>sum+row.points,0);
-for (const paper of papers) {
+for (const [index,paper] of papers.entries()) {
   assert.deepEqual(mockSections.map(section=>paper.questions.filter(q=>q.sectionId===section.id).flatMap(parts).length),
     [30,10,10,15,10,10,5,5,25]);
   const rows = paper.questions.map(q=>({
@@ -90,22 +105,63 @@ for (const paper of papers) {
   }
   assert.deepEqual(bySection('homophone').map(q=>q.items.map(part=>part.boxes)),[[2,2],[2,2],[2,2],[2,2],[1,1]]);
   assert.equal(pointsFor([{sectionId:'onkun',marks:[{status:'correct'},{status:'wrong'}]}]),1);
-  for (const [left,right] of paper1.homophones) {
+  for (const [left,right] of paperSources[index].homophones) {
     assert.equal(left[1],right[1]);
     assert.notEqual(left[0],right[0]);
   }
 }
 
-const contexts = qs=>qs.flatMap(parts).filter(q=>q.before || q.after || q.sectionId==='correction')
+const contexts = qs=>qs.flatMap(parts).filter(q=>typeof q.answer==='string' && (q.before || q.after || (q.sectionId==='correction' && typeof q.word==='string')))
   .map(q=>[q.id,context(q)]).filter(([,text])=>text.length>=12);
-const priorContext = contexts([
+const upperQuestions = [
   ...pre2Practice,...pre2Papers.flatMap(p=>p.questions),
   ...grade3Practice,...grade3PracticeCoverage,...grade3PracticeExpansion,
   ...[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper].flatMap(p=>p.questions),
   ...grade4Questions,...grade4SelectionPractice,...grade4MockQuestions,...secondGrade4Paper.questions,...thirdGrade4Paper.questions,
   ...[practiceSets4To6,practiceSets7To10,practiceSets11To17,practiceSets18To24,practiceSets25To30,
     practiceSets31To35,practiceSets36To43,finishingPracticeSets].flat(),
-]);
+];
+const elementaryQuestions = [];
+for (let grade=5;grade<=10;grade++) {
+  const dir='kanken'+grade+'/data/';
+  const raw=json(dir+(grade===10 ? 'kanken10-questions.json' : 'questions.json'));
+  const whole=grade>=7 ? json(dir+'whole-practice.json') : [];
+  const unit=json(dir+'unit-practice.json');
+  let bank=addPracticeContent({...raw,questions:[...raw.questions,...whole,...unit]},curriculum);
+  for (const expand of [expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections]) {
+    bank=expand(bank,curriculum);
+  }
+  elementaryQuestions.push(...bank.questions);
+}
+const lower = [...upperQuestions,...elementaryQuestions];
+const lowerParts = lower.flatMap(q=>q.pair ? parts({...q,items:q.pair}) : parts(q));
+const priorContext = contexts(lowerParts);
+const lowerIdioms = new Map();
+const lowerWords = new Map();
+const collect = (registry,word,id)=>{
+  if (!registry.has(word)) registry.set(word,new Set());
+  registry.get(word).add(id);
+};
+const words = q=>[q.lessonWord,q.idiomWord,q.type==='reading-choice' ? q.target : null, q.type==='handwriting' && ['sentence-writing','homophone','relations'].includes(q.sectionId) ? q.answer : null]
+  .filter(word=>typeof word==='string' && /^\p{Unified_Ideograph}{2,}$/u.test(word));
+for (const q of lowerParts) {
+  if (q.idiomWord) collect(lowerIdioms,exact(q.idiomWord),q.id);
+  for (const word of words(q)) collect(lowerWords,exact(word),q.id);
+}
+const lowerIdiomRepeats = [];
+const lowerWordRepeats = new Map();
+const idiomSources = new Map();
+const blockFor = q=>q.examOnly ? q.id.match(/-m\d+-/u)?.[0] : 'practice';
+for (const q of items.flatMap(parts)) {
+  if (q.idiomWord) {
+    const word = exact(q.idiomWord);
+    if (lowerIdioms.has(word)) lowerIdiomRepeats.push([q.id,word,[...lowerIdioms.get(word)]]);
+    collect(idiomSources,word,blockFor(q));
+  }
+  for (const word of words(q)) if (lowerWords.has(exact(word))) collect(lowerWordRepeats,word,q.id);
+}
+const grade2IdiomRepeats = [...idiomSources].filter(([,blocks])=>blocks.size>1)
+  .map(([word,blocks])=>[word,[...blocks]]);
 const practiceContext = contexts(practiceItems);
 const mockContext = contexts(papers.flatMap(p=>p.questions));
 const corpus = [...practiceContext,...mockContext];
@@ -146,10 +202,17 @@ const output = {
   scope:allowed.size,added:added.length,practiceQuestions:practiceItems.flatMap(parts).length,
   mockPapers:papers.length,points:maxScore,timeLimitMinutes,
   sectionCount,atLeastOne:counts(1),atLeastTwo:counts(2),missing,coverage,
-  sharedTerms,complaints,duplicateContexts,nearContexts,
+  sharedTerms,complaints,bodyOutsideAllocation,duplicateContexts,nearContexts,
+  lowerScoringUnits:lowerParts.length,lowerContextCount:priorContext.length,
+  lowerIdiomRepeats,grade2IdiomRepeats,
+  lowerWordRepeats:Object.fromEntries([...lowerWordRepeats].map(([word,ids])=>[word,[...ids]])),
 };
 console.log(JSON.stringify(output,null,2));
 assert.deepEqual(complaints,[]);
+assert.deepEqual(bodyOutsideAllocation,[]);
+assert.equal(counts(2).both,added.length);
 assert.deepEqual(duplicateContexts,[]);
 assert.deepEqual(nearContexts,[]);
 assert.deepEqual(sharedTerms,[]);
+assert.deepEqual(lowerIdiomRepeats,[]);
+assert.deepEqual(grade2IdiomRepeats,[]);
