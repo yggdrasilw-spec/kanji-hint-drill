@@ -98,7 +98,7 @@ export function dedicatedPracticePool(pool) {
 
 const gradeSixHomophoneParts = [
   {answer:'製',before:'手',after:'のクッキーを友だちに分けた。'},
-  {answer:'静',before:'図のように物体が',after:'止している。'},
+  {answer:'静',before:'台の上で物体がしばらく',after:'止している。'},
   {answer:'清',before:'山あいの',after:'流でアユが泳ぐ。'}
 ].map(part=>({...part,type:'handwriting',reading:'セイ',boxes:1}));
 const gradeSixHomophoneTriple = {
