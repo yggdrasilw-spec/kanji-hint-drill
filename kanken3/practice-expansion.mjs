@@ -2,7 +2,7 @@ import {expansionSource} from './practice-expansion-source.mjs';
 
 const katakana = text => text.replace(/[ぁ-ゖ]/gu,char=>String.fromCharCode(char.charCodeAt(0)+96));
 
-function buildPractice(source) {
+export function buildPractice(source,pool = 'p2') {
   const questions = [];
   let set, targetChar;
   for (const line of source.trim().split('\n')) {
@@ -17,9 +17,9 @@ function buildPractice(source) {
     const fields = line.split('|');
     if (fields.length!==7) throw Error('練習問題の列数 '+line);
     const [slot,officialReading,word,reading,focusReading,before,after] = fields;
-    const focusKind = /^[ァ-ヶ]/u.test(officialReading) ? '音' : '訓';
+    const focusKind = officialReading==='熟字訓' ? '語' : /^[ァ-ヶ]/u.test(officialReading) ? '音' : '訓';
     const item = {
-      id:`k3-p2-${targetChar.codePointAt(0).toString(16)}-${slot}`,gradeId:'3',practiceOnly:true,
+      id:`k3-${pool}-${targetChar.codePointAt(0).toString(16)}-${slot}`,gradeId:'3',practiceOnly:true,
       set,targetChar,officialReading,focusKind,focusReading,lessonWord:word,lessonReading:reading,
       before,after,explanation:`${word}（${reading}）`,
     };

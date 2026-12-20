@@ -44,9 +44,14 @@ try {
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));
   document.querySelector('footer').prepend(shell.getElementById('grade-credits').content.cloneNode(true));
   document.body.append(shell.getElementById('grade-dialogs').content.cloneNode(true));
+  const [coverageReferences,coverageItems] = mockPage ? [{},[]] : await Promise.all([
+    fetchFromHere('./data/kanjivg-practice-coverage-paths.json'),
+    import('./practice-coverage.mjs').then(module=>module.grade3PracticeCoverage),
+  ]);
+  const practiceItems = [...practiceBank,...coverageItems];
   $('grade-title').textContent = mockPage ? '漢検3級 模擬テスト' : '漢検3級 練習';
   $('grade-scope').textContent = mockPage ? '2026年度の出題形式で解く、このアプリの独自問題です。' :
-    `中学校卒業程度。3級の新出漢字を中心にした独自問題 ${practiceBank.length}問。`;
+    `中学校卒業程度。3級の新出漢字を中心にした独自問題 ${practiceItems.length}問。`;
   $('kana-mode').querySelectorAll('[value="auto"],[value="choice"]').forEach(option => option.remove());
   $('kana-mode').querySelector('[value="handwriting"]').textContent = '手書き';
   $('leave-play').textContent = 'ホームへ';
@@ -81,14 +86,15 @@ try {
   }
   const {paper} = grade3;
   const bank = {
-    kankenGrade:3,title:$('grade-title').textContent,questions:mockPage ? availablePapers.flatMap(paper => paper.questions) : practiceBank,
+    kankenGrade:3,title:$('grade-title').textContent,questions:mockPage ? availablePapers.flatMap(paper => paper.questions) : practiceItems,
     sections:mockPage ? mockSections : practiceSections,
     defaultKanaMode:'keyboard',timeLimitMinutes:paper.timeLimitMinutes,maxScore:paper.maxScore,
     passScore:paper.maxScore*paper.passPercent/100,
   };
   const papers = mockPage ? new Map(availablePapers.map(paper => [paper.id,paper])) : undefined;
   startKanken(bank,curriculum,{prototype:{
-    grade:grade3,paths,newCharacters:added,judgeWriting,acceptedForms:{},papers,formatPrompt:layoutKanaBank,
+    grade:grade3,paths:char=>coverageReferences[char] || paths(char),newCharacters:added,
+    judgeWriting,acceptedForms:{},papers,formatPrompt:layoutKanaBank,
   }});
   if (mockPage) $('mock-details').textContent = '120問・60分・200点';
 } catch (error) {

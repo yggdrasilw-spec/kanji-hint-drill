@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {grade3PracticeExpansion as bank} from '../kanken3/practice-expansion.mjs';
 import {grade3Practice} from '../kanken3/questions.mjs';
+import {grade3PracticeCoverage} from '../kanken3/practice-coverage.mjs';
 
 const require = createRequire(import.meta.url);
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -59,9 +60,9 @@ async function trace(char,index) {
 try {
   await page.goto(new URL('kanken3/',root).href);
   await ready();
-  assert.match(await page.locator('#grade-scope').innerText(),new RegExp((grade3Practice.length+bank.length)+'問'));
+  assert.match(await page.locator('#grade-scope').innerText(),new RegExp((grade3Practice.length+bank.length+grade3PracticeCoverage.length)+'問'));
   assert.deepEqual(await page.locator('#unit option').evaluateAll(options=>options.map(o=>o.value)),
-    ['1','2','3','4','5','6','7','8','9']);
+    Array.from({length:21},(_,i)=>String(i+1)));
   for (const form of ['reading','sentence-writing']) {
     await page.selectOption('#section',form);
     for (const set of [6,7,8,9]) {
