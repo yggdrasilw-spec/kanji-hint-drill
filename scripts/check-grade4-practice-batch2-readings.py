@@ -1,0 +1,60 @@
+
+"""Check canonical readings and their displayed kana against the official table."""
+import argparse
+from html import unescape
+import json
+from pathlib import Path
+import re
+import subprocess
+import unicodedata
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("html", type=Path, help="Agency for Cultural Affairs Joyo index HTML")
+args = parser.parse_args()
+root = Path(__file__).resolve().parents[1]
+table = args.html.read_bytes()
+try:
+    table = table.decode("utf-8")
+except UnicodeDecodeError:
+    table = table.decode("cp932")
+
+readings = {}
+for char, cell in re.findall(r'<tr><td><font size="7">(.)</font>[^<]*(?:<font[^>]*>[^<]*</font>)?</td>\s*<td>(.*?)</td>', table, re.S):
+    values = re.split(r"<br\s*/?>", cell)
+    readings[char] = {unescape(v).strip() for v in values if unescape(v).strip()}
+
+output = subprocess.check_output([
+    "node", "--input-type=module", "-e",
+    "import {practiceSets11To17} from './kanken4/grade4-practice-sets-11-17.mjs';"
+    "console.log(JSON.stringify(practiceSets11To17));",
+], cwd=root, encoding="utf8")
+questions = json.loads(output)
+
+def morae(text):
+    return "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in text)
+
+# Only these items need surface forms beyond dictionary-prefix matching.
+# Check the source word as well so changes cannot reuse an old exception.
+exceptions = {
+    "k4-x12-r-5339": ("一匹", "ひき", "ぴき"),
+    "k4-x12-w-5339": ("匹敵", "ヒツ", "ひっ"),
+    "k4-x15-w-66ff": ("両替", "かえる", "がえ"),
+    "k4-x17-r-5c48": ("屈服", "クツ", "くっ"),
+}
+def plain(text):
+    return unicodedata.normalize("NFKC", text).strip()
+
+for question in questions:
+    char = question["targetChar"]
+    label = plain(question["officialReading"])
+    surface = question["targetReading"]
+    context = question["before"] + char + question["after"]
+    assert label in readings[char], (question["id"], char, label, readings[char])
+    if question["id"] in exceptions:
+        word, expected_label, expected_surface = exceptions[question["id"]]
+        assert (label, surface) == (expected_label, expected_surface) and word in context, question["id"]
+    else:
+        assert morae(label).startswith(surface), (question["id"], label, surface)
+
+assert {"コウ", "おりる", "ふる"} <= readings["降"]
+print(f"{len(questions)}問、{len({q['targetChar'] for q in questions})}字の常用音訓と入力用かなを確認")

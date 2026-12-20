@@ -7,6 +7,7 @@ import {secondGrade4Paper} from '../kanken4/grade4-mock-paper2.mjs';
 import {thirdGrade4Paper} from '../kanken4/grade4-mock-paper3.mjs';
 import {practiceSets4To6} from '../kanken4/grade4-practice-sets-4-6.mjs';
 import {practiceSets7To10} from '../kanken4/grade4-practice-sets-7-10.mjs';
+import {practiceSets11To17} from '../kanken4/grade4-practice-sets-11-17.mjs';
 import {upperGradeScope} from '../kanken/upper-grade-formats.mjs';
 import {normalized,validateGrade4Questions} from '../kanken4/grade4-validation.mjs';
 import {kanjiPracticePool} from '../kanken/shared/kanji-review.mjs';
@@ -21,8 +22,9 @@ const require = createRequire(import.meta.url);
 const curriculum = require('../data/curriculum.json');
 const allocation = require('../kanken/data/upper-allocation.json');
 const scope = upperGradeScope('4',allocation,new Set(Object.keys(curriculum.glyphs)));
-const paths = {...require('../kanken4/data/kanjivg-paths.json'),...require('../kanken4/data/kanjivg-practice-expansion.json')};
-const extra = process.env.GRADE4_PRACTICE_BATCH === 'first' ? practiceSets4To6 : [...practiceSets4To6,...practiceSets7To10];
+const paths = {...require('../kanken4/data/kanjivg-paths.json'),...require('../kanken4/data/kanjivg-practice-expansion.json'),
+  ...require('../kanken4/data/kanjivg-practice-batch2.json')};
+const extra = process.env.GRADE4_PRACTICE_BATCH === 'first' ? practiceSets4To6 : [...practiceSets4To6,...practiceSets7To10,...practiceSets11To17];
 const all = [...grade4Questions,...extra];
 const officialNew = new Set(scope.added);
 const labels = new Set(require('../assets/labels.json'));
@@ -36,6 +38,7 @@ test('4級通常練習を追加セットに分け、配当・解答欄・旧ID�
     assert.ok(labels.has(q.targetChar),q.id+' DaKanjiラベル');
     assert.equal(q.type==='reading-choice' ? q.target : q.answer,q.targetChar);
     assert.equal(q.targetReading,q.type==='reading-choice' ? q.answer : q.reading);
+    if(q.set>=11) assert.equal(q.id,'k4-x'+q.set+'-'+(q.type==='reading-choice'?'r':'w')+'-'+q.targetChar.codePointAt(0).toString(16));
     assert.ok(!normalized(q.before+q.after).includes(q.targetChar),q.id+' 答えの字が表示される');
     assert.ok(q.before && q.after,q.id+' 文脈');
   }
