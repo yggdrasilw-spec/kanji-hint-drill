@@ -1,6 +1,6 @@
 # 漢検3級 初回版レビュー
 
-公開版 `3a7a866d6418e884e74490307e7d29907ca2b342` を起点とした差分です。練習は `/kanken3/`、模試は `/kanken3/mock/` から開きます。それぞれのページから行き来できます。
+初版は公開版 `3a7a866` を基点としました。独立レビュー済みの差分は4級更新後の公開版 `4d09efb` に適用できます。練習は `/kanken3/`、模試は `/kanken3/mock/` から開きます。それぞれのページから行き来できます。
 
 ## 教材
 
@@ -35,4 +35,4 @@
 - 内容・採点の検証は `node --test tests/kanken3.test.mjs`。字別の集計は `GRADE3_COVERAGE=1 node tests/kanken3.test.mjs`。
 - ブラウザ検証はサーバーを起動して `APP_URL=http://127.0.0.1:8897/ node tests/kanken3-browser.mjs`。Playwrightのモジュールとブラウザの実行ファイルを指定する場合は `PLAYWRIGHT_MODULE` と `CHROMIUM_PATH` を使います。
 - 追加の筆順データは80字分です。KanjiVG © Ulrich Apel、CC BY-SA 3.0。取得元は [KanjiVGの参照コミット](https://github.com/KanjiVG/kanjivg/tree/9b39713b8901dbd8ac7fc69d27935168e3e44553) です。生成は `node scripts/build-grade3-paths.mjs /path/to/kanjivg/kanji`。
-- 代表的な別解候補、選択肢、部首、設問文の手掛かりは実装時に目視確認しました。独立した教材レビュー、実際の生徒の筆跡と日本語IMEを使う端末での確認が残っています。手書き認識テストではブラウザ上で筆順パスをなぞりました。
+- 配当と主対象字の読みは `python scripts/audit-grade3-official.py <級別漢字表PDF> <常用漢字表音訓索引HTML>` で再確認できます。手書き採点はブラウザーで筆順パスをなぞって検証しました。生徒の実筆跡と日本語IMEでの変換操作は今後の確認事項です。

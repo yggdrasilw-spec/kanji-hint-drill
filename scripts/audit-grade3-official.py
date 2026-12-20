@@ -74,6 +74,12 @@ whole_words={"乙女","風邪"}
 whole_word_inventory={q["target"] if q["type"]=="reading-choice" else q.get("word"):
                       q["answer"] if q["type"]=="reading-choice" else q["reading"]
                       for q in bank["mock"] if (q.get("target") or q.get("word")) in whole_words}
+mock_answers={}
+for section in ("homophone","kanji-identification","relations","okurigana","four-kanji","correction","sentence-writing"):
+    items=[part for q in bank["mock"] if q["sectionId"]==section for part in q.get("items",[q])]
+    answers=[part["answer"][-1:] if section=="correction" else part["answer"] for part in items]
+    mock_answers[section]={"newTargets":sum(bool(set(answer)&official[-1]) for answer in answers),"items":len(items)}
+
 print(json.dumps({
     "officialAllocationExact":True,
     "allocationCounts":[len(group) for group in official],
@@ -83,6 +89,10 @@ print(json.dumps({
         len({q["focusKana"] for pool in covered[char].values() for q in pool})>=2
         for char in covered if char in official[-1]
     ),
+    "newWithDistinctFocusReadingsByForm":{form:sum(
+        len({q["focusKana"] for q in covered[char][form]})>=2 for char in covered if char in official[-1]
+    ) for form in ("reading","sentence-writing")},
     "wholeWordReadingsInMock":whole_word_inventory,
+    "mockAnswersContainingNewKanji":mock_answers,
     "coverage":covered,
 },ensure_ascii=False,indent=2))
