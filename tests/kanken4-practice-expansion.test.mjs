@@ -8,6 +8,7 @@ import {thirdGrade4Paper} from '../kanken4/grade4-mock-paper3.mjs';
 import {practiceSets4To6} from '../kanken4/grade4-practice-sets-4-6.mjs';
 import {practiceSets7To10} from '../kanken4/grade4-practice-sets-7-10.mjs';
 import {practiceSets11To17} from '../kanken4/grade4-practice-sets-11-17.mjs';
+import {practiceSets18To24} from '../kanken4/grade4-practice-sets-18-24.mjs';
 import {upperGradeScope} from '../kanken/upper-grade-formats.mjs';
 import {normalized,validateGrade4Questions} from '../kanken4/grade4-validation.mjs';
 import {kanjiPracticePool} from '../kanken/shared/kanji-review.mjs';
@@ -23,8 +24,9 @@ const curriculum = require('../data/curriculum.json');
 const allocation = require('../kanken/data/upper-allocation.json');
 const scope = upperGradeScope('4',allocation,new Set(Object.keys(curriculum.glyphs)));
 const paths = {...require('../kanken4/data/kanjivg-paths.json'),...require('../kanken4/data/kanjivg-practice-expansion.json'),
-  ...require('../kanken4/data/kanjivg-practice-batch2.json')};
-const extra = process.env.GRADE4_PRACTICE_BATCH === 'first' ? practiceSets4To6 : [...practiceSets4To6,...practiceSets7To10,...practiceSets11To17];
+  ...require('../kanken4/data/kanjivg-practice-batch2.json'),
+  ...require('../kanken4/data/kanjivg-practice-batch3.json')};
+const extra = process.env.GRADE4_PRACTICE_BATCH === 'first' ? practiceSets4To6 : [...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24];
 const all = [...grade4Questions,...extra];
 const officialNew = new Set(scope.added);
 const labels = new Set(require('../assets/labels.json'));

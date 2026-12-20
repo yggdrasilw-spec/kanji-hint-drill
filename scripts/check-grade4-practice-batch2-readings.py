@@ -10,6 +10,7 @@ import unicodedata
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("html", type=Path, help="Agency for Cultural Affairs Joyo index HTML")
+parser.add_argument("--batch3", action="store_true", help="also check sets 18–24")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 table = args.html.read_bytes()
@@ -23,10 +24,11 @@ for char, cell in re.findall(r'<tr><td><font size="7">(.)</font>[^<]*(?:<font[^>
     values = re.split(r"<br\s*/?>", cell)
     readings[char] = {unescape(v).strip() for v in values if unescape(v).strip()}
 
+sources = [(11, 17), (18, 24)] if args.batch3 else [(11, 17)]
+imports = "".join(f"import {{practiceSets{a}To{b}}} from './kanken4/grade4-practice-sets-{a}-{b}.mjs';" for a, b in sources)
+sets = ",".join(f"...practiceSets{a}To{b}" for a, b in sources)
 output = subprocess.check_output([
-    "node", "--input-type=module", "-e",
-    "import {practiceSets11To17} from './kanken4/grade4-practice-sets-11-17.mjs';"
-    "console.log(JSON.stringify(practiceSets11To17));",
+    "node", "--input-type=module", "-e", imports + f"console.log(JSON.stringify([{sets}]));",
 ], cwd=root, encoding="utf8")
 questions = json.loads(output)
 
@@ -40,6 +42,7 @@ exceptions = {
     "k4-x12-w-5339": ("匹敵", "ヒツ", "ひっ"),
     "k4-x15-w-66ff": ("両替", "かえる", "がえ"),
     "k4-x17-r-5c48": ("屈服", "クツ", "くっ"),
+    "k4-x21-r-72e9": ("ぶどう狩り", "かり", "が"),
 }
 def plain(text):
     return unicodedata.normalize("NFKC", text).strip()
