@@ -1,6 +1,6 @@
 import {radicalHint} from './radical-hint.mjs';
 import {handwriting} from './handwriting.mjs?v=20261218-2';
-import {choicesUI, promptFor, readingControls} from './reading-choice.mjs?v=20261219-3';
+import {choicesUI, promptFor, readingControls} from './reading-choice.mjs?v=20261220-14';
 import {strokeOrder} from './stroke-order.mjs?v=20261218-2';
 import {examInkInput} from './exam-ink.mjs?v=20261218-2';
 
@@ -103,6 +103,14 @@ export function correctionInput(q,value,change) {
   return group;
 }
 
+function numberedChoiceLabel(text,index) {
+  const number = String(index + 1);
+  const style = number.length === 2 ? 'choice-number two-digits' : 'choice-number';
+  const label = document.createDocumentFragment();
+  label.append(node('span',number,style),'　',text);
+  return label;
+}
+
 export function gradePart(q,choices,value,change,{paths,bank,session,settings,mode,readKana,draft,saveDraft}) {
   if (q.type === 'handwriting') return gradeWriting(session?.mock && q.practiceCue ? {...q,cue:null} : q,value,change,
     {handwriteTail:session?.mock && session.examRevision && settings.kanaMode !== 'keyboard',readKana,draft,saveDraft});
@@ -187,11 +195,11 @@ export function gradePart(q,choices,value,change,{paths,bank,session,settings,mo
   if (!q.hidePrompt) group.append(promptFor(display));
   if (q.type === 'choice-generic') {
     group.append(choicesUI(choices,value,change,(option,index) => {
-      if (session.mock && q.choiceContext) return `${index+1}　${q.choiceContext.before}${option}${q.choiceContext.after}`;
-      return session.mock ? numbered ? `${index+1}　${option}` : code(option,index) : option;
+      if (session.mock && q.choiceContext) return numberedChoiceLabel(q.choiceContext.before + option + q.choiceContext.after,index);
+      return session.mock ? numbered ? numberedChoiceLabel(option,index) : code(option,index) : option;
     }));
   } else if (q.subtype === 'kana-spelling-2choice') {
-    group.append(choicesUI(choices,value,change,session.mock ? (option,index)=>`${index+1}　${option}` : undefined));
+    group.append(choicesUI(choices,value,change,session.mock ? (option,index)=>numberedChoiceLabel(option,index) : undefined));
   } else {
     const fill = q.readingBefore !== undefined || q.subtype === 'single-kana';
     const rows = fill ? 1 : bank.kankenGrade === 10 ? 3 : q.hidePrompt ? 4 : 7;

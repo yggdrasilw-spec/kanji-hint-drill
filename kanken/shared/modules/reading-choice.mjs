@@ -25,7 +25,8 @@ export function promptFor(question) {
 export function choicesUI(options, selected, onChange, label = option => option) {
   const group = el('div','','options');
   for (const [index,option] of options.entries()) {
-    const button = el('button',label(option,index));
+    const button = el('button');
+    button.append(label(option,index));
     button.type = 'button';
     button.setAttribute('aria-pressed',String(option === selected));
     button.onclick = () => {

@@ -182,8 +182,8 @@ meter, progress { display: block; width: 100%; accent-color: var(--accent); }
 .prompt rt { font-size: .55em; }
 [data-vertical="true"] .prompt { writing-mode: vertical-rl; max-height: clamp(148px, 36vh, 285px); margin: 0; }
 [data-vertical="true"] .prompt u { text-underline-position: right; }
-[data-vertical="true"] .context-number { text-orientation: upright; }
-[data-vertical="true"] .context-number.two-digits { text-combine-upright: all; }
+[data-vertical="true"] :is(.context-number,.choice-number) { text-orientation: upright; }
+[data-vertical="true"] :is(.context-number,.choice-number).two-digits { text-combine-upright: all; }
 [data-vertical="true"] .answer-part { display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 10px; }
 [data-vertical="true"] .question:has(.problem-pair) { direction: rtl; }
 [data-vertical="true"] .problem-pair { direction: ltr; }

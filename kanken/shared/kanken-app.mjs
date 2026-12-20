@@ -1,6 +1,6 @@
 import {radicalHint} from './modules/radical-hint.mjs';
 import {normalizeReading} from '../../reading.mjs';
-import {gradePart, sharedWordChoices} from './modules/grade-input.mjs?v=20261220-1';
+import {gradePart, sharedWordChoices} from './modules/grade-input.mjs?v=20261220-14';
 import {createPracticeSound} from '../../practice-sound.mjs';
 import {configureShapeData} from '../../shape-rules.mjs';
 import {expandDedicatedSections} from './kanken-dedicated-sections.mjs';
@@ -14,7 +14,7 @@ import {collectKanjiReview, kanjiPracticePool, kanjiReviewVersion} from './kanji
 import {renderKanjiReview} from './kanji-review-view.mjs';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
 import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=20261218-2';
-import {markReading, promptFor} from './modules/reading-choice.mjs?v=20261219-3';
+import {markReading, promptFor} from './modules/reading-choice.mjs?v=20261220-14';
 import {recognizeVerticalKana} from './modules/vertical-kana.mjs?v=20261218-2';
 import {addPracticeContent} from './kanken-practice-content.mjs';
 import {dedicatedPracticePool,expandMockBank} from './kanken-mock-content.mjs?v=20261220-4';
