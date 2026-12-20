@@ -1,0 +1,53 @@
+import {correction,okurigana,onkun,radical,reading,relations,structure,writing} from '../kanken-pre2/items.mjs';
+import {firstContextsA} from './practice-first-a.mjs';
+import {firstContextsB} from './practice-first-b.mjs';
+import {firstContextsC} from './practice-first-c.mjs';
+import {secondContextsA} from './practice-second-a.mjs';
+import {secondContextsB} from './practice-second-b.mjs';
+import {secondContextsC} from './practice-second-c.mjs';
+import {extras} from './practice-formats.mjs';
+import {fourKanji,question} from './items.mjs';
+
+const practice = (section,key,set,fields)=>question(section,key,{...fields,practiceOnly:true,set});
+
+function contextualQuestions(source,setOffset,series) {
+  return source.trim().split('\n').flatMap((line,index)=>{
+    const [targetChar,word,kana,focus,readContext,writeContext,note,alternates] = line.split('|');
+    const focusKind = focus.startsWith('語:') ? 'word' : 'character';
+    const focusReading = focus.replace(/^語:/u,'');
+    const key = series+'-'+targetChar.codePointAt(0).toString(16);
+    const set = setOffset+Math.floor(index/12);
+    const tags = {
+      targetChar,focusKind,focusReading,lessonWord:word,
+      explanation:word+'（'+[kana,alternates].filter(Boolean).join('、')+'）'+(note ? '。'+note : ''),
+    };
+    const [answer] = word.match(/^\p{Unified_Ideograph}+/u) || [];
+    if (!answer?.includes(targetChar)) throw Error('書き取りの対象字を確認してください。 '+line);
+    const tail = word.slice(answer.length);
+    if (tail && !kana.endsWith(tail)) throw Error('読みと送り仮名を確認してください。 '+line);
+    const writeKana = tail ? kana.slice(0,-tail.length) : kana;
+    return [
+      practice('reading',key,set,reading([word,kana,readContext,alternates?.split('、')],tags)),
+      practice('sentence-writing',key,set,writing([answer,writeKana,writeContext.replace('□','□'+tail)],tags)),
+    ];
+  });
+}
+const supplemental = [
+  ['onkun',extras.onkun.map(onkun)],
+  ['radical-pair',extras.radical.map(radical)],
+  ['structure',extras.structure.map(structure)],
+  ['four-kanji',fourKanji(extras.idioms,'practice-idioms-1')],
+  ['relations',relations(extras.relations).map(q=>({...q,kanaBank:q.sharedKanaBank}))],
+  ['homophone',extras.homophones.map(rows=>({items:rows.map(row=>writing(row))}))],
+  ['correction',extras.correction.map(correction)],
+  ['okurigana',extras.okurigana.map(okurigana)],
+];
+export const practiceItems = [
+  ...contextualQuestions(firstContextsA,1,'first-a'),
+  ...contextualQuestions(firstContextsB,7,'first-b'),
+  ...contextualQuestions(firstContextsC,13,'first-c'),
+  ...contextualQuestions(secondContextsA,21,'second-a'),
+  ...contextualQuestions(secondContextsB,24,'second-b'),
+  ...contextualQuestions(secondContextsC,26,'second-c'),
+  ...supplemental.flatMap(([section,items])=>items.map((fields,index)=>practice(section,'format-'+(index+1),1,fields))),
+];

@@ -1,0 +1,24 @@
+import {correction,okurigana,onkun,reading,relations,structure,writing} from '../kanken-pre2/items.mjs';
+import {fourKanji,question} from './items.mjs';
+import {paper1} from './paper-1.mjs';
+
+export function buildPaper(number,source) {
+  const key='m'+number;
+  const rows = [
+    ['reading',source.reading.map(row=>reading(row))],
+    ['onkun',source.onkun.map(onkun)],
+    ['structure',source.structure.map(row=>({...structure(row),examGroup:key+'-structure'}))],
+    ['four-kanji',fourKanji(source.idioms,key+'-idiom')],
+    ['relations',relations(source.relations)],
+    ['homophone',source.homophones.map(rows=>({items:rows.map(row=>writing(row))}))],
+    ['correction',source.correction.map(correction)],
+    ['okurigana',source.okurigana.map(okurigana)],
+    ['sentence-writing',source.writing.map(row=>writing(row))],
+  ];
+  return {
+    id:'k2-paper-'+number,label:'第'+number+'回・本番形式',
+    questions:rows.flatMap(([section,items])=>items.map((fields,index)=>
+      question(section,key+'-'+String(index+1).padStart(2,'0'),{...fields,examOnly:true}))),
+  };
+}
+export const papers = [buildPaper(1,paper1)];

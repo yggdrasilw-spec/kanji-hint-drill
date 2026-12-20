@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="../">
+  <title>漢検2級 模擬テスト</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../kanken/shared/kanken-ui.css?v=20261220-14">
+  <link rel="stylesheet" href="./grade2.css">
+  <script defer src="../assets/ort.wasm.min.js"></script>
+  <script type="module" src="./entry.mjs"></script>
+</head>
+<body data-kanken-grade="grade2" data-grade2-mock>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="suite-link" href="../">ひとふでヒント</a>
+      <nav class="grade-nav" aria-label="2級の練習と模試">
+        <a href="./">2級 練習</a>
+        <a href="./mock/" aria-current="page">2級 模試</a>
+      </nav>
+      <button id="open-settings" type="button">設定</button>
+    </div>
+  </header>
+  <main><p role="status">問題を読み込んでいます…</p></main>
+  <footer>
+    <p>追加の筆順パスは <a href="https://kanjivg.tagaini.net/">KanjiVG</a> © Ulrich Apel のSVGから抽出。
+      <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+  </footer>
+</body>
+</html>
