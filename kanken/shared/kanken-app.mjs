@@ -14,8 +14,9 @@ import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=20261218-2';
 import {markReading, promptFor} from './modules/reading-choice.mjs?v=20261219-3';
 import {recognizeVerticalKana} from './modules/vertical-kana.mjs?v=20261218-2';
 import {addPracticeContent} from './kanken-practice-content.mjs';
-import {dedicatedPracticePool,expandMockBank} from './kanken-mock-content.mjs?v=20261220-3';
+import {dedicatedPracticePool,expandMockBank} from './kanken-mock-content.mjs?v=20261220-4';
 import {expandGradePools,wholeGradeReadingPool} from './kanken-grade-pools.mjs';
+import {expandWritingPools,wholeGradeWritingPool} from './kanken-writing-pools.mjs';
 
 const $ = id => document.getElementById(id);
 function element(tag,text = '',className = '') {
@@ -65,7 +66,7 @@ const read = async path => {
 };
 
 export function startKanken(bank,curriculum) {
-  bank = expandGradePools(expandMockBank(addPracticeContent(bank,curriculum),curriculum),curriculum);
+  bank = expandWritingPools(expandGradePools(expandMockBank(addPracticeContent(bank,curriculum),curriculum),curriculum),curriculum);
   const storage = createStorage(bank.kankenGrade,() => {
     $('storage-message').textContent = 'この ブラウザーに ほぞん できません。';
     $('storage-message').hidden = false;
@@ -145,7 +146,9 @@ export function startKanken(bank,curriculum) {
 
   function poolForPractice() {
     const pool = bank.questions.filter(q => q.sectionId === $('section').value && !q.retired && !q.examLegacy && !q.examOnly);
-    return questionsThrough(wholeGradeReadingPool(dedicatedPracticePool(pool),$('unit').value),curriculum,bank.schoolGrade,$('unit').value);
+    const unitId = $('unit').value;
+    const readingPool = wholeGradeReadingPool(dedicatedPracticePool(pool),unitId);
+    return questionsThrough(wholeGradeWritingPool(readingPool,unitId),curriculum,bank.schoolGrade,unitId);
   }
 
   function refreshPool() {
