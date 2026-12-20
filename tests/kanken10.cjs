@@ -3,12 +3,12 @@ let playwright;
 try { playwright = require('playwright'); }
 catch { playwright = require('C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'); }
 const bank = require('../kanken10/data/kanken10-questions.json');
-const {glyphs} = require('../data/curriculum.json');
+const curriculum = require('../data/curriculum.json');
+const {glyphs} = curriculum;
 const kana = require('../data/kana.json').glyphs;
 const base = new URL(process.env.APP_URL || 'http://127.0.0.1:8897/');
 const site = new URL('kanji-hint-drill/',base);
 const key = 'kanken-drill-v1-grade10';
-const byId = new Map(bank.questions.map(q => [q.id,q]));
 
 async function draw(page,char,remove = false) {
   const points = await page.evaluate(async ({url,paths}) => {
@@ -64,6 +64,8 @@ async function fit(page) {
 }
 
 (async () => {
+  const {addPracticeContent} = await import('../kanken/shared/kanken-practice-content.mjs');
+  const byId = new Map(addPracticeContent(bank,curriculum).questions.map(q => [q.id,q]));
   const browser = await playwright.chromium.launch({headless:true,channel:'msedge'});
   try {
     const context = await browser.newContext({viewport:{width:1366,height:768}});
@@ -88,6 +90,10 @@ async function fit(page) {
         const practice = bank.questions.filter(q => q.sectionId !== section.id || q.answer === '木');
         await page.route('**/kanken10-questions.json*',route => route.fulfill({json:{...bank,questions:practice}}));
         await load(page);
+        await page.locator('#count').evaluate(select => select.add(new Option('1もん','1')));
+        await page.selectOption('#count','1');
+        // Keep the controlled 木 sample ahead of the added practice examples.
+        await page.evaluate(() => {Math.random = () => .999999;});
       }
       await page.selectOption('#section',section.id);
       await page.click('#start-practice');

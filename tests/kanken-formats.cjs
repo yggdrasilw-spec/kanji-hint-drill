@@ -7,6 +7,9 @@ const base = new URL(process.env.APP_URL || 'http://127.0.0.1:8897/');
 const version = grade => '20261219-k'+grade+(grade === 6 ? '-4' : '-3');
 
 (async () => {
+  const {addPracticeContent} = await import('../kanken/shared/kanken-practice-content.mjs');
+  const {expandMockBank} = await import('../kanken/shared/kanken-mock-content.mjs');
+  const curriculum = require('../data/curriculum.json');
   const browser = await playwright.chromium.launch({headless:true,channel:'msedge'});
   try {
     for (const grade of [10,9,8,7,6,5]) {
@@ -14,8 +17,9 @@ const version = grade => '20261219-k'+grade+(grade === 6 ? '-4' : '-3');
       const requests = [], errors = [];
       page.on('request',request=>requests.push(request.url()));
       page.on('pageerror',error=>errors.push(error.message));
-      const bank = grade === 10 ? require('../kanken10/data/kanken10-questions.json') :
+      const rawBank = grade === 10 ? require('../kanken10/data/kanken10-questions.json') :
         require('../kanken'+grade+'/data/questions.json');
+      const bank = expandMockBank(addPracticeContent(rawBank,curriculum),curriculum);
       const byId = new Map(bank.questions.map(q=>[q.id,q]));
       const response = await page.goto(new URL('kanken'+grade+'/?verify='+Date.now(),base).href);
       assert.equal(response.status(),200);
@@ -30,6 +34,10 @@ const version = grade => '20261219-k'+grade+(grade === 6 ? '-4' : '-3');
       await modal.waitFor();
       await page.keyboard.press('Escape');
       await modal.waitFor({state:'hidden'});
+      await page.evaluate(() => {
+        let seed = 17;
+        Math.random = () => (seed = (Math.imul(seed,1664525)+1013904223) >>> 0) / 2**32;
+      });
       await page.click('#start-mock');
       const open = async (section,index = 0) => {
         await page.click('#jump');
@@ -71,7 +79,8 @@ const version = grade => '20261219-k'+grade+(grade === 6 ? '-4' : '-3');
         const {labels} = await open({7:8,8:4,9:6}[grade]);
         assert.deepEqual(labels,grade === 7 ? ['1〜3','4〜6','7〜10'] : ['1・2','3・4','5・6','7・8','9・10']);
         assert.equal(await root.locator('.shared-radical').count(),1);
-        assert.equal(await root.locator('.radical-name').count(),grade === 9 ? 0 : 1);
+        assert.equal(await root.locator('.radical-name').count(),1);
+        await root.locator('.shared-radical img').evaluate(image=>image.decode());
         await fit();
       }
       if (grade <= 7) {
@@ -91,6 +100,7 @@ const version = grade => '20261219-k'+grade+(grade === 6 ? '-4' : '-3');
       if (grade <= 6) {
         const section = grade === 6 ? 3 : 2;
         await open(section);
+        assert.equal(await root.locator('.shared-radical').count(),0);
         const current = await root.locator('.options').first().getByRole('button').allTextContents();
         assert.equal(current.length,10);
         await open(section,1);

@@ -109,6 +109,18 @@ meter, progress { display: block; width: 100%; accent-color: var(--accent); }
   font: 600 clamp(2.25rem, 6vh, 3.25rem)/1.25 'Klee One', 'Yu Kyokasho', serif;
   text-align: center;
 }
+.radical-glyph {
+  display: block;
+  width: 1.35em;
+  height: 1.18em;
+  margin-inline: auto;
+}
+.writing-radical {
+  flex: none;
+  align-self: flex-start;
+  font-size: clamp(1.5rem, 5vw, 2.4rem);
+}
+.writing-radical .radical-name { font-size: .75rem; }
 .radical-name {
   display: block;
   padding: .12em .5em .35em;
@@ -170,6 +182,8 @@ meter, progress { display: block; width: 100%; accent-color: var(--accent); }
 .prompt rt { font-size: .55em; }
 [data-vertical="true"] .prompt { writing-mode: vertical-rl; max-height: clamp(148px, 36vh, 285px); margin: 0; }
 [data-vertical="true"] .prompt u { text-underline-position: right; }
+[data-vertical="true"] .context-number { text-orientation: upright; }
+[data-vertical="true"] .context-number.two-digits { text-combine-upright: all; }
 [data-vertical="true"] .answer-part { display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 10px; }
 [data-vertical="true"] .question:has(.problem-pair) { direction: rtl; }
 [data-vertical="true"] .problem-pair { direction: ltr; }

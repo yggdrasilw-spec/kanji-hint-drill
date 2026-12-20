@@ -1,3 +1,5 @@
+import {practiceTargets} from './kanken-practice-content.mjs';
+
 export function shuffle(items, random = Math.random) {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -42,6 +44,13 @@ export function mockQuestions(bank, random = Math.random, format) {
     if (section === writingSection && gradeTenWriting) return gradeTenWriting;
     const pool = bank.questions.filter(q => q.sectionId === section.id && !q.practiceOnly && !q.retired && !q.examLegacy);
     const items = section.module === 'stroke-order' ? weightedStrokeSample(pool, random) : shuffle(pool, random);
+    if (bank.kankenGrade === 8 && section.id === 'sentence-writing' &&
+        pool.some(q=>q.id.startsWith('k8-mock-expansion-writing-'))) {
+      const weighted = items.filter(q=>q.examOnly).map(q=>({
+        q,rank:random() ** (1 / (1+2*(q.mockFocus || 0)))
+      })).sort((a,b)=>b.rank-a.rank).map(({q})=>q);
+      return selectWritingContexts(weighted,section.examSizes);
+    }
     if (section.examSizes) {
       const used = new Set();
       const selected = [];
@@ -60,11 +69,15 @@ export function mockQuestions(bank, random = Math.random, format) {
     if (section.id === 'stroke-ending') return ['とめ','はね'].flatMap(label => items.filter(q => q.answer === label).slice(0,2));
     if (section.id === 'compound' && bank.kankenGrade === 5) {
       const groups = Map.groupBy(items.filter(q => q.examGroup),q => q.examGroup);
-      if (groups.size) return shuffle([...groups.values()],random)[0];
+      if (groups.size) return shuffle([...groups.values()],random)
+        .map(group=>({group, rank: random() ** (1 / (1+4*group.reduce((sum,q)=>sum+(q.mockFocus || 0),0)))}))
+        .sort((a,b)=>b.rank-a.rank)[0].group;
     }
     if (section.id === 'radical-pair') {
       const seen = new Set();
-      return items.filter(q => {
+      const ordered = bank.kankenGrade === 5 && items.some(q=>q.mockFocus !== undefined) ?
+        favor(items,4,q=>q.items[1].answer) : items;
+      return ordered.filter(q => {
         const name = q.items[bank.kankenGrade === 5 ? 1 : 0].answer;
         if (seen.has(name)) return false;
         seen.add(name);
@@ -75,7 +88,8 @@ export function mockQuestions(bank, random = Math.random, format) {
       const kinds = section.id === 'relations' ? ['対義語','類義語'] : ['反対のことば'];
       return kinds.flatMap(kind => {
         const seen = new Set();
-        const candidates = items.filter(q => {
+        const source = bank.kankenGrade === 5 && items.some(q=>q.mockFocus !== undefined) ? favor(items,3,q=>q.sampleGroup+'/'+q.reading,kind) : items;
+        const candidates = source.filter(q => {
           if (q.sampleGroup !== kind || (q.before+q.answer+q.after).length !== 2 ||
               seen.has(q.reading)) return false;
           seen.add(q.reading);
@@ -85,10 +99,29 @@ export function mockQuestions(bank, random = Math.random, format) {
         return candidates.slice(0,5);
       });
     }
+    if (bank.kankenGrade === 5 && items.some(q=>q.mockFocus !== undefined)) {
+      const dedicated = items.filter(q=>q.mockDedicated);
+      if (section.id === 'sound-pair' && dedicated.length) {
+        if (dedicated.length < section.mockCount) throw Error('5級の音訓問題が不足しています。');
+        return shuffle(favor(dedicated,7).slice(0,section.mockCount),random);
+      }
+      if (section.id === 'homophone' && dedicated.length) {
+        const used = new Set();
+        const unique = favor(dedicated,4,q=>String(q.items[0].reading).normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)))
+          .filter(q=>{
+            const answers = q.items.map(part=>part.answer);
+            if (answers.some(answer=>used.has(answer))) return false;
+            answers.forEach(answer=>used.add(answer));
+            return true;
+          });
+        if (unique.length < section.mockCount) throw Error('5級の同音異字問題が不足しています。');
+        return shuffle(unique.slice(0,section.mockCount),random);
+      }
+    }
     if (bank.kankenGrade < 10) {
       const sampleFrom = (candidates,count) => {
-        const emphasis = candidates.filter(q => q.focusGrade === bank.schoolGrade);
-        const other = candidates.filter(q => q.focusGrade !== bank.schoolGrade);
+        const emphasis = candidates.filter(q => q.mockFocus === undefined ? q.focusGrade === bank.schoolGrade : q.mockFocus > 0);
+        const other = candidates.filter(q => q.mockFocus === undefined ? q.focusGrade !== bank.schoolGrade : q.mockFocus === 0);
         const limit = Math.ceil(count * .8);
         return uniqueTargets([...emphasis.slice(0,limit),...other,...emphasis.slice(limit)]).slice(0,count);
       };
@@ -113,6 +146,19 @@ export function mockQuestions(bank, random = Math.random, format) {
     if (sample.length !== section.mockCount) throw Error('もぎテストの もんだいが たりません。');
     return sample;
   });
+}
+
+function favor(items,count,key = q=>q.id,kind) {
+  const seen = new Set();
+  const distinct = candidates => candidates.filter(q=>{
+    const id = key(q);
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+  const eligible = kind ? items.filter(q=>q.sampleGroup===kind && (q.before+q.answer+q.after).length===2) : items;
+  const focus = distinct(eligible.filter(q=>q.mockFocus>0));
+  return [...focus.slice(0,count),...distinct(eligible.filter(q=>!(q.mockFocus>0))),...focus.slice(count)];
 }
 
 function selectWritingContexts(items,sizes) {
@@ -156,12 +202,64 @@ export function sharedExamChoices(items, bank, random = Math.random) {
   return shared;
 }
 
-export function practiceQuestions(pool, limit) {
-  const items = shuffle(pool);
+export function practiceQuestions(pool, limit, bank, curriculum, unitId, random = Math.random) {
+  const items = shuffle(pool,random);
   if (!Number.isFinite(limit)) return items;
-  const varied = uniqueTargets(items);
-  const picked = new Set(varied);
-  return [...varied, ...items.filter(q => !picked.has(q))].slice(0, limit);
+  if (!bank || !curriculum || bank.schoolGrade === 1 || unitId) {
+    const varied = uniqueTargets(items);
+    const picked = new Set(varied);
+    return [...varied,...items.filter(q=>!picked.has(q))].slice(0,limit);
+  }
+
+  const entries = items.map(question => {
+    const chars = practiceTargets(question);
+    return {
+      question,
+      chars,
+      key:[...new Set(chars)].sort().join('') || question.id
+    };
+  }).filter(({chars}) => chars.length && chars.every(char=>curriculum.glyphs[char]?.grade <= bank.schoolGrade));
+  const currentGrade = ({chars}) => chars.some(char=>curriculum.glyphs[char].grade === bank.schoolGrade);
+  const contextualWriting = ['reading','sentence-writing'].includes(pool[0]?.sectionId);
+  const extension = contextualWriting && random() < .25 ?
+    entries.find(({question})=>question.practiceExtension) : undefined;
+  const extensionFirst = (a,b) => Number(b===extension) - Number(a===extension);
+  const current = entries.filter(currentGrade);
+  if (contextualWriting) {
+    current.sort((a,b) => extensionFirst(a,b) || density(b) - density(a));
+  }
+  function density({chars}) {
+    return chars.filter(char=>curriculum.glyphs[char].grade===bank.schoolGrade).length / chars.length;
+  }
+  const previous = entries.filter(entry=>!currentGrade(entry));
+  // Give older kanji meaningful contexts in the two main drill types.
+  const contextual = ({question:q,chars}) => {
+    if (q.practiceExtension || chars.length > 1) return true;
+    return [q.before?.match(/\p{Unified_Ideograph}$/u)?.[0],q.after?.match(/^\p{Unified_Ideograph}/u)?.[0]]
+      .some(char => char && char !== chars[0]);
+  };
+  const requiresContext = contextualWriting;
+  const preferred = requiresContext ? previous.filter(contextual) : previous;
+  if (requiresContext) preferred.sort((a,b) => extensionFirst(a,b) || Number(a.chars.length > 1) - Number(b.chars.length > 1));
+  const remaining = requiresContext ? previous.filter(entry=>!contextual(entry)) : [];
+
+  const expectation = limit * .7;
+  const target = Math.floor(expectation) + Number(random() < expectation % 1);
+  const selected = new Set();
+  const keys = new Set();
+  function take(candidates, upTo, distinct = true) {
+    for (const entry of candidates) {
+      if (selected.size >= upTo) break;
+      if (selected.has(entry) || (distinct && keys.has(entry.key))) continue;
+      keys.add(entry.key);
+      selected.add(entry);
+    }
+  }
+  take(current,target);
+  take([...preferred,...remaining],limit);
+  take(current,limit);
+  take(entries,limit,false);
+  return shuffle([...selected].map(entry=>entry.question),random);
 }
 
 export function scoreRows(rows, bank, mock = true) {

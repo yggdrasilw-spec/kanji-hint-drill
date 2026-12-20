@@ -1,3 +1,4 @@
+import {radicalHint} from './radical-hint.mjs';
 import {handwriting} from './handwriting.mjs?v=20261218-2';
 import {choicesUI, promptFor, readingControls} from './reading-choice.mjs?v=20261219-3';
 import {strokeOrder} from './stroke-order.mjs?v=20261218-2';
@@ -47,7 +48,7 @@ export function sharedWordChoices(q,options,values,save,first) {
 export function gradeWriting(q,value,change,{handwriteTail,readKana,draft,saveDraft} = {}) {
   const group = node('div','','writing-problem');
   const text = node('div','','prompt-group');
-  if (q.cue) text.append(node('p',q.cue,'prompt writing-cue'));
+  if (q.cue) text.append(radicalHint(q.id,{compact:true}) || node('p',q.cue,'prompt writing-cue'));
   if (q.givenKanji) text.append(node('p','○ ' + q.givenKanji,'prompt writing-cue'));
   if (!q.hidePrompt) {
     const target = q.underlineReading ? q.reading.replace(/[ぁ-ゖ]/gu,char =>

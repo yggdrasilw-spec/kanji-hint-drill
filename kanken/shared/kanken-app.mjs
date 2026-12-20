@@ -1,17 +1,20 @@
+import {radicalHint} from './modules/radical-hint.mjs';
 import {normalizeReading} from '../../reading.mjs';
-import {gradePart, sharedWordChoices} from './modules/grade-input.mjs?v=20261219-3';
+import {gradePart, sharedWordChoices} from './modules/grade-input.mjs?v=20261220-1';
 import {createPracticeSound} from '../../practice-sound.mjs';
 import {configureShapeData} from '../../shape-rules.mjs';
 import {createRecognizer} from '../../shared/recognizer.mjs';
 import {kanjivgView} from '../../shared/kanjivg-view.mjs';
 import {judgeWriting} from '../../shared/writing-judge.mjs?v=20261218-2';
-import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261219-3';
+import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-1';
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=20261218-2';
 import {createStorage} from './kanken-storage.mjs?v=20261218-2';
 import {questionsThrough, unitsFor} from './unit-filter.mjs';
 import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=20261218-2';
 import {markReading, promptFor} from './modules/reading-choice.mjs?v=20261219-3';
 import {recognizeVerticalKana} from './modules/vertical-kana.mjs?v=20261218-2';
+import {addPracticeContent} from './kanken-practice-content.mjs';
+import {dedicatedPracticePool,expandMockBank} from './kanken-mock-content.mjs';
 
 const $ = id => document.getElementById(id);
 function element(tag,text = '',className = '') {
@@ -29,6 +32,13 @@ function button(text, action) {
 const symbols = {correct:'○',review:'△',wrong:'×',blank:'みかいとう',unavailable:'ようかくにん'};
 const partCount = q => (q.items || q.pair)?.length ?? 1;
 const reviewRevision = 4;
+function radicalClue(q) {
+  const hint = radicalHint(q.id);
+  if (hint) return hint;
+  const clue = element('p',q.radical,'shared-radical');
+  if (q.radicalName) clue.append(element('span',q.radicalName,'radical-name'));
+  return clue;
+}
 function contextPrompt(q,first) {
   const prompt = element('p','','prompt context-prompt');
   for (const segment of q.context) {
@@ -38,7 +48,8 @@ function contextPrompt(q,first) {
       const target = element(q.contextKind === 'reading' ? 'u' : 'span',segment.text || '□','context-slot');
       const marker = element('ruby','');
       marker.append(target,element('rt',q.contextKind === 'writing' ? q.items[segment.slot].reading : ''));
-      const number = element('sup',String(first+segment.slot),'context-number');
+      const value = String(first+segment.slot);
+      const number = element('sup',value,value.length === 2 ? 'context-number two-digits' : 'context-number');
       prompt.append(marker,number);
     }
   }
@@ -53,6 +64,7 @@ const read = async path => {
 };
 
 export function startKanken(bank,curriculum) {
+  bank = expandMockBank(addPracticeContent(bank,curriculum),curriculum);
   const storage = createStorage(bank.kankenGrade,() => {
     $('storage-message').textContent = 'この ブラウザーに ほぞん できません。';
     $('storage-message').hidden = false;
@@ -132,7 +144,7 @@ export function startKanken(bank,curriculum) {
 
   function poolForPractice() {
     const pool = bank.questions.filter(q => q.sectionId === $('section').value && !q.retired && !q.examLegacy && !q.examOnly);
-    return questionsThrough(pool,curriculum,bank.schoolGrade,$('unit').value);
+    return questionsThrough(dedicatedPracticePool(pool),curriculum,bank.schoolGrade,$('unit').value);
   }
 
   function refreshPool() {
@@ -296,10 +308,9 @@ export function startKanken(bank,curriculum) {
     $('question').style.setProperty('--answer-columns',String(partCount(q)));
     $('question').replaceChildren();
     if (q.radical) {
-      const clue = element('p',q.radical,'shared-radical');
+      const clue = radicalClue(q);
       clue.id = 'shared-radical';
       $('question').append(clue);
-      if (q.radicalName) clue.append(element('span',q.radicalName,'radical-name'));
     }
     if (q.sharedReading) $('question').append(element('p',q.sharedReading,'shared-exam-clue'));
     const sharedKana = session.mock && session.examRevision >= 2 &&
@@ -456,6 +467,8 @@ export function startKanken(bank,curriculum) {
     for (const [index,part] of (q.items || [q]).entries()) {
       if (part.type === 'exam-ink') $('feedback').append(examInkComparison(part,q.items ? row.answer?.[index] : row.answer,paths));
     }
+    const radical = q.sectionId === 'radical-pair' && radicalHint(q.id,{afterAnswer:true,answerForm:q.radicalAnswerForm});
+    if (radical) $('feedback').append(radical);
     if (q.explanation) $('feedback').append(element('p',q.explanation));
     if (q.type === 'stroke-order' || q.items?.[0].type === 'stroke-order') $('feedback').append(kanjivgView(paths(q.char || q.items[0].char),{animate:true}));
     if (q.type === 'handwriting' && !correct) {
@@ -557,7 +570,8 @@ export function startKanken(bank,curriculum) {
         $('review').append(review);
         continue;
       }
-      if (q.radical) review.append(element('p',q.radicalName ? q.radical+' '+q.radicalName : q.radical,'shared-radical'));
+      const radical = q.radical ? radicalClue(q) : radicalHint(q.id,{afterAnswer:q.sectionId === 'radical-pair',answerForm:q.radicalAnswerForm});
+      if (radical) review.append(radical);
       if (q.context) review.append(contextPrompt(q,number));
       for (const [index,part] of (q.items || q.pair || [q]).entries()) {
         if (part.type === 'stroke-order') review.append(kanjivgView(paths(part.char),{highlight:part.highlightStroke}));
@@ -714,7 +728,7 @@ export function startKanken(bank,curriculum) {
   if (formatSelect) formatSelect.onchange = refreshOutline;
   refreshOutline();
   $('mock-details').textContent = questionTotal + 'もん ・ ' + bank.timeLimitMinutes + 'ぷん ・ ' + bank.maxScore + 'てん';
-  $('start-practice').onclick = () => begin(practiceQuestions(poolForPractice(),Number($('count').value)));
+  $('start-practice').onclick = () => begin(practiceQuestions(poolForPractice(),Number($('count').value),bank,curriculum,$('unit').value));
   $('start-mock').onclick = () => {
     const format = selectedFormat();
     begin(mockQuestions(bank,Math.random,format),true,format);

@@ -22,13 +22,17 @@ async function ink(page,canvas,char) {
 }
 
 (async()=>{
+  const {addPracticeContent} = await import('../kanken/shared/kanken-practice-content.mjs');
+  const {expandMockBank} = await import('../kanken/shared/kanken-mock-content.mjs');
+  const curriculum = require('../data/curriculum.json');
   const browser = await playwright.chromium.launch({headless:true,channel:'msedge'});
   try {
     const page = await browser.newPage({viewport:{width:1024,height:600}});
     const errors = [];
     page.on('pageerror',error => errors.push(error.message));
     for (const grade of [9,8,7,6,5]) {
-      const bank = require('../kanken'+grade+'/data/questions.json');
+      const rawBank = require('../kanken'+grade+'/data/questions.json');
+      const bank = expandMockBank(addPracticeContent(rawBank,curriculum),curriculum);
       const byId = new Map(bank.questions.map(q=>[q.id,q]));
       const url = new URL('kanken'+grade+'/',base).href;
       await page.goto(url);
@@ -39,6 +43,10 @@ async function ink(page,canvas,char) {
       await page.setViewportSize({width:390,height:844});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
       await page.setViewportSize({width:1024,height:600});
+      await page.evaluate(() => {
+        let seed = 17;
+        Math.random = () => (seed = (Math.imul(seed,1664525)+1013904223) >>> 0) / 2**32;
+      });
       await page.click('#start-mock');
       const first = byId.get(await page.locator('#question').getAttribute('data-question'));
       const firstAnswer = first.items?.[0].answer ?? first.answer;
@@ -51,7 +59,12 @@ async function ink(page,canvas,char) {
         assert.deepEqual(await section.getByRole('button').allTextContents(),['1・2','3・4','5・6','7・8','9・10']);
         await section.getByRole('button').first().click();
         const question = byId.get(await page.locator('#question').getAttribute('data-question'));
-        assert.equal(await page.locator('#question .shared-radical').textContent(),question.radical);
+        const clue = page.locator('#question .shared-radical');
+        const {hints,labels} = await import('../kanken/shared/radical-hints/index.mjs');
+        assert.equal(await clue.textContent(),labels[hints[question.id]]);
+        const image = clue.locator('img');
+        await image.evaluate(node=>node.decode());
+        assert.match(await image.getAttribute('src'),new RegExp('/'+hints[question.id]+'[.]svg$'));
         const canvases = page.locator('#question canvas');
         assert.equal(await canvases.count(),2);
         for (const [width,height] of [[320,700],[1024,600]]) {
@@ -187,7 +200,7 @@ async function ink(page,canvas,char) {
         }
       }
       await page.click('#check');
-      await page.locator('#feedback p').waitFor();
+      await page.locator('#feedback > p').first().waitFor();
       const verdict = await page.locator('#feedback').innerText();
       assert.match(verdict,grade === 8 ? /○|△/ : /○ ばっちり！/,question.id + ' ' + verdict);
     }
