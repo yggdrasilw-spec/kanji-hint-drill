@@ -12,6 +12,7 @@ import {practiceSets18To24} from '../kanken4/grade4-practice-sets-18-24.mjs';
 import {practiceSets25To30} from '../kanken4/grade4-practice-sets-25-30.mjs';
 import {practiceSets31To35} from '../kanken4/grade4-practice-sets-31-35.mjs';
 import {practiceSets36To43} from '../kanken4/grade4-practice-sets-36-43.mjs';
+import {finishingPracticeSets,lastPracticeSet} from '../kanken4/grade4-practice-finish.mjs';
 import {upperGradeScope} from '../kanken/upper-grade-formats.mjs';
 import {han,normalized} from '../kanken4/grade4-validation.mjs';
 import {kanjiPracticePool} from '../kanken/shared/kanji-review.mjs';
@@ -28,18 +29,20 @@ const parts = q => q.items || q.pair || [q];
 const batch3 = process.argv.includes('--batch3');
 const coverage = process.argv.includes('--coverage');
 const secondContext = process.argv.includes('--second-context');
+const finish = process.argv.includes('--finish');
 const firstSet = batch3 ? 18 : 11;
 const lastSet = firstSet+6;
-const additions = secondContext ? practiceSets36To43 : coverage ? [...practiceSets25To30,...practiceSets31To35] :
+const additions = finish ? finishingPracticeSets : secondContext ? practiceSets36To43 : coverage ? [...practiceSets25To30,...practiceSets31To35] :
   batch3 ? practiceSets18To24 : practiceSets11To17;
 const prior = [
   ...grade4Questions,...practiceSets4To6,...practiceSets7To10,
-  ...(batch3 || coverage || secondContext ? practiceSets11To17 : []),
-  ...(coverage || secondContext ? practiceSets18To24 : []),
-  ...(secondContext ? [...practiceSets25To30,...practiceSets31To35] : []),
+  ...(batch3 || coverage || secondContext || finish ? practiceSets11To17 : []),
+  ...(coverage || secondContext || finish ? practiceSets18To24 : []),
+  ...(secondContext || finish ? [...practiceSets25To30,...practiceSets31To35] : []),
+  ...(finish ? practiceSets36To43 : []),
 ];
 const papers = [grade4MockQuestions,secondGrade4Paper.questions,thirdGrade4Paper.questions];
-assert.equal(prior.length,secondContext ? 702 : coverage ? 488 : batch3 ? 348 : 208);
+assert.equal(prior.length,finish ? 862 : secondContext ? 702 : coverage ? 488 : batch3 ? 348 : 208);
 assert.deepEqual(papers.map(paper=>paper.flatMap(parts).length),[120,120,120]);
 const skill = q => q.type==='reading-choice' ? 'reading' : 'writing';
 
@@ -77,7 +80,24 @@ const mocks = collect(papers.flat());
 const increased = collect([...prior,...additions]);
 const next = collect(additions);
 const targets = new Set(additions.map(q=>q.targetChar));
-if (secondContext) {
+if (finish) {
+  const pending=secondContextGaps(baseline);
+  assert.equal(pending.size,203);
+  assert.ok([...pending.values()].every(row=>row.reading===1 && row.writing===1));
+  if (process.argv.includes('--gaps-only')) {
+    console.log(JSON.stringify(Object.fromEntries(pending),null,2));
+    process.exit(0);
+  }
+  assert.deepEqual([...targets],[...pending.keys()].slice(0,targets.size));
+  for (const char of targets) {
+    const before=baseline.result.get(char), extra=next.result.get(char), after=increased.result.get(char);
+    for (const form of ['reading','writing']) {
+      assert.equal(extra[form].size,pending.get(char)[form],char+' '+form+' の追加数');
+      assert.equal(after[form].size,before[form].size+extra[form].size,char+' '+form+' の異文脈');
+    }
+  }
+  if (process.argv.includes('--require-complete')) assert.equal(secondContextGaps(increased).size,0);
+} else if (secondContext) {
   const pending=added.filter(char=>{
     const row=baseline.result.get(char);
     return row.reading.size<2 || row.writing.size<2;
@@ -114,16 +134,26 @@ if (secondContext) {
   assert.equal(targets.size,60);
   assert.equal(additions.length,140);
 }
-for (const char of coverage || secondContext ? [] : targets) {
+for (const char of coverage || secondContext || finish ? [] : targets) {
   assert.ok(added.includes(char),char+'は4級新出字');
   for (const bank of batch3 ? [baseline] : [baseline,mocks]) {
     const previous=bank.result.get(char);
     assert.equal(previous.reading.size+previous.writing.size,0,char+'の既出確認');
   }
 }
-for (const q of coverage || secondContext ? [] : additions.filter(q=>q.set===lastSet)) {
+for (const q of coverage || secondContext || finish ? [] : additions.filter(q=>q.set===lastSet)) {
   const pool=kanjiPracticePool({questions:[...prior,...additions]},q.targetChar,skill(q),new Set([q.id]));
   assert.ok(pool.some(item=>item.set>=firstSet && item.set<lastSet),q.id+'の字別復習');
+}
+
+function secondContextGaps(bank) {
+  const gaps=new Map();
+  for (const char of added) {
+    const row=bank.result.get(char);
+    const reading=Math.max(0,2-row.reading.size),writing=Math.max(0,2-row.writing.size);
+    if (reading || writing) gaps.set(char,{reading,writing});
+  }
+  return gaps;
 }
 
 function summarize(bank,scope) {
@@ -189,13 +219,14 @@ console.log(JSON.stringify({
       canonicalCounts([...targets].map(char=>readings(next.result.get(char),form==='bothForms' ? null : form).size)),
     ])),
   },
-  canonicalReadingNotes:secondContext ?
+  canonicalReadingNotes:finish ?
+    'Verified canonical counts reflect sets 11–'+lastPracticeSet+' only; earlier practice and mocks do not have verified labels.' : secondContext ?
     'Verified canonical counts reflect sets 11–43 only; earlier practice and mocks do not have verified labels.' : coverage ?
     'Verified canonical counts reflect sets 11–35 only; earlier practice and mocks do not have verified labels.' : batch3 ?
     'Verified canonical counts reflect sets 11–24 only; earlier practice and mocks do not have verified labels.' :
     'Verified canonical counts reflect sets 11–17 only; earlier practice and mocks do not have verified labels.',
-  ...(secondContext ? {gapsToTwoContexts:{before:practiceGap(baseline),after:practiceGap(increased)}} : {}),
-  ...(batch3 || coverage || secondContext ? {
+  ...(secondContext || finish ? {gapsToTwoContexts:{before:practiceGap(baseline),after:practiceGap(increased)}} : {}),
+  ...(batch3 || coverage || secondContext || finish ? {
     newCharactersWithNeitherPracticeForm:{before:neither(baseline).length,after:neither(increased).length},
     newTargetsPreviouslyInMockReadingOrWriting:{count:mockOverlap.length,characters:mockOverlap},
     cumulativeVerifiedRepresentativeReadings:Object.fromEntries(['reading','writing','bothForms'].map(form=>[form,
@@ -206,7 +237,7 @@ console.log(JSON.stringify({
     perCharacter:Object.fromEntries([...increased.result].map(([char,row])=>[char,{
       newInGrade4:added.includes(char),
       readingContexts:row.reading.size,writingContexts:row.writing.size,
-      ...(batch3 || coverage || secondContext ? {questionsPerReading:questionsPerReading.get(char) || {reading:{},writing:{}}} : {}),
+      ...(batch3 || coverage || secondContext || finish ? {questionsPerReading:questionsPerReading.get(char) || {reading:{},writing:{}}} : {}),
       representativeReadings:{
         reading:[...row.readings.reading].sort(),writing:[...row.readings.writing].sort(),
         bothForms:[...readings(row)].sort(),

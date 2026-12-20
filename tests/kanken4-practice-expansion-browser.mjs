@@ -11,15 +11,18 @@ import {practiceSets31To35} from '../kanken4/grade4-practice-sets-31-35.mjs';
 
 import {practiceSets36To43} from '../kanken4/grade4-practice-sets-36-43.mjs';
 
+import {finishingPracticeSets,lastPracticeSet} from '../kanken4/grade4-practice-finish.mjs';
+
 const require = createRequire(import.meta.url);
 let playwright;
 try { playwright = require('playwright'); }
 catch { playwright = require('C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'); }
-const paths = {...require('../kanken4/data/kanjivg-practice-expansion.json'),
+const paths = {...require('../kanken4/data/kanjivg-paths.json'),
+  ...require('../kanken4/data/kanjivg-practice-expansion.json'),
   ...require('../kanken4/data/kanjivg-practice-batch2.json'),
   ...require('../kanken4/data/kanjivg-practice-batch3.json'),
   ...require('../kanken4/data/kanjivg-practice-coverage.json')};
-const questions = [...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35,...practiceSets36To43];
+const questions = [...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35,...practiceSets36To43,...finishingPracticeSets];
 const root = new URL(process.env.APP_URL || 'http://127.0.0.1:8897/');
 const browser = await playwright.chromium.launch({headless:true,channel:process.env.BROWSER_CHANNEL || 'msedge'});
 const page = await browser.newPage({viewport:{width:320,height:700}});
@@ -44,6 +47,7 @@ async function home() {
   await page.locator('#home h1').waitFor();
 }
 async function trace(char) {
+  assert.ok(paths[char]?.length,char+' の筆順見本');
   const points = await page.evaluate(async ({url,source})=>{
     const {referenceStrokes} = await import(url);
     return referenceStrokes(source);
@@ -64,6 +68,32 @@ try {
   await page.route('**/*',route=>new URL(route.request().url()).origin===root.origin ? route.continue() : route.abort());
   await page.goto(new URL('kanken4/',root).href);
   await page.locator('#home h1').waitFor();
+  await page.evaluate(()=>{Math.random=()=>.999999;});
+  await start('reading',44);
+  assert.equal(await current(),'k4-x44-r-6247');
+  await question.locator('input').fill('おうぎ');
+  await question.locator('input').press('Enter');
+  await score();
+  assert.match(await page.locator('#feedback').textContent(),/×/);
+  await page.click('#next');
+  for (let index=1;index<10;index++) {
+    await page.click('#reveal');
+    await score();
+    await page.click('#next');
+  }
+  await page.locator('#result h1').waitFor();
+  await page.click('#result-home');
+  await page.reload();
+  await page.click('#start-weak');
+  assert.equal(await current(),'k4-x44-r-6247');
+  await question.locator('input').fill('せん');
+  await question.locator('input').press('Enter');
+  await score();
+  assert.match(await page.locator('#feedback').textContent(),/○/);
+  await page.click('#next');
+  await page.locator('#result h1').waitFor();
+  assert.equal((await state()).weak['k4-x44-r-6247'],0);
+  await page.click('#result-home');
   await page.evaluate(key=>{
     const old=JSON.parse(localStorage.getItem(key));
     old.weak['k4-r1-01']=2;
@@ -71,13 +101,13 @@ try {
   },key);
   await page.reload();
   await page.locator('#home h1').waitFor();
-  assert.match(await page.locator('#grade-scope').textContent(),/862問.*読み429.*書き取り425.*四字熟語8/);
+  assert.match(await page.locator('#grade-scope').textContent(),new RegExp((862+finishingPracticeSets.length)+'問.*読み'+(429+finishingPracticeSets.length/2)+'.*書き取り'+(425+finishingPracticeSets.length/2)+'.*四字熟語8'));
   await page.evaluate(()=>{Math.random=()=>.999999;});
   for (const section of ['reading','sentence-writing']) {
     await page.selectOption('#section',section);
     assert.deepEqual(await page.locator('#unit option').evaluateAll(options=>options.map(o=>Number(o.value))),
-      Array.from({length:43},(_,i)=>i+1));
-    for (let set=4;set<=43;set++) {
+      Array.from({length:lastPracticeSet},(_,i)=>i+1));
+    for (let set=4;set<=lastPracticeSet;set++) {
       await start(section,set);
       assert.equal(await current(),questions.find(q=>q.sectionId===section && q.set===set).id);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -219,6 +249,17 @@ try {
   assert.match(await page.locator('#feedback').textContent(),/○/);
   await home();
 
+  for (const set of [44,51,58].filter(n=>n<=lastPracticeSet)) {
+    await start('sentence-writing',set);
+    const q=questions.find(q=>q.set===set && q.sectionId==='sentence-writing');
+    assert.equal(await current(),q.id);
+    await trace(q.answer);
+    await page.click('#check');
+    await score();
+    assert.match(await page.locator('#feedback').textContent(),/○/);
+    await home();
+  }
+
   await start('sentence-writing',36);
   await trace('丈');
   await page.click('#check');
@@ -297,5 +338,5 @@ try {
   await page.selectOption('#section','four-kanji');
   assert.equal(await page.locator('#available').textContent(),'8問');
   assert.deepEqual(errors,[]);
-  console.log('追加40セット、新旧の丈の読みと書き、丹・繰・躍の採点、既存3セットと四字熟語8問、与と傾の別読み、侵の書字、書字採点、既存弱点、320/1024px');
+  console.log('追加セット、扇の読み・弱点再出題・書字、新旧の丈、丹・繰・躍の採点、既存3セットと四字熟語8問、与と傾の別読み、侵の書字、書字採点、既存弱点、320/1024px');
 } finally { await browser.close(); }

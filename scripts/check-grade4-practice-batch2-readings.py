@@ -13,6 +13,7 @@ parser.add_argument("html", type=Path, help="Agency for Cultural Affairs Joyo in
 parser.add_argument("--batch3", action="store_true", help="also check sets 18–24")
 parser.add_argument("--coverage", action="store_true", help="also check sets 18–35")
 parser.add_argument("--second-context", action="store_true", help="also check sets 18–43")
+parser.add_argument("--finish", action="store_true", help="also check all finishing sets loaded by the manifest")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 table = args.html.read_bytes()
@@ -27,14 +28,17 @@ for char, cell in re.findall(r'<tr><td><font size="7">(.)</font>[^<]*(?:<font[^>
     readings[char] = {unescape(v).strip() for v in values if unescape(v).strip()}
 
 sources = [(11, 17)]
-if args.batch3 or args.coverage or args.second_context:
+if args.batch3 or args.coverage or args.second_context or args.finish:
     sources.append((18, 24))
-if args.coverage or args.second_context:
+if args.coverage or args.second_context or args.finish:
     sources.extend([(25, 30), (31, 35)])
-if args.second_context:
+if args.second_context or args.finish:
     sources.append((36, 43))
 imports = "".join(f"import {{practiceSets{a}To{b}}} from './kanken4/grade4-practice-sets-{a}-{b}.mjs';" for a, b in sources)
 sets = ",".join(f"...practiceSets{a}To{b}" for a, b in sources)
+if args.finish:
+    imports += "import {finishingPracticeSets} from './kanken4/grade4-practice-finish.mjs';"
+    sets += ",...finishingPracticeSets"
 output = subprocess.check_output([
     "node", "--input-type=module", "-e", imports + f"console.log(JSON.stringify([{sets}]));",
 ], cwd=root, encoding="utf8")
@@ -59,6 +63,19 @@ exceptions = {
     "k4-x37-r-5339": ("匹敵", "ヒツ", "ひっ"),
     "k4-x37-w-5339": ("三匹", "ひき", "びき"),
     "k4-x39-w-57f7": ("執筆", "シツ", "しっ"),
+    "k4-x45-r-6577": ("屋敷", "しく", "しき"),
+    "k4-x46-r-676f": ("一杯", "ハイ", "ぱい"),
+    "k4-x46-w-676f": ("満杯", "ハイ", "ぱい"),
+    "k4-x49-w-70c8": ("烈風", "レツ", "れっ"),
+    "k4-x50-w-72e9": ("もみじ狩り", "かり", "が"),
+    "k4-x56-r-822c": ("一般公開", "ハン", "ぱん"),
+    "k4-x56-w-822c": ("一般道", "ハン", "ぱん"),
+    "k4-x58-r-8ce6": ("割賦", "フ", "ぷ"),
+    "k4-x58-w-8ce6": ("天賦", "フ", "ぷ"),
+    "k4-x59-w-8e0f": ("踏切", "ふむ", "ふみ"),
+    "k4-x59-w-8feb": ("ひっ迫", "ハク", "ぱく"),
+    "k4-x60-w-9063": ("心遣い", "つかう", "づか"),
+    "k4-x63-w-9aea": ("散髪", "ハツ", "ぱつ"),
 }
 def plain(text):
     return unicodedata.normalize("NFKC", text).strip()

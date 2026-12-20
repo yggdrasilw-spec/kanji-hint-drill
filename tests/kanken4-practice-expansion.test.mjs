@@ -12,6 +12,7 @@ import {practiceSets18To24} from '../kanken4/grade4-practice-sets-18-24.mjs';
 import {practiceSets25To30} from '../kanken4/grade4-practice-sets-25-30.mjs';
 import {practiceSets31To35} from '../kanken4/grade4-practice-sets-31-35.mjs';
 import {practiceSets36To43} from '../kanken4/grade4-practice-sets-36-43.mjs';
+import {finishingPracticeSets} from '../kanken4/grade4-practice-finish.mjs';
 import {upperGradeScope} from '../kanken/upper-grade-formats.mjs';
 import {normalized,validateGrade4Questions} from '../kanken4/grade4-validation.mjs';
 import {kanjiPracticePool} from '../kanken/shared/kanji-review.mjs';
@@ -30,7 +31,7 @@ const paths = {...require('../kanken4/data/kanjivg-paths.json'),...require('../k
   ...require('../kanken4/data/kanjivg-practice-batch2.json'),
   ...require('../kanken4/data/kanjivg-practice-batch3.json'),
   ...require('../kanken4/data/kanjivg-practice-coverage.json')};
-const extra = process.env.GRADE4_PRACTICE_BATCH === 'first' ? practiceSets4To6 : [...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35,...practiceSets36To43];
+const extra = process.env.GRADE4_PRACTICE_BATCH === 'first' ? practiceSets4To6 : [...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35,...practiceSets36To43,...finishingPracticeSets];
 const all = [...grade4Questions,...extra];
 const officialNew = new Set(scope.added);
 const labels = new Set(require('../assets/labels.json'));
@@ -54,8 +55,9 @@ test('4級通常練習を追加セットに分け、配当・解答欄・旧ID�
     const reading = questions.filter(q=>q.type==='reading-choice');
     const writing = questions.filter(q=>q.type==='handwriting');
     if (set<=32 || set>=36) {
-      assert.equal(reading.length,10);
-      assert.equal(writing.length,10);
+      const size = set===64 ? 3 : 10;
+      assert.equal(reading.length,size);
+      assert.equal(writing.length,size);
       assert.deepEqual(reading.map(q=>q.targetChar),writing.map(q=>q.targetChar));
     } else {
       assert.deepEqual([reading.length,writing.length],set===35 ? [9,5] : [10,10]);
@@ -129,4 +131,27 @@ test('追加分を4級練習・模試3回・他級の展開済み設問と同文
     add(q);
   }
   assert.deepEqual(overlaps,[]);
+});
+
+test('最終増補の漢字で表記した複合語を通常練習と重複させない',()=>{
+  const partlyWritten = new Map([['k4-x55-w-819a','皮膚炎']]);
+  const wordOf = q=>{
+    if (partlyWritten.has(q.id)) {
+      assert.match(q.before+q.answer+q.after,/皮膚えん/u);
+      return partlyWritten.get(q.id);
+    }
+    if (q.idiomWord) return q.idiomWord;
+    const target = q.target || q.answer;
+    if (!target || typeof target!=='string' || !/^\p{Unified_Ideograph}+$/u.test(target)) return '';
+    return (q.before?.match(/\p{Unified_Ideograph}+$/u)?.[0] || '')+target+
+      (q.after?.match(/^\p{Unified_Ideograph}+/u)?.[0] || '');
+  };
+  if (process.env.GRADE4_PRACTICE_BATCH==='first') return;
+  const words = new Set(all.filter(q=>q.set<44 || !q.set).map(wordOf));
+  for (const q of finishingPracticeSets) {
+    const word = wordOf(q);
+    if (word.length<2) continue;
+    assert.ok(!words.has(word),q.id+' 既出熟語 '+word);
+    words.add(word);
+  }
 });
