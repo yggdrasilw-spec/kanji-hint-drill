@@ -58,6 +58,16 @@ export function mockQuestions(bank, random = Math.random, format) {
       })).sort((a,b)=>b.rank-a.rank).map(({q})=>q);
       return selectWritingContexts(weighted,section.examSizes);
     }
+    if (bank.kankenGrade === 6 && section.id === 'sound-pair' && items.some(q => q.mockDedicated)) {
+      // Include all four combinations before filling the remaining slots.
+      const combinations = new Map();
+      for (const question of items) {
+        if (!combinations.has(question.answer)) combinations.set(question.answer, question);
+      }
+      const first = [...combinations.values()];
+      const picked = new Set(first);
+      return shuffle([...first,...items.filter(q => !picked.has(q))].slice(0,section.mockCount),random);
+    }
     if (section.examSizes) {
       const used = new Set();
       const selected = [];

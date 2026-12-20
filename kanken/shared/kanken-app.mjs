@@ -7,7 +7,7 @@ import {expandDedicatedSections} from './kanken-dedicated-sections.mjs';
 import {createRecognizer} from '../../shared/recognizer.mjs';
 import {kanjivgView} from '../../shared/kanjivg-view.mjs';
 import {judgeWriting} from '../../shared/writing-judge.mjs?v=20261218-2';
-import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-6';
+import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-7';
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=20261218-2';
 import {createStorage} from './kanken-storage.mjs?v=20261218-2';
 import {questionsThrough, unitsFor} from './unit-filter.mjs';
@@ -18,7 +18,7 @@ import {addPracticeContent} from './kanken-practice-content.mjs';
 import {dedicatedPracticePool,expandMockBank} from './kanken-mock-content.mjs?v=20261220-4';
 import {expandGradePools,wholeGradeReadingPool} from './kanken-grade-pools.mjs';
 import {expandWritingPools,wholeGradeWritingPool} from './kanken-writing-pools.mjs';
-import {expandFinalQuestions} from './kanken-final-questions.mjs';
+import {expandFinalQuestions} from './kanken-final-questions.mjs?v=20261220-7';
 
 const $ = id => document.getElementById(id);
 function element(tag,text = '',className = '') {
