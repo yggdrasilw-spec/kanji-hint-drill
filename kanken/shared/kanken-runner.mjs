@@ -1,4 +1,5 @@
 import {practiceTargets} from './kanken-practice-content.mjs';
+import {drawDedicatedSection} from './kanken-dedicated-sections.mjs';
 
 export function shuffle(items, random = Math.random) {
   const result = [...items];
@@ -43,6 +44,12 @@ export function mockQuestions(bank, random = Math.random, format) {
   return examSections(bank,format).flatMap(section => {
     if (section === writingSection && gradeTenWriting) return gradeTenWriting;
     const pool = bank.questions.filter(q => q.sectionId === section.id && !q.practiceOnly && !q.retired && !q.examLegacy);
+    const dedicated = pool.filter(q => q.dedicatedSection);
+    if (dedicated.length) {
+      const paper = drawDedicatedSection(shuffle(dedicated,random),section,bank.schoolGrade);
+      if (paper.length !== section.mockCount) throw Error('もぎテストの もんだいが たりません。');
+      return paper;
+    }
     const items = section.module === 'stroke-order' ? weightedStrokeSample(pool, random) : shuffle(pool, random);
     if (bank.kankenGrade === 8 && section.id === 'sentence-writing' &&
         pool.some(q=>q.id.startsWith('k8-mock-expansion-writing-'))) {
