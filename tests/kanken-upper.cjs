@@ -23,6 +23,7 @@ async function ink(page,canvas,char) {
 
 (async()=>{
   const {addPracticeContent} = await import('../kanken/shared/kanken-practice-content.mjs');
+  const {expandGradePools} = await import('../kanken/shared/kanken-grade-pools.mjs');
   const {expandMockBank} = await import('../kanken/shared/kanken-mock-content.mjs');
   const curriculum = require('../data/curriculum.json');
   const browser = await playwright.chromium.launch({headless:true,channel:'msedge'});
@@ -32,7 +33,7 @@ async function ink(page,canvas,char) {
     page.on('pageerror',error => errors.push(error.message));
     for (const grade of [9,8,7,6,5]) {
       const rawBank = require('../kanken'+grade+'/data/questions.json');
-      const bank = expandMockBank(addPracticeContent(rawBank,curriculum),curriculum);
+      const bank = expandGradePools(expandMockBank(addPracticeContent(rawBank,curriculum),curriculum),curriculum);
       const byId = new Map(bank.questions.map(q=>[q.id,q]));
       const url = new URL('kanken'+grade+'/',base).href;
       await page.goto(url);
@@ -166,7 +167,13 @@ async function ink(page,canvas,char) {
         await page.setViewportSize({width,height});
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),grade + '級 ' + width);
       }
-      if (grade === 9) await page.locator('#question .reading-input').fill(question.answer);
+      if (grade === 9) {
+        if (question.subtype === 'one-kana-fill') {
+          await page.locator('#question .options').getByRole('button',{name:question.answer,exact:true}).click();
+        } else {
+          await page.locator('#question .reading-input').fill(question.answer);
+        }
+      }
       if (grade === 8) {
         await ink(page,page.locator('#question canvas'),question.answer);
         await page.locator('#question').getByRole('textbox',{name:'送り仮名',exact:true}).fill(question.kanaTail);

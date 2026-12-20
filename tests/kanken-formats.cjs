@@ -8,6 +8,7 @@ const version = grade => '20261219-k'+grade+(grade === 6 ? '-4' : '-3');
 
 (async () => {
   const {addPracticeContent} = await import('../kanken/shared/kanken-practice-content.mjs');
+  const {expandGradePools} = await import('../kanken/shared/kanken-grade-pools.mjs');
   const {expandMockBank} = await import('../kanken/shared/kanken-mock-content.mjs');
   const curriculum = require('../data/curriculum.json');
   const browser = await playwright.chromium.launch({headless:true,channel:'msedge'});
@@ -19,7 +20,7 @@ const version = grade => '20261219-k'+grade+(grade === 6 ? '-4' : '-3');
       page.on('pageerror',error=>errors.push(error.message));
       const rawBank = grade === 10 ? require('../kanken10/data/kanken10-questions.json') :
         require('../kanken'+grade+'/data/questions.json');
-      const bank = expandMockBank(addPracticeContent(rawBank,curriculum),curriculum);
+      const bank = expandGradePools(expandMockBank(addPracticeContent(rawBank,curriculum),curriculum),curriculum);
       const byId = new Map(bank.questions.map(q=>[q.id,q]));
       const response = await page.goto(new URL('kanken'+grade+'/?verify='+Date.now(),base).href);
       assert.equal(response.status(),200);

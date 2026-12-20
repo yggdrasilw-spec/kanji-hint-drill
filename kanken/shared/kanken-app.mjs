@@ -15,6 +15,7 @@ import {markReading, promptFor} from './modules/reading-choice.mjs?v=20261219-3'
 import {recognizeVerticalKana} from './modules/vertical-kana.mjs?v=20261218-2';
 import {addPracticeContent} from './kanken-practice-content.mjs';
 import {dedicatedPracticePool,expandMockBank} from './kanken-mock-content.mjs';
+import {expandGradePools,wholeGradeReadingPool} from './kanken-grade-pools.mjs';
 
 const $ = id => document.getElementById(id);
 function element(tag,text = '',className = '') {
@@ -64,7 +65,7 @@ const read = async path => {
 };
 
 export function startKanken(bank,curriculum) {
-  bank = expandMockBank(addPracticeContent(bank,curriculum),curriculum);
+  bank = expandGradePools(expandMockBank(addPracticeContent(bank,curriculum),curriculum),curriculum);
   const storage = createStorage(bank.kankenGrade,() => {
     $('storage-message').textContent = 'この ブラウザーに ほぞん できません。';
     $('storage-message').hidden = false;
@@ -144,7 +145,7 @@ export function startKanken(bank,curriculum) {
 
   function poolForPractice() {
     const pool = bank.questions.filter(q => q.sectionId === $('section').value && !q.retired && !q.examLegacy && !q.examOnly);
-    return questionsThrough(dedicatedPracticePool(pool),curriculum,bank.schoolGrade,$('unit').value);
+    return questionsThrough(wholeGradeReadingPool(dedicatedPracticePool(pool),$('unit').value),curriculum,bank.schoolGrade,$('unit').value);
   }
 
   function refreshPool() {

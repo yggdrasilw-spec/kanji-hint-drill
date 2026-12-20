@@ -1,3 +1,4 @@
+import {expandGradePools} from '../kanken/shared/kanken-grade-pools.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
@@ -78,7 +79,7 @@ function record(grade,q,usage,bank,chars,label,variants = []) {
 
 for (const grade of [5,6,7,8,9,10]) {
   const file = grade === 10 ? 'kanken10/data/kanken10-questions.json' : 'kanken'+grade+'/data/questions.json';
-  const bank = expandMockBank(addPracticeContent(json(file),curriculum),curriculum);
+  const bank = expandGradePools(expandMockBank(addPracticeContent(json(file),curriculum),curriculum),curriculum);
   for (const q of bank.questions) {
     if (q.radical) {
       record(grade,q,'shared-hint',q.radical,(q.items || q.pair).map(part=>part.answer),q.radicalName);
