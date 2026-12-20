@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {grade4SelectionPractice} from '../kanken4/grade4-practice-selection.mjs';
 import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
 import {grade4Questions} from '../kanken4/grade4-questions.mjs';
@@ -88,7 +89,7 @@ try {
   await page.goto(new URL('kanken5/',root).href);
   await page.getByRole('link',{name:'4級・練習版'}).click();
   await page.locator('#home h1').waitFor();
-  assert.match(await page.locator('#grade-scope').textContent(),new RegExp((862+finishingPracticeSets.length)+'問.*独自問題'));
+  assert.match(await page.locator('#grade-scope').textContent(),new RegExp((862+finishingPracticeSets.length+grade4SelectionPractice.length)+'問.*独自問題'));
   assert.equal(await page.locator('.mock-card').isVisible(),false);
   assert.equal(await page.getByRole('link',{name:'4級 模試3回'}).count(),1);
   await page.evaluate(() => { Math.random = () => .999999; });

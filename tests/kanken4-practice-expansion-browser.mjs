@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {grade4SelectionPractice} from '../kanken4/grade4-practice-selection.mjs';
 import {createRequire} from 'node:module';
 import {practiceSets4To6} from '../kanken4/grade4-practice-sets-4-6.mjs';
 import {practiceSets7To10} from '../kanken4/grade4-practice-sets-7-10.mjs';
@@ -101,7 +102,7 @@ try {
   },key);
   await page.reload();
   await page.locator('#home h1').waitFor();
-  assert.match(await page.locator('#grade-scope').textContent(),new RegExp((862+finishingPracticeSets.length)+'問.*読み'+(429+finishingPracticeSets.length/2)+'.*書き取り'+(425+finishingPracticeSets.length/2)+'.*四字熟語8'));
+  assert.match(await page.locator('#grade-scope').textContent(),new RegExp((862+finishingPracticeSets.length+grade4SelectionPractice.length)+'問.*読み'+(429+finishingPracticeSets.length/2)+'.*書き取り'+(425+finishingPracticeSets.length/2)+'.*四字熟語8'));
   await page.evaluate(()=>{Math.random=()=>.999999;});
   for (const section of ['reading','sentence-writing']) {
     await page.selectOption('#section',section);

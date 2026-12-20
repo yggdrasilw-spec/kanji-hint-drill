@@ -12,6 +12,12 @@ import {practiceSets18To24} from '../kanken4/grade4-practice-sets-18-24.mjs';
 import {practiceSets25To30} from '../kanken4/grade4-practice-sets-25-30.mjs';
 import {practiceSets31To35} from '../kanken4/grade4-practice-sets-31-35.mjs';
 import {practiceSets36To43} from '../kanken4/grade4-practice-sets-36-43.mjs';
+import {grade4SelectionPractice} from '../kanken4/grade4-practice-selection.mjs';
+import {firstGrade3Paper,grade3Practice} from '../kanken3/questions.mjs';
+import {secondGrade3Paper} from '../kanken3/paper2.mjs';
+import {thirdGrade3Paper} from '../kanken3/paper3.mjs';
+import {grade3PracticeExpansion} from '../kanken3/practice-expansion.mjs';
+import {grade3PracticeCoverage} from '../kanken3/practice-coverage.mjs';
 import {finishingPracticeSets} from '../kanken4/grade4-practice-finish.mjs';
 import {upperGradeScope} from '../kanken/upper-grade-formats.mjs';
 import {normalized,validateGrade4Questions} from '../kanken4/grade4-validation.mjs';
@@ -101,7 +107,7 @@ function near(a,b) {
   return previous[b.length]<=limit;
 }
 const parts = q=>q.items || q.pair || [q];
-test('追加分を4級練習・模試3回・他級の展開済み設問と同文・近似照合する', () => {
+function existingMockAndOtherGradeTexts() {
   const seen=new Map();
   const add = q=>{
     for (const part of parts(q)) {
@@ -124,11 +130,59 @@ test('追加分を4級練習・模試3回・他級の展開済み設問と同文
     bank.questions.forEach(add);
   }
   [...grade4Questions,...grade4MockQuestions,...secondGrade4Paper.questions,...thirdGrade4Paper.questions].forEach(add);
+  return {seen,add};
+}
+
+test('追加分を4級練習・模試3回・他級の展開済み設問と同文・近似照合する', () => {
+  const {seen,add}=existingMockAndOtherGradeTexts();
   const overlaps=[];
   for (const q of extra) {
     const text=fullText(q);
     for (const [older,id] of seen) if (text===older || near(text,older)) overlaps.push([q.id,id,text,older]);
     add(q);
+  }
+  assert.deepEqual(overlaps,[]);
+});
+
+test('選び分け48問の配当・選択肢・ヒント・既出文と既出組を検査する',()=>{
+  const selection=grade4SelectionPractice;
+  validateGrade4Questions(selection,scope.characters,()=>[]);
+  assert.equal(new Set([...all,...selection].map(q=>q.id)).size,all.length+48);
+  assert.equal(new Set(selection.map(q=>q.targetChar)).size,48);
+  for (const form of ['homophone','kanji-identification']) {
+    for (const set of [65,66]) {
+      assert.equal(selection.filter(q=>q.sectionId===form && q.set===set).length,12);
+    }
+  }
+  const {seen,add}=existingMockAndOtherGradeTexts();
+  [...all,...grade3Practice,...grade3PracticeExpansion,...grade3PracticeCoverage,
+    ...[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper].flatMap(p=>p.questions)].forEach(add);
+  const key=(words,answer)=>words.map(word=>normalized(word.replace('□',answer))).sort().join('|');
+  const triples=new Set([...grade4MockQuestions,...secondGrade4Paper.questions,...thirdGrade4Paper.questions,
+    ...[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper].flatMap(p=>p.questions)]
+    .flatMap(parts).filter(q=>q.words?.length===3).map(q=>key(q.words,q.answer)));
+  const overlaps=[];
+  for (const q of selection) {
+    assert.ok(officialNew.has(q.answer) && q.targetChar===q.answer,q.id);
+    assert.ok(q.practiceOnly && q.choices.length>=2 && q.explanation.includes(q.answer),q.id);
+    if (q.sectionId==='homophone') {
+      assert.ok(![q.before,q.target,q.after].join('').includes(q.answer),q.id);
+      const variants=[fullText(q),normalized(q.before+q.answer+q.after)];
+      for (const text of variants) {
+        for (const [older,id] of seen) {
+          if (text===older || near(text,older)) overlaps.push([q.id,id,text,older]);
+        }
+      }
+      add(q);
+      seen.set(variants[1],q.id);
+    } else {
+      assert.equal(q.words.length,3);
+      assert.equal(new Set(q.words).size,3);
+      assert.ok(q.words.every(word=>word.split('□').length===2 && !word.includes(q.answer)),q.id);
+      const solved=key(q.words,q.answer);
+      assert.ok(!triples.has(solved),q.id+' 既出三語組');
+      triples.add(solved);
+    }
   }
   assert.deepEqual(overlaps,[]);
 });

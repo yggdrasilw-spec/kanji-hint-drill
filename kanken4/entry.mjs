@@ -9,6 +9,7 @@ import {practiceSets25To30} from './grade4-practice-sets-25-30.mjs';
 import {practiceSets31To35} from './grade4-practice-sets-31-35.mjs';
 import {practiceSets36To43} from './grade4-practice-sets-36-43.mjs';
 import {finishingPracticeSets,lastPracticeSet} from './grade4-practice-finish.mjs';
+import {grade4SelectionPractice} from './grade4-practice-selection.mjs';
 import {judgeGrade4Writing} from './grade4-writing.mjs';
 import {validateGrade4Questions} from './grade4-validation.mjs';
 
@@ -52,7 +53,7 @@ try {
   const grade = upperGradeFormats[document.body.dataset.kankenGrade];
   const {added,characters} = upperGradeScope(grade.id,allocation,new Set(Object.keys(curriculum.glyphs)));
   const paths = char => curriculum.glyphs[char]?.paths || references[char] || expansionPaths[char] || batch2Paths[char] || batch3Paths[char] || coveragePaths[char] || [];
-  const questions = [...grade4Questions,...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35,...practiceSets36To43,...finishingPracticeSets];
+  const questions = [...grade4Questions,...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35,...practiceSets36To43,...finishingPracticeSets,...grade4SelectionPractice];
   validateGrade4Questions(questions,characters,paths);
 
   const shell = new DOMParser().parseFromString(markup,'text/html');
@@ -62,7 +63,8 @@ try {
   $('grade-title').textContent = '漢検'+grade.label+'・練習版';
   const count = section => questions.filter(q=>q.sectionId===section).length;
   $('grade-scope').textContent = questions.length+'問（読み'+count('reading')+'・書き取り'+
-    count('sentence-writing')+'・四字熟語'+count('four-kanji')+'）。このアプリの独自問題です。';
+    count('sentence-writing')+'・四字熟語'+count('four-kanji')+'・同音・同訓異字'+count('homophone')+
+    '・漢字識別'+count('kanji-identification')+'）。このアプリの独自問題です。';
   document.querySelector('.mock-card').hidden = true;
   $('count').closest('label').hidden = true;
   $('unit').labels[0].firstChild.data = '練習セット';
@@ -76,10 +78,14 @@ try {
   $('kana-mode').querySelector('option[value="choice"]').remove();
   const outline = $('exam-outline').closest('details');
   outline.querySelector('summary').textContent = '公式の出題範囲';
-  outline.querySelector('p').textContent = grade.paper.source+'を参照。4級・練習版では読み・書き取り・四字熟語を練習できます。';
+  outline.querySelector('p').textContent = grade.paper.source+'の出題範囲。';
   const bank = {
     kankenGrade:grade.id, title:$('grade-title').textContent, questions,
-    sections:grade.practiceSections.map((section,index) => ({...section,sectionNo:index+1})),
+    sections:[
+      ...grade.practiceSections,
+      {id:'homophone',title:'同音・同訓異字',instruction:'下線の読みと文の意味に合う漢字を選びましょう。',pointsPerQuestion:1,parts:1,mockCount:0},
+      {id:'kanji-identification',title:'漢字識別',instruction:'三つの空欄すべてに入る漢字を一字選びましょう。',pointsPerQuestion:1,parts:1,mockCount:0},
+    ].map((section,index) => ({...section,sectionNo:index+1})),
     defaultKanaMode:'keyboard', timeLimitMinutes:grade.paper.timeLimitMinutes, maxScore:grade.paper.maxScore,
   };
   startKanken(bank,curriculum,{prototype:{
