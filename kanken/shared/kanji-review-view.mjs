@@ -25,7 +25,7 @@ function fold(title) {
   return details;
 }
 
-export function renderKanjiReview(model, result, grade, practiceFor, openQuestion, {label} = {}) {
+export function renderKanjiReview(model, result, grade, practiceFor, openQuestion, {label,priorLabel} = {}) {
   const block = el('section',null,'kanji-review');
   const title = el('h2','漢字ごとの ふりかえり');
   title.id = 'kanji-review-title';
@@ -50,9 +50,9 @@ export function renderKanjiReview(model, result, grade, practiceFor, openQuestio
   }
   block.append(detail);
 
-  const others = fold(label ? '5級までに習った漢字' : 'ほかの学年');
-  for (const row of model.groups.filter(row=>label ? row.grade !== grade : row.grade<grade).sort((a,b)=>b.grade-a.grade)) {
-    const section = fold('小学'+row.grade+'年　出題 '+row.asked.length+'字 ／ 配当 '+row.total+'字');
+  const others = fold(label ? priorLabel || '5級までに習った漢字' : 'ほかの学年');
+  for (const row of model.groups.filter(row=>label ? row.grade !== grade : row.grade<grade).sort((a,b)=>Number(Boolean(b.label))-Number(Boolean(a.label)) || b.grade-a.grade)) {
+    const section = fold((row.label || '小学'+row.grade+'年')+'　出題 '+row.asked.length+'字 ／ 配当 '+row.total+'字');
     section.append(el('p','未確認 '+row.unknown+'字（出題された字のうち）。'+
       (model.recorded ? '未出題 ' : '出題の記録なし ')+row.unasked.length+'字。'));
     if (row.asked.length) section.append(entryList(row.asked,false));

@@ -1,0 +1,89 @@
+[data-kanken-grade="pre2"] .home-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+[data-kanken-grade="pre2"] .field-row {
+  grid-template-columns: 1fr;
+}
+[data-kanken-grade="pre2"] :is(.options, .ink-tools) button {
+  min-height: 44px;
+}
+[data-kanken-grade="pre2"] .ink-frame {
+  max-inline-size: min(100%, 142px);
+}
+[data-pre2-mock] :is(.single-paper, #toggle-timer) {
+  display: none;
+}
+[data-pre2-mock] #question[data-section="structure"] .options {
+  display: grid;
+  justify-items: start;
+}
+[data-pre2-mock][data-vertical="true"] #question[data-section="structure"] .options button {
+  writing-mode: horizontal-tb;
+  text-align: start;
+}
+[data-pre2-mock] #question[data-section="onkun"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+[data-pre2-mock] .ink-label {
+  display: block;
+  margin-block-end: .35em;
+}
+[data-kanken-grade="pre2"][data-vertical="true"] .prompt u {
+  display: inline-block;
+}
+[data-pre2-mock] .shared-exam-clue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em .8em;
+  letter-spacing: normal;
+}
+[data-pre2-mock] .shared-exam-clue span {
+  flex: none;
+}
+@media (max-width: 700px) {
+  [data-kanken-grade="pre2"][data-vertical="true"] .exercise-panel {
+    display: block;
+  }
+  [data-kanken-grade="pre2"][data-vertical="true"] #instruction {
+    writing-mode: horizontal-tb;
+    margin: 0 0 .55em;
+    max-width: none;
+  }
+  [data-kanken-grade="pre2"] .home-grid,
+  [data-pre2-mock] #question[data-section="onkun"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-pre2-mock] #question[data-section="onkun"] .problem-pair + .problem-pair {
+    border-block-start: 1px solid var(--border);
+    padding-block-start: .8em;
+  }
+  [data-kanken-grade="pre2"] .field-row > label {
+    width: 100%;
+  }
+  [data-kanken-grade="pre2"] .writing-problem {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    justify-items: center;
+  }
+  [data-kanken-grade="pre2"] .writing-problem > .prompt-group {
+    width: 100%;
+    max-width: 100%;
+  }
+  [data-kanken-grade="pre2"] .writing-problem :is(.ink-frame, .ink-tools) {
+    width: min(33vw, 142px);
+  }
+}
+[data-kanken-grade="pre2"] .shared-exam-clue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em .8em;
+  letter-spacing: normal;
+}
+[data-kanken-grade="pre2"] #question[data-section="four-kanji"] .options button {
+  min-width: 4.4em;
+}
+
+[data-kanken-grade="pre2"] #question > .shared-exam-clue {
+  grid-column: 1 / -1;
+}

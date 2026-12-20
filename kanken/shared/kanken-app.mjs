@@ -410,6 +410,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       $('question').append(clue);
     }
     if (q.sharedReading) $('question').append(element('p',q.sharedReading,'shared-exam-clue'));
+    if (q.groupLabel) $('question').append(element('p',q.groupLabel,'shared-exam-clue'));
+    if (q.kanaBank) $('question').append(element('p',q.kanaBank.join('　・　'),'shared-exam-clue'));
     const sharedKana = session.mock && session.examRevision >= 2 &&
       (q.sectionId === 'relations' || (q.sectionId === 'antonym' && bank.kankenGrade === 7));
     if (sharedKana) {
@@ -464,10 +466,11 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
         session.kanaInk[q.id][index] = strokes;
         persistTest();
       };
-      const underlineReading = session.mock && session.examRevision >= 2 && bank.kankenGrade <= 7 &&
-        (fixedPapers ? ['sentence-writing','okurigana','four-kanji'] :
-          ['sentence-writing','homophone','three-kanji','four-kanji']).includes(q.sectionId);
-      const display = {...part,hidePrompt:Boolean(q.context),blankWithoutReading:sharedKana,underlineReading};
+      const underlineReading = session.mock && session.examRevision >= 2 &&
+        (fixedPapers ? (['sentence-writing','okurigana','four-kanji'].includes(q.sectionId) ||
+          (q.sectionId === 'homophone' && part.type === 'handwriting')) && Boolean(part.reading) :
+          bank.kankenGrade <= 7 && ['sentence-writing','homophone','three-kanji','four-kanji'].includes(q.sectionId));
+      const display = {...part,hidePrompt:Boolean(q.context),blankWithoutReading:sharedKana || part.blankWithoutReading,underlineReading};
       group.append(gradePart(display,choices,values[index],value => {
         values[index] = value;
         answerTo(q,pair ? values.slice() : value);
@@ -645,12 +648,16 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     }
   }
 
+  const newGroup = prototype && {
+    grade:prototype.grade.id,characters:prototype.newCharacters,priorGroups:prototype.priorCharacterGroups,
+  };
   function saveResult(countProgress = true) {
     if (result.mock && result.kanjiReviewVersion === kanjiReviewVersion) {
-      const scope = fixedPapers ? {grade:prototype.grade.id,characters:prototype.newCharacters} : undefined;
+      const scope = fixedPapers ? newGroup : undefined;
       result.kanjiErrors = collectKanjiReview(result,byId,curriculum,state.history,scope).errors;
     }
-    storage.finish(result,countProgress,{rememberResult:!reviewOrigin,resultSlot});
+    const setLastResult = !prototype?.keepLastMockResult || !fixedPapers || result.mock;
+    storage.finish(result,countProgress,{rememberResult:!reviewOrigin && setLastResult,resultSlot});
   }
 
   function tally() {
@@ -684,7 +691,6 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     if (!result.mock && !prototype) return;
     const origin = result;
     const excluded = new Set(result.rows.map(row=>row.id));
-    const newGroup = prototype && {grade:prototype.grade.id,characters:prototype.newCharacters};
     const model = collectKanjiReview(result,byId,curriculum,state.history,newGroup);
     const practiceButtons = new Map();
     const practiceFor = (char,skill) => {
@@ -704,7 +710,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       question.scrollIntoView({block:'nearest'});
     };
     kanjiPanel.append(renderKanjiReview(model,result,newGroup?.grade ?? bank.schoolGrade,practiceFor,openQuestion,
-      prototype ? {label:prototype.grade.label+'の新出漢字（5級との差）'} : undefined));
+      prototype ? {label:prototype.newCharacterLabel || prototype.grade.label+'の新出漢字（5級との差）',
+        priorLabel:prototype.priorCharacterLabel} : undefined));
   }
 
   function renderResult() {
@@ -798,7 +805,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       strokes = value;
       check.disabled = !hasAnswer(strokes);
     };
-    const board = bank.kankenGrade < 10 ?
+    const board = prototype || bank.kankenGrade < 10 ?
       gradePart(q,null,null,changed,{bank,paths,session:q.requireWholeAnswer ? null : session,settings,recognition}) :
       handwriting(q.boxes,[],changed).board;
     prototype?.formatPrompt?.(board);
