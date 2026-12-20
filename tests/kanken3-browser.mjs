@@ -1,0 +1,215 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {firstGrade3Paper,grade3Practice} from '../kanken3/questions.mjs';
+
+const require = createRequire(import.meta.url);
+const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const root = new URL(process.env.APP_URL || 'http://127.0.0.1:3000/');
+const browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
+const page = await browser.newPage({viewport:{width:1030,height:740}});
+const errors = [];
+page.on('pageerror',error=>errors.push(error.message));
+page.on('console',message=>{ if (message.type()==='error') errors.push(message.text()); });
+page.setDefaultTimeout(7000);
+
+const key = 'kanken-drill-v1-grade3';
+const lowerKey = 'kanken-drill-v1-grade4';
+const sentinel = JSON.stringify({version:1,weak:{'grade4-sentinel':2},attempts:{reading:{attempted:2,correct:1}}});
+const state = () => page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
+const question = page.locator('#question');
+const current = async pool => {
+  const id = await question.getAttribute('data-question');
+  return pool.find(q=>q.id===id);
+};
+const ready = () => page.locator('#home h1').waitFor();
+const paper = firstGrade3Paper.questions;
+const paths = require('../kanken3/data/kanjivg-paths.json');
+const curriculum = require('../data/curriculum.json');
+const kanaPaths = require('../data/kana.json');
+
+async function fits() {
+  const width = await page.evaluate(()=>({available:document.documentElement.clientWidth,actual:document.documentElement.scrollWidth}));
+  assert.ok(width.actual<=width.available,`${width.actual}px > ${width.available}px`);
+}
+
+async function jump(section,index=0) {
+  await page.click('#jump');
+  await page.locator('#jump-list section').nth(section-1).getByRole('button').nth(index).click();
+  assert.match(await page.locator('#play-title').textContent(),new RegExp(`^だいもん ${section}　`));
+  await fits();
+  return current(paper);
+}
+
+async function trace(char,index=0,oneStroke=false) {
+  const path = paths[char] || curriculum.glyphs[char]?.paths || kanaPaths.glyphs?.[char]?.paths;
+  assert.ok(path?.length,char);
+  const strokes = await page.evaluate(async ({path,url})=>{
+    const {referenceStrokes} = await import(url);
+    return referenceStrokes(path);
+  },{path,url:new URL('shared/kanjivg-view.mjs',root).href});
+  const canvas = question.locator('canvas').nth(index);
+  await canvas.scrollIntoViewIfNeeded();
+  const box = await canvas.boundingBox();
+  const canvasRatio = await canvas.evaluate(element=>element.height / element.width);
+  for (const stroke of oneStroke ? strokes.slice(0,1) : strokes) {
+    const move = ({x,y}) => page.mouse.move(box.x+x*box.width/109,box.y+y*box.height/(109*canvasRatio));
+    await move(stroke[0]);
+    await page.mouse.down();
+    for (const point of stroke.slice(1)) await move(point);
+    await page.mouse.up();
+  }
+}
+
+const choose = (part,control=question) =>
+  control.getByRole('button',{name:new RegExp('^[アイウエオカキクケコ]\\s+'+part.answer+'$','u')}).click();
+
+try {
+  await page.goto(new URL('kanken3/',root).href);
+  await ready();
+  await page.evaluate(({key,sentinel})=>localStorage.setItem(key,sentinel),{key:lowerKey,sentinel});
+  assert.match(await page.locator('#grade-title').innerText(),/3級/u);
+  assert.equal(await page.locator('.mock-card').isVisible(),false);
+  await page.selectOption('#unit','3');
+  await page.click('#start-practice');
+  let wrongId,firstPractice;
+  for (let i=0;i<16;i++) {
+    const q = await current(grade3Practice);
+    assert.equal(q.set,3);
+    if (i===0) {
+      wrongId = q.id;
+      firstPractice = q;
+    }
+    await question.locator('input').fill(i===0 ? 'あいうえお' : q.answer);
+    await page.click('#check');
+    await page.click('#next');
+  }
+  await page.locator('#result h1').waitFor();
+  assert.match(await page.locator('#result-score').innerText(),/15 \/ 16/u);
+  assert.equal((await state()).weak[wrongId],1);
+  const practiceId = (await state()).lastResult.id;
+  await page.click('#result-home');
+  await page.click('#start-weak');
+  assert.equal((await current(grade3Practice)).id,wrongId);
+  await question.locator('input').fill(firstPractice.answer);
+  await page.click('#check');
+  await page.click('#next');
+  await page.locator('#result h1').waitFor();
+  assert.equal((await state()).weak[wrongId],0);
+  await page.click('#result-home');
+
+  await page.selectOption('#section','sentence-writing');
+  await page.click('#start-practice');
+  assert.ok(await question.locator('canvas').count());
+  await trace((await current(grade3Practice)).answer[0],0,true);
+  assert.equal(await question.locator('.ink-tools span').first().textContent(),'1かく');
+  await question.getByRole('button',{name:'ひとつ もどす'}).first().click();
+  assert.equal(await question.locator('.ink-tools span').first().textContent(),'0かく');
+  await page.click('#leave-play');
+  await page.locator('#confirm-ok').click();
+  await page.selectOption('#section','four-kanji');
+  await page.click('#start-practice');
+  assert.equal(await question.locator('canvas').count(),2);
+  await page.click('#reveal');
+  assert.ok(await page.locator('#feedback').isVisible());
+
+  await page.setViewportSize({width:360,height:740});
+  await page.getByRole('link',{name:'3級 模試',exact:true}).click();
+  await ready();
+  assert.equal(await page.locator('#exam-outline li').count(),10);
+  assert.match(await page.locator('#mock-details').textContent(),/120.*60.*200/u);
+  await fits();
+  await page.setViewportSize({width:320,height:740});
+  await fits();
+  await page.setViewportSize({width:360,height:740});
+  await page.click('#start-mock');
+  assert.match(await page.locator('#timer').innerText(),/^(60:00|59:59)$/u);
+  assert.equal(await page.locator('#reveal').isVisible(),false);
+
+  const read = await jump(1);
+  await question.locator('input').fill(read.answer);
+  await page.click('#next');
+  const katakana = await current(paper);
+  await question.locator('input').fill(katakana.answer.replace(/[ぁ-ゖ]/gu,char=>String.fromCharCode(char.charCodeAt(0)+96)));
+  await page.click('#previous');
+  assert.equal(await question.locator('input').inputValue(),read.answer);
+  const homophones = await jump(2);
+  for (const [index,part] of homophones.items.entries()) await choose(part,question.locator('.problem-pair').nth(index));
+  for (const section of [3,4,5]) await choose(await jump(section));
+
+  const relation = await jump(6);
+  assert.match(await page.locator('#instruction').textContent(),/対義語/u);
+  assert.equal((await question.locator('.shared-exam-clue span').count()),10);
+
+  const okuri = await jump(7);
+  await question.locator('input').fill(okuri.kanaTail);
+  assert.equal(await question.locator('canvas').count(),1);
+
+  const idiomPartial = await jump(8);
+  assert.equal(await question.locator('canvas').count(),2);
+  await trace(idiomPartial.answer[0],0,true);
+  const idiomComplete = await jump(8,1);
+  for (const [index,char] of [...idiomComplete.answer].entries()) await trace(char,index);
+
+  const correction = await jump(9);
+  assert.deepEqual(await question.locator('.ink-label').allTextContents(),['誤字','正字']);
+  await trace(correction.answer[0],0,true);
+
+  const writing = await jump(10);
+  assert.equal(await question.locator('canvas').count(),2);
+  await trace(writing.answer[0],0,true);
+  const beforeResume = (await state()).saved;
+  await page.click('#leave-play');
+  assert.equal((await state()).saved.deadline,null);
+  await page.reload();
+  await ready();
+  await page.click('#resume-mock');
+  assert.equal((await current(paper)).id,writing.id);
+  assert.equal(await question.locator('.ink-tools span').first().textContent(),'1かく');
+  assert.deepEqual((await state()).saved.answers,beforeResume.answers);
+  assert.ok((await state()).saved.deadline>Date.now());
+
+  await page.click('#open-settings');
+  await page.selectOption('#kana-mode','handwriting');
+  await page.locator('#settings button.primary').click();
+  const kanaOnly = await jump(7,1);
+  await trace('き',1);
+  await question.locator('.okurigana-pane').getByRole('button',{name:'まとめて よみとる'}).click();
+  await page.waitForFunction(()=>document.querySelector('.okurigana-pane input').value==='き');
+  assert.equal((await state()).saved.answers[kanaOnly.id][1],'き');
+  await jump(1,2);
+  assert.equal(await question.locator('canvas').count(),2);
+  await fits();
+  await trace('あ',0,true);
+  assert.equal((await state()).saved.kanaInk[(await current(paper)).id][0].length,1);
+  await question.getByRole('button',{name:'けす',exact:true}).first().click();
+
+  const now = Date.now();
+  await page.clock.install({time:new Date(now)});
+  await page.clock.fastForward(61*60*1000);
+  await page.locator('#result h1').waitFor();
+  const result = (await state()).lastMockResult;
+  assert.equal(result.kanjiReviewTimedOut,true);
+  assert.equal((await state()).saved,null);
+  assert.equal(result.sections.reduce((sum,row)=>sum+row.possible,0),200);
+  const marks = id => result.rows.find(row=>row.id===id).marks.map(mark=>mark.status);
+  assert.deepEqual(marks(read.id),['correct']);
+  assert.deepEqual(marks(katakana.id),['wrong']);
+  assert.deepEqual(marks(homophones.id),['correct','correct','correct']);
+  for (const id of [idiomPartial.id,correction.id,writing.id,okuri.id]) {
+    assert.deepEqual(marks(id),['wrong'],id);
+  }
+  assert.ok(['correct','review'].includes(marks(idiomComplete.id)[0]),JSON.stringify(result.rows.find(row=>row.id===idiomComplete.id).marks));
+  assert.notEqual((await state()).lastResult.id,practiceId);
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),lowerKey),sentinel);
+  await fits();
+  const okuriReview = page.locator('#review details').filter({has:page.locator('summary').filter({hasText:/^だいもん 7 ・ 1\s/u})});
+  await okuriReview.locator('summary').click();
+  await okuriReview.getByRole('button',{name:'もういちど かく'}).click();
+  assert.equal(await page.locator('#retry-area canvas').count(),1);
+  await page.locator('#retry-area input').fill(okuri.kanaTail);
+  await page.keyboard.press('Escape');
+  assert.deepEqual(errors,[]);
+  console.log('3級の練習・復習、模試10形式、手書き認識、複数欄の採点、中断から再開、時間切れ、級別保存、360px表示を確認');
+} finally {
+  await browser.close();
+}

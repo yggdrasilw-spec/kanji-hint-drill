@@ -1,0 +1,76 @@
+[data-kanken-grade="3"] .home-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+[data-kanken-grade="3"] .field-row {
+  grid-template-columns: 1fr;
+}
+[data-kanken-grade="3"] :is(.options, .ink-tools) button {
+  min-height: 44px;
+}
+[data-kanken-grade="3"] .ink-frame {
+  max-inline-size: min(100%, 142px);
+}
+[data-grade3-mock] :is(.single-paper, #toggle-timer) {
+  display: none;
+}
+[data-grade3-mock] #question[data-section="structure"] .options {
+  display: grid;
+  justify-items: start;
+}
+[data-grade3-mock][data-vertical="true"] #question[data-section="structure"] .options button {
+  writing-mode: horizontal-tb;
+  text-align: start;
+}
+[data-grade3-mock] #question[data-section="homophone"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+[data-grade3-mock] .ink-label {
+  display: block;
+  margin-block-end: .35em;
+}
+[data-kanken-grade="3"][data-vertical="true"] .prompt u {
+  display: inline-block;
+}
+[data-grade3-mock] .shared-exam-clue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em .8em;
+  letter-spacing: normal;
+}
+[data-grade3-mock] .shared-exam-clue span {
+  flex: none;
+}
+@media (max-width: 700px) {
+  [data-kanken-grade="3"][data-vertical="true"] .exercise-panel {
+    display: block;
+  }
+  [data-kanken-grade="3"][data-vertical="true"] #instruction {
+    writing-mode: horizontal-tb;
+    margin: 0 0 .55em;
+    max-width: none;
+  }
+  [data-kanken-grade="3"] .home-grid,
+  [data-grade3-mock] #question[data-section="homophone"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-grade3-mock] #question[data-section="homophone"] .problem-pair + .problem-pair {
+    border-block-start: 1px solid var(--border);
+    padding-block-start: .8em;
+  }
+  [data-kanken-grade="3"] .field-row > label {
+    width: 100%;
+  }
+  [data-kanken-grade="3"] .writing-problem {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    justify-items: center;
+  }
+  [data-kanken-grade="3"] .writing-problem > .prompt-group {
+    width: 100%;
+    max-width: 100%;
+  }
+  [data-kanken-grade="3"] .writing-problem :is(.ink-frame, .ink-tools) {
+    width: min(33vw, 142px);
+  }
+}

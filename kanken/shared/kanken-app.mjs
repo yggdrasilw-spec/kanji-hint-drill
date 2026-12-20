@@ -38,6 +38,7 @@ function button(text, action) {
 const symbols = {correct:'○',review:'△',wrong:'×',blank:'みかいとう',unavailable:'ようかくにん'};
 const partCount = q => (q.items || q.pair)?.length ?? 1;
 const reviewRevision = 4;
+const isHiragana = text => /^[ぁ-ゖー]+$/u.test(String(text).normalize('NFC').trim());
 function radicalClue(q) {
   const hint = radicalHint(q.id);
   if (hint) return hint;
@@ -483,6 +484,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     if (part.type === 'compound-build') return markReading(part,value?.join(''));
     if (part.type === 'exam-ink') return examInkMark(part,value,paths);
     if (part.type !== 'handwriting' && part.type !== 'correction') {
+      if (part.requireHiragana && !isHiragana(value)) return {status:'wrong',text:'ひらがなで答えましょう。'};
       if (prototype && part.acceptedReadings?.includes(normalizeReading(value))) return {status:'correct'};
       return markReading(part,value);
     }
@@ -506,8 +508,12 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
         marks.push({status:'unavailable',text:'読み取れませんでした。お手本と比べてください。'});
       }
     }
-    if (part.kanaTail && ![part.kanaTail,...(prototype ? part.acceptedKanaTails || [] : [])].includes(normalizeReading(tail))) {
+    if (part.kanaTail && ((part.requireHiragana && !isHiragana(tail)) ||
+        ![part.kanaTail,...(prototype ? part.acceptedKanaTails || [] : [])].includes(normalizeReading(tail)))) {
       return {status:'wrong',text:'送り仮名は「' + part.kanaTail + '」です。'};
+    }
+    if (part.kanaTail && part.requireWholeAnswer && marks[0]?.status === 'blank') {
+      return {status:'wrong',text:'漢字と送り仮名の両方を書きましょう。'};
     }
     if (correction && value?.[0] !== part.position) {
       return {status:'wrong',text:'直すのは「' + [...part.text][part.position] + '」です。'};
@@ -793,7 +799,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       check.disabled = !hasAnswer(strokes);
     };
     const board = bank.kankenGrade < 10 ?
-      gradePart(q,null,null,changed,{bank,paths,session,settings,recognition}) :
+      gradePart(q,null,null,changed,{bank,paths,session:q.requireWholeAnswer ? null : session,settings,recognition}) :
       handwriting(q.boxes,[],changed).board;
     prototype?.formatPrompt?.(board);
     const response = element('p');
