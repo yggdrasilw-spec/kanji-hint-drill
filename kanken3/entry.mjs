@@ -2,6 +2,7 @@ import {startKanken} from '../kanken/shared/kanken-app.mjs?v=grade3-review-1';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
 import {grade3,grade3Scope,mockSections,practiceSections} from './format.mjs';
 import {firstGrade3Paper,grade3Practice} from './questions.mjs';
+import {grade3PracticeExpansion} from './practice-expansion.mjs';
 import {secondGrade3Paper} from './paper2.mjs';
 
 const $ = id => document.getElementById(id);
@@ -24,16 +25,18 @@ function layoutKanaBank(root) {
 
 try {
   const mockPage = document.body.hasAttribute('data-grade3-mock');
-  const [markup,curriculum,prior,allocation,references,secondReferences] = await Promise.all([
+  const [markup,curriculum,prior,allocation,references,secondReferences,practiceReferences] = await Promise.all([
     fetchFromHere('../kanken/grade-page.html?v=20261218-2','text'),
     fetchFromHere('../data/curriculum.json'),
     fetchFromHere('../kanken/data/upper-allocation.json'),
     fetchFromHere('./data/allocation.json'),
     fetchFromHere('./data/kanjivg-paths.json'),
     mockPage ? fetchFromHere('./data/kanjivg-paper2-paths.json') : {},
+    mockPage ? {} : fetchFromHere('./data/kanjivg-practice-expansion-paths.json'),
   ]);
   const {added} = grade3Scope(Object.keys(curriculum.glyphs),prior['4'],allocation);
-  const paths = char => curriculum.glyphs[char]?.paths || references[char] || secondReferences[char] || [];
+  const paths = char => curriculum.glyphs[char]?.paths || references[char] || secondReferences[char] || practiceReferences[char] || [];
+  const practiceBank = [...grade3Practice,...grade3PracticeExpansion];
   const availablePapers = [firstGrade3Paper,secondGrade3Paper];
   const shell = new DOMParser().parseFromString(markup,'text/html');
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));
@@ -41,7 +44,7 @@ try {
   document.body.append(shell.getElementById('grade-dialogs').content.cloneNode(true));
   $('grade-title').textContent = mockPage ? '漢検3級 模擬テスト' : '漢検3級 練習';
   $('grade-scope').textContent = mockPage ? '2026年度の出題形式で解く、このアプリの独自問題です。' :
-    `中学校卒業程度。3級の新出漢字を中心にした独自問題 ${grade3Practice.length}問。`;
+    `中学校卒業程度。3級の新出漢字を中心にした独自問題 ${practiceBank.length}問。`;
   $('kana-mode').querySelectorAll('[value="auto"],[value="choice"]').forEach(option => option.remove());
   $('kana-mode').querySelector('[value="handwriting"]').textContent = '手書き';
   $('leave-play').textContent = 'ホームへ';
@@ -76,7 +79,7 @@ try {
   }
   const {paper} = grade3;
   const bank = {
-    kankenGrade:3,title:$('grade-title').textContent,questions:mockPage ? availablePapers.flatMap(paper => paper.questions) : grade3Practice,
+    kankenGrade:3,title:$('grade-title').textContent,questions:mockPage ? availablePapers.flatMap(paper => paper.questions) : practiceBank,
     sections:mockPage ? mockSections : practiceSections,
     defaultKanaMode:'keyboard',timeLimitMinutes:paper.timeLimitMinutes,maxScore:paper.maxScore,
     passScore:paper.maxScore*paper.passPercent/100,
