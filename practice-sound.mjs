@@ -8,7 +8,25 @@ const cues = {
   finish: [[523, 0, .2], [659, .10, .2], [784, .20, .2], [1047, .30, .32]],
 };
 
-export function createPracticeSound(enabled) {
+const kankenCues = {
+  correct: [[392, 0, .115, .052], [523.25, .078, .145, .047]],
+  finish: [[349.23, 0, .235, .043], [440, 0, .205, .029], [523.25, 0, .225, .025]],
+};
+
+function voice(context, output, frequency, start, duration, peak, attack) {
+  const note = context.createOscillator();
+  const envelope = context.createGain();
+  note.type = 'sine';
+  note.frequency.value = frequency;
+  envelope.gain.setValueAtTime(.001, start);
+  envelope.gain.exponentialRampToValueAtTime(peak, start + attack);
+  envelope.gain.exponentialRampToValueAtTime(.001, start + duration);
+  note.connect(envelope).connect(output);
+  note.start(start);
+  note.stop(start + duration);
+}
+
+export function createPracticeSound(enabled, {kanken = false} = {}) {
   let context;
   let output;
   let playback = 0;
@@ -30,26 +48,33 @@ export function createPracticeSound(enabled) {
     output = undefined;
   }
 
+  function speechActive() {
+    if (!kanken) return false;
+    const speech = globalThis.speechSynthesis;
+    return speech?.speaking || speech?.pending;
+  }
+
   async function play(cue) {
     stop();
+    const notes = (kanken ? kankenCues : cues)[cue];
+    if (!notes || speechActive()) return;
     const request = playback;
     await unlock();
-    if (request !== playback || !enabled || context?.state !== 'running') return;
+    if (request !== playback || !enabled || context?.state !== 'running' || speechActive()) return;
     output = context.createGain();
-    output.gain.value = .55;
+    output.gain.value = kanken ? 1 : .55;
     output.connect(context.destination);
-    for (const [frequency, offset, duration] of cues[cue]) {
-      const start = context.currentTime + offset;
-      const note = context.createOscillator();
-      const envelope = context.createGain();
-      note.type = 'sine';
-      note.frequency.value = frequency;
-      envelope.gain.setValueAtTime(.001, start);
-      envelope.gain.exponentialRampToValueAtTime(.12, start + .025);
-      envelope.gain.exponentialRampToValueAtTime(.001, start + duration);
-      note.connect(envelope).connect(output);
-      note.start(start);
-      note.stop(start + duration);
+    const startAt = context.currentTime;
+    for (const [frequency, offset, duration, peak] of notes) {
+      const start = startAt + offset;
+      if (kanken) {
+        voice(context, output, frequency, start, duration, peak, .009);
+        // Brief high partials give the struck notes a wooden attack.
+        voice(context, output, frequency * 3.98, start, .039, peak * .19, .005);
+        voice(context, output, frequency * 8.92, start, .023, peak * .065, .004);
+      } else {
+        voice(context, output, frequency, start, duration, .12, .025);
+      }
     }
   }
 

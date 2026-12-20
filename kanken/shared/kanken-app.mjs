@@ -1,7 +1,7 @@
 import {radicalHint} from './modules/radical-hint.mjs';
 import {normalizeReading} from '../../reading.mjs';
 import {gradePart, sharedWordChoices} from './modules/grade-input.mjs?v=20261220-14';
-import {createPracticeSound} from '../../practice-sound.mjs';
+import {createPracticeSound} from '../../practice-sound.mjs?v=20261220-15';
 import {configureShapeData} from '../../shape-rules.mjs';
 import {expandDedicatedSections} from './kanken-dedicated-sections.mjs';
 import {createRecognizer} from '../../shared/recognizer.mjs';
@@ -80,7 +80,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
   bank = expandDedicatedSections(bank,curriculum);
   const settings = state.settings;
   if (!settings.kanaMode) settings.kanaMode = bank.defaultKanaMode || 'auto';
-  const sound = createPracticeSound(settings.sound);
+  const sound = createPracticeSound(settings.sound,{kanken:true});
   const byId = new Map(bank.questions.map(q => [q.id,q]));
   const sections = new Map(bank.sections.map(section => [section.id,section]));
   const sectionFor = (q,format) => (format ? examSections(bank,format).find(section => section.id === q.sectionId) : null) || sections.get(q.sectionId);
@@ -129,6 +129,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
   }
 
   function show(id) {
+    if (id === 'home') sound.stop();
     for (const page of ['home','play','result']) $(page).hidden = page !== id;
     if (id !== 'play') window.scrollTo(0,0);
   }
@@ -309,7 +310,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
       session.reviewedBank = true;
       session.reviewRevision = reviewRevision;
     }
-    sound.unlock();
+    if (!session.mock) sound.unlock();
     if (session.ids.some(id => {
       const q = byId.get(id);
       return (q.items || [q]).some(part => ['handwriting','correction'].includes(part.type));
@@ -504,17 +505,19 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
   }
 
   async function checkPractice(reveal = false) {
-    if (busy || checked) return;
+    if (busy || checked || !session || session.mock) return;
     const q = byId.get(session.ids[session.index]);
     const value = reveal ? undefined : session.answers[q.id];
     if (!reveal && !answered(q.id)) return;
+    if (!reveal) sound.unlock();
     lock(true);
     $('play-status').textContent = 'こたえを みています…';
     checked = await evaluate(q,value,reveal ? undefined : session.kanaInk[q.id]);
     session.rows[q.id] = checked;
     $('play-status').textContent = '';
     lock(false);
-    showFeedback(q,checked);
+    const correct = showFeedback(q,checked);
+    if (!reveal && correct) sound.play('correct');
   }
 
   function showFeedback(q,row) {
@@ -544,7 +547,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
     $('next').hidden = false;
     $('next').textContent = session.index === session.ids.length - 1 ? 'ふりかえりへ' : 'つぎへ';
     if (q.type === 'handwriting' && !correct) $('feedback').append(button('かきなおす',() => retry(q)));
-    sound.play(correct ? 'correct' : 'compare');
+    return correct;
   }
 
   function next(offset) {
@@ -564,7 +567,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
   }
 
   async function finish(timedOut = false) {
-    if (busy || !session) return;
+    if (busy || !session || $('play').hidden) return;
     lock(true);
     $('play-status').textContent = 'こたえを まとめています…';
     try {
@@ -584,7 +587,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
       }
       tally();
       saveResult();
-      sound.play('finish');
+      if (!result.mock) sound.play('finish');
       renderResult();
     } finally {
       lock(false);
