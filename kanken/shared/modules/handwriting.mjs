@@ -17,7 +17,14 @@ function control(label, action) {
   return button;
 }
 
-export function handwriting(boxes, existing, change, {rows: rowCounts = 1, label, onStart} = {}) {
+function controlLabel(text) {
+  const label = document.createElement('span');
+  label.className = 'ink-label';
+  label.textContent = text;
+  return label;
+}
+
+export function handwriting(boxes, existing, change, {rows: rowCounts = 1, label, labels, onStart} = {}) {
   const board = document.createElement('div');
   board.className = 'writing-board';
   const saved = Array.from({length:boxes}, (_, i) => existing?.[i] || []);
@@ -28,7 +35,7 @@ export function handwriting(boxes, existing, change, {rows: rowCounts = 1, label
     const frame = document.createElement('div');
     frame.className = 'ink-frame';
     if (rows > 1) frame.style.setProperty('--ink-row',100 / rows + '%');
-    const canvas = inkCanvas(saved[index], label ?? (boxes === 1 ? 'かん字を かく ます' : (index + 1) + 'もじめの ます'), rows);
+    const canvas = inkCanvas(saved[index], labels?.[index] ?? label ?? (boxes === 1 ? 'かん字を かく ます' : (index + 1) + 'もじめの ます'), rows);
     canvases.push(canvas);
     let active;
     const count = document.createElement('span');
@@ -81,6 +88,7 @@ export function handwriting(boxes, existing, change, {rows: rowCounts = 1, label
     const tools = document.createElement('div');
     tools.className = 'ink-tools';
     tools.append(count,undo,clear);
+    if (labels?.[index]) tile.append(controlLabel(labels[index]));
     tile.append(frame,tools);
     board.append(tile);
     refresh();

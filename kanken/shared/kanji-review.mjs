@@ -13,7 +13,7 @@ const contextKey = (detail,part) => [
 
 function targetOf(q, part) {
   const type = part.type || q.type;
-  if (q.sectionId === 'radical-pair') return {skill:'radical', text:q.target, direct:type === 'choice-generic'};
+  if (q.sectionId === 'radical-pair') return {skill:'radical', text:q.target || q.targetChar, direct:type === 'choice-generic'};
   if (type === 'handwriting' || type === 'correction') {
     return {skill:'writing', text:part.answer, direct:type === 'handwriting' && part.boxes === 1 && !part.kanaTail && !part.givenKanji};
   }
@@ -63,7 +63,8 @@ function outcome(q, part, detail, row, index, result) {
   return ['correct','wrong'].includes(mark.status) ? mark.status : 'unknown';
 }
 
-export function collectKanjiReview(result, byId, curriculum, history) {
+export function collectKanjiReview(result, byId, curriculum, history, newGroup) {
+  const newCharacters = new Set(newGroup?.characters);
   const entries = new Map();
   const followups = new Map();
   const errors = [];
@@ -83,7 +84,7 @@ export function collectKanjiReview(result, byId, curriculum, history) {
     if (!q) continue;
     for (const [index,part] of partsOf(q).entries()) {
       const detail = targetOf(q,part);
-      const chars = [...new Set(han(detail.text).filter(char=>curriculum.glyphs[char]?.grade))];
+      const chars = [...new Set(han(detail.text).filter(char=>(curriculum.glyphs[char]?.grade || newCharacters.has(char))))];
       const status = outcome(q,part,detail,row,index,result);
       const ref = {id:q.id,index};
       if (!['correct','wrong'].includes(status)) {
@@ -91,7 +92,7 @@ export function collectKanjiReview(result, byId, curriculum, history) {
         followups.get(status).set(q.id,{...ref,word:detail.text});
       }
       for (const char of chars) {
-        if (!entries.has(char)) entries.set(char,{char,grade:curriculum.glyphs[char].grade,skills:new Map()});
+        if (!entries.has(char)) entries.set(char,{char,grade:newCharacters.has(char) ? newGroup.grade : curriculum.glyphs[char].grade,skills:new Map()});
         const {skills} = entries.get(char);
         if (!skills.has(detail.skill)) skills.set(detail.skill,{kind:detail.skill,correct:0,wrong:0,unknown:0,refs:[],repeat:false,priorDates:new Set()});
         const skill = skills.get(detail.skill);
@@ -113,8 +114,8 @@ export function collectKanjiReview(result, byId, curriculum, history) {
   const ordered = [...entries.values()].sort((a,b)=>priority(b)-priority(a)||a.char.localeCompare(b.char,'ja'));
   return {
     recorded:result.kanjiReviewVersion === kanjiReviewVersion,
-    groups:curriculum.grades.map(({grade})=>{
-      const total = gradeCharacters(curriculum,grade);
+    groups:[...(newGroup ? [newGroup] : []),...curriculum.grades].map(({grade,characters})=>{
+      const total = characters || gradeCharacters(curriculum,grade);
       const asked = ordered.filter(entry=>entry.grade===grade);
       const unknown = asked.filter(entry=>[...entry.skills.values()].every(skill=>!skill.wrong && !skill.correct)).length;
       return {grade,total:total.length,asked,unknown,unasked:total.filter(char=>!entries.has(char))};

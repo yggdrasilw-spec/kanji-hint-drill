@@ -26,7 +26,7 @@ export function createStorage(grade, onError) {
       return false;
     }
   }
-  function finish(result, countProgress = true, {rememberResult = true} = {}) {
+  function finish(result, countProgress = true, {rememberResult = true,resultSlot = "lastResult"} = {}) {
     if (countProgress) {
       for (const row of result.rows) {
         const old = state.attempts[row.sectionId] || {attempted:0,correct:0};
@@ -49,7 +49,7 @@ export function createStorage(grade, onError) {
       state.history = [record,...state.history.filter(row => row.id !== record.id)];
       if (state.saved?.id === result.id) state.saved = null;
     }
-    if (rememberResult) state.lastResult = result;
+    if (rememberResult) state[resultSlot] = result;
     save();
   }
   function exportRecords() {

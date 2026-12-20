@@ -1,0 +1,53 @@
+[data-kanken-grade="4"] .home-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+[data-kanken-grade="4"] .field-row {
+  grid-template-columns: 1fr;
+}
+[data-kanken-grade="4"] .options button {
+  min-height: 44px;
+}
+[data-kanken-grade="4"] .ink-frame {
+  max-inline-size: min(100%, 142px);
+}
+[data-kanken-grade="4"] .ink-tools button {
+  min-height: 44px;
+}
+@media (max-width: 620px) {
+  [data-kanken-grade="4"] .home-grid {
+    grid-template-columns: 1fr;
+  }
+}
+[data-kanken-grade="4"][data-vertical="true"] .prompt-digits {
+  text-combine-upright: all;
+}
+
+@media (max-width: 620px) {
+  [data-kanken-grade="4"] .field-row > label { width: 100%; }
+
+  [data-kanken-grade="4"] .writing-problem {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    justify-items: center;
+  }
+
+  [data-kanken-grade="4"] .writing-problem > .prompt-group {
+    width: 100%;
+    max-width: 100%;
+    align-items: flex-start;
+  }
+
+  [data-kanken-grade="4"][data-left="true"] .writing-problem > .writing-board {
+    order: 0;
+  }
+
+  [data-kanken-grade="4"] .writing-problem .ink-frame,
+  [data-kanken-grade="4"] .writing-problem .ink-tools {
+    width: min(34vw, 142px);
+  }
+
+  [data-kanken-grade="4"] .writing-problem .reading-input {
+    width: min(100%, 112px);
+  }
+}

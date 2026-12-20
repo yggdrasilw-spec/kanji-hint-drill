@@ -25,23 +25,23 @@ function fold(title) {
   return details;
 }
 
-export function renderKanjiReview(model, result, grade, practiceFor, openQuestion) {
+export function renderKanjiReview(model, result, grade, practiceFor, openQuestion, {label} = {}) {
   const block = el('section',null,'kanji-review');
   const title = el('h2','漢字ごとの ふりかえり');
   title.id = 'kanji-review-title';
   block.setAttribute('aria-labelledby',title.id);
   block.append(title,el('p','次の練習に使う目安です。'));
-  if (Number.isFinite(result.date)) block.append(el('p',dateTime(result.date)+' の模試','kanji-review-count'));
+  if (Number.isFinite(result.date)) block.append(el('p',dateTime(result.date)+(label && !result.mock ? ' の練習' : ' の模試'),'kanji-review-count'));
   if (!model.recorded) block.append(el('p','前の記録には、字ごとの正誤をたしかめる情報がありません。'));
   const group = model.groups.find(row=>row.grade === grade);
   if (!group) return block;
-  block.append(el('h3','小学'+grade+'年の漢字'));
+  block.append(el('h3',label || '小学'+grade+'年の漢字'));
   block.append(el('p','今回出題 '+group.asked.length+'字 ／ 配当 '+group.total+'字。未確認 '+group.unknown+
     '字（出題された字のうち）。'+(model.recorded ? '未出題 ' : 'この記録に出題の情報がない字 ')+group.unasked.length+'字。','kanji-review-count'));
   if (group.asked.length) block.append(entryList(group.asked.slice(0,6),true));
-  else block.append(el('p','この学年で確認できる出題はありません。'));
+  else block.append(el('p',label ? '今回、新出漢字の出題はありません。' : 'この学年で確認できる出題はありません。'));
 
-  const detail = fold('この学年のくわしい記録');
+  const detail = fold(label ? '新出漢字の詳しい記録' : 'この学年のくわしい記録');
   if (group.asked.length) detail.append(entryList(group.asked,false));
   if (group.unasked.length) {
     const remaining = fold((model.recorded ? '未出題 ' : '出題の記録なし ')+group.unasked.length+'字');
@@ -50,8 +50,8 @@ export function renderKanjiReview(model, result, grade, practiceFor, openQuestio
   }
   block.append(detail);
 
-  const others = fold('ほかの学年');
-  for (const row of model.groups.filter(row=>row.grade<grade).sort((a,b)=>b.grade-a.grade)) {
+  const others = fold(label ? '5級までに習った漢字' : 'ほかの学年');
+  for (const row of model.groups.filter(row=>label ? row.grade !== grade : row.grade<grade).sort((a,b)=>b.grade-a.grade)) {
     const section = fold('小学'+row.grade+'年　出題 '+row.asked.length+'字 ／ 配当 '+row.total+'字');
     section.append(el('p','未確認 '+row.unknown+'字（出題された字のうち）。'+
       (model.recorded ? '未出題 ' : '出題の記録なし ')+row.unasked.length+'字。'));
@@ -63,7 +63,7 @@ export function renderKanjiReview(model, result, grade, practiceFor, openQuestio
     }
     others.append(section);
   }
-  if (grade > 1) block.append(others);
+  if (label || grade > 1) block.append(others);
 
   if (model.followups.size > 0) {
     const more = fold('字ごとの正誤が分からない問題');

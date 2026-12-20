@@ -1,6 +1,6 @@
 import {radicalHint} from './modules/radical-hint.mjs';
 import {normalizeReading} from '../../reading.mjs';
-import {gradePart, sharedWordChoices} from './modules/grade-input.mjs?v=20261220-14';
+import {gradePart, sharedWordChoices} from './modules/grade-input.mjs?v=grade4-release-1';
 import {createPracticeSound} from '../../practice-sound.mjs?v=20261220-15';
 import {configureShapeData} from '../../shape-rules.mjs';
 import {expandDedicatedSections} from './kanken-dedicated-sections.mjs';
@@ -9,11 +9,11 @@ import {kanjivgView} from '../../shared/kanjivg-view.mjs';
 import {judgeWriting} from '../../shared/writing-judge.mjs?v=20261218-2';
 import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-7';
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=20261218-2';
-import {createStorage} from './kanken-storage.mjs?v=20261220-13';
-import {collectKanjiReview, kanjiPracticePool, kanjiReviewVersion} from './kanji-review.mjs';
-import {renderKanjiReview} from './kanji-review-view.mjs';
+import {createStorage} from './kanken-storage.mjs?v=grade4-release-1';
+import {collectKanjiReview, kanjiPracticePool, kanjiReviewVersion} from './kanji-review.mjs?v=grade4-practice-1';
+import {renderKanjiReview} from './kanji-review-view.mjs?v=grade4-practice-1';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
-import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=20261218-2';
+import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=grade4-release-1';
 import {markReading, promptFor} from './modules/reading-choice.mjs?v=20261220-14';
 import {recognizeVerticalKana} from './modules/vertical-kana.mjs?v=20261218-2';
 import {addPracticeContent} from './kanken-practice-content.mjs';
@@ -69,22 +69,28 @@ const read = async path => {
   return response.json();
 };
 
-export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
-  bank = expandWritingPools(expandGradePools(expandMockBank(addPracticeContent(bank,curriculum),curriculum),curriculum),curriculum);
-  bank = expandFinalQuestions(bank,curriculum);
+export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = {}) {
+  if (!prototype) {
+    bank = expandWritingPools(expandGradePools(expandMockBank(addPracticeContent(bank,curriculum),curriculum),curriculum),curriculum);
+    bank = expandFinalQuestions(bank,curriculum);
+  }
   const storage = createStorage(bank.kankenGrade,() => {
     $('storage-message').textContent = 'この ブラウザーに ほぞん できません。';
     $('storage-message').hidden = false;
   });
   const {state} = storage;
-  bank = expandDedicatedSections(bank,curriculum);
+  if (!prototype) bank = expandDedicatedSections(bank,curriculum);
   const settings = state.settings;
-  if (!settings.kanaMode) settings.kanaMode = bank.defaultKanaMode || 'auto';
+  if (!settings.kanaMode || (prototype && !['keyboard','handwriting'].includes(settings.kanaMode))) {
+    settings.kanaMode = bank.defaultKanaMode || 'auto';
+  }
   const sound = createPracticeSound(settings.sound,{kanken:true});
   const byId = new Map(bank.questions.map(q => [q.id,q]));
   const sections = new Map(bank.sections.map(section => [section.id,section]));
   const sectionFor = (q,format) => (format ? examSections(bank,format).find(section => section.id === q.sectionId) : null) || sections.get(q.sectionId);
-  const paths = char => curriculum.glyphs[char]?.paths || [];
+  const fixedPapers = prototype?.papers;
+  const resultSlot = fixedPapers ? "lastMockResult" : "lastResult";
+  const paths = prototype?.paths || (char => curriculum.glyphs[char]?.paths || []);
   const questionTotal = bank.sections.reduce((sum,s) => sum + s.mockCount * s.parts,0);
   let recognitionPromise, shapePromise, session, result, busy = false, checked = null;
   const kanaPredictions = new WeakMap();
@@ -169,6 +175,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
     const unitId = $('unit').value;
     const requested = $('count').value === 'all' ? Infinity : Number($('count').value);
     const pool = bank.questions.filter(q => q.sectionId === section && !q.retired && !q.examLegacy && !q.examOnly);
+    if (prototype) {
+      const questions = pool.filter(q => q.set === Number(unitId));
+      return {questions,count:questions.length};
+    }
     if (unitDedicated && unitId && unitPracticeSections.has(section)) {
       const {current,review} = dedicatedUnitPractice(pool,curriculum,bank.schoolGrade,unitId);
       const count = current.length + review.length;
@@ -182,6 +192,18 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
   }
 
   function refreshPool() {
+    if (prototype) {
+      const select = $('unit');
+      const previous = select.value;
+      const sets = [...new Set(bank.questions.filter(q => q.sectionId === $('section').value).map(q => q.set))];
+      select.replaceChildren(...sets.map(set => new Option('セット '+set,set)));
+      if (sets.includes(Number(previous))) select.value = previous;
+      select.closest('label').hidden = sets.length < 2;
+      const {count} = practiceSelection();
+      startPractice.disabled = count === 0;
+      $('available').textContent = count+'問';
+      return;
+    }
     const {count,size,requested,current} = practiceSelection();
     startPractice.disabled = count === 0;
     startPractice.textContent = startLabel;
@@ -219,12 +241,19 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
     const saved = savedTest();
     $('resume-mock').hidden = $('discard-mock').hidden = !saved;
     $('start-mock').hidden = !!saved;
-    if ($('mock-format-label')) $('mock-format-label').hidden = !!saved || bank.kankenGrade !== 9;
-    $('last-result').hidden = !state.lastResult?.rows?.every(row => byId.has(row.id));
+    if ($('mock-format-label')) $('mock-format-label').hidden = !!saved || (!fixedPapers && bank.kankenGrade !== 9);
+    if (fixedPapers) {
+      const paper = fixedPapers.get(saved?.format);
+      if (paper) {
+        $('mock-format').value = paper.id;
+        $('resume-mock').textContent = paper.label+'のつづきから';
+      }
+    }
+    $('last-result').hidden = !state[resultSlot]?.rows?.every(row => byId.has(row.id));
     const best = state.history.reduce((max,row) => Math.max(max,row.score),0);
     const passes = state.history.filter(row => row.score >= bank.passScore).length;
     $('summary').textContent = state.history.length ? 'さいこう ' + best + '/' + bank.maxScore + 'てん ・ ごうかくの めやすに ' + passes + 'かい とうたつ' :
-      'もぎテストを おえると、ここに てんすうが のこるよ。';
+      prototype && !fixedPapers ? '練習を終えると、分野ごとの記録が残ります。' : 'もぎテストを おえると、ここに てんすうが のこるよ。';
     $('accuracy').replaceChildren(...bank.sections.map(s => {
       const row = state.attempts[s.id];
       return formatBar(s.title,row?.correct || 0,row?.attempted || 0);
@@ -261,7 +290,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
       remaining:duration,deadline:mock ? Date.now() + duration : null,choices:{},kanaInk:{},reviewedBank:true,reviewRevision,
       format,examRevision:2};
     const optionBanks = new Map();
-    const shared = mock ? sharedExamChoices(items,bank) : new Map();
+    const shared = mock && !fixedPapers ? sharedExamChoices(items,bank) : new Map();
     for (const q of items) {
       const parts = q.items || q.pair || [q];
       if (q.examGroup && !optionBanks.has(q.examGroup)) optionBanks.set(q.examGroup,shuffle(q.firstChoices || q.choices));
@@ -316,7 +345,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
       return (q.items || [q]).some(part => ['handwriting','correction'].includes(part.type));
     })) {
       recognition().catch(() => {});
-      shapeReady().catch(() => {});
+      if (!prototype) shapeReady().catch(() => {});
     }
     show('play');
     persistTest();
@@ -356,13 +385,19 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
     const answer = session.answers[q.id];
     $('play-title').textContent = 'だいもん ' + section.sectionNo + '　' + section.title;
     $('progress').textContent = (last > first ? first + (partCount(q) > 2 ? '〜' : '・') + last : first) + ' / ' + count + 'もん';
+    const paper = fixedPapers?.get(session.format);
+    if (paper) $('progress').append('（'+paper.label+'）');
     $('progress-bar').max = session.ids.length;
     $('progress-bar').value = session.index + 1;
     const instruction = (!session.mock || session.examRevision < 2) && ['antonym','relations'].includes(q.sectionId) ?
       '示された読みに合う漢字を一字書きましょう。' : section.instruction;
-    $('instruction').textContent = q.groupInstruction || (q.subtype === 'total-strokes' ? 'ぜんぶで なんかく あるかな？' : instruction);
+    $('instruction').textContent = (prototype && q.instruction) || q.groupInstruction || (q.subtype === 'total-strokes' ? 'ぜんぶで なんかく あるかな？' : instruction);
+    if (prototype && !session.mock && (q.items || [q]).some(part => part.kanaTail)) {
+      $('instruction').textContent = '読みを漢字と送り仮名に直しましょう。';
+    }
     $('question').inert = false;
     $('question').dataset.question = q.id;
+    if (fixedPapers) $('question').dataset.section = q.sectionId;
     $('question').classList.toggle('radical-pair-question',Boolean(q.radical));
     $('question').classList.toggle('context-question',Boolean(q.context));
     $('question').classList.toggle('exam-group-question',Boolean(q.sharedReading || q.groupInstruction));
@@ -377,7 +412,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
     const sharedKana = session.mock && session.examRevision >= 2 &&
       (q.sectionId === 'relations' || (q.sectionId === 'antonym' && bank.kankenGrade === 7));
     if (sharedKana) {
-      const readings = session.ids.map(id => byId.get(id))
+      const readings = q.sharedKanaBank || session.ids.map(id => byId.get(id))
         .filter(item => item.sectionId === q.sectionId && item.sampleGroup === q.sampleGroup)
         .map(item => item.reading).sort((a,b) => a.localeCompare(b,'ja'));
       $('question').append(element('p',readings.join('　・　'),'shared-exam-clue'));
@@ -429,7 +464,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
         persistTest();
       };
       const underlineReading = session.mock && session.examRevision >= 2 && bank.kankenGrade <= 7 &&
-        ['sentence-writing','homophone','three-kanji','four-kanji'].includes(q.sectionId);
+        (fixedPapers ? ['sentence-writing','okurigana','four-kanji'] :
+          ['sentence-writing','homophone','three-kanji','four-kanji']).includes(q.sectionId);
       const display = {...part,hidePrompt:Boolean(q.context),blankWithoutReading:sharedKana,underlineReading};
       group.append(gradePart(display,choices,values[index],value => {
         values[index] = value;
@@ -437,6 +473,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
       },{bank,paths,session,settings,mode,readKana,draft:session.kanaInk[q.id]?.[index],saveDraft}));
       $('question').append(group);
     }
+    prototype?.formatPrompt?.($('question'));
     if (verticalInk) $('instruction').textContent += bank.kankenGrade < 10 ? ' 右のれつから、上から下へ かきます。' : ' 上から下へ かこう。';
     if (focus) $('play-title').focus({preventScroll:true});
   }
@@ -445,7 +482,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
     if (!hasAnswer(value)) return {status:'blank'};
     if (part.type === 'compound-build') return markReading(part,value?.join(''));
     if (part.type === 'exam-ink') return examInkMark(part,value,paths);
-    if (part.type !== 'handwriting' && part.type !== 'correction') return markReading(part,value);
+    if (part.type !== 'handwriting' && part.type !== 'correction') {
+      if (prototype && part.acceptedReadings?.includes(normalizeReading(value))) return {status:'correct'};
+      return markReading(part,value);
+    }
     const correction = part.type === 'correction';
     const strokes = correction ? [value?.[1]] : value;
     const tail = part.kanaTail && String(value?.[part.boxes] || '');
@@ -456,13 +496,17 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
         continue;
       }
       try {
-        await shapeReady();
-        marks.push(await judgeWriting(char,strokes[index],paths(char),await recognition(),{childFriendly:true}));
+        if (prototype) {
+          marks.push(await prototype.judgeWriting(char,strokes[index],paths(char),await recognition(),prototype.acceptedForms[char]));
+        } else {
+          await shapeReady();
+          marks.push(await judgeWriting(char,strokes[index],paths(char),await recognition(),{childFriendly:true}));
+        }
       } catch {
         marks.push({status:'unavailable',text:'読み取れませんでした。お手本と比べてください。'});
       }
     }
-    if (part.kanaTail && normalizeReading(tail) !== part.kanaTail) {
+    if (part.kanaTail && ![part.kanaTail,...(prototype ? part.acceptedKanaTails || [] : [])].includes(normalizeReading(tail))) {
       return {status:'wrong',text:'送り仮名は「' + part.kanaTail + '」です。'};
     }
     if (correction && value?.[0] !== part.position) {
@@ -547,6 +591,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
     $('next').hidden = false;
     $('next').textContent = session.index === session.ids.length - 1 ? 'ふりかえりへ' : 'つぎへ';
     if (q.type === 'handwriting' && !correct) $('feedback').append(button('かきなおす',() => retry(q)));
+    if (prototype) $('next').focus({preventScroll:true});
     return correct;
   }
 
@@ -575,13 +620,13 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
       for (const id of session.ids) {
         const q = byId.get(id);
         const row = session.rows[id] || await evaluate(q,session.answers[id],session.kanaInk[id]);
-        if (session.mock) {
+        if (session.mock || prototype) {
           row.kanjiKanaInk = (q.items || q.pair || [q]).map((part,index)=>Boolean(session.kanaInk[id]?.[index]?.length));
         }
         rows.push(row);
       }
       result = {id:session.id,date:Date.now(),mock:session.mock,rows,reviewedBank:true,reviewRevision,format:session.format};
-      if (result.mock) {
+      if (result.mock || prototype) {
         result.kanjiReviewVersion = kanjiReviewVersion;
         result.kanjiReviewTimedOut = timedOut;
       }
@@ -596,9 +641,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
 
   function saveResult(countProgress = true) {
     if (result.mock && result.kanjiReviewVersion === kanjiReviewVersion) {
-      result.kanjiErrors = collectKanjiReview(result,byId,curriculum,state.history).errors;
+      const scope = fixedPapers ? {grade:prototype.grade.id,characters:prototype.newCharacters} : undefined;
+      result.kanjiErrors = collectKanjiReview(result,byId,curriculum,state.history,scope).errors;
     }
-    storage.finish(result,countProgress,{rememberResult:!reviewOrigin});
+    storage.finish(result,countProgress,{rememberResult:!reviewOrigin,resultSlot});
   }
 
   function tally() {
@@ -629,10 +675,11 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
   const reviewQuestions = new Map();
   function refreshKanjiReview() {
     kanjiPanel.replaceChildren();
-    if (!result.mock) return;
+    if (!result.mock && !prototype) return;
     const origin = result;
     const excluded = new Set(result.rows.map(row=>row.id));
-    const model = collectKanjiReview(result,byId,curriculum,state.history);
+    const newGroup = prototype && {grade:prototype.grade.id,characters:prototype.newCharacters};
+    const model = collectKanjiReview(result,byId,curriculum,state.history,newGroup);
     const practiceButtons = new Map();
     const practiceFor = (char,skill) => {
       if (skill === 'other') return null;
@@ -650,13 +697,18 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
       question.querySelector('summary').focus();
       question.scrollIntoView({block:'nearest'});
     };
-    kanjiPanel.append(renderKanjiReview(model,result,bank.schoolGrade,practiceFor,openQuestion));
+    kanjiPanel.append(renderKanjiReview(model,result,newGroup?.grade ?? bank.schoolGrade,practiceFor,openQuestion,
+      prototype ? {label:prototype.grade.label+'の新出漢字（5級との差）'} : undefined));
   }
 
   function renderResult() {
     show('result');
+    if (fixedPapers) {
+      const paper = fixedPapers.get(result.format);
+      $('result-title').textContent = paper ? paper.label+'の振り返り' : 'ふりかえり';
+    }
     updateScore();
-    resultHome.textContent = reviewOrigin ? 'もぎテストの ふりかえりへ' : resultHomeLabel;
+    resultHome.textContent = reviewOrigin ? (prototype && !reviewOrigin.mock ? '練習の振り返りへ' : 'もぎテストの ふりかえりへ') : resultHomeLabel;
     $('review').replaceChildren();
     reviewQuestions.clear();
     const counter = new Map();
@@ -694,7 +746,9 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
         const verdict = element('p');
         const renderVerdict = () => {
           verdict.className = 'mark-' + (mark.manual === undefined ? mark.status : mark.manual ? 'correct' : 'wrong');
-          verdict.textContent = statusText(mark) + '　こたえは「' + answer + (part.kanaTail || '') + '」';
+          const correctAnswer = part.boxLabels ? [...answer].map((char,i) => part.boxLabels[i]+'「'+char+'」').join('、') :
+            'こたえは「'+answer+(part.kanaTail || '')+'」';
+          verdict.textContent = statusText(mark)+'　'+correctAnswer;
         };
         renderVerdict();
         review.append(verdict);
@@ -725,6 +779,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
       }
       if (q.type === 'handwriting') review.append(button('もういちど かく',() => retry(q)));
       if (q.explanation) review.append(element('p',q.explanation));
+      prototype?.formatPrompt?.(review);
       $('review').append(review);
     }
     refreshKanjiReview();
@@ -740,6 +795,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
     const board = bank.kankenGrade < 10 ?
       gradePart(q,null,null,changed,{bank,paths,session,settings,recognition}) :
       handwriting(q.boxes,[],changed).board;
+    prototype?.formatPrompt?.(board);
     const response = element('p');
     response.setAttribute('role','status');
     const check = button('こたえあわせ',async () => {
@@ -829,6 +885,14 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
   const selectedFormat = () => formatSelect?.value || 'current';
   function refreshOutline() {
     if (!outline) return;
+    if (prototype) {
+      outline.replaceChildren(...prototype.grade.paper.sections.map(section => {
+        const points = section.count * section.points + (section.meaning ? section.meaning.count * section.meaning.points : 0);
+        const supported = bank.sections.some(practice => practice.id === section.id);
+        return element('li',section.title+' '+(fixedPapers ? section.count+'問・'+points+'点' : points+'点'+(supported ? '（練習あり）' : '（未実装）')));
+      }));
+      return;
+    }
     outline.replaceChildren(...examSections(bank,selectedFormat()).map(section => {
       const count = section.mockCount * section.parts;
       return element('li','第' + section.sectionNo + '問　' + section.title + '　' + count + '問・' +
@@ -841,6 +905,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
   startPractice.onclick = () => {
     const {count,size,current,review,questions,requested,unitId} = practiceSelection();
     if (!count) return;
+    if (prototype) {
+      begin(shuffle(questions));
+      return;
+    }
     const draw = (pool,limit) => practiceQuestions(pool,limit,bank,curriculum,unitId);
     if (!current) {
       begin(draw(questions,requested));
@@ -850,6 +918,12 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
     begin([...first,...draw(review,size-first.length)]);
   };
   $('start-mock').onclick = () => {
+    if (fixedPapers) {
+      const paper = fixedPapers.get(selectedFormat());
+      if (paper) begin(paper.questions,true,paper.id);
+      return;
+    }
+    if (prototype) return;
     const format = selectedFormat();
     begin(mockQuestions(bank,Math.random,format),true,format);
   };
@@ -881,6 +955,11 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
   };
   $('submit').onclick = () => confirm('もぎテストを おえる？','こたえあわせ',finish);
   $('check').onclick = () => checkPractice();
+  if (prototype) $('question').addEventListener('keydown',event => {
+    if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229 || !event.target.matches('input')) return;
+    event.preventDefault();
+    checkPractice();
+  });
   $('reveal').onclick = () => checkPractice(true);
   $('previous').onclick = () => next(-1);
   $('next').onclick = () => next(1);
@@ -890,7 +969,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
     reviewOrigin = null;
     renderResult();
   };
-  $('last-result').onclick = () => { reviewOrigin = null; result = state.lastResult; renderResult(); };
+  $('last-result').onclick = () => { reviewOrigin = null; result = state[resultSlot]; renderResult(); };
   $('export-records').onclick = storage.exportRecords;
   $('toggle-timer').onclick = () => {
     if (session.deadline === null) session.deadline = Date.now() + session.remaining;

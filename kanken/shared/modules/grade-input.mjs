@@ -1,5 +1,5 @@
 import {radicalHint} from './radical-hint.mjs';
-import {handwriting} from './handwriting.mjs?v=20261218-2';
+import {handwriting} from './handwriting.mjs?v=grade4-release-1';
 import {choicesUI, promptFor, readingControls} from './reading-choice.mjs?v=20261220-14';
 import {strokeOrder} from './stroke-order.mjs?v=20261218-2';
 import {examInkInput} from './exam-ink.mjs?v=20261218-2';
@@ -59,7 +59,7 @@ export function gradeWriting(q,value,change,{handwriteTail,readKana,draft,saveDr
   let written = Array.from({length:q.boxes},(_,index) => value?.[index] || []);
   let tail = value?.[q.boxes] || '';
   const update = () => change(q.kanaTail ? [...written,tail] : written);
-  const board = handwriting(q.boxes,written,strokes => { written = strokes; update(); }).board;
+  const board = handwriting(q.boxes,written,strokes => { written = strokes; update(); },{labels:q.boxLabels}).board;
   group.append(board);
   if (q.kanaTail && handwriteTail) {
     const tailPane = node('div','','okurigana-pane');
