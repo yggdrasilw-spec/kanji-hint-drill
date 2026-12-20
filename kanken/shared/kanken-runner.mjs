@@ -54,8 +54,13 @@ export function mockQuestions(bank, random = Math.random, format) {
     if (section.examSizes) {
       const used = new Set();
       const selected = [];
+      // Reserve the scarce triple's reading before filling the displayed pair slots.
+      const triple = bank.kankenGrade === 6 && section.id === 'homophone' ?
+        items.find(q => q.examOnly && q.items?.length === 3) : null;
       for (const size of section.examSizes) {
-        const q = items.find(item => (item.examOnly || item.radical) && item.items?.length === size &&
+        const q = triple && size === 3 ? triple :
+          items.find(item => (item.examOnly || item.radical) && item.items?.length === size &&
+          (!triple || item.groupKey !== triple.groupKey) &&
           !used.has(item.radical || item.groupKey || item.id) &&
           (section.id !== 'stroke-pair' || (item.items[0].subtype === (selected.length ? 'total-strokes' : 'which-stroke') &&
             item.items.every(part => !used.has(part.char)))));

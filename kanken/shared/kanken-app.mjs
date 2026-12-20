@@ -6,7 +6,7 @@ import {configureShapeData} from '../../shape-rules.mjs';
 import {createRecognizer} from '../../shared/recognizer.mjs';
 import {kanjivgView} from '../../shared/kanjivg-view.mjs';
 import {judgeWriting} from '../../shared/writing-judge.mjs?v=20261218-2';
-import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-1';
+import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-3';
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=20261218-2';
 import {createStorage} from './kanken-storage.mjs?v=20261218-2';
 import {questionsThrough, unitsFor} from './unit-filter.mjs';
@@ -14,7 +14,7 @@ import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=20261218-2';
 import {markReading, promptFor} from './modules/reading-choice.mjs?v=20261219-3';
 import {recognizeVerticalKana} from './modules/vertical-kana.mjs?v=20261218-2';
 import {addPracticeContent} from './kanken-practice-content.mjs';
-import {dedicatedPracticePool,expandMockBank} from './kanken-mock-content.mjs';
+import {dedicatedPracticePool,expandMockBank} from './kanken-mock-content.mjs?v=20261220-3';
 import {expandGradePools,wholeGradeReadingPool} from './kanken-grade-pools.mjs';
 
 const $ = id => document.getElementById(id);

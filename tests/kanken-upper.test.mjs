@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {examSections,mockQuestions,scoreRows,sharedExamChoices} from '../kanken/shared/kanken-runner.mjs';
+import {addPracticeContent} from '../kanken/shared/kanken-practice-content.mjs';
+import {expandMockBank} from '../kanken/shared/kanken-mock-content.mjs';
+import {expandGradePools} from '../kanken/shared/kanken-grade-pools.mjs';
 import {questionsThrough} from '../kanken/shared/unit-filter.mjs';
 import {markReading} from '../kanken/shared/modules/reading-choice.mjs';
 
@@ -274,4 +277,40 @@ test('6級の熟語は二組のどの組み合わせでも同音の別解を候�
       assert.equal(markReading(part,part.answer).status,'correct');
     }
   }
+});
+
+
+test('6級の同音・同訓異字はシード459を含めて異なる読みの4組を作れる',() => {
+  const raw = read('../kanken6/data/questions.json');
+  const bank = expandGradePools(expandMockBank(addPracticeContent(raw,curriculum),curriculum),curriculum);
+  const supplemental = bank.questions.find(q=>q.id === 'k6-mock-expansion-homophone-sei');
+  assert.deepEqual(supplemental.items.map(part=>part.answer),['製','静','清']);
+  assert.ok(supplemental.targetChars.every(char=>glyphs[char]?.grade <= bank.schoolGrade));
+  const lexicon = Object.values(glyphs).flatMap(glyph=>glyph.words);
+  for (const [reading,pattern,word] of [
+    ['てせい',/^手\p{Unified_Ideograph}$/u,'手製'],
+    ['せいし',/^\p{Unified_Ideograph}止$/u,'静止'],
+    ['せいりゅう',/^\p{Unified_Ideograph}流$/u,'清流']
+  ]) {
+    const matches = new Set(lexicon.filter(entry=>entry.reading === reading && pattern.test(entry.word))
+      .map(entry=>entry.word));
+    assert.deepEqual([...matches],[word]);
+  }
+  const triples = new Set();
+  for (let initial=1; initial<=1200; initial++) {
+    let seed=initial;
+    const random = ()=> (seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32;
+    const paper = mockQuestions(bank,random,'current');
+    const groups = paper.filter(q=>q.sectionId === 'homophone');
+    assert.deepEqual(groups.map(q=>q.items.length),[2,2,2,3],String(initial));
+    assert.equal(new Set(groups.map(q=>q.groupKey)).size,4,String(initial));
+    assert.equal(new Set(groups.flatMap(q=>q.items.map(part=>part.answer))).size,9,String(initial));
+    triples.add(groups.at(-1).id);
+    const marks = paper.map(q=>({sectionId:q.sectionId,marks:(q.items || [q]).map(()=>({status:'correct'}))}));
+    const totals = scoreRows(marks,bank);
+    assert.equal(totals.find(total=>total.id === 'homophone').possible,18);
+    assert.equal(totals.reduce((sum,total)=>sum+total.points,0),200);
+  }
+  assert.equal(triples.size,4);
+  assert.ok(triples.has(supplemental.id));
 });

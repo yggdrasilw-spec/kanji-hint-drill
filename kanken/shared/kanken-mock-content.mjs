@@ -96,7 +96,21 @@ export function dedicatedPracticePool(pool) {
   return pool.some(q=>q.practiceDedicated) ? pool.filter(q=>q.practiceDedicated) : pool;
 }
 
+const gradeSixHomophoneParts = [
+  {answer:'製',before:'手',after:'のクッキーを友だちに分けた。'},
+  {answer:'静',before:'図のように物体が',after:'止している。'},
+  {answer:'清',before:'山あいの',after:'流でアユが泳ぐ。'}
+].map(part=>({...part,type:'handwriting',reading:'セイ',boxes:1}));
+const gradeSixHomophoneTriple = {
+  id:'k6-mock-expansion-homophone-sei',sectionId:'homophone',type:'group',examOnly:true,
+  groupKey:'せい',focusGrade:5,items:gradeSixHomophoneParts,
+  targetChars:[...new Set(gradeSixHomophoneParts.flatMap(
+    ({before,answer,after})=> (before+answer+after).match(/\p{Unified_Ideograph}/gu)
+  ))]
+};
+
 export function expandMockBank(bank,curriculum) {
+  if (bank.kankenGrade === 6) return {...bank,questions:[...bank.questions,gradeSixHomophoneTriple]};
   if (bank.kankenGrade === 8) {
     const questions = [...bank.questions,...writingBank(curriculum)].map(q=>{
       if (q.sectionId!=='sentence-writing' || !q.examOnly) return q;
