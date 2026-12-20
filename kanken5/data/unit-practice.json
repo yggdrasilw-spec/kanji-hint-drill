@@ -1095,5 +1095,15 @@
     "before": "口の中で",
     "after": "を動かして、食べ物を歯の方へ送る。",
     "boxes": 1
-  }
+  },
+  {"id":"k5-unit-new-r-割","sectionId":"reading","targetChars":["雨","少","畑","水","五","割"],"focusGrade":6,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"五割","answer":"ごわり","before":"雨が少ないので、畑にまく水をいつもの","after":"にへらした。"},
+  {"id":"k5-unit-new-w-割","sectionId":"sentence-writing","targetChars":["九","使","四","十","八","六","割","計","算"],"focusGrade":6,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"割","reading":"わ","boxes":1,"before":"九九を使って、四十八を六で","after":"る計算をした。"},
+  {"id":"k5-unit-new-r-暖","sectionId":"reading","targetChars":["雪","積","暖","冬","場","開"],"focusGrade":6,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"暖冬","answer":"だんとう","before":"雪がほとんど積もらない","after":"で、スキー場が開くのがおくれた。"},
+  {"id":"k5-unit-new-w-暖","sectionId":"sentence-writing","targetChars":["地","方","一","年","中","温","暖","冬","池","氷"],"focusGrade":6,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"温暖","reading":"おんだん","boxes":2,"before":"この地方は一年中","after":"で、冬でも池に氷がはることはめったにない。"},
+  {"id":"k5-unit-new-r-探","sectionId":"reading","targetChars":["生","物","足","手","林","中","探"],"focusGrade":6,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"探","answer":"さが","before":"生き物の足あとを手がかりに、林の中でそのすがたを","after":"した。"},
+  {"id":"k5-unit-new-w-探","sectionId":"sentence-writing","targetChars":["月","表","面","探","査","無","人","機","体","送"],"focusGrade":6,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"探査","reading":"たんさ","boxes":2,"before":"月の表面を","after":"するために、無人の機体を送りこんだ。"},
+  {"id":"k5-unit-new-r-鋼","sectionId":"reading","targetChars":["重","車","通","橋","太","鋼","材","支"],"focusGrade":6,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"鋼材","answer":"こうざい","before":"重い車が通る橋を、太い","after":"で支えている。"},
+  {"id":"k5-unit-new-w-鋼","sectionId":"sentence-writing","targetChars":["鉄","少","炭","素","合","金","材","料","使","鋼"],"focusGrade":6,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"鋼","reading":"はがね","boxes":1,"before":"鉄に少しの炭素がまじった合金で、はものの材料にも使われるものを","after":"とよぶ。"},
+  {"id":"k5-unit-new-r-冊","sectionId":"reading","targetChars":["校","内","案","絵","短","文","冊","子","入","口","置"],"focusGrade":6,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"冊子","answer":"さっし","before":"校内の案内を絵と短い文でまとめた","after":"が、入り口に置かれていた。"},
+  {"id":"k5-unit-new-w-冊","sectionId":"sentence-writing","targetChars":["図","書","室","虫","一","冊","借"],"focusGrade":6,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"一冊","reading":"いっさつ","boxes":2,"before":"図書室で、虫の図かんを","after":"だけ借りた。"}
 ]

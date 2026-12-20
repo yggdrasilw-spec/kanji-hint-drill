@@ -1063,5 +1063,15 @@
     "before": "二つのひもの長さの",
     "after": "を、二対一と表した。",
     "boxes": 1
-  }
+  },
+  {"id":"k6-unit-new-r-喜","sectionId":"reading","targetChars":["絵","新","聞","知","家","族","大","喜"],"focusGrade":5,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"大喜","answer":"おおよろこ","before":"絵が新聞にのったことを知り、家族と","after":"びした。"},
+  {"id":"k6-unit-new-w-喜","sectionId":"sentence-writing","targetChars":["犬","帰","家","族","手","喜"],"focusGrade":5,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"喜","reading":"よろこ","boxes":1,"before":"なくした犬が帰ってきたので、家族は手をたたいて","after":"んだ。"},
+  {"id":"k6-unit-new-r-招","sectionId":"reading","targetChars":["近","店","職","人","招","仕","事","使","道","具","見"],"focusGrade":5,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"招","answer":"まね","before":"近くの店から職人を","after":"き、仕事で使う道具を見せてもらった。"},
+  {"id":"k6-unit-new-w-招","sectionId":"sentence-writing","targetChars":["家","夕","食","族","招","待"],"focusGrade":5,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"招待","reading":"しょうたい","boxes":2,"before":"家で夕食をいっしょに食べるため、となりの家族を","after":"した。"},
+  {"id":"k6-unit-new-r-象","sectionId":"reading","targetChars":["夕","立","台","風","空","関","気","象","調"],"focusGrade":5,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"気象","answer":"きしょう","before":"夕立や台風など、空のようすに関わる","after":"について調べた。"},
+  {"id":"k6-unit-new-w-象","sectionId":"sentence-writing","targetChars":["長","鼻","使","取","象","動","物","園","見"],"focusGrade":5,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"象","reading":"ぞう","boxes":1,"before":"長い鼻を使ってくだものを取る","after":"を、動物園で見た。"},
+  {"id":"k6-unit-new-r-逆","sectionId":"reading","targetChars":["試","合","終","二","点","取","負","逆","転"],"focusGrade":5,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"逆転","answer":"ぎゃくてん","before":"試合の終わりに二点を取り、負けていたチームが","after":"した。"},
+  {"id":"k6-unit-new-w-逆","sectionId":"sentence-writing","targetChars":["最","初","後","取","逆","持"],"focusGrade":5,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"逆","reading":"さか","boxes":1,"before":"最初と最後のページを取りちがえ、ノートを","after":"さに持っていた。"},
+  {"id":"k6-unit-new-r-型","sectionId":"reading","targetChars":["工","場","魚","形","型","生","地","流","同","作"],"focusGrade":5,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"型","answer":"かた","before":"工場では、魚の形の","after":"に生地を流しこんで、同じ形のおかしを作る。"},
+  {"id":"k6-unit-new-w-型","sectionId":"sentence-writing","targetChars":["手","作","型","紙","当","切"],"focusGrade":5,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"型紙","reading":"かたがみ","boxes":2,"before":"手さげぶくろを作るために、","after":"をぬのに当て、ふちにそって切った。"}
 ]

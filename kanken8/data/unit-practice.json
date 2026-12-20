@@ -610,5 +610,15 @@
     "before": "すべりだいの かいだんは、ぜんぶで",
     "after": "だん ある。",
     "boxes": 1
-  }
+  },
+  {"id":"k8-unit-new-r-号","sectionId":"reading","targetChars":["楽","記","号","見","高","音"],"focusGrade":3,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"記号","answer":"きごう","before":"楽ふのはじめにある","after":"を見て、どの高さの音かをたしかめた。"},
+  {"id":"k8-unit-new-w-号","sectionId":"sentence-writing","targetChars":["汽","車","三","号","書","目"],"focusGrade":3,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"号","reading":"ごう","boxes":1,"before":"汽車のきっぷに三","after":"車と書いてあるので、三ばん目の車りょうにのる。"},
+  {"id":"k8-unit-new-r-取","sectionId":"reading","targetChars":["川","入","取"],"focusGrade":3,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"取","answer":"と","before":"川に入らずにぼうをのばし、ながれてきたボールを","after":"った。"},
+  {"id":"k8-unit-new-w-取","sectionId":"sentence-writing","targetChars":["大","時","計","取","外"],"focusGrade":3,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"取","reading":"と","boxes":1,"before":"大きさをくらべるため、かべの時計をフックから","after":"り外した。"},
+  {"id":"k8-unit-new-r-全","sectionId":"reading","targetChars":["日","道","全","面","通","行","止"],"focusGrade":3,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"全面","answer":"ぜんめん","before":"おまつりの日、この道は","after":"通行止めになる。"},
+  {"id":"k8-unit-new-w-全","sectionId":"sentence-writing","targetChars":["三","全","部","答","書"],"focusGrade":3,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"全","reading":"ぜん","boxes":1,"before":"三つのしつもんに、","after":"部ちがう答えを書いた。"},
+  {"id":"k8-unit-new-r-苦","sectionId":"reading","targetChars":["高","所","苦","手","下","見"],"focusGrade":3,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"苦手","answer":"にがて","before":"高い所が","after":"なので、てっぺんにのぼるまで、下を見なかった。"},
+  {"id":"k8-unit-new-w-苦","sectionId":"sentence-writing","targetChars":["一","口","入","苦","感"],"focusGrade":3,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"苦","reading":"にが","boxes":1,"before":"コーヒーを一口のむと、さとうが入っていないので","after":"みを感じた。"},
+  {"id":"k8-unit-new-r-登","sectionId":"reading","targetChars":["朝","登","校","中","通","学","人","会"],"focusGrade":3,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"登校","answer":"とうこう","before":"朝の","after":"中に、通学ろのそうじをしている人に会った。"},
+  {"id":"k8-unit-new-w-登","sectionId":"sentence-writing","targetChars":["地","図","雨","明","日","登","山"],"focusGrade":3,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"登山","reading":"とざん","boxes":2,"before":"地図と雨がっぱをリュックにつめ、明日の","after":"にそなえた。"}
 ]

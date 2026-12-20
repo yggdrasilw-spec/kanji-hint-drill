@@ -570,5 +570,15 @@
     "before": "しおりを ふたりで",
     "after": "まい つくって、はんぶんずつ もった。",
     "boxes": 1
-  }
+  },
+  {"id":"k7-unit-new-r-議","sectionId":"reading","targetChars":["町","議","会","公","園","話","合"],"focusGrade":4,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"議会","answer":"ぎかい","before":"町の","after":"で、公園をどこにつくるか話し合っている。"},
+  {"id":"k7-unit-new-w-議","sectionId":"sentence-writing","targetChars":["代","表","昼","休","会","議","運","動","場","使","順","番","話","合"],"focusGrade":4,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"会議","reading":"かいぎ","boxes":2,"before":"クラスの代表は昼休みの","after":"で、運動場を使う順番を話し合った。"},
+  {"id":"k7-unit-new-r-賀","sectionId":"reading","targetChars":["十","二","中","年","賀","店","入","口"],"focusGrade":4,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"年賀","answer":"ねんが","before":"十二しの中のたつをえがいた","after":"はがきが、店の入り口にならんだ。"},
+  {"id":"k7-unit-new-w-賀","sectionId":"sentence-writing","targetChars":["転","校","友","明","書","年","賀","手","紙","出"],"focusGrade":4,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"年賀","reading":"ねんが","boxes":2,"before":"転校した友だちに「明けましておめでとう」と書き、","after":"の手紙を出した。"},
+  {"id":"k7-unit-new-r-孫","sectionId":"reading","targetChars":["竹","植","人","子","孫","今","林","守"],"focusGrade":4,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"子孫","answer":"しそん","before":"竹を植えた人の","after":"が、今もその竹林を守っている。"},
+  {"id":"k7-unit-new-w-孫","sectionId":"sentence-writing","targetChars":["息","子","家","生","初","孫","会","行"],"focusGrade":4,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"孫","reading":"まご","boxes":1,"before":"おばあさんは、息子の家に生まれた初めての","after":"に会いに行った。"},
+  {"id":"k7-unit-new-r-岡","sectionId":"reading","targetChars":["茶","畑","見","学","静","岡","県","向","電","車","乗"],"focusGrade":4,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"静岡県","answer":"しずおかけん","before":"茶畑を見学するため、","after":"へ向かう電車に乗った。"},
+  {"id":"k7-unit-new-w-岡","sectionId":"sentence-writing","targetChars":["九","州","北","駅","福","岡","県"],"focusGrade":4,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"福岡県","reading":"ふくおかけん","boxes":3,"before":"九州の北にあり、はかた駅があるのは","after":"だ。"},
+  {"id":"k7-unit-new-r-建","sectionId":"reading","targetChars":["地","後","建","物","外"],"focusGrade":4,"practiceOnly":true,"unitDedicated":true,"unitDedicatedReading":true,"type":"reading-choice","target":"建物","answer":"たてもの","before":"地しんの後で、","after":"の外がわにひびがないかたしかめた。"},
+  {"id":"k7-unit-new-w-建","sectionId":"sentence-writing","targetChars":["図","書","館","建","工","事","始","土","地","平"],"focusGrade":4,"practiceOnly":true,"unitDedicated":true,"unitDedicatedWriting":true,"type":"handwriting","answer":"建","reading":"た","boxes":1,"before":"図書館を","after":"てる工事が始まり、土地を平らにしている。"}
 ]
