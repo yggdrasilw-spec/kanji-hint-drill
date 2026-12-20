@@ -1,6 +1,8 @@
 import {startKanken} from '../kanken/shared/kanken-app.mjs?v=grade4-release-1';
 import {upperGradeFormats,upperGradeScope} from '../kanken/upper-grade-formats.mjs';
 import {grade4Questions} from './grade4-questions.mjs';
+import {practiceSets4To6} from './grade4-practice-sets-4-6.mjs';
+import {practiceSets7To10} from './grade4-practice-sets-7-10.mjs';
 import {judgeGrade4Writing} from './grade4-writing.mjs';
 import {validateGrade4Questions} from './grade4-validation.mjs';
 
@@ -31,26 +33,33 @@ const download = async (path,format = 'json') => {
 };
 
 try {
-  const [markup,curriculum,allocation,references] = await Promise.all([
+  const [markup,curriculum,allocation,references,expansionPaths] = await Promise.all([
     download('../kanken/grade-page.html?v=20261218-2','text'),
     download('../data/curriculum.json'),
     download('../kanken/data/upper-allocation.json'),
     download('./data/kanjivg-paths.json'),
+    download('./data/kanjivg-practice-expansion.json'),
   ]);
   const grade = upperGradeFormats[document.body.dataset.kankenGrade];
   const {added,characters} = upperGradeScope(grade.id,allocation,new Set(Object.keys(curriculum.glyphs)));
-  const paths = char => curriculum.glyphs[char]?.paths || references[char] || [];
-  validateGrade4Questions(grade4Questions,characters,paths);
+  const paths = char => curriculum.glyphs[char]?.paths || references[char] || expansionPaths[char] || [];
+  const questions = [...grade4Questions,...practiceSets4To6,...practiceSets7To10];
+  validateGrade4Questions(questions,characters,paths);
 
   const shell = new DOMParser().parseFromString(markup,'text/html');
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));
   document.querySelector('footer').prepend(shell.getElementById('grade-credits').content.cloneNode(true));
   document.body.append(shell.getElementById('grade-dialogs').content.cloneNode(true));
   $('grade-title').textContent = '漢検'+grade.label+'・練習版';
-  $('grade-scope').textContent = grade4Questions.length+'問（読み30・書き取り30・四字熟語8）。このアプリの独自問題です。';
+  const count = section => questions.filter(q=>q.sectionId===section).length;
+  $('grade-scope').textContent = questions.length+'問（読み'+count('reading')+'・書き取り'+
+    count('sentence-writing')+'・四字熟語'+count('four-kanji')+'）。このアプリの独自問題です。';
   document.querySelector('.mock-card').hidden = true;
   $('count').closest('label').hidden = true;
   $('unit').labels[0].firstChild.data = '練習セット';
+  const guidance = document.createElement('p');
+  guidance.textContent = '読み・書き取りのセット4〜10は、新出漢字の追加練習です。';
+  $('start-practice').before(guidance);
   document.querySelector('.practice-card h2').textContent = '分野別の練習';
   $('section').labels[0].firstChild.data = '分野';
   $('start-practice').textContent = '練習を始める';
@@ -60,7 +69,7 @@ try {
   outline.querySelector('summary').textContent = '公式の出題範囲';
   outline.querySelector('p').textContent = grade.paper.source+'を参照。4級・練習版では読み・書き取り・四字熟語を練習できます。';
   const bank = {
-    kankenGrade:grade.id, title:$('grade-title').textContent, questions:grade4Questions,
+    kankenGrade:grade.id, title:$('grade-title').textContent, questions,
     sections:grade.practiceSections.map((section,index) => ({...section,sectionNo:index+1})),
     defaultKanaMode:'keyboard', timeLimitMinutes:grade.paper.timeLimitMinutes, maxScore:grade.paper.maxScore,
   };
