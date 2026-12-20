@@ -23,6 +23,7 @@ async function ink(page,canvas,char) {
 
 (async()=>{
   const {addPracticeContent} = await import('../kanken/shared/kanken-practice-content.mjs');
+  const {expandFinalQuestions} = await import('../kanken/shared/kanken-final-questions.mjs');
   const {expandWritingPools} = await import('../kanken/shared/kanken-writing-pools.mjs');
   const {expandGradePools} = await import('../kanken/shared/kanken-grade-pools.mjs');
   const {expandMockBank} = await import('../kanken/shared/kanken-mock-content.mjs');
@@ -34,7 +35,7 @@ async function ink(page,canvas,char) {
     page.on('pageerror',error => errors.push(error.message));
     for (const grade of [9,8,7,6,5]) {
       const rawBank = require('../kanken'+grade+'/data/questions.json');
-      const bank = expandWritingPools(expandGradePools(expandMockBank(addPracticeContent(rawBank,curriculum),curriculum),curriculum),curriculum);
+      const bank = expandFinalQuestions(expandWritingPools(expandGradePools(expandMockBank(addPracticeContent(rawBank,curriculum),curriculum),curriculum),curriculum),curriculum);
       const byId = new Map(bank.questions.map(q=>[q.id,q]));
       const url = new URL('kanken'+grade+'/',base).href;
       await page.goto(url);

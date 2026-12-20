@@ -17,6 +17,7 @@ import {addPracticeContent} from './kanken-practice-content.mjs';
 import {dedicatedPracticePool,expandMockBank} from './kanken-mock-content.mjs?v=20261220-4';
 import {expandGradePools,wholeGradeReadingPool} from './kanken-grade-pools.mjs';
 import {expandWritingPools,wholeGradeWritingPool} from './kanken-writing-pools.mjs';
+import {expandFinalQuestions} from './kanken-final-questions.mjs';
 
 const $ = id => document.getElementById(id);
 function element(tag,text = '',className = '') {
@@ -67,6 +68,7 @@ const read = async path => {
 
 export function startKanken(bank,curriculum) {
   bank = expandWritingPools(expandGradePools(expandMockBank(addPracticeContent(bank,curriculum),curriculum),curriculum),curriculum);
+  bank = expandFinalQuestions(bank,curriculum);
   const storage = createStorage(bank.kankenGrade,() => {
     $('storage-message').textContent = 'この ブラウザーに ほぞん できません。';
     $('storage-message').hidden = false;

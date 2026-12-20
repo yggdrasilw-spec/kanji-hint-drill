@@ -66,7 +66,8 @@ async function fit(page) {
 (async () => {
   const {addPracticeContent} = await import('../kanken/shared/kanken-practice-content.mjs');
   const {expandGradePools} = await import('../kanken/shared/kanken-grade-pools.mjs');
-  const allQuestions = expandGradePools(addPracticeContent(bank,curriculum),curriculum).questions;
+  const {expandFinalQuestions} = await import('../kanken/shared/kanken-final-questions.mjs');
+  const allQuestions = expandFinalQuestions(expandGradePools(addPracticeContent(bank,curriculum),curriculum),curriculum).questions;
   const byId = new Map(allQuestions.map(q => [q.id,q]));
   const browser = await playwright.chromium.launch({headless:true,channel:'msedge'});
   try {
