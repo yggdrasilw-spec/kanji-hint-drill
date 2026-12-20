@@ -8,10 +8,12 @@ async function download(path) {
 
 const grade = Number(document.body.dataset.kankenGrade);
 try {
-  const [markup,bank,curriculum] = await Promise.all([
+  const [markup,bank,curriculum,practice] = await Promise.all([
     download('grade-page.html?v=20261218-2').then(response => response.text()),
     download('../kanken' + grade + '/data/questions.json?v=20261219-' + (grade === 6 ? '4' : '3')).then(response => response.json()),
-    download('../data/curriculum.json').then(response => response.json())
+    download('../data/curriculum.json').then(response => response.json()),
+    [7,8,9].includes(grade) ?
+      download('../kanken' + grade + '/data/whole-practice.json?v=20261220-11').then(response => response.json()) : []
   ]);
   const shell = new DOMParser().parseFromString(markup,'text/html');
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));
@@ -19,6 +21,7 @@ try {
   document.body.append(shell.getElementById('grade-dialogs').content.cloneNode(true));
   document.getElementById('grade-title').textContent = bank.title;
   document.getElementById('grade-scope').textContent = '小学1〜' + bank.schoolGrade + '年生の配当漢字 ' + bank.targetCount + '字';
+  if (practice.length) bank.questions = [...bank.questions,...practice];
   startKanken(bank,curriculum);
 } catch (error) {
   document.getElementById('boot').textContent = '問題を読み込めませんでした。ページを開き直してください。';

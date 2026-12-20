@@ -6,11 +6,12 @@ async function readJSON(url) {
   return response.json();
 }
 try {
-  const [bank,curriculum] = await Promise.all([
+  const [bank,curriculum,practice] = await Promise.all([
     readJSON(new URL('./data/kanken10-questions.json?v=20261219-3',import.meta.url)),
-    readJSON(new URL('../data/curriculum.json',import.meta.url))
+    readJSON(new URL('../data/curriculum.json',import.meta.url)),
+    readJSON(new URL('./data/whole-practice.json?v=20261220-11',import.meta.url))
   ]);
-  startKanken(bank,curriculum);
+  startKanken({...bank,questions:[...bank.questions,...practice]},curriculum);
 } catch (error) {
   document.getElementById('boot').textContent = 'もんだいを よみこめませんでした。ページを ひらきなおしてください。';
   console.error(error);
