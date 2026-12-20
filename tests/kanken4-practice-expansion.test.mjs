@@ -44,7 +44,7 @@ const labels = new Set(require('../assets/labels.json'));
 
 test('4級通常練習を追加セットに分け、配当・解答欄・旧IDを検証する', () => {
   validateGrade4Questions(all,scope.characters,char=>curriculum.glyphs[char]?.paths || paths[char] || []);
-  assert.equal(grade4Questions.length,68);
+  assert.equal(grade4Questions.length,84);
   assert.equal(new Set(all.map(q=>q.id)).size,all.length);
   for (const q of extra) {
     assert.ok(officialNew.has(q.targetChar));

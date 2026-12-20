@@ -15,7 +15,7 @@ import {expandDedicatedSections} from '../kanken/shared/kanken-dedicated-section
 const read = path => JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
 const curriculum = read('data/curriculum.json');
 const allocation = read('kanken/data/upper-allocation.json');
-const references = read('kanken4/data/kanjivg-paths.json');
+const references = Object.assign({},...['paths','practice-expansion','practice-batch2','practice-batch3','practice-coverage'].map(name=>read('kanken4/data/kanjivg-'+name+'.json')));
 const elementary = new Set(Object.keys(curriculum.glyphs));
 const grade4 = upperGradeScope('4',allocation,elementary);
 
@@ -52,7 +52,7 @@ test('範囲と選択肢を確認し、読み・書き取りには互いに重�
   const suffix = grade4Questions.find(q => q.acceptedKanaTails);
   assert.deepEqual([suffix.answer,suffix.kanaTail,...suffix.acceptedKanaTails],['行','う','なう']);
   const idioms = grade4Questions.filter(q => q.sectionId==='four-kanji');
-  assert.equal(idioms.filter(q => q.type==='handwriting').length,4);
+  assert.equal(idioms.filter(q => q.type==='handwriting').length,20);
   assert.equal(idioms.filter(q => q.type==='choice-generic').length,4);
 });
 

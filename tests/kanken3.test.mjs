@@ -16,7 +16,7 @@ const root = new URL('../',import.meta.url);
 const json = path => JSON.parse(readFileSync(new URL(path,root)));
 const curriculum = json('data/curriculum.json');
 const labels = new Set(json('assets/labels.json'));
-const references = json('kanken3/data/kanjivg-paths.json');
+const references = Object.assign({},...['practice-coverage-paths','practice-expansion-paths','paths'].map(name=>json('kanken3/data/kanjivg-'+name+'.json')));
 const allocation = json('kanken3/data/allocation.json');
 const {added,characters} = grade3Scope(Object.keys(curriculum.glyphs),json('kanken/data/upper-allocation.json')['4'],allocation);
 const exam = firstGrade3Paper.questions;
@@ -142,7 +142,7 @@ test('模試の選択・複数欄に矛盾や解答の露出がない', () => {
 
 test('授業用プールの字別カバーを計測でき、読みと書きを別の文で練習できる', () => {
   const rows = lessonCoverage();
-  assert.equal(grade3Practice.length,168);
+  assert.equal(grade3Practice.length,180);
   assert.equal(rows.length,288);
   const newGroup = rows.filter(row=>row.newCharacter && row.readingContexts);
   assert.equal(newGroup.length,35);

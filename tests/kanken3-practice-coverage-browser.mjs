@@ -42,7 +42,7 @@ async function trace(char,index) {
 try {
   await page.goto(new URL('kanken3/',root).href);
   await navReady();
-  assert.match(await page.locator('#grade-scope').innerText(),/694問/u);
+  assert.match(await page.locator('#grade-scope').innerText(),/706問/u);
   for (const form of ['reading','sentence-writing']) {
     await page.selectOption('#section',form);
     for (let set=10;set<=21;set++) {

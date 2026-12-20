@@ -102,7 +102,7 @@ try {
   },key);
   await page.reload();
   await page.locator('#home h1').waitFor();
-  assert.match(await page.locator('#grade-scope').textContent(),new RegExp((862+finishingPracticeSets.length+grade4SelectionPractice.length)+'問.*読み'+(429+finishingPracticeSets.length/2)+'.*書き取り'+(425+finishingPracticeSets.length/2)+'.*四字熟語8'));
+  assert.match(await page.locator('#grade-scope').textContent(),new RegExp((878+finishingPracticeSets.length+grade4SelectionPractice.length)+'問.*読み'+(429+finishingPracticeSets.length/2)+'.*書き取り'+(425+finishingPracticeSets.length/2)+'.*四字熟語24'));
   await page.evaluate(()=>{Math.random=()=>.999999;});
   for (const section of ['reading','sentence-writing']) {
     await page.selectOption('#section',section);
@@ -337,6 +337,7 @@ try {
   assert.equal((await state()).weak['k4-r1-01'],2);
   await page.click('#result-home');
   await page.selectOption('#section','four-kanji');
+  await page.selectOption('#unit','1');
   assert.equal(await page.locator('#available').textContent(),'8問');
   assert.deepEqual(errors,[]);
   console.log('追加セット、扇の読み・弱点再出題・書字、新旧の丈、丹・繰・躍の採点、既存3セットと四字熟語8問、与と傾の別読み、侵の書字、書字採点、既存弱点、320/1024px');
