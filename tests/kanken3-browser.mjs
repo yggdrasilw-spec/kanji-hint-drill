@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {firstGrade3Paper,grade3Practice} from '../kanken3/questions.mjs';
 import {secondGrade3Paper} from '../kanken3/paper2.mjs';
+import {thirdGrade3Paper} from '../kanken3/paper3.mjs';
 
 const require = createRequire(import.meta.url);
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = new URL(process.env.APP_URL || 'http://127.0.0.1:3000/');
-const browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
+const browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,
+  channel:process.env.CHROMIUM_PATH ? undefined : process.env.BROWSER_CHANNEL,args:['--no-sandbox']});
 const page = await browser.newPage({viewport:{width:1030,height:740}});
 const errors = [];
 page.on('pageerror',error=>errors.push(error.message));
@@ -23,9 +25,11 @@ const current = async pool => {
   return pool.find(q=>q.id===id);
 };
 const ready = () => page.locator('#home h1').waitFor();
-const selectedPaper = process.env.GRADE3_PAPER==='2' ? secondGrade3Paper : firstGrade3Paper;
+const papers = [firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper];
+const selectedPaper = papers[Number(process.env.GRADE3_PAPER || 1)-1];
 const paper = selectedPaper.questions;
-const paths = {...require('../kanken3/data/kanjivg-paper2-paths.json'),...require('../kanken3/data/kanjivg-paths.json')};
+const paths = {...require('../kanken3/data/kanjivg-paper3-paths.json'),...require('../kanken3/data/kanjivg-paper2-paths.json'),
+  ...require('../kanken3/data/kanjivg-paths.json')};
 const curriculum = require('../data/curriculum.json');
 const kanaPaths = require('../data/kana.json');
 
@@ -133,27 +137,27 @@ try {
   await fits();
   await page.setViewportSize({width:360,height:740});
   assert.deepEqual(await page.locator('#mock-format option').evaluateAll(options=>options.map(option=>option.value)),
-    [firstGrade3Paper.id,secondGrade3Paper.id]);
-  let firstResultId;
-  if (selectedPaper===secondGrade3Paper) {
-    await page.selectOption('#mock-format',firstGrade3Paper.id);
+    papers.map(paper=>paper.id));
+  const previousResults = [];
+  for (const previousPaper of papers.slice(0,papers.indexOf(selectedPaper))) {
+    await page.selectOption('#mock-format',previousPaper.id);
     await page.click('#start-mock');
-    const firstReading = firstGrade3Paper.questions[0];
-    await question.locator('input').fill(firstReading.answer);
+    const previousReading = previousPaper.questions[0];
+    await question.locator('input').fill(previousReading.answer);
     await page.click('#leave-play');
     await page.reload();
     await ready();
-    assert.match(await page.locator('#resume-mock').textContent(),/第1回/u);
+    assert.match(await page.locator('#resume-mock').textContent(),new RegExp(previousPaper.label,'u'));
     assert.equal(await page.locator('#mock-format').isVisible(),false);
     await page.click('#resume-mock');
-    assert.equal(await question.getAttribute('data-question'),firstReading.id);
-    assert.equal(await question.locator('input').inputValue(),firstReading.answer);
+    assert.equal(await question.getAttribute('data-question'),previousReading.id);
+    assert.equal(await question.locator('input').inputValue(),previousReading.answer);
     await page.click('#submit');
     await page.click('#confirm-ok');
     await page.locator('#result h1').waitFor();
-    const firstResult = (await state()).lastMockResult;
-    assert.equal(firstResult.format,firstGrade3Paper.id);
-    firstResultId = firstResult.id;
+    const previousResult = (await state()).lastMockResult;
+    assert.equal(previousResult.format,previousPaper.id);
+    previousResults.push(previousResult.id);
     await page.click('#result-home');
   }
   await page.selectOption('#mock-format',selectedPaper.id);
@@ -266,7 +270,7 @@ try {
   assert.equal(await page.locator('#retry-area canvas').count(),1);
   await page.locator('#retry-area input').fill(okuri.kanaTail);
   await page.keyboard.press('Escape');
-  if (selectedPaper===secondGrade3Paper) {
+  if (selectedPaper!==firstGrade3Paper) {
     await page.click('#result-home');
     await page.click('#open-settings');
     await page.selectOption('#kana-mode','keyboard');
@@ -294,8 +298,8 @@ try {
     assert.equal(submitted.rows.flatMap(row=>row.marks).filter(mark=>mark.status==='correct').length,70);
     assert.equal(submitted.score,100);
     const history = (await state()).history;
-    assert.equal(history.length,3);
-    assert.ok(history.some(row=>row.id===firstResultId && row.score===1));
+    assert.equal(history.length,previousResults.length+2);
+    for (const id of previousResults) assert.ok(history.some(row=>row.id===id && row.score===1));
   }
   assert.deepEqual(errors,[]);
   console.log(selectedPaper.label+'、練習・復習、模試10形式、手書き認識、複数欄の採点、中断から再開、時間切れ、級別保存、320/390/768/1024px表示を確認');

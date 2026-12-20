@@ -138,12 +138,13 @@ try {
   await page.click('#result-home');
   await page.getByRole('link',{name:'3級 模試',exact:true}).click();
   await ready();
-  const rounds = ['k3-paper-1','k3-paper-2'];
+  const rounds = ['k3-paper-1','k3-paper-2','k3-paper-3'];
   assert.deepEqual(await page.locator('#mock-format option').evaluateAll(options=>options.map(option=>option.value)),rounds);
   for (const round of rounds) {
     await page.selectOption('#mock-format',round);
     assert.equal(await page.locator('#mock-format').inputValue(),round);
   }
+  await page.selectOption('#mock-format',rounds[1]);
   await page.click('#start-mock');
   assert.equal((await storage()).saved.format,rounds[1]);
   assert.equal(await question.getAttribute('data-question'),'k3-m2-reading-01');

@@ -25,7 +25,7 @@ function layoutKanaBank(root) {
 
 try {
   const mockPage = document.body.hasAttribute('data-grade3-mock');
-  const [markup,curriculum,prior,allocation,references,secondReferences,practiceReferences] = await Promise.all([
+  const [markup,curriculum,prior,allocation,references,secondReferences,practiceReferences,thirdReferences,thirdPaper] = await Promise.all([
     fetchFromHere('../kanken/grade-page.html?v=20261218-2','text'),
     fetchFromHere('../data/curriculum.json'),
     fetchFromHere('../kanken/data/upper-allocation.json'),
@@ -33,11 +33,13 @@ try {
     fetchFromHere('./data/kanjivg-paths.json'),
     mockPage ? fetchFromHere('./data/kanjivg-paper2-paths.json') : {},
     mockPage ? {} : fetchFromHere('./data/kanjivg-practice-expansion-paths.json'),
+    mockPage ? fetchFromHere('./data/kanjivg-paper3-paths.json') : {},
+    mockPage ? import('./paper3.mjs') : null,
   ]);
   const {added} = grade3Scope(Object.keys(curriculum.glyphs),prior['4'],allocation);
-  const paths = char => curriculum.glyphs[char]?.paths || references[char] || secondReferences[char] || practiceReferences[char] || [];
+  const paths = char => curriculum.glyphs[char]?.paths || references[char] || secondReferences[char] || practiceReferences[char] || thirdReferences[char] || [];
   const practiceBank = [...grade3Practice,...grade3PracticeExpansion];
-  const availablePapers = [firstGrade3Paper,secondGrade3Paper];
+  const availablePapers = mockPage ? [firstGrade3Paper,secondGrade3Paper,thirdPaper.thirdGrade3Paper] : [];
   const shell = new DOMParser().parseFromString(markup,'text/html');
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));
   document.querySelector('footer').prepend(shell.getElementById('grade-credits').content.cloneNode(true));
