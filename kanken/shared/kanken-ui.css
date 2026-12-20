@@ -268,6 +268,16 @@ meter, progress { display: block; width: 100%; accent-color: var(--accent); }
 .result-overview { background: #e2ecdf; border-radius: 14px; padding: 14px; }
 #result-score { font-weight: 750; font-size: clamp(1.2rem, 4vw, 1.9rem); }
 #result-score small { font-size: .85rem; }
+.kanji-review { margin-block: 18px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; }
+.kanji-review h2, .kanji-review h3 { margin: 0 0 8px; }
+.kanji-review-count { margin-block: 6px; }
+.kanji-review-list { margin-block: 10px; padding: 0; list-style: none; }
+.kanji-review-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-block: 8px; }
+.kanji-review-glyph { min-inline-size: 1.5em; text-align: center; font-size: 1.55rem; }
+.kanji-review-item p { margin: 2px 0; }
+.kanji-review details { margin-block: 6px; }
+.kanji-review summary { cursor: pointer; padding-block: 6px; }
+.kanji-review-unasked { overflow-wrap: anywhere; }
 .review { margin: 14px 0; }
 .review details, dialog { border: 1px solid var(--border); border-radius: 12px; background: #fffef9; padding: 10px 14px; }
 .review details { margin-block: 6px; }

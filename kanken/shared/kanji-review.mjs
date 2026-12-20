@@ -1,0 +1,135 @@
+import {gradeCharacters} from '../../core.mjs';
+
+export const kanjiReviewVersion = 1;
+const han = text => typeof text === 'string' ? text.match(/\p{Unified_Ideograph}/gu) || [] : [];
+const single = text => typeof text === 'string' && /^\p{Unified_Ideograph}$/u.test(text);
+const reading = type => type === 'reading-choice' || type === 'reading';
+const smallKana = text => typeof text === 'string' && /^[ぁ-ゖァ-ヶー\s]+$/u.test(text);
+const partsOf = q => q.items || q.pair || [q];
+const normalized = text => String(text ?? '').normalize('NFKC').replace(/[\p{P}\p{Z}\s]/gu,'');
+const contextKey = (detail,part) => [
+  detail.text,part.answer,part.reading,part.before,part.after,part.word
+].map(normalized).join('/');
+
+function targetOf(q, part) {
+  const type = part.type || q.type;
+  if (q.sectionId === 'radical-pair') return {skill:'radical', text:q.target, direct:type === 'choice-generic'};
+  if (type === 'handwriting' || type === 'correction') {
+    return {skill:'writing', text:part.answer, direct:type === 'handwriting' && part.boxes === 1 && !part.kanaTail && !part.givenKanji};
+  }
+  if (reading(type)) return {skill:'reading', text:part.target || part.word, direct:Boolean(part.target)};
+  if (type === 'compound-build') return {skill:'other', text:part.answer};
+  if (part.char) return {skill:'other', text:part.char};
+  if (['sound-pair','onkun','structure'].includes(q.sectionId)) {
+    return {skill:'other', text:part.word?.split(/[（(]/u)[0]};
+  }
+  if (['compound','kanji-choice'].includes(q.sectionId)) return {skill:'other', text:part.answer};
+  return {skill:'other'};
+}
+
+const labels = {
+  legacy:'この記録には字別の採点に必要な情報がありません。',
+  word:'ことば・組として見直す',
+  wordCorrect:'ことば・組は正解（字ごとの採点なし）',
+  other:'字ごとの正誤を分けられない形式',
+  hint:'手がかりつきの問題',
+  blank:'未解答・飛ばした問題',
+  timeout:'時間切れまでに未解答',
+  ink:'手書きの判定を見直す',
+  unknown:'採点の根拠を確認できない問題'
+};
+export const kanjiReviewReasons = labels;
+
+function outcome(q, part, detail, row, index, result) {
+  if (result.kanjiReviewVersion !== kanjiReviewVersion || row.sectionId !== q.sectionId ||
+    q.retired || (q.revised && !result.reviewedBank) || q.reviewRevision > (result.reviewRevision || 0)) return 'legacy';
+  const mark = row.marks?.[index];
+  if (!mark) return 'unknown';
+  if (mark.status === 'blank') return result.kanjiReviewTimedOut ? 'timeout' : 'blank';
+  if (q.radical || (part.cue && !part.practiceCue) || part.givenKanji) return 'hint';
+  if (!detail.direct || !single(detail.text)) {
+    return han(detail.text).length > 1 ? (mark.status === 'correct' ? 'wordCorrect' : 'word') : 'other';
+  }
+  const value = q.items || q.pair ? row.answer?.[index] : row.answer;
+  if (detail.skill === 'writing') {
+    if (!Array.isArray(value?.[0]) || !value[0].length) return 'ink';
+    if (typeof mark.manual === 'boolean' && ['review','unavailable'].includes(mark.status)) {
+      return mark.manual ? 'correct' : 'wrong';
+    }
+    return mark.status === 'correct' ? 'correct' : 'ink';
+  }
+  if (row.kanjiKanaInk?.[index]) return 'ink';
+  if (!(detail.skill === 'radical' ? typeof value === 'string' && value.trim() : row.kanjiKanaInk?.[index] === false && smallKana(value))) return 'unknown';
+  return ['correct','wrong'].includes(mark.status) ? mark.status : 'unknown';
+}
+
+export function collectKanjiReview(result, byId, curriculum, history) {
+  const entries = new Map();
+  const followups = new Map();
+  const errors = [];
+  const previous = new Map();
+  for (const record of history) {
+    if (record.id === result.id || !Number.isFinite(record.date) || !(record.date < result.date) ||
+      record.kanjiReviewVersion !== kanjiReviewVersion || !Array.isArray(record.kanjiErrors)) continue;
+    for (const failure of record.kanjiErrors) {
+      if (typeof failure?.context !== 'string') continue;
+      const key = failure.char + '/' + failure.skill;
+      if (!previous.has(key)) previous.set(key,[]);
+      previous.get(key).push({...failure,date:record.date});
+    }
+  }
+  for (const row of result.rows) {
+    const q = byId.get(row.id);
+    if (!q) continue;
+    for (const [index,part] of partsOf(q).entries()) {
+      const detail = targetOf(q,part);
+      const chars = [...new Set(han(detail.text).filter(char=>curriculum.glyphs[char]?.grade))];
+      const status = outcome(q,part,detail,row,index,result);
+      const ref = {id:q.id,index};
+      if (!['correct','wrong'].includes(status)) {
+        if (!followups.has(status)) followups.set(status,new Map());
+        followups.get(status).set(q.id,{...ref,word:detail.text});
+      }
+      for (const char of chars) {
+        if (!entries.has(char)) entries.set(char,{char,grade:curriculum.glyphs[char].grade,skills:new Map()});
+        const {skills} = entries.get(char);
+        if (!skills.has(detail.skill)) skills.set(detail.skill,{kind:detail.skill,correct:0,wrong:0,unknown:0,refs:[],repeat:false,priorDates:new Set()});
+        const skill = skills.get(detail.skill);
+        if (status === 'correct') skill.correct++;
+        else if (status === 'wrong') {
+          skill.wrong++;
+          const context = contextKey(detail,part);
+          errors.push({char,skill:detail.skill,id:q.id,context});
+          for (const failure of previous.get(char + '/' + detail.skill) || []) {
+            if (failure.id !== q.id && failure.context !== context) skill.priorDates.add(failure.date);
+          }
+          skill.repeat = skill.priorDates.size > 0;
+        } else skill.unknown++;
+        skill.refs.push({...ref,status});
+      }
+    }
+  }
+  const priority = entry => Math.max(...Array.from(entry.skills.values(),s=>s.repeat ? 4 : s.wrong ? 3 : s.correct ? 2 : 1));
+  const ordered = [...entries.values()].sort((a,b)=>priority(b)-priority(a)||a.char.localeCompare(b.char,'ja'));
+  return {
+    recorded:result.kanjiReviewVersion === kanjiReviewVersion,
+    groups:curriculum.grades.map(({grade})=>{
+      const total = gradeCharacters(curriculum,grade);
+      const asked = ordered.filter(entry=>entry.grade===grade);
+      const unknown = asked.filter(entry=>[...entry.skills.values()].every(skill=>!skill.wrong && !skill.correct)).length;
+      return {grade,total:total.length,asked,unknown,unasked:total.filter(char=>!entries.has(char))};
+    }),
+    followups, errors
+  };
+}
+
+export function kanjiPracticePool(bank, char, skill, excluded) {
+  return bank.questions.filter(q=>{
+    if (excluded.has(q.id) || q.retired || q.examOnly || q.examLegacy || q.radical) return false;
+    if (skill === 'radical') return q.sectionId === 'radical-pair' && q.target === char &&
+      partsOf(q).every(part=>part.type === 'choice-generic');
+    if (q.items || q.pair) return false;
+    const detail = targetOf(q,q);
+    return detail.skill === skill && detail.direct && detail.text === char && !q.cue;
+  });
+}

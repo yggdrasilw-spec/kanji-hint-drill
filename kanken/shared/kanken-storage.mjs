@@ -26,7 +26,7 @@ export function createStorage(grade, onError) {
       return false;
     }
   }
-  function finish(result, countProgress = true) {
+  function finish(result, countProgress = true, {rememberResult = true} = {}) {
     if (countProgress) {
       for (const row of result.rows) {
         const old = state.attempts[row.sectionId] || {attempted:0,correct:0};
@@ -42,10 +42,14 @@ export function createStorage(grade, onError) {
     }
     if (result.mock) {
       const record = {id:result.id,date:result.date,score:result.score,sections:result.sections};
+      if (Array.isArray(result.kanjiErrors)) {
+        record.kanjiReviewVersion = result.kanjiReviewVersion;
+        record.kanjiErrors = result.kanjiErrors;
+      }
       state.history = [record,...state.history.filter(row => row.id !== record.id)];
       if (state.saved?.id === result.id) state.saved = null;
     }
-    state.lastResult = result;
+    if (rememberResult) state.lastResult = result;
     save();
   }
   function exportRecords() {

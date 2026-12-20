@@ -9,7 +9,9 @@ import {kanjivgView} from '../../shared/kanjivg-view.mjs';
 import {judgeWriting} from '../../shared/writing-judge.mjs?v=20261218-2';
 import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-7';
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=20261218-2';
-import {createStorage} from './kanken-storage.mjs?v=20261218-2';
+import {createStorage} from './kanken-storage.mjs?v=20261220-13';
+import {collectKanjiReview, kanjiPracticePool, kanjiReviewVersion} from './kanji-review.mjs';
+import {renderKanjiReview} from './kanji-review-view.mjs';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
 import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=20261218-2';
 import {markReading, promptFor} from './modules/reading-choice.mjs?v=20261219-3';
@@ -210,6 +212,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
   }
 
   function home() {
+    reviewOrigin = null;
     show('home');
     refreshPool();
     const saved = savedTest();
@@ -243,8 +246,15 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
     }
   }
 
-  function begin(items,mock = false,format) {
+  let reviewOrigin = null;
+  const kanjiPanel = element('div');
+  const resultHome = $('result-home');
+  const resultHomeLabel = resultHome.textContent;
+  $('result-bars').parentElement.after(kanjiPanel);
+
+  function begin(items,mock = false,format,fromReview = null) {
     if (!items.length) return;
+    reviewOrigin = fromReview;
     const duration = bank.timeLimitMinutes * 60000;
     session = {id:crypto.randomUUID(),mock,ids:items.map(q => q.id),index:0,answers:{},rows:{},
       remaining:duration,deadline:mock ? Date.now() + duration : null,choices:{},kanaInk:{},reviewedBank:true,reviewRevision,
@@ -553,7 +563,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
     renderQuestion();
   }
 
-  async function finish() {
+  async function finish(timedOut = false) {
     if (busy || !session) return;
     lock(true);
     $('play-status').textContent = 'こたえを まとめています…';
@@ -561,16 +571,31 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
       const rows = [];
       for (const id of session.ids) {
         const q = byId.get(id);
-        rows.push(session.rows[id] || await evaluate(q,session.answers[id],session.kanaInk[id]));
+        const row = session.rows[id] || await evaluate(q,session.answers[id],session.kanaInk[id]);
+        if (session.mock) {
+          row.kanjiKanaInk = (q.items || q.pair || [q]).map((part,index)=>Boolean(session.kanaInk[id]?.[index]?.length));
+        }
+        rows.push(row);
       }
       result = {id:session.id,date:Date.now(),mock:session.mock,rows,reviewedBank:true,reviewRevision,format:session.format};
+      if (result.mock) {
+        result.kanjiReviewVersion = kanjiReviewVersion;
+        result.kanjiReviewTimedOut = timedOut;
+      }
       tally();
-      storage.finish(result);
+      saveResult();
       sound.play('finish');
       renderResult();
     } finally {
       lock(false);
     }
+  }
+
+  function saveResult(countProgress = true) {
+    if (result.mock && result.kanjiReviewVersion === kanjiReviewVersion) {
+      result.kanjiErrors = collectKanjiReview(result,byId,curriculum,state.history).errors;
+    }
+    storage.finish(result,countProgress,{rememberResult:!reviewOrigin});
   }
 
   function tally() {
@@ -598,10 +623,39 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
     return group;
   }
 
+  const reviewQuestions = new Map();
+  function refreshKanjiReview() {
+    kanjiPanel.replaceChildren();
+    if (!result.mock) return;
+    const origin = result;
+    const excluded = new Set(result.rows.map(row=>row.id));
+    const model = collectKanjiReview(result,byId,curriculum,state.history);
+    const practiceButtons = new Map();
+    const practiceFor = (char,skill) => {
+      if (skill === 'other') return null;
+      const key = char + '/' + skill;
+      if (!practiceButtons.has(key)) {
+        const pool = kanjiPracticePool(bank,char,skill,excluded);
+        practiceButtons.set(key,pool.length ? () => begin(shuffle(pool).slice(0,3),false,undefined,origin) : null);
+      }
+      return practiceButtons.get(key);
+    };
+    const openQuestion = id => {
+      const question = reviewQuestions.get(id);
+      if (!question) return;
+      question.open = true;
+      question.querySelector('summary').focus();
+      question.scrollIntoView({block:'nearest'});
+    };
+    kanjiPanel.append(renderKanjiReview(model,result,bank.schoolGrade,practiceFor,openQuestion));
+  }
+
   function renderResult() {
     show('result');
     updateScore();
+    resultHome.textContent = reviewOrigin ? 'もぎテストの ふりかえりへ' : resultHomeLabel;
     $('review').replaceChildren();
+    reviewQuestions.clear();
     const counter = new Map();
     for (const row of result.rows) {
       const q = byId.get(row.id);
@@ -610,6 +664,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
       const splitCounts = result.mock && q.examOnly && q.sectionId === 'stroke-pair' && partCount(q) === 2;
       counter.set(section.id,splitCounts ? number : number + partCount(q) - 1);
       const review = element('details');
+      reviewQuestions.set(q.id,review);
       const statusText = mark => mark.manual === undefined ? symbols[mark.status] : mark.manual ? '○' : '×';
       const summaryText = () => 'だいもん ' + section.sectionNo + ' ・ ' + number +
         ((q.pair || q.items) ? (partCount(q) > 2 ? '〜' : '・') + (number + (splitCounts ? section.mockCount : partCount(q) - 1)) : '') + '　' + row.marks.map(statusText).join(' ');
@@ -658,7 +713,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
             renderVerdict();
             tally();
             updateScore();
-            storage.finish(result,false);
+            saveResult(false);
+            refreshKanjiReview();
           };
           label.append(select);
           review.append(label);
@@ -668,6 +724,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
       if (q.explanation) review.append(element('p',q.explanation));
       $('review').append(review);
     }
+    refreshKanjiReview();
     $('result-title').focus();
   }
 
@@ -711,7 +768,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
       if ($('confirm-dialog').open) $('confirm-dialog').close('cancel');
       if ($('jump-dialog').open) $('jump-dialog').close();
       if ($('settings').open) $('settings').close();
-      finish();
+      finish(true);
     }
   }
 
@@ -797,6 +854,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
   $('resume-mock').onclick = () => {
     session = savedTest();
     if (!session) return;
+    reviewOrigin = null;
     if (session.resumeClock) {
       session.deadline = Date.now() + session.remaining;
       delete session.resumeClock;
@@ -823,8 +881,13 @@ export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
   $('reveal').onclick = () => checkPractice(true);
   $('previous').onclick = () => next(-1);
   $('next').onclick = () => next(1);
-  $('result-home').onclick = home;
-  $('last-result').onclick = () => { result = state.lastResult; renderResult(); };
+  resultHome.onclick = () => {
+    if (!reviewOrigin) return home();
+    result = reviewOrigin;
+    reviewOrigin = null;
+    renderResult();
+  };
+  $('last-result').onclick = () => { reviewOrigin = null; result = state.lastResult; renderResult(); };
   $('export-records').onclick = storage.exportRecords;
   $('toggle-timer').onclick = () => {
     if (session.deadline === null) session.deadline = Date.now() + session.remaining;

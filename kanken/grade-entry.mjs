@@ -1,4 +1,4 @@
-import {startKanken} from './shared/kanken-app.mjs?v=20261220-12';
+import {startKanken} from './shared/kanken-app.mjs?v=20261220-13';
 
 async function download(path) {
   const response = await fetch(new URL(path,import.meta.url));
