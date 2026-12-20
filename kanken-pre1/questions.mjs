@@ -4,6 +4,7 @@ import * as paper2 from './paper-2.mjs';
 import * as paper3 from './paper-3.mjs';
 import * as practice from './practice-data.mjs';
 import * as extra from './practice-extra.mjs';
+import * as next from './practice-next.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -85,10 +86,21 @@ function questions(pools,series) {
     ...fields,id:'kp1-'+series+'-'+sectionId+'-'+String(index+1).padStart(2,'0'),sectionId,gradeId:'pre1',set:series==='practice-extra' && practicePools.some(([id])=>id===sectionId) ? 2 : 1,
   })));
 }
-export const practiceItems=[
+const releasedPractice=[
   ...questions(practicePools,'practice'),
   ...questions([...poolsFor(extra),['jukujikun',rows(extra.jukujikun).map(readRow)]],'practice-extra'),
 ];
+const addedPractice=questions([...poolsFor(next),['jukujikun',rows(next.jukujikun).map(readRow)]],'practice-next');
+const lastSet = new Map(releasedPractice.map(q=>[q.sectionId,q.set]));
+const sectionCounts = new Map();
+for (const q of addedPractice) {
+  const count = sectionCounts.get(q.sectionId) || 0;
+  const group = q.sectionId === 'four-kanji' ? Number(q.subtype === 'meaning') : Math.floor(count / 12);
+  q.set = (lastSet.get(q.sectionId) || 0) + 1 + group;
+  sectionCounts.set(q.sectionId,count + 1);
+}
+export const practiceItems=[...releasedPractice,...addedPractice];
+
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
   const number=index+1;
   return {id:'kp1-mock-'+number,label:'第'+number+'回・独自模試',questions:questions(poolsFor(source),'m'+number)};
