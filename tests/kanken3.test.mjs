@@ -79,7 +79,21 @@ test('解答・設問の配当範囲と手書きデータを確認', () => {
 test('模試の選択・複数欄に矛盾や解答の露出がない', () => {
   const section = id => exam.filter(q=>q.sectionId===id);
   const gradeVocabulary = new Set(Object.values(curriculum.glyphs).flatMap(glyph=>(glyph.words || []).map(entry=>entry.word)));
-  for (const group of section('homophone')) {
+  const homophoneForms = [
+    [['貫通','かんつう'],['勘','かん'],['換気','かんき']],
+    [['硬度','こうど'],['拘束','こうそく'],['抗議文','こうぎぶん']],
+    [['開催','かいさい'],['負債','ふさい'],['決裁','けっさい']],
+    [['就く','つく'],['着いた','ついた'],['突いた','ついた']],
+    [['捕らえる','とらえる'],['撮った','とった'],['執った','とった']],
+  ];
+  for (const [index,group] of section('homophone').entries()) {
+    for (const [slot,part] of group.items.entries()) {
+      const [word,kana] = homophoneForms[index][slot];
+      assert.ok((part.before+part.answer+part.after).includes(word),group.id+' '+word);
+      assert.equal(part.reading,/^[\u3040-\u309f]/u.test(word.slice(-1)) ?
+        kana.slice(0,part.reading.length) : (word.startsWith(part.answer) ? kana.slice(0,part.reading.length) : kana.slice(-part.reading.length)),
+        group.id+' '+word);
+    }
     assert.equal(group.items.length,3);
     assert.equal(new Set(group.items.map(p=>p.reading)).size,1);
     assert.equal(new Set(group.items.map(p=>p.answer)).size,3);
@@ -155,7 +169,22 @@ function lessonCoverage() {
   });
 }
 
-test('同文・同一の出題語を照合し、既公開教材との文の重複を検出', async () => {
+function near(a,b) {
+  const limit = Math.floor(.22*Math.max(a.length,b.length));
+  if (Math.min(a.length,b.length)<10 || Math.abs(a.length-b.length)>limit) return false;
+  let previous = Array.from({length:b.length+1},(_,i)=>i);
+  for (let i=1;i<=a.length;i++) {
+    const row = [i];
+    for (let j=1;j<=b.length;j++) {
+      row[j]=Math.min(previous[j]+1,row[j-1]+1,previous[j-1]+Number(a[i-1]!==b[j-1]));
+    }
+    if (Math.min(...row)>limit) return false;
+    previous=row;
+  }
+  return previous[b.length]<=limit;
+}
+
+test('同文・近似・同一の出題語を既公開教材と照合する', async () => {
   const lower = [];
   for (const filename of readdirSync(new URL('kanken4/',root))) {
     if (!/^grade4-(?:questions|practice-sets-\d+-\d+|mock-questions|mock-paper\d+)\.mjs$/u.test(filename)) continue;
@@ -177,6 +206,11 @@ test('同文・同一の出題語を照合し、既公開教材との文の重�
   const lowerParts = lower.flatMap(parts);
   const masked = q => normalize(q.before)+'□'+normalize(q.after);
   const lowerContexts = new Set(lowerParts.filter(q=>q.before || q.after).map(masked));
+  const compared = new Map(lowerParts.filter(q=>q.before || q.after || q.sectionId==='correction').map(q=>[
+    q.before || q.after ? masked(q) : normalize(q.word),q.id,
+  ]));
+  const byLength = Map.groupBy(compared.keys(),text=>text.length);
+  const close=[];
   const lowerWords = new Set(lowerParts.map(word).filter(value=>value?.length>1));
   const contexts = new Set();
   const terms = new Set();
@@ -185,12 +219,24 @@ test('同文・同一の出題語を照合し、既公開教材との文の重�
     if (q.before || q.after) assert.ok(!lowerContexts.has(masked(q)),q.id+' 既存の文');
     assert.ok(!contexts.has(context),q.id+' 同文');
     contexts.add(context);
+    if (q.before || q.after || q.sectionId==='correction') {
+      const text=q.before || q.after ? masked(q) : normalize(q.word);
+      for (let len=Math.ceil(.78*text.length);len<=Math.floor(text.length/.78);len++) {
+        for (const previous of byLength.get(len) || []) {
+          if (text===previous || near(text,previous)) close.push([q.id,compared.get(previous),text,previous]);
+        }
+      }
+      compared.set(text,q.id);
+      if (!byLength.has(text.length)) byLength.set(text.length,[]);
+      byLength.get(text.length).push(text);
+    }
     const term = word(q);
     if (term?.length>1) {
       assert.ok(!terms.has(term) && !lowerWords.has(term),q.id+' '+term);
       terms.add(term);
     }
   }
+  assert.deepEqual(close,[]);
 });
 
 if (process.env.GRADE3_COVERAGE) {

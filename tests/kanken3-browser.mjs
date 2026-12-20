@@ -80,6 +80,10 @@ try {
       firstPractice = q;
     }
     await question.locator('input').fill(i===0 ? 'あいうえお' : q.answer);
+    if (i===0) {
+      await question.locator('input').dispatchEvent('keydown',{key:'Enter',isComposing:true,bubbles:true});
+      assert.equal(await page.locator('#feedback').isVisible(),false);
+    }
     await page.click('#check');
     await page.click('#next');
   }
@@ -95,6 +99,7 @@ try {
   await page.click('#next');
   await page.locator('#result h1').waitFor();
   assert.equal((await state()).weak[wrongId],0);
+  const stablePracticeResult = (await state()).lastResult.id;
   await page.click('#result-home');
 
   await page.selectOption('#section','sentence-writing');
@@ -118,9 +123,11 @@ try {
   assert.equal(await page.locator('#exam-outline li').count(),10);
   assert.match(await page.locator('#mock-details').textContent(),/120.*60.*200/u);
   await fits();
+  for (const width of [320,390,768,1024]) {
+    await page.setViewportSize({width,height:width===768 ? 1024 : 740});
+    await fits();
+  }
   await page.setViewportSize({width:320,height:740});
-  await fits();
-  await page.setViewportSize({width:360,height:740});
   await page.click('#start-mock');
   assert.match(await page.locator('#timer').innerText(),/^(60:00|59:59)$/u);
   assert.equal(await page.locator('#reveal').isVisible(),false);
@@ -144,15 +151,24 @@ try {
   await question.locator('input').fill(okuri.kanaTail);
   assert.equal(await question.locator('canvas').count(),1);
 
+  const okuriComplete = await jump(7,3);
+  await trace(okuriComplete.answer);
+  await question.locator('input').fill(okuriComplete.kanaTail);
+  const okuriKatakana = await jump(7,4);
+  await trace(okuriKatakana.answer);
+  await question.locator('input').fill('エ');
+
   const idiomPartial = await jump(8);
   assert.equal(await question.locator('canvas').count(),2);
-  await trace(idiomPartial.answer[0],0,true);
+  await trace(idiomPartial.answer[0],0);
   const idiomComplete = await jump(8,1);
   for (const [index,char] of [...idiomComplete.answer].entries()) await trace(char,index);
 
   const correction = await jump(9);
   assert.deepEqual(await question.locator('.ink-label').allTextContents(),['誤字','正字']);
-  await trace(correction.answer[0],0,true);
+  await trace(correction.answer[0],0);
+  const correctionComplete = await jump(9,2);
+  for (const [index,char] of [...correctionComplete.answer].entries()) await trace(char,index);
 
   const writing = await jump(10);
   assert.equal(await question.locator('canvas').count(),2);
@@ -195,11 +211,20 @@ try {
   assert.deepEqual(marks(read.id),['correct']);
   assert.deepEqual(marks(katakana.id),['wrong']);
   assert.deepEqual(marks(homophones.id),['correct','correct','correct']);
-  for (const id of [idiomPartial.id,correction.id,writing.id,okuri.id]) {
+  for (const id of [idiomPartial.id,correction.id,writing.id,okuri.id,okuriKatakana.id]) {
     assert.deepEqual(marks(id),['wrong'],id);
   }
-  assert.ok(['correct','review'].includes(marks(idiomComplete.id)[0]),JSON.stringify(result.rows.find(row=>row.id===idiomComplete.id).marks));
-  assert.notEqual((await state()).lastResult.id,practiceId);
+  for (const complete of [idiomComplete,okuriComplete,correctionComplete]) {
+    assert.ok(['correct','review'].includes(marks(complete.id)[0]),
+      JSON.stringify(result.rows.find(row=>row.id===complete.id).marks));
+  }
+  for (const section of ['okurigana','four-kanji','correction']) {
+    const complete = [okuriComplete,idiomComplete,correctionComplete].find(q=>q.sectionId===section);
+    const score = result.sections.find(row=>row.id===section);
+    assert.equal(score.points,marks(complete.id)[0]==='correct' ? 2 : 0,section);
+  }
+  assert.notEqual(stablePracticeResult,practiceId);
+  assert.equal((await state()).lastResult.id,stablePracticeResult);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),lowerKey),sentinel);
   await fits();
   const okuriReview = page.locator('#review details').filter({has:page.locator('summary').filter({hasText:/^だいもん 7 ・ 1\s/u})});
@@ -209,7 +234,7 @@ try {
   await page.locator('#retry-area input').fill(okuri.kanaTail);
   await page.keyboard.press('Escape');
   assert.deepEqual(errors,[]);
-  console.log('3級の練習・復習、模試10形式、手書き認識、複数欄の採点、中断から再開、時間切れ、級別保存、360px表示を確認');
+  console.log('3級の練習・復習、模試10形式、手書き認識、複数欄の採点、中断から再開、時間切れ、級別保存、320/390/768/1024px表示を確認');
 } finally {
   await browser.close();
 }
