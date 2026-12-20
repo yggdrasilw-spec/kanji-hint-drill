@@ -1,0 +1,574 @@
+[
+  {
+    "id": "k7-unit-g4-01-r-6848",
+    "sectionId": "reading",
+    "targetChars": [
+      "家",
+      "中",
+      "遊",
+      "案",
+      "出",
+      "決"
+    ],
+    "focusGrade": 4,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "案",
+    "answer": "あん",
+    "before": "家の中でできる遊びの",
+    "after": "を出して、みんなで決めた。"
+  },
+  {
+    "id": "k7-unit-g4-01-r-899a",
+    "sectionId": "reading",
+    "targetChars": [
+      "歌",
+      "覚",
+      "紙",
+      "見"
+    ],
+    "focusGrade": 4,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "覚",
+    "answer": "おぼ",
+    "before": "歌のことばを",
+    "after": "えて、紙を見ずに歌えた。"
+  },
+  {
+    "id": "k7-unit-g4-01-r-5931-793c",
+    "sectionId": "reading",
+    "targetChars": [
+      "部",
+      "屋",
+      "入",
+      "前",
+      "戸",
+      "口",
+      "失",
+      "礼",
+      "言"
+    ],
+    "focusGrade": 4,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "失礼",
+    "answer": "しつれい",
+    "before": "部屋に入る前に、戸口で「",
+    "after": "します」と言う。"
+  },
+  {
+    "id": "k7-unit-g4-01-r-5009-5eab",
+    "sectionId": "reading",
+    "targetChars": [
+      "大",
+      "台",
+      "車",
+      "体",
+      "育",
+      "館",
+      "倉",
+      "庫"
+    ],
+    "focusGrade": 4,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "倉庫",
+    "answer": "そうこ",
+    "before": "大きな台車を、体育館の",
+    "after": "にしまった。"
+  },
+  {
+    "id": "k7-unit-g4-01-r-7d9a",
+    "sectionId": "reading",
+    "targetChars": [
+      "雨",
+      "長",
+      "続"
+    ],
+    "focusGrade": 4,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "続",
+    "answer": "つづ",
+    "before": "かさをさしていても、雨が長く",
+    "after": "くとくつがぬれる。"
+  },
+  {
+    "id": "k7-unit-g4-01-r-4f1d",
+    "sectionId": "reading",
+    "targetChars": [
+      "電",
+      "車",
+      "聞",
+      "来",
+      "父",
+      "伝"
+    ],
+    "focusGrade": 4,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "伝",
+    "answer": "つた",
+    "before": "電車がおくれそうだと聞き、むかえに来る父に",
+    "after": "えた。"
+  },
+  {
+    "id": "k7-unit-g4-01-r-50cd",
+    "sectionId": "reading",
+    "targetChars": [
+      "耳",
+      "音",
+      "聞",
+      "働"
+    ],
+    "focusGrade": 4,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "働",
+    "answer": "はたら",
+    "before": "耳には、音を聞く",
+    "after": "きがある。"
+  },
+  {
+    "id": "k7-unit-g4-01-r-4f8b-6587",
+    "sectionId": "reading",
+    "targetChars": [
+      "使",
+      "方",
+      "分",
+      "短",
+      "例",
+      "文",
+      "書"
+    ],
+    "focusGrade": 4,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "例文",
+    "answer": "れいぶん",
+    "before": "ことわざの使い方が分かるように、短い",
+    "after": "を書いた。"
+  },
+  {
+    "id": "k7-unit-g4-01-w-899a",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "夜",
+      "中",
+      "雨",
+      "打",
+      "音",
+      "目",
+      "覚"
+    ],
+    "focusGrade": 4,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "覚",
+    "reading": "さ",
+    "before": "夜中に雨がまどを打つ音で目が",
+    "after": "めた。",
+    "boxes": 1
+  },
+  {
+    "id": "k7-unit-g4-01-w-5668",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "小",
+      "皿",
+      "食",
+      "器",
+      "流",
+      "運"
+    ],
+    "focusGrade": 4,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "器",
+    "reading": "き",
+    "before": "おわんや小皿などの食",
+    "after": "を、流しに運んだ。",
+    "boxes": 1
+  },
+  {
+    "id": "k7-unit-g4-01-w-5931",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "相",
+      "手",
+      "決",
+      "失"
+    ],
+    "focusGrade": 4,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "失",
+    "reading": "うしな",
+    "before": "バスケットボールで相手にゴールを決められ、リードを",
+    "after": "った。",
+    "boxes": 1
+  },
+  {
+    "id": "k7-unit-g4-01-w-7d9a",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "続",
+      "新",
+      "書"
+    ],
+    "focusGrade": 4,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "続",
+    "reading": "つづ",
+    "before": "ノートがとちゅうでいっぱいになり、",
+    "after": "きを新しいノートに書いた。",
+    "boxes": 1
+  },
+  {
+    "id": "k7-unit-g4-01-w-50cd",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "屋",
+      "働",
+      "毎",
+      "朝",
+      "早",
+      "作"
+    ],
+    "focusGrade": 4,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "働",
+    "reading": "はたら",
+    "before": "おじはパン屋で",
+    "after": "いていて、毎朝早くパンを作る。",
+    "boxes": 1
+  },
+  {
+    "id": "k7-unit-g1-01-r-4e00",
+    "sectionId": "reading",
+    "targetChars": [
+      "一"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "一",
+    "answer": "いち",
+    "before": "ひなんくんれんで、",
+    "after": "ばんさきに ろうかへ でた。"
+  },
+  {
+    "id": "k7-unit-g1-01-r-4e8c",
+    "sectionId": "reading",
+    "targetChars": [
+      "二"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "二",
+    "answer": "に",
+    "before": "",
+    "after": "まいの かみを はりあわせて、ながい まきものを つくった。"
+  },
+  {
+    "id": "k7-unit-g1-01-r-4e09",
+    "sectionId": "reading",
+    "targetChars": [
+      "三"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "三",
+    "answer": "さん",
+    "before": "なわとびで、ひっかからずに",
+    "after": "かい とべた。"
+  },
+  {
+    "id": "k7-unit-g1-01-r-56db",
+    "sectionId": "reading",
+    "targetChars": [
+      "四"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "四",
+    "answer": "よん",
+    "before": "いとこは",
+    "after": "さいで、ひらがなで なまえを かける。"
+  },
+  {
+    "id": "k7-unit-g1-01-r-4e94",
+    "sectionId": "reading",
+    "targetChars": [
+      "五"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "五",
+    "answer": "ご",
+    "before": "しゃしんを とるので、ここで",
+    "after": "ふんだけ まとう。"
+  },
+  {
+    "id": "k7-unit-g1-01-r-516d",
+    "sectionId": "reading",
+    "targetChars": [
+      "六"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "六",
+    "answer": "ろく",
+    "before": "カレンダーの",
+    "after": "がつの ところに、どようびの よていを かいた。"
+  },
+  {
+    "id": "k7-unit-g1-01-r-4e03-4e94-4e09",
+    "sectionId": "reading",
+    "targetChars": [
+      "七",
+      "五",
+      "三"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "七五三",
+    "answer": "しちごさん",
+    "before": "きものを きて、",
+    "after": "の おいわいを した。"
+  },
+  {
+    "id": "k7-unit-g1-01-r-516b",
+    "sectionId": "reading",
+    "targetChars": [
+      "八"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "八",
+    "answer": "はち",
+    "before": "おりがみの おりかたは、この ほんの",
+    "after": "ページに ある。"
+  },
+  {
+    "id": "k7-unit-g1-01-r-4e5d",
+    "sectionId": "reading",
+    "targetChars": [
+      "九"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "九",
+    "answer": "きゅう",
+    "before": "いろの ちがう ペンを",
+    "after": "ほん ふでばこに いれた。"
+  },
+  {
+    "id": "k7-unit-g1-01-r-5341",
+    "sectionId": "reading",
+    "targetChars": [
+      "十"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "十",
+    "answer": "じゅう",
+    "before": "スタートまで",
+    "after": "びょうなので、いきを すって まった。"
+  },
+  {
+    "id": "k7-unit-g1-01-w-4e00",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "一"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "一",
+    "reading": "ひと",
+    "before": "くらい みちを、ちょうちんを",
+    "after": "つ もって あるいた。",
+    "boxes": 1
+  },
+  {
+    "id": "k7-unit-g1-01-w-4e8c",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "二"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "二",
+    "reading": "ふた",
+    "before": "サンドイッチを まんなかで きって、",
+    "after": "つに わけた。",
+    "boxes": 1
+  },
+  {
+    "id": "k7-unit-g1-01-w-4e09",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "三"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "三",
+    "reading": "さん",
+    "before": "ままごとで、",
+    "after": "にんぶんの おさらを テーブルに ならべた。",
+    "boxes": 1
+  },
+  {
+    "id": "k7-unit-g1-01-w-56db",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "四"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "四",
+    "reading": "よっ",
+    "before": "いちごを のせる まえに、ケーキを",
+    "after": "つに きった。",
+    "boxes": 1
+  },
+  {
+    "id": "k7-unit-g1-01-w-4e94",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "五"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "五",
+    "reading": "ご",
+    "before": "おはじきを",
+    "after": "こ かぞえて、あいてに わたした。",
+    "boxes": 1
+  },
+  {
+    "id": "k7-unit-g1-01-w-516d",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "六"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "六",
+    "reading": "ろっ",
+    "before": "ロウソクを",
+    "after": "ぽん たてて、たんじょうびを いわった。",
+    "boxes": 1
+  },
+  {
+    "id": "k7-unit-g1-01-w-4e03",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "七"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "七",
+    "reading": "なな",
+    "before": "おみせで えらんだ シールを、ふくろに",
+    "after": "まい いれてもらった。",
+    "boxes": 1
+  },
+  {
+    "id": "k7-unit-g1-01-w-516b",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "八"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "八",
+    "reading": "やっ",
+    "before": "しゃぼんだまを ならべた えを かき、",
+    "after": "つめに いろを ぬった。",
+    "boxes": 1
+  },
+  {
+    "id": "k7-unit-g1-01-w-4e5d",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "九"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "九",
+    "reading": "く",
+    "before": "バスの じこくを しらべたら、",
+    "after": "じに でると わかった。",
+    "boxes": 1
+  },
+  {
+    "id": "k7-unit-g1-01-w-5341",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "十"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "十",
+    "reading": "じゅう",
+    "before": "しおりを ふたりで",
+    "after": "まい つくって、はんぶんずつ もった。",
+    "boxes": 1
+  }
+]

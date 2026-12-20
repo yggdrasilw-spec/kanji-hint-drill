@@ -10,7 +10,7 @@ import {judgeWriting} from '../../shared/writing-judge.mjs?v=20261218-2';
 import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-7';
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=20261218-2';
 import {createStorage} from './kanken-storage.mjs?v=20261218-2';
-import {questionsThrough, unitsFor} from './unit-filter.mjs';
+import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
 import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=20261218-2';
 import {markReading, promptFor} from './modules/reading-choice.mjs?v=20261219-3';
 import {recognizeVerticalKana} from './modules/vertical-kana.mjs?v=20261218-2';
@@ -67,7 +67,7 @@ const read = async path => {
   return response.json();
 };
 
-export function startKanken(bank,curriculum) {
+export function startKanken(bank,curriculum,{unitDedicated = false} = {}) {
   bank = expandWritingPools(expandGradePools(expandMockBank(addPracticeContent(bank,curriculum),curriculum),curriculum),curriculum);
   bank = expandFinalQuestions(bank,curriculum);
   const storage = createStorage(bank.kankenGrade,() => {
@@ -148,18 +148,60 @@ export function startKanken(bank,curriculum) {
     return label;
   }
 
-  function poolForPractice() {
-    const pool = bank.questions.filter(q => q.sectionId === $('section').value && !q.retired && !q.examLegacy && !q.examOnly);
+  const unitPracticeSections = new Set(['reading','sentence-writing','sec1-reading','sec7-sentence-write']);
+  const startPractice = $('start-practice');
+  const startLabel = startPractice.textContent;
+  const fullRange = element('button','ぜんぶの たんげんを えらぶ');
+  fullRange.type = 'button';
+  fullRange.hidden = true;
+  startPractice.after(fullRange);
+  fullRange.onclick = () => {
+    $('unit').value = '';
+    refreshPool();
+    $('unit').focus();
+  };
+
+  function practiceSelection() {
+    const section = $('section').value;
     const unitId = $('unit').value;
-    const readingPool = wholeGradeReadingPool(dedicatedPracticePool(pool),unitId);
-    return questionsThrough(wholeGradeWritingPool(readingPool,unitId),curriculum,bank.schoolGrade,unitId);
+    const requested = $('count').value === 'all' ? Infinity : Number($('count').value);
+    const pool = bank.questions.filter(q => q.sectionId === section && !q.retired && !q.examLegacy && !q.examOnly);
+    if (unitDedicated && unitId && unitPracticeSections.has(section)) {
+      const {current,review} = dedicatedUnitPractice(pool,curriculum,bank.schoolGrade,unitId);
+      const count = current.length + review.length;
+      const size = Math.min(count,requested);
+      return {unitId,requested,count,size,current,review};
+    }
+    const ordinary = pool.filter(q => !isUnitPracticeQuestion(q) || q.wholeGradeReading || q.wholeGradeWriting);
+    const readingPool = wholeGradeReadingPool(dedicatedPracticePool(ordinary),unitId);
+    const questions = questionsThrough(wholeGradeWritingPool(readingPool,unitId),curriculum,bank.schoolGrade,unitId);
+    return {unitId,requested,questions,count:questions.reduce((sum,q) => sum + partCount(q),0)};
   }
 
   function refreshPool() {
-    const pool = poolForPractice();
-    const count = pool.reduce((sum,q) => sum + partCount(q),0);
-    $('available').textContent = count ? count + 'もん あります。' : 'この たんげんには もんだいが ありません。';
-    $('start-practice').disabled = !pool.length;
+    const {count,size,requested,current} = practiceSelection();
+    startPractice.disabled = count === 0;
+    startPractice.textContent = startLabel;
+    fullRange.hidden = true;
+    if (!current) {
+      $('available').textContent = count ? count + 'もん あります。' : 'この たんげんには もんだいが ありません。';
+      return;
+    }
+    if (count === 0) {
+      $('available').textContent = 'この たんげんまでの ' + bank.kankenGrade + 'きゅうの もんだいは 0もんです。たんげんを えらびなおせます。';
+      fullRange.hidden = false;
+      return;
+    }
+    const newCount = Math.min(size,current.length);
+    const reviewCount = size - newCount;
+    const details = newCount === 0 ? 'まえの たんげんまでに 習った漢字の ふくしゅうです。' :
+      'この たんげんの 新しい漢字 ' + newCount + 'もん' +
+      (reviewCount ? '、まえの たんげんの ふくしゅう ' + reviewCount + 'もん。' : '。');
+    const countText = 'この たんげんまでの ' + bank.kankenGrade + 'きゅうの もんだいは ' + count + 'もん。';
+    const short = Number.isFinite(requested) && size < requested;
+    $('available').textContent = countText +
+      (short ? ' 用意できた ' + size + 'もんで はじめます。' : '') + ' ' + details;
+    startPractice.textContent = size + 'もんで はじめる';
   }
 
   function savedTest() {
@@ -721,7 +763,7 @@ export function startKanken(bank,curriculum) {
         unit.volume + '・' + unit.title + ' まで',unit.id));
     }
   }
-  $('section').onchange = $('unit').onchange = refreshPool;
+  $('section').onchange = $('unit').onchange = $('count').onchange = refreshPool;
   const outline = $('exam-outline');
   const formatSelect = $('mock-format');
   const selectedFormat = () => formatSelect?.value || 'current';
@@ -736,7 +778,17 @@ export function startKanken(bank,curriculum) {
   if (formatSelect) formatSelect.onchange = refreshOutline;
   refreshOutline();
   $('mock-details').textContent = questionTotal + 'もん ・ ' + bank.timeLimitMinutes + 'ぷん ・ ' + bank.maxScore + 'てん';
-  $('start-practice').onclick = () => begin(practiceQuestions(poolForPractice(),Number($('count').value),bank,curriculum,$('unit').value));
+  startPractice.onclick = () => {
+    const {count,size,current,review,questions,requested,unitId} = practiceSelection();
+    if (!count) return;
+    const draw = (pool,limit) => practiceQuestions(pool,limit,bank,curriculum,unitId);
+    if (!current) {
+      begin(draw(questions,requested));
+      return;
+    }
+    const first = draw(current,Math.min(size,current.length));
+    begin([...first,...draw(review,size-first.length)]);
+  };
   $('start-mock').onclick = () => {
     const format = selectedFormat();
     begin(mockQuestions(bank,Math.random,format),true,format);

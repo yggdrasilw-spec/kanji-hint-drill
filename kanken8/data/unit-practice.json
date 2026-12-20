@@ -1,0 +1,614 @@
+[
+  {
+    "id": "k8-unit-g3-01-r-8449",
+    "sectionId": "reading",
+    "targetChars": [
+      "木",
+      "葉",
+      "小",
+      "虫"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "葉",
+    "answer": "は",
+    "before": "木の",
+    "after": "のうらに、小さな虫がかくれていた。"
+  },
+  {
+    "id": "k8-unit-g3-01-r-8d77",
+    "sectionId": "reading",
+    "targetChars": [
+      "目",
+      "鳴",
+      "妹",
+      "起"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "起",
+    "answer": "お",
+    "before": "目ざましが鳴っても、妹はなかなか",
+    "after": "きなかった。"
+  },
+  {
+    "id": "k8-unit-g3-01-r-901f",
+    "sectionId": "reading",
+    "targetChars": [
+      "速",
+      "走"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "速",
+    "answer": "はや",
+    "before": "うさぎは、かめよりも",
+    "after": "く走れる。"
+  },
+  {
+    "id": "k8-unit-g3-01-r-9762",
+    "sectionId": "reading",
+    "targetChars": [
+      "雨",
+      "地",
+      "面"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "面",
+    "answer": "めん",
+    "before": "雨でぬれた地",
+    "after": "に、くつのあとがついた。"
+  },
+  {
+    "id": "k8-unit-g3-01-r-611f-5fc3",
+    "sectionId": "reading",
+    "targetChars": [
+      "紙",
+      "遠",
+      "友",
+      "感",
+      "心"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "感心",
+    "answer": "かんしん",
+    "before": "紙ひこうきを遠くまでとばした友だちに",
+    "after": "した。"
+  },
+  {
+    "id": "k8-unit-g3-01-r-8c46",
+    "sectionId": "reading",
+    "targetChars": [
+      "豆",
+      "前",
+      "土"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "豆",
+    "answer": "まめ",
+    "before": "",
+    "after": "をまく前に、土をやわらかくする。"
+  },
+  {
+    "id": "k8-unit-g3-01-r-7269",
+    "sectionId": "reading",
+    "targetChars": [
+      "食",
+      "物",
+      "買",
+      "町",
+      "店",
+      "行"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "物",
+    "answer": "もの",
+    "before": "食べ",
+    "after": "を買いに、となり町の店へ行った。"
+  },
+  {
+    "id": "k8-unit-g3-01-r-69d8",
+    "sectionId": "reading",
+    "targetChars": [
+      "手",
+      "紙",
+      "先",
+      "人",
+      "名",
+      "前",
+      "様"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "様",
+    "answer": "さま",
+    "before": "手紙では、あて先の人の名前のあとに",
+    "after": "をつける。"
+  },
+  {
+    "id": "k8-unit-g3-01-w-9752-8449",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "春",
+      "木",
+      "青",
+      "葉"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "青葉",
+    "reading": "あおば",
+    "before": "春になり、木のえだに",
+    "after": "がしげった。",
+    "boxes": 2
+  },
+  {
+    "id": "k8-unit-g3-01-w-8d77",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "風",
+      "起"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "起",
+    "reading": "お",
+    "before": "風がないので、うちわをあおいで風を",
+    "after": "こした。",
+    "boxes": 1
+  },
+  {
+    "id": "k8-unit-g3-01-w-901f",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "下",
+      "道",
+      "自",
+      "車",
+      "速",
+      "上"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "速",
+    "reading": "はや",
+    "before": "下り道では、自てん車の",
+    "after": "さが上がった。",
+    "boxes": 1
+  },
+  {
+    "id": "k8-unit-g3-01-w-6c34-9762",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "池",
+      "水",
+      "面"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "水面",
+    "reading": "すいめん",
+    "before": "かえるが池にとびこむと、",
+    "after": "がゆれた。",
+    "boxes": 2
+  },
+  {
+    "id": "k8-unit-g3-01-w-7dd1",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "青",
+      "黄",
+      "色",
+      "絵",
+      "緑",
+      "作"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "緑",
+    "reading": "みどり",
+    "before": "青と黄色の絵のぐをまぜて、",
+    "after": "色を作った。",
+    "boxes": 1
+  },
+  {
+    "id": "k8-unit-g3-01-w-611f",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "手",
+      "子",
+      "犬",
+      "体",
+      "感"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "感",
+    "reading": "かん",
+    "before": "手のひらで、子犬の体のぬくもりを",
+    "after": "じた。",
+    "boxes": 1
+  },
+  {
+    "id": "k8-unit-g3-01-w-7269",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "小",
+      "川",
+      "魚",
+      "生",
+      "物"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "物",
+    "reading": "もの",
+    "before": "小川には魚やかになど、いろいろな生き",
+    "after": "がいる。",
+    "boxes": 1
+  },
+  {
+    "id": "k8-unit-g3-01-w-69d8-5b50",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "雨",
+      "外",
+      "様",
+      "子",
+      "見"
+    ],
+    "focusGrade": 3,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "様子",
+    "reading": "ようす",
+    "before": "雨がやんだかどうか、外の",
+    "after": "を見てきた。",
+    "boxes": 2
+  },
+  {
+    "id": "k8-unit-g1-01-r-4e00",
+    "sectionId": "reading",
+    "targetChars": [
+      "一"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "一",
+    "answer": "ひと",
+    "before": "スープの なべに、じゃがいもを",
+    "after": "つだけ いれた。"
+  },
+  {
+    "id": "k8-unit-g1-01-r-4e8c",
+    "sectionId": "reading",
+    "targetChars": [
+      "二"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "二",
+    "answer": "ふた",
+    "before": "くつの あとが",
+    "after": "つ ついて、すなの うえに のこった。"
+  },
+  {
+    "id": "k8-unit-g1-01-r-4e09",
+    "sectionId": "reading",
+    "targetChars": [
+      "三"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "三",
+    "answer": "みっ",
+    "before": "とびらが",
+    "after": "つ あるので、あおい とびらから はいった。"
+  },
+  {
+    "id": "k8-unit-g1-01-r-56db",
+    "sectionId": "reading",
+    "targetChars": [
+      "四"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "四",
+    "answer": "よ",
+    "before": "ねこの まねを して、",
+    "after": "つんばいで すすんだ。"
+  },
+  {
+    "id": "k8-unit-g1-01-r-4e94",
+    "sectionId": "reading",
+    "targetChars": [
+      "五"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "五",
+    "answer": "いつ",
+    "before": "ての ゆびは、かたほうに",
+    "after": "つ ある。"
+  },
+  {
+    "id": "k8-unit-g1-01-r-516d",
+    "sectionId": "reading",
+    "targetChars": [
+      "六"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "六",
+    "answer": "むっ",
+    "before": "かみの はなびらを",
+    "after": "つ つくり、まるく ならべて はった。"
+  },
+  {
+    "id": "k8-unit-g1-01-r-4e03",
+    "sectionId": "reading",
+    "targetChars": [
+      "七"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "七",
+    "answer": "なな",
+    "before": "うたに あわせて、すずを",
+    "after": "つ ならした。"
+  },
+  {
+    "id": "k8-unit-g1-01-r-516b",
+    "sectionId": "reading",
+    "targetChars": [
+      "八"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "八",
+    "answer": "やっ",
+    "before": "あみで すくった さかなの えに、うろこを",
+    "after": "つ かいた。"
+  },
+  {
+    "id": "k8-unit-g1-01-r-4e5d",
+    "sectionId": "reading",
+    "targetChars": [
+      "九"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "九",
+    "answer": "ここの",
+    "before": "ノートに、きんぎょが うちに きたのは",
+    "after": "かだと かいた。"
+  },
+  {
+    "id": "k8-unit-g1-01-r-5341",
+    "sectionId": "reading",
+    "targetChars": [
+      "十"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "reading-choice",
+    "target": "十",
+    "answer": "とお",
+    "before": "",
+    "after": "か たっても、まいた たねから めが でなかった。"
+  },
+  {
+    "id": "k8-unit-g1-01-w-4e00",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "一"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "一",
+    "reading": "いっ",
+    "before": "にわに うえた ヒマワリの うち、",
+    "after": "ぽんだけ さきに さいた。",
+    "boxes": 1
+  },
+  {
+    "id": "k8-unit-g1-01-w-4e8c",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "二"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "二",
+    "reading": "に",
+    "before": "おんがくの",
+    "after": "ばんは、てを たたきながら うたう。",
+    "boxes": 1
+  },
+  {
+    "id": "k8-unit-g1-01-w-4e09",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "三"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "三",
+    "reading": "みっ",
+    "before": "れんしゅうを",
+    "after": "か つづけて、こまを まわせた。",
+    "boxes": 1
+  },
+  {
+    "id": "k8-unit-g1-01-w-56db",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "四"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "四",
+    "reading": "よ",
+    "before": "かぜが やんだので、",
+    "after": "じごろ そとに でた。",
+    "boxes": 1
+  },
+  {
+    "id": "k8-unit-g1-01-w-4e94",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "五"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "五",
+    "reading": "いつ",
+    "before": "ビーズを ならべ、",
+    "after": "つめだけ ほしの かたちに した。",
+    "boxes": 1
+  },
+  {
+    "id": "k8-unit-g1-01-w-516d",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "六"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "六",
+    "reading": "ろっ",
+    "before": "タコの えを かいていたら、あしを",
+    "after": "ぽんしか かいていなかった。",
+    "boxes": 1
+  },
+  {
+    "id": "k8-unit-g1-01-w-4e03",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "七"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "七",
+    "reading": "なな",
+    "before": "スープの なかに、まるい にんじんが",
+    "after": "こ うかんでいた。",
+    "boxes": 1
+  },
+  {
+    "id": "k8-unit-g1-01-w-516b",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "八"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "八",
+    "reading": "はち",
+    "before": "さんかした チームの うち、",
+    "after": "くみが つぎの しあいに すすんだ。",
+    "boxes": 1
+  },
+  {
+    "id": "k8-unit-g1-01-w-4e5d",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "九"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "九",
+    "reading": "きゅう",
+    "before": "いけの はしに、オタマジャクシが",
+    "after": "ひき いた。",
+    "boxes": 1
+  },
+  {
+    "id": "k8-unit-g1-01-w-5341",
+    "sectionId": "sentence-writing",
+    "targetChars": [
+      "十"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true,
+    "unitDedicated": true,
+    "type": "handwriting",
+    "answer": "十",
+    "reading": "じゅう",
+    "before": "すべりだいの かいだんは、ぜんぶで",
+    "after": "だん ある。",
+    "boxes": 1
+  }
+]
