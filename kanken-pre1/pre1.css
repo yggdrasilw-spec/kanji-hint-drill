@@ -1,0 +1,16 @@
+[data-kanken-grade="pre1"] :is(.home-grid,.field-row) { grid-template-columns: minmax(0,1fr); }
+[data-kanken-grade="pre1"] .prompt { white-space: pre-line; }
+[data-kanken-grade="pre1"] .pre1-notice { margin-block: .5rem 1rem; }
+[data-kanken-grade="pre1"] :is(.options,.ink-tools) button { min-height: 44px; }
+[data-kanken-grade="pre1"] .ink-frame { max-inline-size: min(100%,142px); }
+[data-kanken-grade="pre1"] .shared-exam-clue { display:flex; flex-wrap:wrap; gap:.25em .8em; grid-column:1 / -1; }
+[data-kanken-grade="pre1"] .shared-exam-clue span { flex:none; }
+[data-kanken-grade="pre1"][data-vertical="true"] .prompt u { display:inline-block; }
+[data-kanken-grade="pre1"] #question[data-section^="article-"] .prompt-group { min-width:0; }
+@media (max-width: 700px) {
+  [data-kanken-grade="pre1"][data-vertical="true"] .exercise-panel { display:block; }
+  [data-kanken-grade="pre1"] #instruction { writing-mode:horizontal-tb; max-width:none; margin:0 0 .55em; }
+  [data-kanken-grade="pre1"] .writing-problem { display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; gap:.65rem; }
+  [data-kanken-grade="pre1"] .writing-problem > .prompt-group { max-width:100%; width:100%; }
+  [data-kanken-grade="pre1"] :is(.ink-frame,.ink-tools) { width:min(27vw,142px); }
+}

@@ -9,7 +9,7 @@ import {kanjivgView} from '../../shared/kanjivg-view.mjs';
 import {judgeWriting} from '../../shared/writing-judge.mjs?v=20261218-2';
 import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-7';
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=20261218-2';
-import {createStorage} from './kanken-storage.mjs?v=grade4-release-1';
+import {createStorage,isPendingMark} from './kanken-storage.mjs?v=confirmed-progress-1';
 import {collectKanjiReview, kanjiPracticePool, kanjiReviewVersion} from './kanji-review.mjs?v=grade4-practice-1';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=grade4-practice-1';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
@@ -78,7 +78,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   const storage = createStorage(bank.kankenGrade,() => {
     $('storage-message').textContent = 'この ブラウザーに ほぞん できません。';
     $('storage-message').hidden = false;
-  });
+  },{trackReviewedProgress:prototype?.trackReviewedProgress});
   const {state} = storage;
   if (!prototype) bank = expandDedicatedSections(bank,curriculum);
   const settings = state.settings;
@@ -502,7 +502,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       }
       try {
         if (prototype) {
-          marks.push(await prototype.judgeWriting(char,strokes[index],paths(char),await recognition(),prototype.acceptedForms[char]));
+          const recognizer = prototype.loadWritingRecognizer === false ? undefined : await recognition();
+          marks.push(await prototype.judgeWriting(char,strokes[index],paths(char),recognizer,prototype.acceptedForms[char]));
         } else {
           await shapeReady();
           marks.push(await judgeWriting(char,strokes[index],paths(char),await recognition(),{childFriendly:true}));
@@ -664,16 +665,24 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     const scoringBank = result.mock && result.format ? {...bank,sections:examSections(bank,result.format)} : bank;
     result.sections = scoreRows(result.rows,scoringBank,false);
     result.score = result.sections.reduce((sum,row) => sum + row.points,0);
-    result.pending = result.rows.reduce((count,row) => count + row.marks.filter(mark =>
-      mark.manual === undefined && ['review','unavailable'].includes(mark.status)).length,0);
+    result.pending = result.rows.reduce((count,row) => count + row.marks.filter(isPendingMark).length,0);
   }
 
   function updateScore() {
-    const possible = result.sections.reduce((sum,row) => sum + row.possible,0);
-    $('result-score').textContent = result.score + ' / ' + possible + 'てん' +
-      (result.mock && result.score >= bank.passScore ? '　ごうかくの めやすに とどいたよ！' : '');
+    const displaySections = prototype?.trackReviewedProgress ? result.sections.map(section=>{
+      const unit = sectionFor({sectionId:section.id},result.format).pointsPerQuestion;
+      const pending = result.rows.filter(row=>row.sectionId===section.id)
+        .reduce((count,row)=>count+row.marks.filter(isPendingMark).length,0);
+      return {...section,possible:section.possible-pending*unit};
+    }) : result.sections;
+    const possible = (result.mock ? result.sections : displaySections).reduce((sum,row) => sum + row.possible,0);
+    $('result-score').textContent = !possible && prototype?.trackReviewedProgress
+      ? '採点済みの解答はありません'
+      : result.score + ' / ' + possible + 'てん' +
+        (result.mock && result.score >= bank.passScore ? '　ごうかくの めやすに とどいたよ！' : '');
     if (result.pending) $('result-score').append(element('small','　要確認 ' + result.pending + '問（得点に未反映）'));
-    $('result-bars').replaceChildren(...result.sections.filter(row => row.possible).map(row => formatBar(row.title,row.points,row.possible)));
+    $('result-bars').replaceChildren(...displaySections.filter((_,index)=>result.sections[index].possible)
+      .map(row => formatBar(row.title,row.points,row.possible)));
   }
 
   function comparison(char,strokes) {
@@ -771,14 +780,15 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
         if (part.type === 'exam-ink') review.append(examInkComparison(part,userValue,paths));
         else if (part.type === 'correction') review.append(comparison(answer,userValue?.[1]));
         else [...answer].forEach((char,position) => review.append(comparison(char,userValue?.[position])));
-        if (result.mock && ['review','unavailable'].includes(mark.status)) {
-          const label = element('label','先生や おうちの 人と たしかめる');
+        if ((result.mock || result.confirmedProgress) && ['review','unavailable'].includes(mark.status)) {
+          const label = element('label',prototype?.trackReviewedProgress ? '解答例で自己確認' : '先生や おうちの 人と たしかめる');
           const select = document.createElement('select');
-          for (const [value,text] of [['auto','じどうの てんすう'],['yes','○にする'],['no','×にする']]) select.add(new Option(text,value));
+          const autoLabel = prototype?.trackReviewedProgress ? '確認を保留' : 'じどうの てんすう';
+          for (const [value,text] of [['auto',autoLabel],['yes','○にする'],['no','×にする']]) select.add(new Option(text,value));
           select.value = mark.manual === undefined ? 'auto' : mark.manual ? 'yes' : 'no';
           select.onchange = () => {
-            if (select.value === 'auto') delete mark.manual;
-            else mark.manual = select.value === 'yes';
+            const manual = select.value === 'auto' ? undefined : select.value === 'yes';
+            storage.setManualMark(result,row.sectionId,mark,manual);
             summary.textContent = summaryText();
             renderVerdict();
             tally();
@@ -900,7 +910,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     if (!outline) return;
     if (prototype) {
       outline.replaceChildren(...prototype.grade.paper.sections.map(section => {
-        const points = section.count * section.points + (section.meaning ? section.meaning.count * section.meaning.points : 0);
+        const points = section.totalPoints ?? (section.count * section.points + (section.meaning ? section.meaning.count * section.meaning.points : 0));
         const supported = bank.sections.some(practice => practice.id === section.id);
         return element('li',section.title+' '+(fixedPapers ? section.count+'問・'+points+'点' : points+'点'+(supported ? '（練習あり）' : '（未実装）')));
       }));
