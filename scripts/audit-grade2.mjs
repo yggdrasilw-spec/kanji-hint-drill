@@ -135,6 +135,48 @@ for (let grade=5;grade<=10;grade++) {
 }
 const lower = [...upperQuestions,...elementaryQuestions];
 const lowerParts = lower.flatMap(q=>q.pair ? parts({...q,items:q.pair}) : parts(q));
+const mockParts = papers.flatMap(paper=>paper.questions.flatMap(parts));
+const questionText = q=>[
+  q.target,q.word,q.prompt,q.sentence,q.before,q.after,
+  [q.before,q.type==='reading-choice' ? q.target : q.answer,q.after].join(''),
+  q.answer,q.idiomWord,q.lessonWord,...(Array.isArray(q.choices) ? q.choices : []),
+].filter(value=>typeof value==='string').map(exact);
+const reviewedWords = new Map([
+  ['羅針盤',['k2-reading-m1-17']],
+  ['不遜',['k2-structure-m2-10']],
+  ['衣錦還郷',['k2-four-kanji-m3-02','k2-four-kanji-m3-12']],
+  ['金泥',['k2-reading-m3-02']],
+  ['森羅万象',['k2-four-kanji-m2-07']],
+  ['万象',['k2-four-kanji-m2-07']],
+  ['不詳',[]],
+  ['取捨選択',[]],
+]);
+const occurrences = (questions,term)=>[...new Set(questions
+  .filter(q=>questionText(q).some(text=>text.includes(term)))
+  .map(q=>q.id))].sort();
+const reviewWordMatches = Object.fromEntries([...reviewedWords.keys()].map(term=>[
+  term,{mock:occurrences(mockParts,term),lower:occurrences(lowerParts,term)},
+]));
+for (const [term,expected] of reviewedWords) {
+  assert.deepEqual(reviewWordMatches[term].mock,expected,term);
+}
+for (const term of ['羅針盤','不遜','衣錦還郷','金泥']) {
+  assert.deepEqual(reviewWordMatches[term].lower,[],term);
+}
+assert(reviewWordMatches['不詳'].lower.includes('kp2-structure-m3-05'));
+assert(reviewWordMatches['取捨選択'].lower.includes('k3-p1-sentence-writing-76'));
+const reviewedQuestion = id=>mockParts.find(q=>q.id===id);
+assert.equal(reviewedQuestion('k2-reading-m1-17').answer,'らしんばん');
+const insolent = reviewedQuestion('k2-structure-m2-10');
+assert.equal(insolent.sectionId,'structure');
+assert.equal(insolent.choices.length,5);
+assert.equal(insolent.answer,insolent.choices[4]);
+const goldInk = reviewedQuestion('k2-reading-m3-02');
+assert.deepEqual([goldInk.answer,...goldInk.acceptedReadings],['きんでい','こんでい']);
+const idiomCompletion = reviewedQuestion('k2-four-kanji-m3-02');
+const idiomMeaning = reviewedQuestion('k2-four-kanji-m3-12');
+assert.deepEqual([idiomCompletion.boxes,idiomCompletion.answer,idiomCompletion.reading],[2,'衣錦','いきん']);
+assert.equal(idiomMeaning.answer,idiomCompletion.before+'□'+idiomCompletion.after);
 const priorContext = contexts(lowerParts);
 const lowerIdioms = new Map();
 const lowerWords = new Map();
@@ -204,7 +246,7 @@ const output = {
   sectionCount,atLeastOne:counts(1),atLeastTwo:counts(2),missing,coverage,
   sharedTerms,complaints,bodyOutsideAllocation,duplicateContexts,nearContexts,
   lowerScoringUnits:lowerParts.length,lowerContextCount:priorContext.length,
-  lowerIdiomRepeats,grade2IdiomRepeats,
+  lowerIdiomRepeats,grade2IdiomRepeats,reviewWordMatches,
   lowerWordRepeats:Object.fromEntries([...lowerWordRepeats].map(([word,ids])=>[word,[...ids]])),
 };
 console.log(JSON.stringify(output,null,2));

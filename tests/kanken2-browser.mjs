@@ -141,9 +141,11 @@ try {
   assert.ok((await state()).saved.remaining<=remaining);
   await question.locator('input').last().fill('誤答');
 
-  const structure = await jump(3);
+  const structure = await jump(3,mock.id==='k2-paper-2' ? 9 : 0);
+  if (mock.id==='k2-paper-2') assert.equal(structure.word,'不遜');
   await choose(structure);
-  const completion = await jump(4);
+  const completion = await jump(4,mock.id==='k2-paper-3' ? 1 : 0);
+  if (mock.id==='k2-paper-3') assert.equal(completion.idiomWord,'衣錦還郷');
   assert.equal(await question.locator('.shared-exam-clue span').count(),10);
   assert.equal(await question.locator('canvas').count(),2);
   assert.ok((await question.locator('.prompt').innerText()).includes('□□'));
