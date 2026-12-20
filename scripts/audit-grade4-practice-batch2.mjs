@@ -11,6 +11,7 @@ import {practiceSets11To17} from '../kanken4/grade4-practice-sets-11-17.mjs';
 import {practiceSets18To24} from '../kanken4/grade4-practice-sets-18-24.mjs';
 import {practiceSets25To30} from '../kanken4/grade4-practice-sets-25-30.mjs';
 import {practiceSets31To35} from '../kanken4/grade4-practice-sets-31-35.mjs';
+import {practiceSets36To43} from '../kanken4/grade4-practice-sets-36-43.mjs';
 import {upperGradeScope} from '../kanken/upper-grade-formats.mjs';
 import {han,normalized} from '../kanken4/grade4-validation.mjs';
 import {kanjiPracticePool} from '../kanken/shared/kanji-review.mjs';
@@ -26,17 +27,19 @@ const wordReadingTargets = new Set(['梅雨','土産','太刀']);
 const parts = q => q.items || q.pair || [q];
 const batch3 = process.argv.includes('--batch3');
 const coverage = process.argv.includes('--coverage');
+const secondContext = process.argv.includes('--second-context');
 const firstSet = batch3 ? 18 : 11;
 const lastSet = firstSet+6;
-const additions = coverage ? [...practiceSets25To30,...practiceSets31To35] :
+const additions = secondContext ? practiceSets36To43 : coverage ? [...practiceSets25To30,...practiceSets31To35] :
   batch3 ? practiceSets18To24 : practiceSets11To17;
 const prior = [
   ...grade4Questions,...practiceSets4To6,...practiceSets7To10,
-  ...(batch3 || coverage ? practiceSets11To17 : []),
-  ...(coverage ? practiceSets18To24 : []),
+  ...(batch3 || coverage || secondContext ? practiceSets11To17 : []),
+  ...(coverage || secondContext ? practiceSets18To24 : []),
+  ...(secondContext ? [...practiceSets25To30,...practiceSets31To35] : []),
 ];
 const papers = [grade4MockQuestions,secondGrade4Paper.questions,thirdGrade4Paper.questions];
-assert.equal(prior.length,coverage ? 488 : batch3 ? 348 : 208);
+assert.equal(prior.length,secondContext ? 702 : coverage ? 488 : batch3 ? 348 : 208);
 assert.deepEqual(papers.map(paper=>paper.flatMap(parts).length),[120,120,120]);
 const skill = q => q.type==='reading-choice' ? 'reading' : 'writing';
 
@@ -74,7 +77,25 @@ const mocks = collect(papers.flat());
 const increased = collect([...prior,...additions]);
 const next = collect(additions);
 const targets = new Set(additions.map(q=>q.targetChar));
-if (coverage) {
+if (secondContext) {
+  const pending=added.filter(char=>{
+    const row=baseline.result.get(char);
+    return row.reading.size<2 || row.writing.size<2;
+  });
+  assert.equal(pending.length,283);
+  assert.deepEqual([...targets],pending.slice(0,80));
+  for (const char of targets) {
+    const before=baseline.result.get(char), extra=next.result.get(char), after=increased.result.get(char);
+    for (const form of ['reading','writing']) {
+      assert.equal(extra[form].size,Math.max(0,2-before[form].size),char+' '+form+' の追加数');
+      assert.equal(after[form].size,2,char+' '+form+' の異文脈');
+    }
+  }
+  for (const q of additions) {
+    const pool=kanjiPracticePool({questions:additions},q.targetChar,skill(q),new Set());
+    assert.ok(pool.some(item=>item.id===q.id),q.id+'の字別復習');
+  }
+} else if (coverage) {
   const pending = new Map(added.map(char=>[char,new Set(
     ['reading','writing'].filter(form=>!baseline.result.get(char)[form].size),
   )]).filter(([,forms])=>forms.size));
@@ -93,14 +114,14 @@ if (coverage) {
   assert.equal(targets.size,60);
   assert.equal(additions.length,140);
 }
-for (const char of coverage ? [] : targets) {
+for (const char of coverage || secondContext ? [] : targets) {
   assert.ok(added.includes(char),char+'は4級新出字');
   for (const bank of batch3 ? [baseline] : [baseline,mocks]) {
     const previous=bank.result.get(char);
     assert.equal(previous.reading.size+previous.writing.size,0,char+'の既出確認');
   }
 }
-for (const q of coverage ? [] : additions.filter(q=>q.set===lastSet)) {
+for (const q of coverage || secondContext ? [] : additions.filter(q=>q.set===lastSet)) {
   const pool=kanjiPracticePool({questions:[...prior,...additions]},q.targetChar,skill(q),new Set([q.id]));
   assert.ok(pool.some(item=>item.set>=firstSet && item.set<lastSet),q.id+'の字別復習');
 }
@@ -125,6 +146,14 @@ const canonicalCounts = labels => ({
   twoOrMore:labels.filter(n=>n>=2).length,
 });
 const readings = (row,form) => form ? row.readings[form] : new Set([...row.readings.reading,...row.readings.writing]);
+const practiceGap = bank => {
+  const rows=added.map(char=>bank.result.get(char));
+  return {
+    characters:rows.filter(row=>row.reading.size<2 || row.writing.size<2).length,
+    reading:rows.reduce((total,row)=>total+Math.max(0,2-row.reading.size),0),
+    writing:rows.reduce((total,row)=>total+Math.max(0,2-row.writing.size),0),
+  };
+};
 const summary = bank => ({
   new313:summarize(bank,added),
   all1339:summarize(bank,characters),
@@ -160,11 +189,13 @@ console.log(JSON.stringify({
       canonicalCounts([...targets].map(char=>readings(next.result.get(char),form==='bothForms' ? null : form).size)),
     ])),
   },
-  canonicalReadingNotes:coverage ?
+  canonicalReadingNotes:secondContext ?
+    'Verified canonical counts reflect sets 11–43 only; earlier practice and mocks do not have verified labels.' : coverage ?
     'Verified canonical counts reflect sets 11–35 only; earlier practice and mocks do not have verified labels.' : batch3 ?
     'Verified canonical counts reflect sets 11–24 only; earlier practice and mocks do not have verified labels.' :
     'Verified canonical counts reflect sets 11–17 only; earlier practice and mocks do not have verified labels.',
-  ...(batch3 || coverage ? {
+  ...(secondContext ? {gapsToTwoContexts:{before:practiceGap(baseline),after:practiceGap(increased)}} : {}),
+  ...(batch3 || coverage || secondContext ? {
     newCharactersWithNeitherPracticeForm:{before:neither(baseline).length,after:neither(increased).length},
     newTargetsPreviouslyInMockReadingOrWriting:{count:mockOverlap.length,characters:mockOverlap},
     cumulativeVerifiedRepresentativeReadings:Object.fromEntries(['reading','writing','bothForms'].map(form=>[form,
@@ -175,7 +206,7 @@ console.log(JSON.stringify({
     perCharacter:Object.fromEntries([...increased.result].map(([char,row])=>[char,{
       newInGrade4:added.includes(char),
       readingContexts:row.reading.size,writingContexts:row.writing.size,
-      ...(batch3 || coverage ? {questionsPerReading:questionsPerReading.get(char) || {reading:{},writing:{}}} : {}),
+      ...(batch3 || coverage || secondContext ? {questionsPerReading:questionsPerReading.get(char) || {reading:{},writing:{}}} : {}),
       representativeReadings:{
         reading:[...row.readings.reading].sort(),writing:[...row.readings.writing].sort(),
         bothForms:[...readings(row)].sort(),

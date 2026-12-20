@@ -9,6 +9,8 @@ import {practiceSets18To24} from '../kanken4/grade4-practice-sets-18-24.mjs';
 import {practiceSets25To30} from '../kanken4/grade4-practice-sets-25-30.mjs';
 import {practiceSets31To35} from '../kanken4/grade4-practice-sets-31-35.mjs';
 
+import {practiceSets36To43} from '../kanken4/grade4-practice-sets-36-43.mjs';
+
 const require = createRequire(import.meta.url);
 let playwright;
 try { playwright = require('playwright'); }
@@ -17,7 +19,7 @@ const paths = {...require('../kanken4/data/kanjivg-practice-expansion.json'),
   ...require('../kanken4/data/kanjivg-practice-batch2.json'),
   ...require('../kanken4/data/kanjivg-practice-batch3.json'),
   ...require('../kanken4/data/kanjivg-practice-coverage.json')};
-const questions = [...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35];
+const questions = [...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35,...practiceSets36To43];
 const root = new URL(process.env.APP_URL || 'http://127.0.0.1:8897/');
 const browser = await playwright.chromium.launch({headless:true,channel:process.env.BROWSER_CHANNEL || 'msedge'});
 const page = await browser.newPage({viewport:{width:320,height:700}});
@@ -69,19 +71,40 @@ try {
   },key);
   await page.reload();
   await page.locator('#home h1').waitFor();
-  assert.match(await page.locator('#grade-scope').textContent(),/702問.*読み349.*書き取り345.*四字熟語8/);
+  assert.match(await page.locator('#grade-scope').textContent(),/862問.*読み429.*書き取り425.*四字熟語8/);
   await page.evaluate(()=>{Math.random=()=>.999999;});
   for (const section of ['reading','sentence-writing']) {
     await page.selectOption('#section',section);
     assert.deepEqual(await page.locator('#unit option').evaluateAll(options=>options.map(o=>Number(o.value))),
-      Array.from({length:35},(_,i)=>i+1));
-    for (let set=4;set<=35;set++) {
+      Array.from({length:43},(_,i)=>i+1));
+    for (let set=4;set<=43;set++) {
       await start(section,set);
       assert.equal(await current(),questions.find(q=>q.sectionId===section && q.set===set).id);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await home();
     }
   }
+
+  await start('reading',36);
+  assert.equal(await current(),'k4-x36-r-4e08');
+  await question.locator('input').fill('じょう');
+  await question.locator('input').press('Enter');
+  await score();
+  assert.match(await page.locator('#feedback').textContent(),/○/);
+  await page.click('#next');
+  for (let index=1;index<10;index++) {
+    await page.click('#reveal');
+    await score();
+    await page.click('#next');
+  }
+  await page.locator('#result h1').waitFor();
+  await page.getByRole('button',{name:'丈を練習（読み）',exact:true}).first().click();
+  assert.equal(await current(),'k4-x11-r-4e08');
+  await question.locator('input').fill('たけ');
+  await question.locator('input').press('Enter');
+  await score();
+  assert.match(await page.locator('#feedback').textContent(),/○/);
+  await home();
 
   await start('reading',25);
   assert.equal(await current(),'k4-x25-r-4e39');
@@ -196,6 +219,13 @@ try {
   assert.match(await page.locator('#feedback').textContent(),/○/);
   await home();
 
+  await start('sentence-writing',36);
+  await trace('丈');
+  await page.click('#check');
+  await score();
+  assert.match(await page.locator('#feedback').textContent(),/○/);
+  await home();
+
   await start('sentence-writing',25);
   await trace('丹');
   await page.click('#check');
@@ -267,5 +297,5 @@ try {
   await page.selectOption('#section','four-kanji');
   assert.equal(await page.locator('#available').textContent(),'8問');
   assert.deepEqual(errors,[]);
-  console.log('追加32セット、丹・繰・躍の採点、既存3セットと四字熟語8問、与と傾の別読み、侵の書字、書字採点、既存弱点、320/1024px');
+  console.log('追加40セット、新旧の丈の読みと書き、丹・繰・躍の採点、既存3セットと四字熟語8問、与と傾の別読み、侵の書字、書字採点、既存弱点、320/1024px');
 } finally { await browser.close(); }
