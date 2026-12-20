@@ -9,6 +9,8 @@ import {practiceSets4To6} from '../kanken4/grade4-practice-sets-4-6.mjs';
 import {practiceSets7To10} from '../kanken4/grade4-practice-sets-7-10.mjs';
 import {practiceSets11To17} from '../kanken4/grade4-practice-sets-11-17.mjs';
 import {practiceSets18To24} from '../kanken4/grade4-practice-sets-18-24.mjs';
+import {practiceSets25To30} from '../kanken4/grade4-practice-sets-25-30.mjs';
+import {practiceSets31To35} from '../kanken4/grade4-practice-sets-31-35.mjs';
 import {upperGradeScope} from '../kanken/upper-grade-formats.mjs';
 import {normalized,validateGrade4Questions} from '../kanken4/grade4-validation.mjs';
 import {kanjiPracticePool} from '../kanken/shared/kanji-review.mjs';
@@ -25,8 +27,9 @@ const allocation = require('../kanken/data/upper-allocation.json');
 const scope = upperGradeScope('4',allocation,new Set(Object.keys(curriculum.glyphs)));
 const paths = {...require('../kanken4/data/kanjivg-paths.json'),...require('../kanken4/data/kanjivg-practice-expansion.json'),
   ...require('../kanken4/data/kanjivg-practice-batch2.json'),
-  ...require('../kanken4/data/kanjivg-practice-batch3.json')};
-const extra = process.env.GRADE4_PRACTICE_BATCH === 'first' ? practiceSets4To6 : [...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24];
+  ...require('../kanken4/data/kanjivg-practice-batch3.json'),
+  ...require('../kanken4/data/kanjivg-practice-coverage.json')};
+const extra = process.env.GRADE4_PRACTICE_BATCH === 'first' ? practiceSets4To6 : [...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35];
 const all = [...grade4Questions,...extra];
 const officialNew = new Set(scope.added);
 const labels = new Set(require('../assets/labels.json'));
@@ -49,10 +52,15 @@ test('4級通常練習を追加セットに分け、配当・解答欄・旧ID�
     const questions = extra.filter(q=>q.set===set);
     const reading = questions.filter(q=>q.type==='reading-choice');
     const writing = questions.filter(q=>q.type==='handwriting');
-    assert.equal(reading.length,10);
-    assert.equal(writing.length,10);
-    assert.deepEqual(reading.map(q=>q.targetChar),writing.map(q=>q.targetChar));
-    assert.equal(new Set(reading.map(q=>q.targetChar)).size,10);
+    if (set<=32) {
+      assert.equal(reading.length,10);
+      assert.equal(writing.length,10);
+      assert.deepEqual(reading.map(q=>q.targetChar),writing.map(q=>q.targetChar));
+    } else {
+      assert.deepEqual([reading.length,writing.length],set===35 ? [9,5] : [10,10]);
+      assert.equal(new Set(writing.map(q=>q.targetChar)).size,writing.length);
+    }
+    assert.equal(new Set(reading.map(q=>q.targetChar)).size,reading.length);
   }
   assert.ok(sets.every(set=>set>=4));
 });

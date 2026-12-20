@@ -11,6 +11,7 @@ import unicodedata
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("html", type=Path, help="Agency for Cultural Affairs Joyo index HTML")
 parser.add_argument("--batch3", action="store_true", help="also check sets 18–24")
+parser.add_argument("--coverage", action="store_true", help="also check sets 18–35")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 table = args.html.read_bytes()
@@ -24,7 +25,11 @@ for char, cell in re.findall(r'<tr><td><font size="7">(.)</font>[^<]*(?:<font[^>
     values = re.split(r"<br\s*/?>", cell)
     readings[char] = {unescape(v).strip() for v in values if unescape(v).strip()}
 
-sources = [(11, 17), (18, 24)] if args.batch3 else [(11, 17)]
+sources = [(11, 17)]
+if args.batch3 or args.coverage:
+    sources.append((18, 24))
+if args.coverage:
+    sources.extend([(25, 30), (31, 35)])
 imports = "".join(f"import {{practiceSets{a}To{b}}} from './kanken4/grade4-practice-sets-{a}-{b}.mjs';" for a, b in sources)
 sets = ",".join(f"...practiceSets{a}To{b}" for a, b in sources)
 output = subprocess.check_output([
@@ -43,6 +48,11 @@ exceptions = {
     "k4-x15-w-66ff": ("両替", "かえる", "がえ"),
     "k4-x17-r-5c48": ("屈服", "クツ", "くっ"),
     "k4-x21-r-72e9": ("ぶどう狩り", "かり", "が"),
+    "k4-x27-r-822c": ("一般", "ハン", "ぱん"),
+    "k4-x28-r-8ce6": ("月賦", "フ", "ぷ"),
+    "k4-x28-w-8d8a": ("越冬", "エツ", "えっ"),
+    "k4-x29-r-8f29": ("先輩", "ハイ", "ぱい"),
+    "k4-x30-r-9063": ("気遣い", "つかう", "づか"),
 }
 def plain(text):
     return unicodedata.normalize("NFKC", text).strip()

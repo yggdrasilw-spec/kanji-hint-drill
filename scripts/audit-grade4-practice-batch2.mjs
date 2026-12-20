@@ -9,6 +9,8 @@ import {practiceSets4To6} from '../kanken4/grade4-practice-sets-4-6.mjs';
 import {practiceSets7To10} from '../kanken4/grade4-practice-sets-7-10.mjs';
 import {practiceSets11To17} from '../kanken4/grade4-practice-sets-11-17.mjs';
 import {practiceSets18To24} from '../kanken4/grade4-practice-sets-18-24.mjs';
+import {practiceSets25To30} from '../kanken4/grade4-practice-sets-25-30.mjs';
+import {practiceSets31To35} from '../kanken4/grade4-practice-sets-31-35.mjs';
 import {upperGradeScope} from '../kanken/upper-grade-formats.mjs';
 import {han,normalized} from '../kanken4/grade4-validation.mjs';
 import {kanjiPracticePool} from '../kanken/shared/kanji-review.mjs';
@@ -23,12 +25,18 @@ assert.equal(characters.size,1339);
 const wordReadingTargets = new Set(['梅雨','土産','太刀']);
 const parts = q => q.items || q.pair || [q];
 const batch3 = process.argv.includes('--batch3');
+const coverage = process.argv.includes('--coverage');
 const firstSet = batch3 ? 18 : 11;
 const lastSet = firstSet+6;
-const additions = batch3 ? practiceSets18To24 : practiceSets11To17;
-const prior = [...grade4Questions,...practiceSets4To6,...practiceSets7To10,...(batch3 ? practiceSets11To17 : [])];
+const additions = coverage ? [...practiceSets25To30,...practiceSets31To35] :
+  batch3 ? practiceSets18To24 : practiceSets11To17;
+const prior = [
+  ...grade4Questions,...practiceSets4To6,...practiceSets7To10,
+  ...(batch3 || coverage ? practiceSets11To17 : []),
+  ...(coverage ? practiceSets18To24 : []),
+];
 const papers = [grade4MockQuestions,secondGrade4Paper.questions,thirdGrade4Paper.questions];
-assert.equal(prior.length,batch3 ? 348 : 208);
+assert.equal(prior.length,coverage ? 488 : batch3 ? 348 : 208);
 assert.deepEqual(papers.map(paper=>paper.flatMap(parts).length),[120,120,120]);
 const skill = q => q.type==='reading-choice' ? 'reading' : 'writing';
 
@@ -66,16 +74,33 @@ const mocks = collect(papers.flat());
 const increased = collect([...prior,...additions]);
 const next = collect(additions);
 const targets = new Set(additions.map(q=>q.targetChar));
-assert.equal(targets.size,60);
-assert.equal(additions.length,140);
-for (const char of targets) {
+if (coverage) {
+  const pending = new Map(added.map(char=>[char,new Set(
+    ['reading','writing'].filter(form=>!baseline.result.get(char)[form].size),
+  )]).filter(([,forms])=>forms.size));
+  if (process.argv.includes('--missing-only')) {
+    console.log(JSON.stringify(Object.fromEntries([...pending].map(([char,forms])=>[char,[...forms]])),null,2));
+    process.exit(0);
+  }
+  assert.equal(pending.size,132);
+  assert.equal([...pending.values()].filter(forms=>forms.has('reading')).length,109);
+  assert.equal([...pending.values()].filter(forms=>forms.has('writing')).length,105);
+  for (const q of additions) {
+    assert.ok(pending.get(q.targetChar)?.delete(skill(q)),q.id+' must fill one previously missing form');
+  }
+  assert.ok([...pending.values()].every(forms=>!forms.size),'Every reviewed gap must be filled');
+} else {
+  assert.equal(targets.size,60);
+  assert.equal(additions.length,140);
+}
+for (const char of coverage ? [] : targets) {
   assert.ok(added.includes(char),char+'は4級新出字');
   for (const bank of batch3 ? [baseline] : [baseline,mocks]) {
     const previous=bank.result.get(char);
     assert.equal(previous.reading.size+previous.writing.size,0,char+'の既出確認');
   }
 }
-for (const q of additions.filter(q=>q.set===lastSet)) {
+for (const q of coverage ? [] : additions.filter(q=>q.set===lastSet)) {
   const pool=kanjiPracticePool({questions:[...prior,...additions]},q.targetChar,skill(q),new Set([q.id]));
   assert.ok(pool.some(item=>item.set>=firstSet && item.set<lastSet),q.id+'の字別復習');
 }
@@ -135,10 +160,11 @@ console.log(JSON.stringify({
       canonicalCounts([...targets].map(char=>readings(next.result.get(char),form==='bothForms' ? null : form).size)),
     ])),
   },
-  canonicalReadingNotes:batch3 ?
+  canonicalReadingNotes:coverage ?
+    'Verified canonical counts reflect sets 11–35 only; earlier practice and mocks do not have verified labels.' : batch3 ?
     'Verified canonical counts reflect sets 11–24 only; earlier practice and mocks do not have verified labels.' :
     'Verified canonical counts reflect sets 11–17 only; earlier practice and mocks do not have verified labels.',
-  ...(batch3 ? {
+  ...(batch3 || coverage ? {
     newCharactersWithNeitherPracticeForm:{before:neither(baseline).length,after:neither(increased).length},
     newTargetsPreviouslyInMockReadingOrWriting:{count:mockOverlap.length,characters:mockOverlap},
     cumulativeVerifiedRepresentativeReadings:Object.fromEntries(['reading','writing','bothForms'].map(form=>[form,
@@ -149,7 +175,7 @@ console.log(JSON.stringify({
     perCharacter:Object.fromEntries([...increased.result].map(([char,row])=>[char,{
       newInGrade4:added.includes(char),
       readingContexts:row.reading.size,writingContexts:row.writing.size,
-      ...(batch3 ? {questionsPerReading:questionsPerReading.get(char) || {reading:{},writing:{}}} : {}),
+      ...(batch3 || coverage ? {questionsPerReading:questionsPerReading.get(char) || {reading:{},writing:{}}} : {}),
       representativeReadings:{
         reading:[...row.readings.reading].sort(),writing:[...row.readings.writing].sort(),
         bothForms:[...readings(row)].sort(),

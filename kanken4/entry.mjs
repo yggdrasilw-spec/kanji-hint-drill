@@ -5,6 +5,8 @@ import {practiceSets4To6} from './grade4-practice-sets-4-6.mjs';
 import {practiceSets7To10} from './grade4-practice-sets-7-10.mjs';
 import {practiceSets11To17} from './grade4-practice-sets-11-17.mjs';
 import {practiceSets18To24} from './grade4-practice-sets-18-24.mjs';
+import {practiceSets25To30} from './grade4-practice-sets-25-30.mjs';
+import {practiceSets31To35} from './grade4-practice-sets-31-35.mjs';
 import {judgeGrade4Writing} from './grade4-writing.mjs';
 import {validateGrade4Questions} from './grade4-validation.mjs';
 
@@ -35,7 +37,7 @@ const download = async (path,format = 'json') => {
 };
 
 try {
-  const [markup,curriculum,allocation,references,expansionPaths,batch2Paths,batch3Paths] = await Promise.all([
+  const [markup,curriculum,allocation,references,expansionPaths,batch2Paths,batch3Paths,coveragePaths] = await Promise.all([
     download('../kanken/grade-page.html?v=20261218-2','text'),
     download('../data/curriculum.json'),
     download('../kanken/data/upper-allocation.json'),
@@ -43,11 +45,12 @@ try {
     download('./data/kanjivg-practice-expansion.json'),
     download('./data/kanjivg-practice-batch2.json'),
     download('./data/kanjivg-practice-batch3.json'),
+    download('./data/kanjivg-practice-coverage.json'),
   ]);
   const grade = upperGradeFormats[document.body.dataset.kankenGrade];
   const {added,characters} = upperGradeScope(grade.id,allocation,new Set(Object.keys(curriculum.glyphs)));
-  const paths = char => curriculum.glyphs[char]?.paths || references[char] || expansionPaths[char] || batch2Paths[char] || batch3Paths[char] || [];
-  const questions = [...grade4Questions,...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24];
+  const paths = char => curriculum.glyphs[char]?.paths || references[char] || expansionPaths[char] || batch2Paths[char] || batch3Paths[char] || coveragePaths[char] || [];
+  const questions = [...grade4Questions,...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35];
   validateGrade4Questions(questions,characters,paths);
 
   const shell = new DOMParser().parseFromString(markup,'text/html');
@@ -62,7 +65,7 @@ try {
   $('count').closest('label').hidden = true;
   $('unit').labels[0].firstChild.data = '練習セット';
   const guidance = document.createElement('p');
-  guidance.textContent = '読み・書き取りのセット4〜24は、新出漢字の追加練習です。';
+  guidance.textContent = '読み・書き取りのセット4〜35は、新出漢字の追加練習です。';
   $('start-practice').before(guidance);
   document.querySelector('.practice-card h2').textContent = '分野別の練習';
   $('section').labels[0].firstChild.data = '分野';

@@ -6,12 +6,12 @@ export function practiceBatch(set, text) {
     const [answer,...acceptedReadings] = readings.split('、');
     const code = targetChar.codePointAt(0).toString(16);
     const common = {gradeId:'4',set,targetChar};
-    return [
-      {...common,id:`k4-x${set}-r-${code}`,sectionId:'reading',type:'reading-choice',target:targetChar,
-        targetReading:answer,answer,acceptedReadings,before:readBefore,after:readAfter,explanation:readNote},
-      {...common,id:`k4-x${set}-w-${code}`,sectionId:'sentence-writing',type:'handwriting',answer:targetChar,
-        targetReading:reading,boxes:1,reading,before:writeBefore,after:writeAfter,explanation:writeNote},
-    ];
+    const questions=[];
+    if (answer) questions.push({...common,id:`k4-x${set}-r-${code}`,sectionId:'reading',type:'reading-choice',target:targetChar,
+        targetReading:answer,answer,acceptedReadings,before:readBefore,after:readAfter,explanation:readNote});
+    if (reading) questions.push({...common,id:`k4-x${set}-w-${code}`,sectionId:'sentence-writing',type:'handwriting',answer:targetChar,
+        targetReading:reading,boxes:1,reading,before:writeBefore,after:writeAfter,explanation:writeNote});
+    return questions;
   });
 }
 
@@ -24,4 +24,15 @@ export function reviewedPracticeBatch(set, text) {
   return questions.map(q => ({
     ...q,officialReading:readings.get(q.targetChar)[q.type==='reading-choice' ? 0 : 1],
   }));
+}
+
+// Columns for one form: target, kana, text before/after, note, Joyo reading.
+export function reviewedPracticeSection(set, sectionId, text) {
+  const rows=text.trim().split('\n').map(line=>{
+    const [char,kana,before,after,note,official]=line.split('|');
+    return (sectionId==='reading' ?
+      [char,kana,before,after,'','','',note,'',official,''] :
+      [char,'','','',kana,before,after,'',note,'',official]).join('|');
+  });
+  return reviewedPracticeBatch(set,rows.join('\n'));
 }

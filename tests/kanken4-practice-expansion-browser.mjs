@@ -6,14 +6,18 @@ import {practiceSets11To17} from '../kanken4/grade4-practice-sets-11-17.mjs';
 
 import {practiceSets18To24} from '../kanken4/grade4-practice-sets-18-24.mjs';
 
+import {practiceSets25To30} from '../kanken4/grade4-practice-sets-25-30.mjs';
+import {practiceSets31To35} from '../kanken4/grade4-practice-sets-31-35.mjs';
+
 const require = createRequire(import.meta.url);
 let playwright;
 try { playwright = require('playwright'); }
 catch { playwright = require('C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'); }
 const paths = {...require('../kanken4/data/kanjivg-practice-expansion.json'),
   ...require('../kanken4/data/kanjivg-practice-batch2.json'),
-  ...require('../kanken4/data/kanjivg-practice-batch3.json')};
-const questions = [...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24];
+  ...require('../kanken4/data/kanjivg-practice-batch3.json'),
+  ...require('../kanken4/data/kanjivg-practice-coverage.json')};
+const questions = [...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35];
 const root = new URL(process.env.APP_URL || 'http://127.0.0.1:8897/');
 const browser = await playwright.chromium.launch({headless:true,channel:process.env.BROWSER_CHANNEL || 'msedge'});
 const page = await browser.newPage({viewport:{width:320,height:700}});
@@ -28,7 +32,8 @@ const score = () => page.locator('#feedback p').first().waitFor();
 async function start(section,set) {
   await page.selectOption('#section',section);
   await page.selectOption('#unit',String(set));
-  assert.equal(await page.locator('#available').textContent(),'10問');
+  const count = questions.filter(q=>q.sectionId===section && q.set===set).length || 10;
+  assert.equal(await page.locator('#available').textContent(),count+'問');
   await page.click('#start-practice');
 }
 async function home() {
@@ -64,19 +69,50 @@ try {
   },key);
   await page.reload();
   await page.locator('#home h1').waitFor();
-  assert.match(await page.locator('#grade-scope').textContent(),/488問.*読み240.*書き取り240.*四字熟語8/);
+  assert.match(await page.locator('#grade-scope').textContent(),/702問.*読み349.*書き取り345.*四字熟語8/);
   await page.evaluate(()=>{Math.random=()=>.999999;});
   for (const section of ['reading','sentence-writing']) {
     await page.selectOption('#section',section);
     assert.deepEqual(await page.locator('#unit option').evaluateAll(options=>options.map(o=>Number(o.value))),
-      Array.from({length:24},(_,i)=>i+1));
-    for (let set=4;set<=24;set++) {
+      Array.from({length:35},(_,i)=>i+1));
+    for (let set=4;set<=35;set++) {
       await start(section,set);
       assert.equal(await current(),questions.find(q=>q.sectionId===section && q.set===set).id);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await home();
     }
   }
+
+  await start('reading',25);
+  assert.equal(await current(),'k4-x25-r-4e39');
+  await question.locator('input').fill('たん');
+  await question.locator('input').press('Enter');
+  await score();
+  assert.match(await page.locator('#feedback').textContent(),/○/);
+  await page.click('#next');
+  const coverageMiss = questions.find(q=>q.set===25 && q.sectionId==='reading' && q.targetChar==='僧');
+  assert.equal(await current(),coverageMiss.id);
+  await question.locator('input').fill('たん');
+  await page.click('#check');
+  await score();
+  assert.match(await page.locator('#feedback').textContent(),/×/);
+  await page.click('#next');
+  for (let index=2;index<10;index++) {
+    await page.click('#reveal');
+    await score();
+    await page.click('#next');
+  }
+  await page.locator('#result h1').waitFor();
+  assert.match(await page.locator('[data-kanji="丹"]').first().textContent(),/読み.*正答 1欄/);
+  await page.click('#result-home');
+
+  await start('reading',35);
+  assert.equal(await current(),'k4-x35-r-7e70');
+  await question.locator('input').fill('く');
+  await question.locator('input').press('Enter');
+  await score();
+  assert.match(await page.locator('#feedback').textContent(),/○/);
+  await home();
 
   await start('reading',18);
   await question.locator('input').fill('しん');
@@ -160,6 +196,29 @@ try {
   assert.match(await page.locator('#feedback').textContent(),/○/);
   await home();
 
+  await start('sentence-writing',25);
+  await trace('丹');
+  await page.click('#check');
+  await score();
+  assert.match(await page.locator('#feedback').textContent(),/○/);
+  await home();
+
+  await start('sentence-writing',35);
+  assert.equal(await current(),'k4-x35-w-8e8d');
+  await trace('躍');
+  await page.click('#check');
+  await score();
+  assert.match(await page.locator('#feedback').textContent(),/○/);
+  await page.click('#next');
+  for (let index=1;index<5;index++) {
+    await page.click('#reveal');
+    await score();
+    await page.click('#next');
+  }
+  await page.locator('#result h1').waitFor();
+  assert.match(await page.locator('[data-kanji="躍"]').first().textContent(),/書き.*正答 1欄/);
+  await page.click('#result-home');
+
   await start('sentence-writing',18);
   await trace('侵');
   await page.click('#check');
@@ -182,6 +241,7 @@ try {
   await home();
   assert.equal((await state()).weak['k4-r1-01'],2);
   assert.equal((await state()).weak[missed.id],1);
+  assert.equal((await state()).weak[coverageMiss.id],1);
   await page.click('#start-weak');
   assert.equal(await current(),'k4-r1-01');
   await page.click('#reveal');
@@ -193,12 +253,19 @@ try {
   await score();
   assert.match(await page.locator('#feedback').textContent(),/○/);
   await page.click('#next');
+  assert.equal(await current(),coverageMiss.id);
+  await question.locator('input').fill(coverageMiss.answer);
+  await page.click('#check');
+  await score();
+  assert.match(await page.locator('#feedback').textContent(),/○/);
+  await page.click('#next');
   await page.locator('#result h1').waitFor();
+  assert.equal((await state()).weak[coverageMiss.id],0);
   assert.equal((await state()).weak[missed.id],0);
   assert.equal((await state()).weak['k4-r1-01'],2);
   await page.click('#result-home');
   await page.selectOption('#section','four-kanji');
   assert.equal(await page.locator('#available').textContent(),'8問');
   assert.deepEqual(errors,[]);
-  console.log('追加21セット、既存3セットと四字熟語8問、与と傾の別読み、侵の書字、書字採点、既存弱点、320/1024px');
+  console.log('追加32セット、丹・繰・躍の採点、既存3セットと四字熟語8問、与と傾の別読み、侵の書字、書字採点、既存弱点、320/1024px');
 } finally { await browser.close(); }
