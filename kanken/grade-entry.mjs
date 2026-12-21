@@ -24,6 +24,17 @@ try {
   document.body.append(shell.getElementById('grade-dialogs').content.cloneNode(true));
   document.getElementById('grade-title').textContent = bank.title;
   document.getElementById('grade-scope').textContent = '小学1〜' + bank.schoolGrade + '年生の配当漢字 ' + bank.targetCount + '字';
+  if (grade === 5) {
+    const printCard = document.createElement('section');
+    printCard.className = 'home-card';
+    const heading = document.createElement('h2');
+    heading.textContent = '紙で れんしゅう';
+    const link = document.createElement('a');
+    link.href = new URL('../kanken5/print.html', import.meta.url);
+    link.textContent = 'B4プリント（印刷・PDF）';
+    printCard.append(heading, link);
+    document.querySelector('#home .home-grid').after(printCard);
+  }
   startKanken({...bank,questions:[...bank.questions,...practice,...unitPractice]},curriculum,{unitDedicated});
 } catch (error) {
   document.getElementById('boot').textContent = '問題を読み込めませんでした。ページを開き直してください。';
