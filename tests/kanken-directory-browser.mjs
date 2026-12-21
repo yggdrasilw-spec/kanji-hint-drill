@@ -3,6 +3,7 @@ import {createRequire} from 'node:module';
 
 const require = createRequire(import.meta.url);
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+// Run under a repository prefix too: '/' alone can mask incorrectly resolved mock links.
 const root = new URL(process.env.APP_URL || 'http://127.0.0.1:3000/');
 const browser = await chromium.launch({headless: true, executablePath: process.env.CHROMIUM_PATH,
   channel: process.env.CHROMIUM_PATH ? undefined : process.env.BROWSER_CHANNEL, args: ['--no-sandbox']});
@@ -56,6 +57,9 @@ try {
       await page.getByRole('link', {name: label(grade) + ' 模試', exact: true}).click();
       assert.equal(page.url(), new URL('kanken' + grade + '/mock/', root).href);
       await ready();
+      const practiceLink = page.getByRole('link', {name: label(grade) + ' 練習', exact: true});
+      assert.equal(await practiceLink.evaluate(link => link.href), new URL('kanken' + grade + '/', root).href);
+      assert.ok((await entry().boundingBox()).height >= 44);
       if (grade === '-pre1') {
         await fits();
         await page.locator('#start-mock').click();
