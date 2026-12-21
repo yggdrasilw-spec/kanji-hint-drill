@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>漢検4級・練習版</title>
   <link rel="stylesheet" href="../kanken/shared/kanken-ui.css?v=20261220-14">
+  <link rel="stylesheet" href="../kanken/shared/grade-directory.css?v=1">
   <link rel="stylesheet" href="./prototype.css">
   <script defer src="../assets/ort.wasm.min.js"></script>
   <script type="module" src="./entry.mjs?v=grade4-selection-practice-1"></script>
@@ -13,15 +14,9 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="suite-link" href="../">ひとふでヒント</a>
-      <nav class="grade-nav" aria-label="級を選ぶ">
-        <a href="../kanken10/">10級</a>
-        <a href="../kanken9/">9級</a>
-        <a href="../kanken8/">8級</a>
-        <a href="../kanken7/">7級</a>
-        <a href="../kanken6/">6級</a>
-        <a href="../kanken5/">5級</a>
-        <a href="./" aria-current="page">4級・練習版</a>
-        <a href="./mock/">4級 模試3回</a>
+      <nav class="kanken-entry-nav" aria-label="漢検のメニュー">
+        <a class="kanken-directory-link" href="../kanken/">きゅうを えらぶ</a>
+        <a href="./mock/">4級 模試</a>
       </nav>
       <button id="open-settings" type="button">設定</button>
     </div>
