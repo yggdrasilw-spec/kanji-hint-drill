@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>漢検対策｜B4プリント</title>
+  <link rel="stylesheet" href="print.css">
+  <script type="module" src="print.mjs"></script>
+</head>
+<body>
+  <header class="tools">
+    <a id="back" href="./">← 級をえらぶ</a>
+    <h1 id="print-title">B4プリント</h1>
+    <p id="scope">読み8問と書き8問を練習します。模擬テストではありません。</p>
+    <div class="controls">
+      <label>プリント
+        <select id="set"><option value="1">第1回</option><option value="2">第2回</option></select>
+      </label>
+      <label>表示する面
+        <select id="side"><option value="pupil">問題</option><option value="key">解答</option></select>
+      </label>
+      <button id="print" type="button" disabled>問題を印刷・PDF保存</button>
+    </div>
+    <p>印刷画面で「B4（JIS、257 × 364 mm）」「縦」「倍率100%」を選び、ヘッダーとフッターはオフにします。PDFにする場合は「PDFに保存」を選びます。問題と解答は別々に印刷します。</p>
+    <p id="status" role="status">問題を読み込んでいます…</p>
+  </header>
+  <main id="sheet" class="sheet" hidden></main>
+</body>
+</html>

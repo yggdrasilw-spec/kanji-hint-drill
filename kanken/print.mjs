@@ -1,4 +1,4 @@
-import {worksheet} from './print-questions.mjs';
+import {gradeInfo, grades, loadQuestions, worksheet} from './print-questions.mjs';
 
 const pickSet = document.getElementById('set');
 const pickSide = document.getElementById('side');
@@ -13,12 +13,14 @@ function element(tag, className, content) {
   return el;
 }
 
-function render(bank) {
-  const {reading, writing} = worksheet(bank, pickSet.value);
+function render(grade, info, questions) {
+  const {reading, writing} = worksheet(grade, questions, pickSet.value);
+  const junior = grade === '10' || grade === '9';
+  sheet.classList.toggle('junior', junior);
   const key = pickSide.value === 'key';
   const side = key ? '解答' : '問題';
-  const title = '漢検5級対策　読み・書きプリント';
-  document.title = '漢検5級対策 B4 第' + pickSet.value + '回 ' + side;
+  const title = '漢検' + info.title + '対策　読み・書きプリント';
+  document.title = '漢検' + info.title + '対策 B4 第' + pickSet.value + '回 ' + side;
   const header = element('header', 'paper-header');
   header.append(
     element('h1', 'paper-title', title),
@@ -45,10 +47,12 @@ function render(bank) {
       const number = element('span', 'number', String(index + 1) + '.');
       number.setAttribute('aria-hidden', 'true');
       const prompt = element('p', 'prompt');
+      if (question.sectionId === 'outside') prompt.append(element('span', 'reading-kind', '表外読み'));
+      if (question.sectionId === 'jukujikun') prompt.append(element('span', 'reading-kind', '熟字訓・当て字'));
       prompt.append(question.before ?? '', element('span', 'marked', isReading ? question.target : question.reading), question.after ?? '');
       const response = element('div', 'response');
       if (isReading) {
-        response.append(key ? element('span', 'answer', question.answer) : element('span', 'read-line'));
+        response.append(key ? element('span', 'answer', [question.answer, ...(question.acceptedReadings ?? [])].filter((a,i,all)=>all.indexOf(a)===i).join('／')) : element('span', 'read-line'));
       } else {
         for (let i = 0; i < question.boxes; i++) {
           response.append(element('span', key ? 'square answer' : 'square', key ? [...question.answer][i] : undefined));
@@ -61,24 +65,36 @@ function render(bank) {
     columns.append(column);
   }
   // Rebuild rather than hide the other version; neither PDF nor the pupil DOM includes the answer key.
-  sheet.replaceChildren(header, columns, element('p', 'paper-credit', '問題：ひとふでヒント「漢検5級対策」のオリジナル問題'));
+  sheet.replaceChildren(header, columns, element('p', 'paper-credit', '問題：ひとふでヒント「漢検' + info.title + '対策」のオリジナル問題'));
   sheet.hidden = false;
   button.textContent = side + 'を印刷・PDF保存';
 }
 
 try {
-  const response = await fetch('./data/questions.json');
-  if (!response.ok) throw Error('Question bank could not be loaded');
-  const bank = await response.json();
-  const update = () => render(bank);
-  update();
-  pickSet.addEventListener('change', update);
-  pickSide.addEventListener('change', update);
-  status.hidden = true;
-  // Wait for the textbook-style font to be ready so print has the same glyphs and line breaks.
-  await document.fonts.ready;
-  button.disabled = false;
-  button.addEventListener('click', () => window.print());
+  const grade = new URL(location.href).searchParams.get('grade') ?? '5';
+  if (!grades.includes(grade)) {
+    status.textContent = '級を確認してください。「級をえらぶ」から開き直せます。';
+  } else {
+    const info = gradeInfo(grade);
+    const back = document.getElementById('back');
+    back.href = new URL('../' + info.folder + '/', import.meta.url);
+    back.textContent = '← 漢検' + info.title + '対策にもどる';
+    document.getElementById('print-title').textContent = '漢検' + info.title + 'のB4プリント';
+    if (info.schoolGrade) {
+      const scope = document.getElementById('scope');
+      scope.textContent = '小学' + info.schoolGrade + '年生で習う漢字を中心に、' + scope.textContent;
+    }
+    const questions = await loadQuestions(grade);
+    const update = () => render(grade, info, questions);
+    update();
+    pickSet.addEventListener('change', update);
+    pickSide.addEventListener('change', update);
+    status.hidden = true;
+    // Wait for the textbook-style font to be ready so print has the same glyphs and line breaks.
+    await document.fonts.ready;
+    button.disabled = false;
+    button.addEventListener('click', () => window.print());
+  }
 } catch (error) {
   status.textContent = 'プリントを読み込めませんでした。ページを開き直してください。';
   console.error(error);

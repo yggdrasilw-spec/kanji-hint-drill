@@ -52,3 +52,9 @@ body { margin: 0; background: #ecf3ed; color: #16241c; font: 1rem/1.55 system-ui
   .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .question { break-inside: avoid; min-height: 31mm; }
 }
+
+.reading-kind { display: inline-block; margin-inline-end: .45em; border: .25mm solid; border-radius: 1mm; padding: 0 .25em; font-size: 8pt; line-height: 1.3; vertical-align: .15em; }
+
+.junior .question { font-size: 15pt; }
+.junior .square { width: 14mm; height: 14mm; }
+.junior .response { min-height: 14mm; }
