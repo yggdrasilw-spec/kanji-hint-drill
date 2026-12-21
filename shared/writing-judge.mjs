@@ -1,12 +1,14 @@
 import {analyzeCharacterWriting, checkCharacterShape} from '../shape-rules.mjs';
 import {canonicalKanji} from './recognizer.mjs';
 import {referenceStrokes} from './kanjivg-view.mjs';
+import {fitOverflowInk} from './ink-overflow.mjs';
 
-export function paintInk(canvas, strokes, rows = 1) {
+export function paintInk(canvas, strokes, rows = 1, bleed = 0) {
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.save();
-  ctx.scale(canvas.width / 109, canvas.height / (109 * rows));
+  ctx.scale(canvas.width / (109 + 2 * bleed), canvas.height / (109 * rows + 2 * bleed));
+  if (bleed) ctx.translate(bleed,bleed);
   ctx.lineWidth = 2.5;
   ctx.strokeStyle = ctx.fillStyle = '#263a32';
   ctx.lineCap = ctx.lineJoin = 'round';
@@ -27,6 +29,7 @@ export function paintInk(canvas, strokes, rows = 1) {
 
 export async function judgeWriting(char, strokes, paths, recognize, {childFriendly = false} = {}) {
   if (!strokes?.length) return {status:'blank', text:'こたえが かいて いないよ。'};
+  strokes = fitOverflowInk(strokes);
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 480;
   paintInk(canvas, strokes);

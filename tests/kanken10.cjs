@@ -17,7 +17,8 @@ async function draw(page,char,remove = false) {
   },{url:new URL('shared/kanjivg-view.mjs',site).href,paths:glyphs[char].paths});
   const canvas = page.locator('#question canvas').first();
   await canvas.scrollIntoViewIfNeeded();
-  const box = await canvas.boundingBox();
+  const guide = canvas.locator('..').locator('.friendly-ink-guide');
+  const box = await (await guide.count() ? guide : canvas).boundingBox();
   for (const stroke of remove ? points.slice(0,-1) : points) {
     const move = point => page.mouse.move(box.x + point.x / 109 * box.width,box.y + point.y / 109 * box.height);
     await move(stroke[0]);
@@ -67,9 +68,18 @@ async function fit(page) {
   const {addPracticeContent} = await import('../kanken/shared/kanken-practice-content.mjs');
   const {expandGradePools} = await import('../kanken/shared/kanken-grade-pools.mjs');
   const {expandFinalQuestions} = await import('../kanken/shared/kanken-final-questions.mjs');
-  const allQuestions = expandFinalQuestions(expandGradePools(addPracticeContent(bank,curriculum),curriculum),curriculum).questions;
+  const {expandWritingPools} = await import('../kanken/shared/kanken-writing-pools.mjs');
+  const {expandDedicatedSections} = await import('../kanken/shared/kanken-dedicated-sections.mjs');
+  const {expandMockBank} = await import('../kanken/shared/kanken-mock-content.mjs');
+  const source = {...bank,questions:[...bank.questions,
+    ...require('../kanken10/data/whole-practice.json'),...require('../kanken10/data/unit-practice.json')]};
+  let testBank = addPracticeContent(source,curriculum);
+  for (const expand of [expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections]) {
+    testBank = expand(testBank,curriculum);
+  }
+  const allQuestions = testBank.questions;
   const byId = new Map(allQuestions.map(q => [q.id,q]));
-  const browser = await playwright.chromium.launch({headless:true,channel:'msedge'});
+  const browser = await playwright.chromium.launch({headless:true,channel:process.env.KANKEN_TEST_BROWSER || 'msedge'});
   try {
     const context = await browser.newContext({viewport:{width:1366,height:768}});
     await context.route(site.href + '**', async route => {
@@ -152,6 +162,23 @@ async function fit(page) {
     await drawReading(page,firstAnswer);
     await page.getByRole('button',{name:'まとめて よみとる'}).first().click();
     await page.waitForFunction(answer => document.querySelector('#question .reading-input').value === answer,firstAnswer);
+    const prompt = await page.locator('#question .context-prompt').innerText();
+    assert.equal(await page.locator('#question .reading-input:visible').count(),1);
+    await page.getByRole('button',{name:'つぎの よみ',exact:true}).click();
+    assert.equal(await page.locator('[data-reading-slot][aria-current="true"]').getAttribute('data-reading-slot'),'1');
+    assert.equal(await page.locator('#question .reading-input:visible').inputValue(),'');
+    assert.equal(await page.locator('#question .context-prompt').innerText(),prompt);
+    await page.getByRole('button',{name:'ひとつ まえ',exact:true}).click();
+    assert.equal(await page.locator('#question .reading-input:visible').inputValue(),firstAnswer);
+    for (const [width,height] of [[1024,600],[390,844],[320,650]]) {
+      await page.setViewportSize({width,height});
+      await page.evaluate(()=>scrollTo(0,0));
+      const promptBox = await page.locator('#question .context-prompt').boundingBox();
+      const activeInput = await page.locator('#question .reading-input:visible').boundingBox();
+      assert.ok(promptBox.y >= 0 && promptBox.y + promptBox.height <= height + 1, 'prompt fits '+width);
+      assert.ok(activeInput.y >= 0 && activeInput.y + activeInput.height <= height + 1, 'answer fits '+width);
+    }
+    await page.setViewportSize({width:1024,height:600});
     await page.click('#toggle-clock');
     assert.ok(await page.locator('#timer').isHidden());
     await page.click('#toggle-timer');
@@ -173,6 +200,16 @@ async function fit(page) {
     await page.locator('#jump-list button').last().click();
     assert.match(await page.locator('#play-title').innerText(),/だいもん 7/);
     const last = byId.get(await page.locator('#question').getAttribute('data-question'));
+    const [origin,destination] = await page.locator('.friendly-ink-frame canvas').all();
+    await origin.scrollIntoViewIfNeeded();
+    const po = await origin.boundingBox(), pd = await destination.boundingBox();
+    await page.mouse.move(po.x + po.width / 2,po.y + po.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(pd.x + pd.width / 2,pd.y + pd.height / 2,{steps:8});
+    await page.mouse.up();
+    assert.equal(await origin.locator('../..').locator('.ink-tools span').innerText(),'1かく');
+    assert.equal(await destination.locator('../..').locator('.ink-tools span').innerText(),'0かく');
+    await origin.locator('../..').getByRole('button',{name:'ひとつ もどす',exact:true}).click();
     await draw(page,last.items[0].answer);
     await page.click('#jump');
     await page.locator('#jump-list button').first().click();

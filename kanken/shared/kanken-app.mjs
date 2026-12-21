@@ -1,19 +1,19 @@
 import {radicalHint} from './modules/radical-hint.mjs';
 import {normalizeReading} from '../../reading.mjs';
-import {gradePart, sharedWordChoices} from './modules/grade-input.mjs?v=grade4-release-1';
+import {gradePart, sharedWordChoices} from './modules/grade-input.mjs?v=k10-input-1';
 import {createPracticeSound} from '../../practice-sound.mjs?v=20261220-15';
 import {configureShapeData} from '../../shape-rules.mjs';
 import {expandDedicatedSections} from './kanken-dedicated-sections.mjs';
 import {createRecognizer} from '../../shared/recognizer.mjs';
 import {kanjivgView} from '../../shared/kanjivg-view.mjs';
-import {judgeWriting} from '../../shared/writing-judge.mjs?v=20261218-2';
+import {judgeWriting} from '../../shared/writing-judge.mjs?v=k10-input-1';
 import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-7';
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=20261218-2';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=confirmed-progress-1';
 import {collectKanjiReview, kanjiPracticePool, kanjiReviewVersion} from './kanji-review.mjs?v=grade4-practice-1';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=grade4-practice-1';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
-import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=grade4-release-1';
+import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=k10-input-1';
 import {markReading, promptFor} from './modules/reading-choice.mjs?v=20261220-14';
 import {recognizeVerticalKana} from './modules/vertical-kana.mjs?v=20261218-2';
 import {addPracticeContent} from './kanken-practice-content.mjs';
@@ -55,6 +55,7 @@ function contextPrompt(q,first) {
       const target = element(q.contextKind === 'reading' ? 'u' : 'span',segment.text || '□','context-slot');
       const marker = element('ruby','');
       marker.append(target,element('rt',q.contextKind === 'writing' ? q.items[segment.slot].reading : ''));
+      if (q.contextKind === 'reading') target.dataset.readingSlot = segment.slot;
       const value = String(first+segment.slot);
       const number = element('sup',value,value.length === 2 ? 'context-number two-digits' : 'context-number');
       prompt.append(marker,number);
@@ -400,6 +401,9 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     $('question').dataset.question = q.id;
     if (fixedPapers) $('question').dataset.section = q.sectionId;
     $('question').classList.toggle('radical-pair-question',Boolean(q.radical));
+    const stepReading = bank.kankenGrade === 10 && q.contextKind === 'reading' && q.context && q.items?.length > 1 &&
+      q.items.every(part => part.type === 'reading-choice');
+    $('question').classList.toggle('grade10-step-reading',Boolean(stepReading));
     $('question').classList.toggle('context-question',Boolean(q.context));
     $('question').classList.toggle('exam-group-question',Boolean(q.sharedReading || q.groupInstruction));
     $('question').style.setProperty('--answer-columns',String(partCount(q)));
@@ -446,6 +450,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       return;
     }
     let verticalInk = false;
+    const readingGroups = [];
     for (const [index,part] of (pair || [q]).entries()) {
       const group = element('div','',pair ? 'problem-part problem-pair' : 'problem-part');
       if (q.radical) {
@@ -475,7 +480,40 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
         values[index] = value;
         answerTo(q,pair ? values.slice() : value);
       },{bank,paths,session,settings,mode,readKana,draft:session.kanaInk[q.id]?.[index],saveDraft}));
-      $('question').append(group);
+      if (stepReading) readingGroups.push(group);
+      else $('question').append(group);
+    }
+    if (stepReading) {
+      const panel = element('div','','grade10-step-panel');
+      const nav = element('div','','grade10-step-nav');
+      const position = element('span');
+      position.setAttribute('aria-live','polite');
+      const markers = [...$('question').querySelectorAll('[data-reading-slot]')];
+      let active = 0;
+      const previous = button('ひとつ まえ',() => show(active - 1,previous));
+      const following = button('つぎの よみ',() => show(active + 1,following));
+      function show(index, control) {
+        if (index < 0 || index >= readingGroups.length) return;
+        active = index;
+        for (const [i,group] of readingGroups.entries()) group.hidden = i !== active;
+        for (const marker of markers) {
+          const current = Number(marker.dataset.readingSlot) === active;
+          if (current) marker.setAttribute('aria-current','true');
+          else marker.removeAttribute('aria-current');
+        }
+        position.textContent = (active + 1) + ' / ' + readingGroups.length;
+        previous.disabled = active === 0;
+        following.disabled = active === readingGroups.length - 1;
+        if (control?.disabled) position.focus({preventScroll:true});
+      }
+      position.tabIndex = -1;
+      nav.setAttribute('role','group');
+      nav.setAttribute('aria-label','おなじ 文の よみを えらぶ');
+      nav.append(previous,position,following);
+      panel.append(nav,...readingGroups);
+      $('question').append(panel);
+      let firstBlank = readingGroups.findIndex((_,i) => !hasAnswer(values[i]) && !session.kanaInk[q.id]?.[i]?.length);
+      show(firstBlank < 0 ? 0 : firstBlank);
     }
     prototype?.formatPrompt?.($('question'));
     if (verticalInk) $('instruction').textContent += bank.kankenGrade < 10 ? ' 右のれつから、上から下へ かきます。' : ' 上から下へ かこう。';

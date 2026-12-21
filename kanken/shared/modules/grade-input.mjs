@@ -1,5 +1,5 @@
 import {radicalHint} from './radical-hint.mjs';
-import {handwriting} from './handwriting.mjs?v=grade4-release-1';
+import {handwriting} from './handwriting.mjs?v=k10-input-1';
 import {choicesUI, promptFor, readingControls} from './reading-choice.mjs?v=20261220-14';
 import {strokeOrder} from './stroke-order.mjs?v=20261218-2';
 import {examInkInput} from './exam-ink.mjs?v=20261218-2';
@@ -45,7 +45,7 @@ export function sharedWordChoices(q,options,values,save,first) {
   return panel;
 }
 
-export function gradeWriting(q,value,change,{handwriteTail,readKana,draft,saveDraft} = {}) {
+export function gradeWriting(q,value,change,{handwriteTail,readKana,draft,saveDraft,friendly = false} = {}) {
   const group = node('div','','writing-problem');
   const text = node('div','','prompt-group');
   if (q.cue) text.append(radicalHint(q.id,{compact:true}) || node('p',q.cue,'prompt writing-cue'));
@@ -59,7 +59,7 @@ export function gradeWriting(q,value,change,{handwriteTail,readKana,draft,saveDr
   let written = Array.from({length:q.boxes},(_,index) => value?.[index] || []);
   let tail = value?.[q.boxes] || '';
   const update = () => change(q.kanaTail ? [...written,tail] : written);
-  const board = handwriting(q.boxes,written,strokes => { written = strokes; update(); },{labels:q.boxLabels}).board;
+  const board = handwriting(q.boxes,written,strokes => { written = strokes; update(); },{labels:q.boxLabels,friendly}).board;
   group.append(board);
   if (q.kanaTail && handwriteTail) {
     const tailPane = node('div','','okurigana-pane');
@@ -113,7 +113,7 @@ function numberedChoiceLabel(text,index) {
 
 export function gradePart(q,choices,value,change,{paths,bank,session,settings,mode,readKana,draft,saveDraft}) {
   if (q.type === 'handwriting') return gradeWriting(session?.mock && q.practiceCue ? {...q,cue:null} : q,value,change,
-    {handwriteTail:session?.mock && session.examRevision && settings.kanaMode !== 'keyboard',readKana,draft,saveDraft});
+    {friendly:bank.kankenGrade === 10,handwriteTail:session?.mock && session.examRevision && settings.kanaMode !== 'keyboard',readKana,draft,saveDraft});
   if (q.type === 'correction') return correctionInput(q,value,change);
   if (q.type === 'exam-ink') {
     const pane = node('div');
