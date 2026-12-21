@@ -1,0 +1,87 @@
+/* The square is a guide, not the capture boundary. */
+.friendly-ink-frame {
+  width: min(clamp(245px, 39vh, 360px), 79vw);
+  border: 1px solid #b8ccc4;
+  border-radius: 10px;
+  background: #f0f7f3;
+}
+.friendly-ink-guide {
+  position: absolute;
+  inset: var(--ink-inset-y) var(--ink-inset-x);
+  border: 2px solid #487c6f;
+  background-color: #fff;
+  background-image: linear-gradient(90deg,transparent 49.6%,#dae8e2 49.6% 50.4%,transparent 50.4%),
+    linear-gradient(0deg,transparent 49.6%,#dae8e2 49.6% 50.4%,transparent 50.4%);
+  pointer-events: none;
+}
+.ink-frame.friendly-ink-frame canvas { position: relative; z-index: 2; }
+.friendly-ink-frame > .glyph {
+  z-index: 1;
+  inset: var(--ink-inset-y) var(--ink-inset-x);
+  width: calc(100% - 2 * var(--ink-inset-x));
+}
+.friendly-ink-board { gap: 8px 14px; }
+
+.friendly-ink-board > div { max-width: 100%; }
+.friendly-ink-board .ink-tools { max-width: 100%; }
+.writing-problem:has(.friendly-ink-board) > .friendly-ink-board { min-width: 0; max-width: 100%; }
+.kana-writing .friendly-ink-board { width: clamp(78px, 19vh, 124px); }
+.kana-wrap .friendly-ink-board {
+  width: auto;
+  grid-template-columns: repeat(2, clamp(68px,17vh,113px));
+}
+.kana-writing .friendly-ink-frame {
+  width: 100%;
+  background: #f0f7f3;
+}
+.kana-writing .friendly-ink-guide {
+  background-size: 100% var(--guide-row, 100%);
+  background-image: linear-gradient(90deg,transparent 49.6%,#dae8e2 49.6% 50.4%,transparent 50.4%),
+    linear-gradient(180deg,transparent 49.6%,#dae8e2 49.6% 50.4%,transparent 50.4% 99%,#c9d6cc 99%);
+}
+.context-question .kana-writing .friendly-ink-board { width: min(108px, 100%); }
+.context-question .kana-wrap .friendly-ink-board { width: auto; }
+.radical-pair-question .friendly-ink-frame { width: min(max(var(--ink-size),175px),100%); }
+.question.context-question:has(.friendly-ink-board):not(.grade10-step-reading):has(.writing-problem) {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.context-question .friendly-ink-board { max-width: 100%; }
+#play:has(.context-question .writing-problem .friendly-ink-board) .play-actions { position: static; }
+@media (max-width:640px) {
+  .writing-problem:has(.friendly-ink-board) { flex-direction: column; align-items: center; gap: 6px; }
+  [data-left="true"] .writing-problem > .friendly-ink-board { order: 0; }
+  [data-vertical="true"] .writing-problem .friendly-ink-frame { width: min(240px, 73vw); }
+  .writing-problem:has(.okurigana-pane) .okurigana-pane .friendly-ink-frame { width:100%; }
+  [data-vertical="true"] .friendly-ink-board .ink-tools { max-width: 100%; }
+  .radical-pair-question .writing-problem .friendly-ink-frame { width: min(100%,126px); }
+}
+@media (max-width:560px) {
+  .question.context-question:has(.friendly-ink-board):not(.grade10-step-reading):has(.writing-problem) {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .context-question .kana-wrap .friendly-ink-board,
+  .kana-wrap .friendly-ink-board {
+    grid-template-columns:repeat(2,clamp(60px,15vh,91px));
+  }
+}
+
+/* Supersede the old grade-specific small-pad rules, without changing review images. */
+#question .friendly-ink-board .friendly-ink-frame,
+#question .friendly-ink-board .ink-tools {
+  max-inline-size: 100%;
+}
+#question .friendly-ink-board:not(.kana-writing .friendly-ink-board) .friendly-ink-frame {
+  width: min(var(--friendly-pad,clamp(245px,39vh,360px)),100%,79vw);
+}
+#question .friendly-ink-board:not(.kana-writing .friendly-ink-board) .ink-tools {
+  width: auto;
+}
+#question .kana-writing .friendly-ink-board .friendly-ink-frame { width: 100%; }
+@media (max-width:640px) {
+  #question .writing-problem,
+  #question .friendly-ink-board { --friendly-pad: min(238px,73vw); }
+  #question.radical-pair-question .friendly-ink-board { --friendly-pad: min(175px,100%); }
+  [data-grade4-mock] #question[data-section="sentence-writing"] .friendly-ink-board > div:has(.friendly-ink-frame) {
+    max-width: 100%;
+  }
+}

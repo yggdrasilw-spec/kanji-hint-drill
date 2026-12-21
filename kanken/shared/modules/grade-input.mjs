@@ -1,8 +1,8 @@
 import {radicalHint} from './radical-hint.mjs';
-import {handwriting} from './handwriting.mjs?v=k10-input-1';
-import {choicesUI, promptFor, readingControls} from './reading-choice.mjs?v=20261220-14';
+import {handwriting} from './handwriting.mjs?v=all-grade-ink-1';
+import {choicesUI, promptFor, readingControls} from './reading-choice.mjs?v=all-grade-ink-1';
 import {strokeOrder} from './stroke-order.mjs?v=20261218-2';
-import {examInkInput} from './exam-ink.mjs?v=20261218-2';
+import {examInkInput} from './exam-ink.mjs?v=all-grade-ink-1';
 
 function node(tag,text = '',className) {
   const element = document.createElement(tag);
@@ -45,7 +45,7 @@ export function sharedWordChoices(q,options,values,save,first) {
   return panel;
 }
 
-export function gradeWriting(q,value,change,{handwriteTail,readKana,draft,saveDraft,friendly = false} = {}) {
+export function gradeWriting(q,value,change,{handwriteTail,readKana,draft,saveDraft} = {}) {
   const group = node('div','','writing-problem');
   const text = node('div','','prompt-group');
   if (q.cue) text.append(radicalHint(q.id,{compact:true}) || node('p',q.cue,'prompt writing-cue'));
@@ -59,7 +59,7 @@ export function gradeWriting(q,value,change,{handwriteTail,readKana,draft,saveDr
   let written = Array.from({length:q.boxes},(_,index) => value?.[index] || []);
   let tail = value?.[q.boxes] || '';
   const update = () => change(q.kanaTail ? [...written,tail] : written);
-  const board = handwriting(q.boxes,written,strokes => { written = strokes; update(); },{labels:q.boxLabels,friendly}).board;
+  const board = handwriting(q.boxes,written,strokes => { written = strokes; update(); },{labels:q.boxLabels,friendly:true}).board;
   group.append(board);
   if (q.kanaTail && handwriteTail) {
     const tailPane = node('div','','okurigana-pane');
@@ -98,7 +98,7 @@ export function correctionInput(q,value,change) {
   const board = handwriting(1,[value?.[1]],parts => {
     value = [value?.[0] ?? null,parts[0]];
     change(value);
-  });
+  },{friendly:true});
   group.append(sentence,board.board);
   return group;
 }
@@ -113,7 +113,7 @@ function numberedChoiceLabel(text,index) {
 
 export function gradePart(q,choices,value,change,{paths,bank,session,settings,mode,readKana,draft,saveDraft}) {
   if (q.type === 'handwriting') return gradeWriting(session?.mock && q.practiceCue ? {...q,cue:null} : q,value,change,
-    {friendly:bank.kankenGrade === 10,handwriteTail:session?.mock && session.examRevision && settings.kanaMode !== 'keyboard',readKana,draft,saveDraft});
+    {handwriteTail:session?.mock && session.examRevision && settings.kanaMode !== 'keyboard',readKana,draft,saveDraft});
   if (q.type === 'correction') return correctionInput(q,value,change);
   if (q.type === 'exam-ink') {
     const pane = node('div');

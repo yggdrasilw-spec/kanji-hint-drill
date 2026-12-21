@@ -1,26 +1,3 @@
-/* Grade 10 only: the square is a guide, not the capture boundary. */
-.friendly-ink-frame {
-  width: min(clamp(245px, 39vh, 360px), 79vw);
-  border: 1px solid #b8ccc4;
-  border-radius: 10px;
-  background: #f0f7f3;
-}
-.friendly-ink-guide {
-  position: absolute;
-  inset: var(--ink-inset-y) var(--ink-inset-x);
-  border: 2px solid #487c6f;
-  background-color: #fff;
-  background-image: linear-gradient(90deg,transparent 49.6%,#dae8e2 49.6% 50.4%,transparent 50.4%),
-    linear-gradient(0deg,transparent 49.6%,#dae8e2 49.6% 50.4%,transparent 50.4%);
-  pointer-events: none;
-}
-.ink-frame.friendly-ink-frame canvas { position: relative; z-index: 2; }
-.friendly-ink-frame > .glyph {
-  z-index: 1;
-  inset: var(--ink-inset-y) var(--ink-inset-x);
-  width: calc(100% - 2 * var(--ink-inset-x));
-}
-.friendly-ink-board { gap: 8px 14px; }
 .question.grade10-step-reading {
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(0,1fr);
@@ -48,9 +25,6 @@
 [data-left="true"] .grade10-step-reading .exam-context { grid-column: 2; grid-row: 1; }
 [data-left="true"] .grade10-step-reading .grade10-step-panel { grid-column: 1; grid-row: 1; }
 @media (max-width:640px) {
-  .writing-problem:has(.friendly-ink-board) { flex-direction: column; align-items: center; gap: 6px; }
-  [data-left="true"] .writing-problem > .friendly-ink-board { order: 0; }
-  [data-vertical="true"] .writing-problem .friendly-ink-frame { width: min(238px, 73vw); }
   .grade10-step-reading .kana-writing .writing-board { width: clamp(58px,10vh,77px); }
   .grade10-step-reading .exam-context { padding: .15rem; }
   .grade10-step-reading .kana-tools { justify-items: center; }
@@ -71,15 +45,4 @@
   .grade10-step-reading .kana-tools > button { order: 2; font-size: .8rem; padding-inline: .3em; }
   .grade10-step-reading .kana-tools .ink-tools { order: 3; justify-content: center; }
   .grade10-step-reading .kana-tools .kana-candidates { order: 4; }
-}
-/* Longer writing groups are wrapped instead of cramming the larger pads together. */
-.question.context-question:has(.friendly-ink-board) {
-  grid-template-columns: repeat(2,minmax(0,1fr));
-}
-.context-question .friendly-ink-board,
-.context-question .friendly-ink-board > div { max-width: 100%; }
-.context-question .friendly-ink-board .ink-tools { max-width: 100%; }
-#play:has(.context-question .friendly-ink-board) .play-actions { position: static; }
-@media (max-width:560px) {
-  .question.context-question:has(.friendly-ink-board) { grid-template-columns: minmax(0,1fr); }
 }

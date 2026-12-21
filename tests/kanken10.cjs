@@ -40,7 +40,8 @@ async function drawReading(page,reading,part = 0) {
   },{url:new URL('shared/kanjivg-view.mjs',site).href,paths:[...reading].map(char => kana[char].paths)});
   const canvas = page.locator('#question .kana-writing canvas').nth(part);
   await canvas.scrollIntoViewIfNeeded();
-  const box = await canvas.boundingBox();
+  const guide = canvas.locator('..').locator('.friendly-ink-guide');
+  const box = await (await guide.count() ? guide : canvas).boundingBox();
   for (const [index,character] of strokes.entries()) {
     for (const stroke of character) {
       const move = point => page.mouse.move(box.x + point.x / 109 * box.width,

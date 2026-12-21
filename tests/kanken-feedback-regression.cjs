@@ -25,7 +25,8 @@ const kana = require('../data/kana.json').glyphs;
     const write = async (text,canvasIndex,rows) => {
       const canvas = page.locator('#question .kana-writing canvas').nth(canvasIndex);
       await canvas.scrollIntoViewIfNeeded();
-      const box = await canvas.boundingBox();
+      const guide = canvas.locator('..').locator('.friendly-ink-guide');
+      const box = await (await guide.count() ? guide : canvas).boundingBox();
       const paths = [...text].map(char=>kana[char].paths);
       const samples = await page.evaluate(async ({url,paths})=>{
         const {referenceStrokes} = await import(url);

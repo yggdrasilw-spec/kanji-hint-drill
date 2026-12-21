@@ -1,12 +1,12 @@
 import {paintInk} from '../../../shared/writing-judge.mjs?v=k10-input-1';
 import {fitOverflowInk, inkPoint} from '../../../shared/ink-overflow.mjs';
 
-export function inkCanvas(strokes = [], label = 'かいた 字', rows = 1, bleed = 0) {
+export function inkCanvas(strokes = [], label = 'かいた 字', rows = 1, bleed = 0, {keepCoordinates = false} = {}) {
   const canvas = document.createElement('canvas');
   canvas.width = 480;
   canvas.height = Math.round(480 * (109 * rows + 2 * bleed) / (109 + 2 * bleed));
   canvas.setAttribute('aria-label',label);
-  paintInk(canvas,bleed ? strokes ?? [] : fitOverflowInk(strokes ?? [],rows),rows,bleed);
+  paintInk(canvas,bleed || keepCoordinates ? strokes ?? [] : fitOverflowInk(strokes ?? [],rows),rows,bleed);
   return canvas;
 }
 
@@ -103,6 +103,7 @@ export function handwriting(boxes, existing, change, {rows: rowCounts = 1, label
       const guide = document.createElement('span');
       guide.className = 'friendly-ink-guide';
       guide.setAttribute('aria-hidden','true');
+      if (rows > 1) guide.style.setProperty('--guide-row',100 / rows + '%');
       frame.append(guide);
     }
     frame.append(canvas);

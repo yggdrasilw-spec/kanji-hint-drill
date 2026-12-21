@@ -1,7 +1,9 @@
 import {kanjivgView,referenceStrokes} from '../../../shared/kanjivg-view.mjs';
 import {matchStrokes} from '../../../shape/matching.mjs';
 import {resample} from '../../../core.mjs';
-import {handwriting,inkCanvas} from './handwriting.mjs?v=20261218-2';
+import {handwriting,inkCanvas} from './handwriting.mjs?v=all-grade-ink-1';
+
+import {fitOverflowInk} from '../../../shared/ink-overflow.mjs';
 
 const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
 const line = points => points.map(({x,y},index) => (index ? 'L' : 'M') + x + ' ' + y).join(' ');
@@ -42,7 +44,7 @@ function radicalReference(part,paths) {
 export function examInkInput(part,value,change,paths) {
   const ending = part.inkKind === 'ending';
   const {board} = handwriting(1,[value],([strokes]) => change(strokes),{
-    label:ending ? '丸の中の線の終わりを書く' : '部首の形を書く'
+    friendly:true,label:ending ? '丸の中の線の終わりを書く' : '部首の形を書く'
   });
   if (ending) board.querySelector('.ink-frame').prepend(guideFor(part,paths));
   return board;
@@ -51,6 +53,7 @@ export function examInkInput(part,value,change,paths) {
 export function examInkMark(part,strokes,paths) {
   if (!strokes?.length) return {status:'blank'};
   if (part.inkKind === 'radical') {
+    strokes = fitOverflowInk(strokes);
     const reference = radicalReference(part,paths);
     if (strokes.length === reference.length) {
       const match = matchStrokes(strokes,reference);
@@ -75,7 +78,7 @@ export function examInkComparison(part,strokes,paths) {
   const attempt = document.createElement('div');
   attempt.className = 'ink-frame';
   if (ending) attempt.append(guideFor(part,paths));
-  attempt.append(inkCanvas(strokes));
+  attempt.append(inkCanvas(strokes,'かいた 字',1,0,{keepCoordinates:ending}));
   const reference = ending ? paths(part.char) : radicalReference(part,paths).map(line);
   figures.append(attempt,kanjivgView(reference));
   return figures;

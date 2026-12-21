@@ -1,26 +1,36 @@
 import {radicalHint} from './modules/radical-hint.mjs';
 import {normalizeReading} from '../../reading.mjs';
-import {gradePart, sharedWordChoices} from './modules/grade-input.mjs?v=k10-input-1';
+import {gradePart, sharedWordChoices} from './modules/grade-input.mjs?v=all-grade-ink-1';
 import {createPracticeSound} from '../../practice-sound.mjs?v=20261220-15';
 import {configureShapeData} from '../../shape-rules.mjs';
 import {expandDedicatedSections} from './kanken-dedicated-sections.mjs';
 import {createRecognizer} from '../../shared/recognizer.mjs';
 import {kanjivgView} from '../../shared/kanjivg-view.mjs';
 import {judgeWriting} from '../../shared/writing-judge.mjs?v=k10-input-1';
+import {fitOverflowInk} from '../../shared/ink-overflow.mjs';
 import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-7';
-import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=20261218-2';
+import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=all-grade-ink-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=confirmed-progress-1';
 import {collectKanjiReview, kanjiPracticePool, kanjiReviewVersion} from './kanji-review.mjs?v=grade4-practice-1';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=grade4-practice-1';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
-import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=k10-input-1';
-import {markReading, promptFor} from './modules/reading-choice.mjs?v=20261220-14';
+import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=all-grade-ink-1';
+import {markReading, promptFor} from './modules/reading-choice.mjs?v=all-grade-ink-1';
 import {recognizeVerticalKana} from './modules/vertical-kana.mjs?v=20261218-2';
 import {addPracticeContent} from './kanken-practice-content.mjs';
 import {dedicatedPracticePool,expandMockBank} from './kanken-mock-content.mjs?v=20261220-4';
 import {expandGradePools,wholeGradeReadingPool} from './kanken-grade-pools.mjs';
 import {expandWritingPools,wholeGradeWritingPool} from './kanken-writing-pools.mjs';
 import {expandFinalQuestions} from './kanken-final-questions.mjs?v=20261220-7';
+
+function loadInkLayout() {
+  if (document.getElementById('kanken-ink-layout')) return;
+  const link = document.createElement('link');
+  link.id = 'kanken-ink-layout';
+  link.rel = 'stylesheet';
+  link.href = new URL('./ink-accessibility.css?v=all-grade-ink-1',import.meta.url);
+  document.head.append(link);
+}
 
 const $ = id => document.getElementById(id);
 function element(tag,text = '',className = '') {
@@ -72,6 +82,7 @@ const read = async path => {
 };
 
 export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = {}) {
+  loadInkLayout();
   if (!prototype) {
     bank = expandWritingPools(expandGradePools(expandMockBank(addPracticeContent(bank,curriculum),curriculum),curriculum),curriculum);
     bank = expandFinalQuestions(bank,curriculum);
@@ -541,7 +552,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       try {
         if (prototype) {
           const recognizer = prototype.loadWritingRecognizer === false ? undefined : await recognition();
-          marks.push(await prototype.judgeWriting(char,strokes[index],paths(char),recognizer,prototype.acceptedForms[char]));
+          marks.push(await prototype.judgeWriting(char,fitOverflowInk(strokes[index]),paths(char),recognizer,prototype.acceptedForms[char]));
         } else {
           await shapeReady();
           marks.push(await judgeWriting(char,strokes[index],paths(char),await recognition(),{childFriendly:true}));
@@ -855,7 +866,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     };
     const board = prototype || bank.kankenGrade < 10 ?
       gradePart(q,null,null,changed,{bank,paths,session:q.requireWholeAnswer ? null : session,settings,recognition}) :
-      handwriting(q.boxes,[],changed).board;
+      handwriting(q.boxes,[],changed,{friendly:true}).board;
     prototype?.formatPrompt?.(board);
     const response = element('p');
     response.setAttribute('role','status');

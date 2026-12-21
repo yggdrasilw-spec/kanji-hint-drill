@@ -1,5 +1,6 @@
 import {normalizeReading} from '../../../reading.mjs';
-import {handwriting} from './handwriting.mjs?v=20261218-2';
+import {handwriting} from './handwriting.mjs?v=all-grade-ink-1';
+import {joinKanaColumns, splitKanaColumns} from './kana-columns.mjs';
 
 function el(tag,text,cls) {
   const node = document.createElement(tag);
@@ -73,21 +74,16 @@ function kanaInput(value, change, readInk, draft, saveDraft, rows, {autoRead = f
     field.value = next;
     change(next);
   };
-  const splitAt = 4 * 109;
-  const offset = (stroke,y) => stroke.map(point => ({x:point.x,y:point.y+y}));
-  const initial = wrap ? [
-    strokes.filter(stroke => stroke[0]?.y < splitAt),
-    strokes.filter(stroke => stroke[0]?.y >= splitAt).map(stroke => offset(stroke,-splitAt))
-  ] : [strokes];
+  const initial = wrap ? splitKanaColumns(strokes) : [strokes];
   const {board} = handwriting(initial.length,initial,parts => {
     cancel();
-    strokes = wrap ? [...parts[0], ...parts[1].map(stroke => offset(stroke,splitAt))] : parts[0];
+    strokes = wrap ? joinKanaColumns(parts) : parts[0];
     saveDraft(strokes);
     update('');
     hint.replaceChildren();
     commit.disabled = !strokes.length;
     if (autoRead && strokes.length) timer = setTimeout(() => recognizeInk(false),850);
-  },{rows:wrap ? [4,rows-4] : rows,onStart:cancel,
+  },{rows:wrap ? [4,rows-4] : rows,onStart:cancel,friendly:true,
     label:wrap ? undefined : 'ひらがなを うえから かく ところ'});
   if (wrap) {
     board.querySelectorAll('canvas').forEach((canvas,i) =>
