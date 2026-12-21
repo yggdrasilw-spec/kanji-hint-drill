@@ -412,7 +412,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     $('question').dataset.question = q.id;
     if (fixedPapers) $('question').dataset.section = q.sectionId;
     $('question').classList.toggle('radical-pair-question',Boolean(q.radical));
-    const stepReading = bank.kankenGrade === 10 && q.contextKind === 'reading' && q.context && q.items?.length > 1 &&
+    const stepReading = session.mock && bank.kankenGrade === 10 && q.contextKind === 'reading' && q.context && q.items?.length > 1 &&
       q.items.every(part => part.type === 'reading-choice');
     $('question').classList.toggle('grade10-step-reading',Boolean(stepReading));
     $('question').classList.toggle('context-question',Boolean(q.context));
@@ -442,15 +442,17 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       $('question').append(clue);
     }
     $('feedback').replaceChildren();
+    const playActions = $('next').parentElement;
+    playActions.querySelector('.grade10-step-nav')?.remove();
     $('play-status').textContent = '';
     $('timer-controls').hidden = !session.mock;
     $('submit').hidden = !session.mock;
-    $('previous').hidden = !session.mock;
+    $('previous').hidden = !session.mock || stepReading;
     $('previous').disabled = session.index === 0;
     $('check').hidden = session.mock;
     $('reveal').hidden = session.mock;
     $('check').disabled = !answered(q.id);
-    $('next').hidden = !session.mock;
+    $('next').hidden = !session.mock || stepReading;
     $('next').disabled = session.mock && session.index === session.ids.length - 1;
     $('next').textContent = 'つぎへ';
     const pair = q.items || q.pair;
@@ -501,8 +503,12 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       position.setAttribute('aria-live','polite');
       const markers = [...$('question').querySelectorAll('[data-reading-slot]')];
       let active = 0;
-      const previous = button('ひとつ まえ',() => show(active - 1,previous));
-      const following = button('つぎの よみ',() => show(active + 1,following));
+      const previous = button('まえの ことば',() => show(active - 1,previous));
+      const following = button('つぎの ことば',() => {
+        if (active === readingGroups.length - 1) next(1);
+        else show(active + 1,following);
+      });
+      following.classList.add('primary');
       function show(index, control) {
         if (index < 0 || index >= readingGroups.length) return;
         active = index;
@@ -514,14 +520,17 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
         }
         position.textContent = (active + 1) + ' / ' + readingGroups.length;
         previous.disabled = active === 0;
-        following.disabled = active === readingGroups.length - 1;
-        if (control?.disabled) position.focus({preventScroll:true});
+        const lastWord = active === readingGroups.length - 1;
+        following.textContent = lastWord ? 'つぎの もんだい' : 'つぎの ことば';
+        following.disabled = lastWord && session.index === session.ids.length - 1;
+        if (control?.disabled) (following.disabled ? position : following).focus({preventScroll:true});
       }
       position.tabIndex = -1;
       nav.setAttribute('role','group');
-      nav.setAttribute('aria-label','おなじ 文の よみを えらぶ');
+      nav.setAttribute('aria-label','文の ことばを すすむ');
       nav.append(previous,position,following);
-      panel.append(nav,...readingGroups);
+      playActions.prepend(nav);
+      panel.append(...readingGroups);
       $('question').append(panel);
       let firstBlank = readingGroups.findIndex((_,i) => !hasAnswer(values[i]) && !session.kanaInk[q.id]?.[i]?.length);
       show(firstBlank < 0 ? 0 : firstBlank);

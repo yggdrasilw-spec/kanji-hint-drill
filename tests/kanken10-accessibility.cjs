@@ -15,22 +15,59 @@ catch { playwright=require('C:/Users/user/.cache/codex-runtimes/codex-primary-ru
     const prompt=page.locator('.context-prompt'), before=await prompt.innerText();
     const field=panel.locator('input:visible');
     await field.fill('あお');
-    await page.getByRole('button',{name:'つぎの よみ',exact:true}).click();
+    const nav=page.locator('.play-actions .grade10-step-nav');
+    const forward=nav.locator('button.primary'), back=nav.getByRole('button',{name:'まえの ことば'});
+    const firstId=await page.locator('#question').getAttribute('data-question');
+    const lastSlot=await page.locator('[data-reading-slot]').count()-1;
+    assert.equal(await page.locator('#next').isVisible(),false);
+    assert.equal(await page.locator('#previous').isVisible(),false);
+    assert.equal(await forward.textContent(),'つぎの ことば');
+    assert.equal(await back.isDisabled(),true);
+    await forward.focus();
+    await forward.press('Enter');
     assert.equal(await field.inputValue(),'');
     assert.equal(await prompt.innerText(),before);
     assert.equal(await page.locator('[data-reading-slot][aria-current="true"]').getAttribute('data-reading-slot'),'1');
-    await page.getByRole('button',{name:'ひとつ まえ',exact:true}).click();
+    await back.click();
     assert.equal(await field.inputValue(),'あお');
     for(const [width,height] of [[1024,600],[390,844],[320,650]]){
       await page.setViewportSize({width,height});
       await page.evaluate(()=>scrollTo(0,0));
-      const a=await prompt.boundingBox(),c=await field.boundingBox();
+      const a=await prompt.boundingBox(),c=await field.boundingBox(),b=await forward.boundingBox();
       assert.ok(a.y+a.height<=height && c.y+c.height<=height,JSON.stringify({width,height,prompt:a,answer:c}));
+      assert.ok(b.height>=44 && b.y+b.height<=height+1,JSON.stringify({width,height,forward:b}));
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    for(let i=0;i<lastSlot;i++) {
+      assert.equal(await forward.textContent(),'つぎの ことば');
+      await forward.click();
+      assert.equal(await page.locator('#question').getAttribute('data-question'),firstId);
+    }
+    assert.equal(await forward.textContent(),'つぎの もんだい');
+    await forward.click();
+    assert.notEqual(await page.locator('#question').getAttribute('data-question'),firstId);
+    await page.locator('#jump').click();
+    await page.locator('#jump-list button').first().click();
+    assert.equal(await page.locator('#question').getAttribute('data-question'),firstId);
+    while(await back.isEnabled()) await back.click();
+    assert.equal(await field.inputValue(),'あお');
+    // The mock includes four-word sentences as well as the shorter groups.
+    await page.locator('#jump').click();
+    const readingGroup=page.locator('#jump-list section').first();
+    const fourWords=readingGroup.getByRole('button',{name:/[0-9]+〜[0-9]+/}).first();
+    await fourWords.click();
+    assert.equal(await page.locator('[data-reading-slot]').count(),4);
+    while(await back.isEnabled()) await back.click();
+    for(let n=1;n<=4;n++){
+      assert.equal(await nav.locator('span').textContent(),`${n} / 4`);
+      assert.equal(await forward.textContent(), n<4 ? 'つぎの ことば' : 'つぎの もんだい');
+      if(n<4) await forward.click();
     }
     await page.setViewportSize({width:1024,height:600});
     await page.locator('#jump').click();
     await page.locator('#jump-list button').last().click();
+    assert.equal(await nav.count(),0);
+    assert.equal(await page.locator('#next').isVisible(),true);
     await page.locator('#open-settings').click();
     await page.locator('[data-setting=left]').check();
     await page.locator('#settings button.primary').click();

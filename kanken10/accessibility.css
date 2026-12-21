@@ -7,9 +7,17 @@
 }
 .grade10-step-reading .exam-context { grid-column: 1; border: 0; }
 .grade10-step-panel { min-width: 0; }
-.grade10-step-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; justify-content: center; margin-bottom: 7px; }
-.grade10-step-nav button { font-size: .87rem; padding: .3em .5em; }
-.grade10-step-nav span { font-size: .77rem; white-space: nowrap; }
+.play-actions .grade10-step-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5rem) auto minmax(0, 9.5rem);
+  flex: 0 0 100%;
+  justify-content: end;
+  align-items: center;
+  gap: 8px;
+}
+.grade10-step-nav button { min-height: 44px; font-size: .91rem; padding: .4em .45em; }
+.grade10-step-nav span { min-width: 3ch; font-size: .9rem; text-align: center; white-space: nowrap; }
+.play-actions:has(.grade10-step-nav) #submit { font-size: .86rem; }
 .grade10-step-reading .answer-slot-number { display: none; }
 .grade10-step-reading [data-reading-slot] {
   color: inherit;
@@ -38,6 +46,7 @@
   line-height: 1.55;
 }
 @media (max-width:430px) {
+  .play-actions .grade10-step-nav { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
   .grade10-step-reading .kana-writing { display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .grade10-step-reading .kana-tools { display: contents; }
   .grade10-step-reading .kana-tools .reading-input { order: 0; }
