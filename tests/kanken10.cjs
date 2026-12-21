@@ -92,6 +92,11 @@ async function fit(page) {
       const relative = route.request().url().slice(site.href.length);
       await route.fulfill({response:await route.fetch({url:new URL(relative,base).href})});
     });
+    // This local regression does not exercise Firebase or optional external typography.
+    await context.route('https://yggdrasilw-spec.github.io/sonohoka/edu-feedback/v1/feedback.mjs*',
+      route => route.fulfill({contentType:'text/javascript',body:''}));
+    await context.route('https://fonts.googleapis.com/**',
+      route => route.fulfill({contentType:'text/css',body:''}));
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror',error => errors.push(error.message));

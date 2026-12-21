@@ -72,3 +72,14 @@
   .grade10-step-reading .kana-tools .ink-tools { order: 3; justify-content: center; }
   .grade10-step-reading .kana-tools .kana-candidates { order: 4; }
 }
+/* Longer writing groups are wrapped instead of cramming the larger pads together. */
+.question.context-question:has(.friendly-ink-board) {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.context-question .friendly-ink-board,
+.context-question .friendly-ink-board > div { max-width: 100%; }
+.context-question .friendly-ink-board .ink-tools { max-width: 100%; }
+#play:has(.context-question .friendly-ink-board) .play-actions { position: static; }
+@media (max-width:560px) {
+  .question.context-question:has(.friendly-ink-board) { grid-template-columns: minmax(0,1fr); }
+}

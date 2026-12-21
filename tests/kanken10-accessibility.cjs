@@ -31,6 +31,12 @@ catch { playwright=require('C:/Users/user/.cache/codex-runtimes/codex-primary-ru
     await page.setViewportSize({width:1024,height:600});
     await page.locator('#jump').click();
     await page.locator('#jump-list button').last().click();
+    await page.locator('#open-settings').click();
+    await page.locator('[data-setting=left]').check();
+    await page.locator('#settings button.primary').click();
+    await page.setViewportSize({width:320,height:650});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'phone writing pads must not overlap');
+    await page.setViewportSize({width:1024,height:600});
     const [a,c]=await page.locator('.friendly-ink-frame canvas').all();
     await a.scrollIntoViewIfNeeded();
     const x=await a.boundingBox(),y=await c.boundingBox();
