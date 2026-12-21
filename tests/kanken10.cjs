@@ -10,21 +10,26 @@ const base = new URL(process.env.APP_URL || 'http://127.0.0.1:8897/');
 const site = new URL('kanji-hint-drill/',base);
 const key = 'kanken-drill-v1-grade10';
 
-async function draw(page,char,remove = false) {
-  const points = await page.evaluate(async ({url,paths}) => {
-    const {referenceStrokes} = await import(url);
-    return referenceStrokes(paths);
-  },{url:new URL('shared/kanjivg-view.mjs',site).href,paths:glyphs[char].paths});
-  const canvas = page.locator('#question canvas').first();
-  await canvas.scrollIntoViewIfNeeded();
-  const guide = canvas.locator('..').locator('.friendly-ink-guide');
-  const box = await (await guide.count() ? guide : canvas).boundingBox();
-  for (const stroke of remove ? points.slice(0,-1) : points) {
-    const move = point => page.mouse.move(box.x + point.x / 109 * box.width,box.y + point.y / 109 * box.height);
-    await move(stroke[0]);
-    await page.mouse.down();
-    for (const point of stroke.slice(1)) await move(point);
-    await page.mouse.up();
+async function draw(page,answer,remove = false) {
+  for (const [index,char] of [...answer].entries()) {
+    const paths = glyphs[char]?.paths;
+    assert.ok(paths,'missing reference for '+char+' in '+answer);
+    const points = await page.evaluate(async ({url,paths}) => {
+      const {referenceStrokes} = await import(url);
+      return referenceStrokes(paths);
+    },{url:new URL('shared/kanjivg-view.mjs',site).href,paths});
+    const canvas = page.locator('#question canvas').nth(index);
+    await canvas.scrollIntoViewIfNeeded();
+    const guide = canvas.locator('..').locator('.friendly-ink-guide');
+    const box = await (await guide.count() ? guide : canvas).boundingBox();
+    const strokes = remove && index === 0 ? points.slice(0,-1) : points;
+    for (const stroke of strokes) {
+      const move = point => page.mouse.move(box.x + point.x / 109 * box.width,box.y + point.y / 109 * box.height);
+      await move(stroke[0]);
+      await page.mouse.down();
+      for (const point of stroke.slice(1)) await move(point);
+      await page.mouse.up();
+    }
   }
 }
 
@@ -125,9 +130,11 @@ async function fit(page) {
           assert.equal(await page.locator('.highlight-stroke').count(),1);
           assert.equal(await page.locator('.highlight-stroke').getAttribute('d'),glyphs[q.char].paths[q.highlightStroke - 1]);
         }
-        const groups = await page.locator('#question .options').all();
-        for (const [i,part] of (q.pair || [q]).entries()) {
-          await groups[i].getByRole('button',{name:String(part.answer),exact:true}).click();
+        const groups = await page.locator('#question .problem-part').all();
+        for (const [i,part] of (q.items || q.pair || [q]).entries()) {
+          const field = groups[i].locator('input:visible');
+          if (await field.count()) await field.first().fill(String(part.answer));
+          else await groups[i].getByRole('button',{name:String(part.answer),exact:true}).click();
         }
       }
       await page.click('#check');

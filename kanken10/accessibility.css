@@ -14,8 +14,9 @@
     linear-gradient(0deg,transparent 49.6%,#dae8e2 49.6% 50.4%,transparent 50.4%);
   pointer-events: none;
 }
-.ink-frame.friendly-ink-frame canvas { position: relative; z-index: 1; }
+.ink-frame.friendly-ink-frame canvas { position: relative; z-index: 2; }
 .friendly-ink-frame > .glyph {
+  z-index: 1;
   inset: var(--ink-inset-y) var(--ink-inset-x);
   width: calc(100% - 2 * var(--ink-inset-x));
 }
