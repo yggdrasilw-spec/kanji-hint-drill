@@ -64,7 +64,8 @@ test('既存の解答を数え、全284字への不足各形式を埋める', ()
   assert.equal(before.filter(x=>!x.writing.length).length,181);
   assert.equal(coverage.filter(reading).length,179);
   assert.equal(coverage.filter(q=>!reading(q)).length,181);
-  assert.equal(baseline.length+coverage.length,694);
+  // The later idiom expansion added twelve drills without changing the 284-character coverage.
+  assert.equal(baseline.length+coverage.length,694+12);
   const missingAfter = inventory(added,[...baseline,...coverage]).filter(row=>row.missing.length);
   assert.deepEqual(missingAfter.map(({char,missing})=>({char,missing})),[]);
   const expected = new Map(before.map(row=>[row.char,row.missing]));
