@@ -6,7 +6,7 @@ import {handwriting,inkCanvas} from './handwriting.mjs?v=all-grade-ink-1';
 import {fitOverflowInk} from '../../../shared/ink-overflow.mjs';
 
 const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
-const line = points => points.map(({x,y},index) => (index ? 'L' : 'M') + x + ' ' + y).join(' ');
+export const line = points => points.map(({x,y},index) => (index ? 'L' : 'M') + x + ' ' + y).join(' ');
 
 function endingData(part,paths) {
   const source = paths(part.char);
@@ -16,7 +16,7 @@ function endingData(part,paths) {
   return {source,remaining,guide:source.map((d,index) => index === part.stroke-1 ? line(points.slice(0,cut+1)) : d)};
 }
 
-function guideFor(part,paths) {
+export function guideFor(part,paths) {
   const {guide,remaining} = endingData(part,paths);
   const picture = kanjivgView(guide,{label:'一画の終わりが欠けた字'});
   const middle = remaining[Math.floor(remaining.length/2)];
@@ -32,7 +32,7 @@ function guideFor(part,paths) {
   return picture;
 }
 
-function radicalReference(part,paths) {
+export function radicalReference(part,paths) {
   const lines = referenceStrokes(part.indices.map(index => paths(part.char)[index-1]));
   const points = lines.flat();
   const xs = points.map(p => p.x), ys = points.map(p => p.y);

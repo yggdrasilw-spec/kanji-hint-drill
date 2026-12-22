@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=all-grade-ink-1';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-1';
 import {upperGradeFormats,upperGradeScope} from '../kanken/upper-grade-formats.mjs';
 import {grade4Questions} from './grade4-questions.mjs';
 import {practiceSets4To6} from './grade4-practice-sets-4-6.mjs';

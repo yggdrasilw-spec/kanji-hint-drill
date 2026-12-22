@@ -302,17 +302,23 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     session = {id:crypto.randomUUID(),mock,ids:items.map(q => q.id),index:0,answers:{},rows:{},
       remaining:duration,deadline:mock ? Date.now() + duration : null,choices:{},kanaInk:{},reviewedBank:true,reviewRevision,
       format,examRevision:2};
+    session.choices = mockChoices(items,mock);
+    openSession();
+  }
+
+  function mockChoices(items,mock) {
+    const choices = {};
     const optionBanks = new Map();
     const shared = mock && !fixedPapers ? sharedExamChoices(items,bank) : new Map();
     for (const q of items) {
       const parts = q.items || q.pair || [q];
       if (q.examGroup && !optionBanks.has(q.examGroup)) optionBanks.set(q.examGroup,shuffle(q.firstChoices || q.choices));
       const commonChoices = q.sameChoices ? shuffle(parts[0].choices) : optionBanks.get(q.examGroup);
-      session.choices[q.id] = parts.map((part,index) => part.type === 'compound-build' ?
+      choices[q.id] = parts.map((part,index) => part.type === 'compound-build' ?
         (commonChoices ? [commonChoices,commonChoices] : [shuffle(part.firstChoices),shuffle(part.secondChoices)]) :
         part.choices ? shared.get(q.id)?.[index] || commonChoices || shuffle(part.choices) : null);
     }
-    openSession();
+    return choices;
   }
 
   function openSession() {
@@ -998,16 +1004,47 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     const first = draw(current,Math.min(size,current.length));
     begin([...first,...draw(review,size-first.length)]);
   };
-  $('start-mock').onclick = () => {
-    if (fixedPapers) {
-      const paper = fixedPapers.get(selectedFormat());
-      if (paper) begin(paper.questions,true,paper.id);
-      return;
-    }
-    if (prototype) return;
+  function selectedMock() {
     const format = selectedFormat();
-    begin(mockQuestions(bank,Math.random,format),true,format);
+    const paper = fixedPapers?.get(format);
+    return fixedPapers
+      ? paper && {items:paper.questions,format:paper.id,label:paper.label}
+      : !prototype && {items:mockQuestions(bank,Math.random,format),format};
+  }
+  $('start-mock').onclick = () => {
+    const mock = selectedMock();
+    if (mock) begin(mock.items,true,mock.format);
   };
+  if (!prototype || fixedPapers) {
+    const print = button('模試を印刷（B4横・縦書き）', async () => {
+      print.disabled = true;
+      printStatus.textContent = '印刷用の問題を準備中…';
+      try {
+        const {saveMockPrint} = await import('../mock-print-data.mjs?v=1');
+        const mock = selectedMock();
+        if (!mock?.items.length) throw Error('No mock items');
+        const {items,format,label} = mock;
+        const grade = String(bank.kankenGrade).replace(/^grade/u,'');
+        const snapshot = {grade,title:(grade.startsWith('pre') ? '準'+grade.slice(3) : grade)+'級',
+          label:label || (format === 'stroke-ending' ? '筆順・とめ／はね／はらい' : ''),
+          time:bank.timeLimitMinutes, max:bank.maxScore, sections:examSections(bank,format),
+          items,choices:mockChoices(items,true),fixed:Boolean(fixedPapers),
+          strokes:Object.fromEntries(items.flatMap(q => (q.items || q.pair || [q]))
+            .filter(p => p.type === 'stroke-order' || p.type === 'exam-ink').map(p => [p.char,paths(p.char)]))};
+        const url = saveMockPrint(snapshot,location.href);
+        location.assign(url);
+      } catch (error) {
+        console.error(error);
+        printStatus.textContent = '印刷用の問題を開けませんでした。もう一度お試しください。';
+      } finally {
+        print.disabled = false;
+      }
+    });
+    const printStatus = element('p');
+    printStatus.setAttribute('role','status');
+    print.id = 'print-mock';
+    $('start-mock').after(print,printStatus);
+  }
   $('start-weak').onclick = () => begin(weakPool().slice(0,10));
   $('resume-mock').onclick = () => {
     session = savedTest();

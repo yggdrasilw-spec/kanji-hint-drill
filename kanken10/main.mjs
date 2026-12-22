@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=reading-footer-1';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-1';
 
 async function readJSON(url) {
   const response = await fetch(url);

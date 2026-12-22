@@ -1,4 +1,4 @@
-import {startKanken} from './shared/kanken-app.mjs?v=all-grade-ink-1';
+import {startKanken} from './shared/kanken-app.mjs?v=b4-full-1';
 
 async function download(path) {
   const response = await fetch(new URL(path,import.meta.url));
