@@ -77,6 +77,8 @@ try {
   } else {
     const info = gradeInfo(grade);
     const back = document.getElementById('back');
+    const subpage = info.schoolGrade ? '/' : '/mock/';
+    document.getElementById('full-mock').href = new URL('../' + info.folder + subpage + '?print=full', import.meta.url);
     back.href = new URL('../' + info.folder + '/', import.meta.url);
     back.textContent = '← 漢検' + info.title + '対策にもどる';
     document.getElementById('print-title').textContent = '漢検' + info.title + 'のB4プリント';

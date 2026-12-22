@@ -970,6 +970,9 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   const outline = $('exam-outline');
   const formatSelect = $('mock-format');
   const selectedFormat = () => formatSelect?.value || 'current';
+  const entryUrl = new URL(location.href);
+  const fromPrintShortcut = entryUrl.searchParams.get('print')==='full';
+  if (fromPrintShortcut) entryUrl.searchParams.delete('print');
   function refreshOutline() {
     if (!outline) return;
     if (prototype) {
@@ -1016,23 +1019,29 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     if (mock) begin(mock.items,true,mock.format);
   };
   if (!prototype || fixedPapers) {
-    const print = button('模試を印刷（B4横・縦書き）', async () => {
+    const print = button('全範囲版を印刷（B4横・縦書き）', async () => {
       print.disabled = true;
       printStatus.textContent = '印刷用の問題を準備中…';
       try {
-        const {saveMockPrint} = await import('../mock-print-data.mjs?v=1');
+        const [{saveMockPrint},{supplementaryMock}] = await Promise.all([
+          import('../mock-print-data.mjs?v=1'),import('../mock-print-scope.mjs?v=2')
+        ]);
         const mock = selectedMock();
         if (!mock?.items.length) throw Error('No mock items');
-        const {items,format,label} = mock;
+        const {items:baseItems,format,label} = mock;
         const grade = String(bank.kankenGrade).replace(/^grade/u,'');
+        const supplement = await supplementaryMock(grade,bank,baseItems);
+        const items = [...baseItems,...supplement.items];
+        const sections = [...examSections(bank,format),...supplement.sections];
         const snapshot = {grade,title:(grade.startsWith('pre') ? '準'+grade.slice(3) : grade)+'級',
-          label:label || (format === 'stroke-ending' ? '筆順・とめ／はね／はらい' : ''),
-          time:bank.timeLimitMinutes, max:bank.maxScore, sections:examSections(bank,format),
+          label:label || (format === 'stroke-ending' ? '筆順・とめ／はね' : ''),
+          time:bank.timeLimitMinutes, max:bank.maxScore, sections,
           items,choices:mockChoices(items,true),fixed:Boolean(fixedPapers),
           strokes:Object.fromEntries(items.flatMap(q => (q.items || q.pair || [q]))
             .filter(p => p.type === 'stroke-order' || p.type === 'exam-ink').map(p => [p.char,paths(p.char)]))};
-        const url = saveMockPrint(snapshot,location.href);
-        location.assign(url);
+        const url = saveMockPrint(snapshot,entryUrl.href);
+        if (fromPrintShortcut) location.replace(url);
+        else location.assign(url);
       } catch (error) {
         console.error(error);
         printStatus.textContent = '印刷用の問題を開けませんでした。もう一度お試しください。';
@@ -1043,7 +1052,9 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     const printStatus = element('p');
     printStatus.setAttribute('role','status');
     print.id = 'print-mock';
-    $('start-mock').after(print,printStatus);
+    const printNote = element('small','模試に出ない形式は、配点外の補足問題で印刷できます。');
+    print.classList.add('mock-print-button');
+    $('start-mock').after(print,printNote,printStatus);
   }
   $('start-weak').onclick = () => begin(weakPool().slice(0,10));
   $('resume-mock').onclick = () => {
@@ -1111,6 +1122,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   settingsChanged();
   $('boot').hidden = true;
   home();
+  if (fromPrintShortcut) $('print-mock')?.click();
   setInterval(tick,250);
 }
 

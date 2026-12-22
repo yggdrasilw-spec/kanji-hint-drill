@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-1';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-2';
 import {practiceItems,mockPapers,practiceSections,mockSections} from './questions.mjs';
 import {confirmWriting} from './writing-policy.mjs';
 const $ = id => document.getElementById(id);

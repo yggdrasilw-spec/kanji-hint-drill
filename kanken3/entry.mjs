@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-1';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-2';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
 import {grade3,grade3Scope,mockSections,practiceSections} from './format.mjs';
 import {firstGrade3Paper,grade3Practice} from './questions.mjs';
