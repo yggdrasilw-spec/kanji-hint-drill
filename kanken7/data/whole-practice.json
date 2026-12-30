@@ -2148,5 +2148,15 @@
     "after": "きだ。",
     "boxes": 1,
     "wholeGradeWriting": true
-  }
+  },
+  {"id":"k7-onkun-early-01","sectionId":"onkun","targetChars":["器","楽"],"focusGrade":4,"practiceOnly":true,"type":"choice-generic","word":"器（き）　楽器","answer":"音読み","choices":["音読み","訓読み"]},
+  {"id":"k7-onkun-early-02","sectionId":"onkun","targetChars":["倉","庫"],"focusGrade":4,"practiceOnly":true,"type":"choice-generic","word":"倉（そう）　倉庫","answer":"音読み","choices":["音読み","訓読み"]},
+  {"id":"k7-onkun-early-03","sectionId":"onkun","targetChars":["倉","米","入"],"focusGrade":4,"practiceOnly":true,"type":"choice-generic","word":"倉（くら）　米を入れる倉","answer":"訓読み","choices":["音読み","訓読み"]},
+  {"id":"k7-onkun-early-04","sectionId":"onkun","targetChars":["覚","感"],"focusGrade":4,"practiceOnly":true,"type":"choice-generic","word":"覚（かく）　感覚","answer":"音読み","choices":["音読み","訓読み"]},
+  {"id":"k7-onkun-early-05","sectionId":"onkun","targetChars":["覚","名","前"],"focusGrade":4,"practiceOnly":true,"type":"choice-generic","word":"覚（おぼ）　名前を覚える","answer":"訓読み","choices":["音読み","訓読み"]},
+  {"id":"k7-onkun-early-06","sectionId":"onkun","targetChars":["例","答"],"focusGrade":4,"practiceOnly":true,"type":"choice-generic","word":"例（れい）　答えの例","answer":"音読み","choices":["音読み","訓読み"]},
+  {"id":"k7-onkun-early-07","sectionId":"onkun","targetChars":["例","動","物"],"focusGrade":4,"practiceOnly":true,"type":"choice-generic","word":"例（たと）　動物に例える","answer":"訓読み","choices":["音読み","訓読み"]},
+  {"id":"k7-onkun-early-08","sectionId":"onkun","targetChars":["変","化"],"focusGrade":4,"practiceOnly":true,"type":"choice-generic","word":"変（へん）　変化","answer":"音読み","choices":["音読み","訓読み"]},
+  {"id":"k7-onkun-early-09","sectionId":"onkun","targetChars":["変","色"],"focusGrade":4,"practiceOnly":true,"type":"choice-generic","word":"変（か）　色が変わる","answer":"訓読み","choices":["音読み","訓読み"]},
+  {"id":"k7-onkun-early-10","sectionId":"onkun","targetChars":["巣","鳥"],"focusGrade":4,"practiceOnly":true,"type":"choice-generic","word":"巣（す）　鳥の巣","answer":"訓読み","choices":["音読み","訓読み"]}
 ]
