@@ -10,7 +10,7 @@ import {judgeWriting} from '../../shared/writing-judge.mjs?v=k10-input-1';
 import {fitOverflowInk} from '../../shared/ink-overflow.mjs';
 import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-7';
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=all-grade-ink-1';
-import {vocabularyHint} from './kanken-vocabulary-hints.mjs?v=meaning-reviewed-2';
+import {vocabularyHint} from './kanken-vocabulary-hints.mjs?v=meaning-reviewed-3';
 import {kankenReviewReference,kankenTeacherContext} from './kanken-teacher-review.mjs';
 import {assessmentSections,assessmentText} from './kanken-assessment.mjs';
 import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs';

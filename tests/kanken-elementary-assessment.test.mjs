@@ -128,3 +128,17 @@ test('語義ヒントは同じ字でも出題の読み・形式・意味が一�
   assert.equal(vocabularyHint(organ).senseId,70704);
   assert.doesNotMatch(vocabularyHint(organ).definition,/内臓|ないぞう/);
 });
+
+test('同じ表記と読みの別義は問題IDで分け、関係する出題形式でだけ語義を返す', async () => {
+  const {vocabularyHint} = await import('../kanken/shared/kanken-vocabulary-hints.mjs');
+  const station = {id:'k9-unit-exhaustive-delta-交番-w',type:'handwriting',answer:'交番',reading:'コウバン'};
+  const hint = vocabularyHint(station);
+  assert.equal(hint.senseId,13231);
+  assert.match(hint.definition,/おまわりさん/);
+  assert.doesNotMatch(hint.definition,/交番|こうばん/);
+  assert.equal(hint.image,undefined);
+  assert.equal(vocabularyHint({...station,id:'alternating-current-practice'}),null);
+  assert.equal(vocabularyHint({...station,type:'choice-generic'}),null);
+  assert.equal(vocabularyHint({...station,reading:'こうはん'}),null);
+  assert.equal(vocabularyHint({...station,examOnly:true}),null);
+});
