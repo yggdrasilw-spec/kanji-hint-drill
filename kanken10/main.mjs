@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=school-words-1';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=readiness-review-1';
 
 async function readJSON(url) {
   const response = await fetch(url);

@@ -107,6 +107,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   const supplementBank = elementaryAssessment ? elementaryOnlineSupplement(String(bank.kankenGrade),bank) : {questions:[],sections:[]};
   const byId = new Map([...bank.questions,...supplementBank.questions].map(q => [q.id,q]));
   const sections = new Map([...bank.sections,...supplementBank.sections].map(section => [section.id,section]));
+  const practiceSections = [...sections.values()];
   const sectionFor = (q,format) => (format ? examSections(bank,format).find(section => section.id === q.sectionId) : null) || sections.get(q.sectionId);
   const fixedPapers = prototype?.papers;
   const resultSlot = fixedPapers ? "lastMockResult" : "lastResult";
@@ -266,7 +267,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   function renderAssessmentProgress() {
     const records = state.assessmentsV1 || {};
     const sectionsByMode = mode => mode==='supplement' ? supplementBank.sections :
-      mode==='practice' ? bank.sections : bank.sections.filter(s=>s.mockCount || s.id==='stroke-ending');
+      mode==='practice' ? practiceSections : bank.sections.filter(s=>s.mockCount || s.id==='stroke-ending');
     const blocks = Object.keys(modeLabels).filter(mode=>mode!=='supplement'||supplementBank.sections.length).map(mode=>{
       const details = element('details');
       details.append(element('summary',modeLabels[mode]+'の記録'));
@@ -326,7 +327,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   }
 
   function weakPool() {
-    return bank.questions.filter(q => state.weak[q.id] > 0 && !q.retired && !q.examLegacy)
+    return [...byId.values()].filter(q => state.weak[q.id] > 0 && !q.retired && !q.examLegacy)
       .sort((a,b) => state.weak[b.id] - state.weak[a.id]);
   }
 
@@ -869,7 +870,9 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   }
 
   function tally() {
-    const scoringBank = result.assessmentMode==='supplement' ? supplementBank : result.mock && result.format ? {...bank,sections:examSections(bank,result.format)} : bank;
+    const scoringBank = result.assessmentMode==='supplement' ? supplementBank :
+      result.assessmentMode==='practice' ? {...bank,sections:practiceSections} :
+      result.mock && result.format ? {...bank,sections:examSections(bank,result.format)} : bank;
     const scoringRows = result.assessmentMode==='practice' ? result.rows.map(row=>({...row,
       marks:row.assisted ? [] : row.marks.filter(mark=>!isPendingMark(mark))
     })) : result.rows;

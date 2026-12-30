@@ -59,6 +59,26 @@ try{
     assert.equal(saved.history.length,1);
     assert.equal(saved.history[0].assessmentMode,'unseen');
     assert.equal(saved.lastSupplementResult.score,5);
+    if (size.width === 390) {
+      await page.locator('#start-supplement').click();
+      const question = page.locator('#question');
+      const id = await question.getAttribute('data-question');
+      await page.locator('.stroke-number').fill(String(chart[id] === 1 ? 2 : 1));
+      await page.locator('#submit').click();
+      await page.locator('#confirm-ok').click();
+      await page.locator('#result-home').click();
+      await page.locator('#start-weak').click();
+      assert.equal(await question.getAttribute('data-question'),id);
+      await question.getByRole('button',{name:String(chart[id]),exact:true}).click();
+      await page.locator('#check').click();
+      await page.locator('#next').click();
+      await page.locator('#result').waitFor();
+      assert.match(await page.locator('#result-score').innerText(),/1 \/ 1/);
+      const reviewed = await page.evaluate(()=>JSON.parse(localStorage.getItem('kanken-drill-v1-grade10')));
+      assert.equal(reviewed.weak[id],0);
+      assert.equal(reviewed.assessmentsV1.practice['assessment-total'].correct,1);
+      assert.equal(reviewed.history.length,1);
+    }
     console.log(size.width,'unseen, resume, threshold, supplement, saved channels');
     await page.context().close();
   }
