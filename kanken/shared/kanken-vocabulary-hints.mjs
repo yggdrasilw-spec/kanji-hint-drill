@@ -22,6 +22,14 @@ const entries = [
   [70327,'森林','しんりん','たくさんの 木が 生えている、ひろい ところ。',['k10-unit-elementary2-word-森林-w']]
 ];
 
+// Original Shiritori illustrations. The numbered batches and published bytes were checked.
+const shiritoriImages = 'https://shiritori-images.yggdrasil-learning.workers.dev/assets/shiritori/';
+const images = new Map([
+  [100080,{file:'general1218o-word-100080.png',alt:'地面の下から 石油を くみ上げる 機械の絵'}],
+  [1045,{file:'wave8-word-1045.png',alt:'山の上から けむりや とけた岩が 出ている絵'}],
+  [6118,{file:'wave9-word-6118.png',alt:'白い雲が 浮かぶ 晴れた 空の絵'}]
+]);
+
 const hints = new Map(entries.flatMap(([senseId,word,reading,definition,ids]) =>
   ids.map(id => [id,{senseId,word,reading,definition}])));
 
@@ -38,5 +46,6 @@ export function vocabularyHint(question) {
   if (word !== hint.word || kana(reading) !== hint.reading) return null;
   const compact = kana(hint.definition).replace(/[\p{P}\s]/gu,'');
   if (compact.includes(hint.word) || compact.includes(hint.reading)) return null;
-  return hint;
+  const image = images.get(hint.senseId);
+  return image ? {...hint,image:{url:shiritoriImages+image.file,alt:image.alt}} : hint;
 }

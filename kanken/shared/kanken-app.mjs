@@ -10,7 +10,7 @@ import {judgeWriting} from '../../shared/writing-judge.mjs?v=k10-input-1';
 import {fitOverflowInk} from '../../shared/ink-overflow.mjs';
 import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-7';
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=all-grade-ink-1';
-import {vocabularyHint} from './kanken-vocabulary-hints.mjs';
+import {vocabularyHint} from './kanken-vocabulary-hints.mjs?v=meaning-images-1';
 import {kankenReviewReference,kankenTeacherContext} from './kanken-teacher-review.mjs';
 import {assessmentSections,assessmentText} from './kanken-assessment.mjs';
 import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs';
@@ -347,14 +347,26 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     meaningPanel.replaceChildren();
     const hint = session.mock ? null : vocabularyHint(q);
     if (!hint) return;
-    const definition = element('p');
+    const definition = element('div');
     definition.id = 'practice-word-meaning';
     definition.hidden = true;
     const control = button('ことばの意味',() => {
       const open = definition.hidden;
       if (open && !checked) meaningViewedFor = q.id;
       definition.hidden = !open;
-      if (open) definition.textContent = hint.definition;
+      if (open && !definition.hasChildNodes()) {
+        definition.append(element('p',hint.definition));
+        if (hint.image) {
+          const image = element('img');
+          image.alt = hint.image.alt;
+          image.width = 160;
+          image.height = 160;
+          image.referrerPolicy = 'no-referrer';
+          image.addEventListener('error',() => image.remove(),{once:true});
+          image.src = hint.image.url;
+          definition.append(image);
+        }
+      }
       control.setAttribute('aria-expanded',String(open));
     });
     control.setAttribute('aria-controls',definition.id);

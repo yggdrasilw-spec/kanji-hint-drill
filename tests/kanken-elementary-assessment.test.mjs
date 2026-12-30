@@ -104,10 +104,13 @@ test('語義ヒントは確認した問題と語義にだけ結びつき、正�
   assert.equal(oil.senseId,100080);
   assert.match(oil.definition,/石油/);
   assert.doesNotMatch(oil.definition,/油田|ゆでん/);
+  assert.equal(oil.image.url,'https://shiritori-images.yggdrasil-learning.workers.dev/assets/shiritori/general1218o-word-100080.png');
+  assert.doesNotMatch(oil.image.alt,/油田|ゆでん/);
   assert.equal(vocabularyHint({...reading,id:'different-context'}),null);
   assert.equal(vocabularyHint({...reading,answer:'あぶらだ'}),null);
   assert.equal(vocabularyHint({...reading,examOnly:true}),null);
   const writing = {id:'k9-unit-elementary2-word-地図-w',type:'handwriting',answer:'地図',reading:'チズ'};
   assert.equal(vocabularyHint(writing).senseId,3438);
+  assert.equal(vocabularyHint(writing).image,undefined);
   assert.doesNotMatch(vocabularyHint(writing).definition,/地図|ちず/);
 });

@@ -1,4 +1,4 @@
-import {startKanken} from './shared/kanken-app.mjs?v=elementary-wave3-meaning';
+import {startKanken} from './shared/kanken-app.mjs?v=meaning-images-1';
 
 async function download(path) {
   const response = await fetch(new URL(path,import.meta.url));
