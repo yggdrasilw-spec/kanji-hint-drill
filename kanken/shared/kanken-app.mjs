@@ -10,6 +10,7 @@ import {judgeWriting} from '../../shared/writing-judge.mjs?v=k10-input-1';
 import {fitOverflowInk} from '../../shared/ink-overflow.mjs';
 import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-7';
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=all-grade-ink-1';
+import {vocabularyHint} from './kanken-vocabulary-hints.mjs';
 import {kankenReviewReference,kankenTeacherContext} from './kanken-teacher-review.mjs';
 import {assessmentSections,assessmentText} from './kanken-assessment.mjs';
 import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs';
@@ -337,6 +338,30 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   }
 
   let reviewOrigin = null;
+  const meaningPanel = elementaryAssessment ? element('div') : null;
+  if (meaningPanel) $('feedback').before(meaningPanel);
+  let meaningViewedFor;
+
+  function renderVocabularyHint(q) {
+    if (!meaningPanel) return;
+    meaningPanel.replaceChildren();
+    const hint = session.mock ? null : vocabularyHint(q);
+    if (!hint) return;
+    const definition = element('p');
+    definition.id = 'practice-word-meaning';
+    definition.hidden = true;
+    const control = button('ことばの意味',() => {
+      const open = definition.hidden;
+      if (open && !checked) meaningViewedFor = q.id;
+      definition.hidden = !open;
+      if (open) definition.textContent = hint.definition;
+      control.setAttribute('aria-expanded',String(open));
+    });
+    control.setAttribute('aria-controls',definition.id);
+    control.setAttribute('aria-expanded','false');
+    meaningPanel.append(control,definition);
+  }
+
   let teacherProblem = null, teacherPart, teacherPosition;
   const teacherEnabled = elementaryAssessment && Boolean(document.querySelector('[data-edu-teacher-review]'));
   function teacherFocus(q,position,part) {
@@ -354,7 +379,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     const sessionMode = play ? session?.assessmentMode || (session?.mock ? 'retry' : 'practice') :
       review ? result?.assessmentMode || (result?.mock ? 'retry' : 'practice') : 'practice';
     const hint = row?.revealed ? 'shown' : row?.assisted || (play && !session?.mock &&
-      (q?.items || q?.pair || (q ? [q] : [])).some(part=>part.practiceCue && part.cue)) ? 'cue' : 'none';
+      (meaningViewedFor === q?.id && Boolean(q) || (q?.items || q?.pair || (q ? [q] : [])).some(part=>part.practiceCue && part.cue))) ? 'cue' : 'none';
     const stage = home ? 'entry' : review ? 'results' : !play ? 'entry' :
       hint!=='none' ? 'hint' : row ? 'explanation' : session?.mock && session.deadline===null ? 'paused' : 'question';
     const grading = busy ? 'checking' : row?.marks.some(isPendingMark) ? 'pending' : row ? 'confirmed' : 'ready';
@@ -371,6 +396,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   function begin(items,mock = false,format,fromReview = null,assessmentMode,unitId) {
     if (!items.length) return;
     reviewOrigin = fromReview;
+    meaningViewedFor = undefined;
     const duration = bank.timeLimitMinutes * 60000;
     session = {id:crypto.randomUUID(),mock,ids:items.map(q => q.id),index:0,answers:{},rows:{},
       remaining:duration,deadline:mock ? Date.now() + duration : null,choices:{},kanaInk:{},reviewedBank:true,reviewRevision,
@@ -486,6 +512,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     const count = session.ids.map(id => byId.get(id)).filter(item => item.sectionId === q.sectionId)
       .reduce((sum,item) => sum + partCount(item),0);
     const answer = session.answers[q.id];
+    renderVocabularyHint(q);
     $('play-title').textContent = 'だいもん ' + section.sectionNo + '　' + section.title;
     $('progress').textContent = (last > first ? first + (partCount(q) > 2 ? '〜' : '・') + last : first) + ' / ' + count + 'もん';
     const paper = fixedPapers?.get(session.format);
@@ -722,7 +749,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     lock(true);
     $('play-status').textContent = 'こたえを みています…';
     checked = await evaluate(q,value,reveal ? undefined : session.kanaInk[q.id]);
-    if (elementaryAssessment && (reveal || (q.items || q.pair || [q]).some(part=>part.practiceCue && part.cue))) {
+    if (elementaryAssessment && (reveal || meaningViewedFor === q.id || (q.items || q.pair || [q]).some(part=>part.practiceCue && part.cue))) {
       checked.assisted = true;
       if (reveal) checked.revealed = true;
     }
@@ -746,6 +773,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     const radical = q.sectionId === 'radical-pair' && radicalHint(q.id,{afterAnswer:true,answerForm:q.radicalAnswerForm});
     if (radical) $('feedback').append(radical);
     if (q.explanation) $('feedback').append(element('p',q.explanation));
+    if (meaningViewedFor === q.id) $('feedback').append(element('p','ことばの意味を見た問題です。'));
     if (q.type === 'stroke-order' || q.items?.[0].type === 'stroke-order') $('feedback').append(kanjivgView(paths(q.char || q.items[0].char),{animate:true}));
     if (q.type === 'handwriting' && !correct) {
       [...q.answer].forEach((char,i) => {

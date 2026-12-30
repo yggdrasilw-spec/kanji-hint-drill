@@ -96,3 +96,18 @@ test('keeps practice, unseen and support apart and updates manual grading withou
   assert.equal(saved.state.lastUnseenResult.id,'m');
   assert.equal(saved.state.lastResult.id,'p');
 });
+
+test('語義ヒントは確認した問題と語義にだけ結びつき、正答の表記や読みを出さない', async () => {
+  const {vocabularyHint} = await import('../kanken/shared/kanken-vocabulary-hints.mjs');
+  const reading = {id:'k8-unit-coverage3-r-6cb9',type:'reading-choice',target:'油田',answer:'ゆでん'};
+  const oil = vocabularyHint(reading);
+  assert.equal(oil.senseId,100080);
+  assert.match(oil.definition,/石油/);
+  assert.doesNotMatch(oil.definition,/油田|ゆでん/);
+  assert.equal(vocabularyHint({...reading,id:'different-context'}),null);
+  assert.equal(vocabularyHint({...reading,answer:'あぶらだ'}),null);
+  assert.equal(vocabularyHint({...reading,examOnly:true}),null);
+  const writing = {id:'k9-unit-elementary2-word-地図-w',type:'handwriting',answer:'地図',reading:'チズ'};
+  assert.equal(vocabularyHint(writing).senseId,3438);
+  assert.doesNotMatch(vocabularyHint(writing).definition,/地図|ちず/);
+});
