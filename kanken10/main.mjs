@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-2';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=assessment-1';
 
 async function readJSON(url) {
   const response = await fetch(url);
@@ -10,7 +10,7 @@ try {
     readJSON(new URL('./data/kanken10-questions.json?v=20261219-3',import.meta.url)),
     readJSON(new URL('../data/curriculum.json',import.meta.url)),
     readJSON(new URL('./data/whole-practice.json?v=20261220-11',import.meta.url)),
-    readJSON(new URL('./data/unit-practice.json?v=20261220-12',import.meta.url))
+    readJSON(new URL('./data/unit-practice.json?v=elementary-wave-2',import.meta.url))
   ]);
   startKanken({...bank,questions:[...bank.questions,...practice,...unitPractice]},curriculum,{unitDedicated:true});
 } catch (error) {

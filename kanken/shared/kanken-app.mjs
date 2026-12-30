@@ -10,7 +10,10 @@ import {judgeWriting} from '../../shared/writing-judge.mjs?v=k10-input-1';
 import {fitOverflowInk} from '../../shared/ink-overflow.mjs';
 import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-7';
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=all-grade-ink-1';
-import {createStorage,isPendingMark} from './kanken-storage.mjs?v=confirmed-progress-1';
+import {assessmentSections,assessmentText} from './kanken-assessment.mjs';
+import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs';
+import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
+import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
 import {collectKanjiReview, kanjiPracticePool, kanjiReviewVersion} from './kanji-review.mjs?v=grade4-practice-1';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=grade4-practice-1';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
@@ -98,8 +101,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     settings.kanaMode = bank.defaultKanaMode || 'auto';
   }
   const sound = createPracticeSound(settings.sound,{kanken:true});
-  const byId = new Map(bank.questions.map(q => [q.id,q]));
-  const sections = new Map(bank.sections.map(section => [section.id,section]));
+  const elementaryAssessment = !prototype && Number.isInteger(bank.kankenGrade) && bank.kankenGrade>=5 && bank.kankenGrade<=10;
+  const supplementBank = elementaryAssessment ? elementaryOnlineSupplement(String(bank.kankenGrade),bank) : {questions:[],sections:[]};
+  const byId = new Map([...bank.questions,...supplementBank.questions].map(q => [q.id,q]));
+  const sections = new Map([...bank.sections,...supplementBank.sections].map(section => [section.id,section]));
   const sectionFor = (q,format) => (format ? examSections(bank,format).find(section => section.id === q.sectionId) : null) || sections.get(q.sectionId);
   const fixedPapers = prototype?.papers;
   const resultSlot = fixedPapers ? "lastMockResult" : "lastResult";
@@ -242,6 +247,36 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     startPractice.textContent = size + 'もんで はじめる';
   }
 
+  const assessmentStatus = element('p');
+  assessmentStatus.id = 'assessment-status';
+  assessmentStatus.setAttribute('role','status');
+  const modeLabels = {practice:'通常練習',unseen:'未見本番模試',retry:'模試・再挑戦',supplement:'補足分野テスト'};
+  let exposureUnavailable = false;
+  function remember(items) {
+    if (!elementaryAssessment || exposureUnavailable) return;
+    try { rememberQuestions(localStorage,items); }
+    catch {
+      exposureUnavailable = true;
+      assessmentStatus.textContent = '出題履歴を保存できません。この画面では未見本番模試を開始できません。';
+    }
+  }
+
+  function renderAssessmentProgress() {
+    const records = state.assessmentsV1 || {};
+    const sectionsByMode = mode => mode==='supplement' ? supplementBank.sections :
+      mode==='practice' ? bank.sections : bank.sections.filter(s=>s.mockCount || s.id==='stroke-ending');
+    const blocks = Object.keys(modeLabels).filter(mode=>mode!=='supplement'||supplementBank.sections.length).map(mode=>{
+      const details = element('details');
+      details.append(element('summary',modeLabels[mode]+'の記録'));
+      const rows = element('ul');
+      rows.append(...sectionsByMode(mode).map(section=>
+        element('li',section.title+' '+assessmentText(records[mode]?.[section.id]))));
+      details.append(rows);
+      return details;
+    });
+    $('accuracy').replaceChildren(...blocks);
+  }
+
   function savedTest() {
     const saved = state.saved;
     return saved?.ids?.length && saved.ids.every(id => byId.has(id)) ? saved : null;
@@ -254,6 +289,12 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     const saved = savedTest();
     $('resume-mock').hidden = $('discard-mock').hidden = !saved;
     $('start-mock').hidden = !!saved;
+    if (elementaryAssessment) {
+      unseenStart.hidden = !!saved;
+      supplementalStart.hidden = !!saved || !supplementBank.questions.length;
+      const label = modeLabels[saved?.assessmentMode];
+      $('resume-mock').textContent = label ? label+'のつづきから' : 'もぎテストの つづきから';
+    }
     if ($('mock-format-label')) $('mock-format-label').hidden = !!saved || (!fixedPapers && bank.kankenGrade !== 9);
     if (fixedPapers) {
       const paper = fixedPapers.get(saved?.format);
@@ -267,7 +308,12 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     const passes = state.history.filter(row => row.score >= bank.passScore).length;
     $('summary').textContent = state.history.length ? 'さいこう ' + best + '/' + bank.maxScore + 'てん ・ ごうかくの めやすに ' + passes + 'かい とうたつ' :
       prototype && !fixedPapers ? '練習を終えると、分野ごとの記録が残ります。' : 'もぎテストを おえると、ここに てんすうが のこるよ。';
-    $('accuracy').replaceChildren(...bank.sections.map(s => {
+    if (elementaryAssessment) {
+      const unseen = state.history.filter(row=>row.assessmentMode==='unseen' && row.pending===0);
+      const bestUnseen = unseen.length ? Math.max(...unseen.map(row=>row.score))+' / '+bank.maxScore+'点' : '確定結果なし';
+      $('summary').textContent = '合格の目安 '+bank.passScore+' / '+bank.maxScore+'点。未見本番模試の最高点 '+bestUnseen+'。';
+      renderAssessmentProgress();
+    } else $('accuracy').replaceChildren(...bank.sections.map(s => {
       const row = state.attempts[s.id];
       return formatBar(s.title,row?.correct || 0,row?.attempted || 0);
     }));
@@ -295,13 +341,14 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   const resultHomeLabel = resultHome.textContent;
   $('result-bars').parentElement.after(kanjiPanel);
 
-  function begin(items,mock = false,format,fromReview = null) {
+  function begin(items,mock = false,format,fromReview = null,assessmentMode) {
     if (!items.length) return;
     reviewOrigin = fromReview;
     const duration = bank.timeLimitMinutes * 60000;
     session = {id:crypto.randomUUID(),mock,ids:items.map(q => q.id),index:0,answers:{},rows:{},
       remaining:duration,deadline:mock ? Date.now() + duration : null,choices:{},kanaInk:{},reviewedBank:true,reviewRevision,
       format,examRevision:2};
+    if (elementaryAssessment) session.assessmentMode = assessmentMode || (mock ? 'retry' : 'practice');
     session.choices = mockChoices(items,mock);
     openSession();
   }
@@ -326,6 +373,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     busy = false;
     session.kanaInk ??= {};
     let revisedAnswer = false;
+    if (session.assessmentMode==='unseen' && session.ids.some(id=>{
+      const q = byId.get(id);
+      return q.retired || q.reviewRevision > (session.reviewRevision || 0);
+    })) session.assessmentMode = 'retry';
     if (session.mock && session.ids.some(id => byId.get(id).retired)) {
       const selected = new Set(session.ids);
       session.ids = session.ids.map(id => {
@@ -358,6 +409,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       session.reviewedBank = true;
       session.reviewRevision = reviewRevision;
     }
+    if (session.mock && session.assessmentMode!=='unseen') remember(session.ids.map(id=>byId.get(id)));
     if (!session.mock) sound.unlock();
     if (session.ids.some(id => {
       const q = byId.get(id);
@@ -397,6 +449,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
 
   function renderQuestion(focus = true) {
     const q = byId.get(session.ids[session.index]);
+    if (!session.mock) remember([q]);
     const section = sectionFor(q,session.format);
     const {first,last} = numberAt(session.index);
     const count = session.ids.map(id => byId.get(id)).filter(item => item.sectionId === q.sectionId)
@@ -406,6 +459,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     $('progress').textContent = (last > first ? first + (partCount(q) > 2 ? '〜' : '・') + last : first) + ' / ' + count + 'もん';
     const paper = fixedPapers?.get(session.format);
     if (paper) $('progress').append('（'+paper.label+'）');
+    if (session.assessmentMode && session.mock) $('play-title').textContent = modeLabels[session.assessmentMode]+'　'+$('play-title').textContent;
     $('progress-bar').max = session.ids.length;
     $('progress-bar').value = session.index + 1;
     const instruction = (!session.mock || session.examRevision < 2) && ['antonym','relations'].includes(q.sectionId) ?
@@ -631,6 +685,9 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     lock(true);
     $('play-status').textContent = 'こたえを みています…';
     checked = await evaluate(q,value,reveal ? undefined : session.kanaInk[q.id]);
+    if (elementaryAssessment && (reveal || (q.items || q.pair || [q]).some(part=>part.practiceCue && part.cue))) {
+      checked.assisted = true;
+    }
     session.rows[q.id] = checked;
     $('play-status').textContent = '';
     lock(false);
@@ -700,6 +757,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
         rows.push(row);
       }
       result = {id:session.id,date:Date.now(),mock:session.mock,rows,reviewedBank:true,reviewRevision,format:session.format};
+      if (elementaryAssessment) result.assessmentMode = session.assessmentMode || (session.mock ? 'retry' : 'practice');
       if (result.mock || prototype) {
         result.kanjiReviewVersion = kanjiReviewVersion;
         result.kanjiReviewTimedOut = timedOut;
@@ -722,12 +780,19 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       result.kanjiErrors = collectKanjiReview(result,byId,curriculum,state.history,scope).errors;
     }
     const setLastResult = !prototype?.keepLastMockResult || !fixedPapers || result.mock;
-    storage.finish(result,countProgress,{rememberResult:!reviewOrigin && setLastResult,resultSlot});
+    const assessmentSlot = result.assessmentMode==='unseen' ? 'lastUnseenResult' :
+      result.assessmentMode==='supplement' ? 'lastSupplementResult' : result.assessmentMode==='retry' ? 'lastMockResult' : resultSlot;
+    const rememberResult = !reviewOrigin && setLastResult;
+    if (elementaryAssessment && rememberResult) state[resultSlot] = result;
+    storage.finish(result,countProgress,{rememberResult,resultSlot:assessmentSlot});
   }
 
   function tally() {
-    const scoringBank = result.mock && result.format ? {...bank,sections:examSections(bank,result.format)} : bank;
-    result.sections = scoreRows(result.rows,scoringBank,false);
+    const scoringBank = result.assessmentMode==='supplement' ? supplementBank : result.mock && result.format ? {...bank,sections:examSections(bank,result.format)} : bank;
+    const scoringRows = result.assessmentMode==='practice' ? result.rows.map(row=>({...row,
+      marks:row.assisted ? [] : row.marks.filter(mark=>!isPendingMark(mark))
+    })) : result.rows;
+    result.sections = scoreRows(scoringRows,scoringBank,false);
     result.score = result.sections.reduce((sum,row) => sum + row.points,0);
     result.pending = result.rows.reduce((count,row) => count + row.marks.filter(isPendingMark).length,0);
   }
@@ -744,9 +809,23 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       ? '採点済みの解答はありません'
       : result.score + ' / ' + possible + 'てん' +
         (result.mock && result.score >= bank.passScore ? '　ごうかくの めやすに とどいたよ！' : '');
+    if (result.assessmentMode) {
+      const threshold = result.assessmentMode==='unseen' ?
+        (result.pending ? '採点が確定してから判定します' :
+          result.score >= bank.passScore ? '合格の目安に到達' : '合格の目安まで '+(bank.passScore-result.score)+'点') :
+        result.assessmentMode==='retry' ? '再挑戦の参考点' :
+        result.assessmentMode==='supplement' ? '補足の得点' : '練習の記録';
+      $('result-score').textContent = modeLabels[result.assessmentMode]+' '+result.score+' / '+possible+'点。'+threshold+'。';
+    }
     if (result.pending) $('result-score').append(element('small','　要確認 ' + result.pending + '問（得点に未反映）'));
     $('result-bars').replaceChildren(...displaySections.filter((_,index)=>result.sections[index].possible)
       .map(row => formatBar(row.title,row.points,row.possible)));
+    if (result.assessmentMode) {
+      const counts = assessmentSections(result);
+      for (const row of displaySections.filter(section=>counts[section.id])) {
+        $('result-bars').append(element('p',row.title+' '+assessmentText(counts[row.id])));
+      }
+    }
   }
 
   function comparison(char,strokes) {
@@ -933,7 +1012,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   }
 
   $('jump').onclick = () => {
-    const visibleSections = session.mock ? examSections(bank,session.format) : bank.sections;
+    const visibleSections = session.assessmentMode==='supplement' ? supplementBank.sections :
+      session.mock ? examSections(bank,session.format) : bank.sections;
     $('jump-list').replaceChildren(...visibleSections.map(section => {
       const group = element('section');
       group.append(element('h3',section.sectionNo + '　' + section.title));
@@ -1014,6 +1094,42 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       ? paper && {items:paper.questions,format:paper.id,label:paper.label}
       : !prototype && {items:mockQuestions(bank,Math.random,format),format};
   }
+  const unseenStart = button('未見本番模試を始める',async () => {
+    if (exposureUnavailable || unseenStart.disabled) return;
+    unseenStart.disabled = true;
+    const start = () => {
+      if (savedTest()) return;
+      const format = selectedFormat();
+      try {
+        const paper = reserveUnseen(localStorage,bank,format,legacyExposures(state,byId));
+        if (!paper) {
+          assessmentStatus.textContent = '未見の問題だけでは所定の大問をそろえられませんでした。「通常模試・再挑戦」を選べます。';
+          return;
+        }
+        assessmentStatus.textContent = '';
+        begin(paper,true,format,null,'unseen');
+      } catch {
+        exposureUnavailable = true;
+        assessmentStatus.textContent = '出題履歴を確認・保存できません。未見本番模試は開始できません。';
+      }
+    };
+    try {
+      if (navigator.locks) await navigator.locks.request('kanken-elementary-exposure',start);
+      else start();
+    } finally {
+      unseenStart.disabled = exposureUnavailable;
+    }
+  });
+  const supplementalStart = button('補足分野テストを始める',()=>{
+    begin(supplementBank.questions,true,undefined,null,'supplement');
+  });
+  if (elementaryAssessment) {
+    unseenStart.id = 'start-unseen-mock';
+    supplementalStart.id = 'start-supplement';
+    $('start-mock').textContent = '通常模試・再挑戦';
+    $('start-mock').before(unseenStart,supplementalStart,assessmentStatus,
+      element('small','未見はこのブラウザーの出題記録で判定します。記録機能の追加前に見た問題の一部は判定できません。'));
+  }
   $('start-mock').onclick = () => {
     const mock = selectedMock();
     if (mock) begin(mock.items,true,mock.format);
@@ -1040,6 +1156,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
           strokes:Object.fromEntries(items.flatMap(q => (q.items || q.pair || [q]))
             .filter(p => p.type === 'stroke-order' || p.type === 'exam-ink').map(p => [p.char,paths(p.char)]))};
         const url = saveMockPrint(snapshot,entryUrl.href);
+        remember(items);
         if (fromPrintShortcut) location.replace(url);
         else location.assign(url);
       } catch (error) {

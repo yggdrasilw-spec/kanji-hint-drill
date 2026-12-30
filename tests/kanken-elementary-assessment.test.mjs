@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import test from 'node:test';
+import {questionFingerprints,legacyExposures,reserveUnseen,rememberQuestions} from '../kanken/shared/kanken-unseen.mjs';
+import {assessmentSections,assessmentText} from '../kanken/shared/kanken-assessment.mjs';
+import {createStorage,storageKey} from '../kanken/shared/kanken-storage.mjs';
+import {elementaryOnlineSupplement} from '../kanken/mock-print-scope.mjs';
+import {addPracticeContent} from '../kanken/shared/kanken-practice-content.mjs';
+import {expandMockBank} from '../kanken/shared/kanken-mock-content.mjs';
+import {expandGradePools} from '../kanken/shared/kanken-grade-pools.mjs';
+import {expandWritingPools} from '../kanken/shared/kanken-writing-pools.mjs';
+import {expandFinalQuestions} from '../kanken/shared/kanken-final-questions.mjs';
+import {expandDedicatedSections} from '../kanken/shared/kanken-dedicated-sections.mjs';
+
+const load = file=>JSON.parse(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'));
+const curriculum = load('data/curriculum.json');
+const parts = q=>q.items||q.pair||[q];
+const random = seed=>()=> (seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32;
+const store = () => {
+  const map = new Map();
+  return {getItem:key=>map.get(key)??null,setItem:(key,value)=>map.set(key,value)};
+};
+function bankFor(grade) {
+  const dir = 'kanken'+grade+'/data/';
+  const base = load(dir+(grade===10?'kanken10-questions':'questions')+'.json');
+  const questions = [...base.questions,...(grade>=7?load(dir+'whole-practice.json'):[]),...load(dir+'unit-practice.json')];
+  return [addPracticeContent,expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections]
+    .reduce((bank,expand)=>expand(bank,curriculum),{...base,questions});
+}
+
+test('renamed and near-duplicate prompts are rejected as well as historical IDs',()=>{
+  const sectionId='reading';
+  const make=(id,before)=>({id,sectionId,type:'reading-choice',target:'山',answer:'やま',before,after:'にみんなで登ります'});
+  const old=make('old','あしたの朝は');
+  const modified=make('modified','あさたの朝は');
+  const other=make('other','高くそびえる');
+  const bank={kankenGrade:8,schoolGrade:3,questions:[old,modified,other],
+    sections:[{id:sectionId,mockCount:1,parts:1}]};
+  const storage=store();
+  rememberQuestions(storage,[old]);
+  assert.deepEqual(reserveUnseen(storage,bank,'current',[],random(10))?.map(q=>q.id),['other']);
+  assert.equal(reserveUnseen(storage,bank,'current',[],random(10)),null);
+  assert.notDeepEqual(questionFingerprints(old),questionFingerprints(modified));
+  assert.throws(()=>reserveUnseen({...store(),setItem(){throw Error('quota');}},bank,'current',[],random(10)),/quota/);
+});
+
+test('enumerates the legacy evidence still tied to question IDs',()=>{
+  const ids=['p','m','old','w','h','w2'];
+  const state={saved:{ids:['p']},lastResult:{rows:[{id:'m'}]},lastMockResult:{rows:[{id:'old'}]},
+    weak:{w:1},history:[{questionIds:['h'],kanjiErrors:[{id:'w2'}]}]};
+  const index=new Map(ids.slice(0,-1).map(id=>[id,{id}]));
+  assert.deepEqual(legacyExposures(state,index).map(q=>q.id).sort(),ids.sort());
+});
+
+test('reserves a complete elementary mock or refuses it, with no partial paper',()=>{
+  for(const [grade,expected,count] of [[5,120,5],[6,120,0],[7,120,9],[8,100,9],[9,105,5],[10,81,5]]){
+    const bank=bankFor(grade);
+    const storage=store();
+    for(const format of grade===9?['current','stroke-ending']:['current']){
+      const paper=reserveUnseen(store(),bank,format,[],random(17));
+      assert.equal(paper?.flatMap(parts).length,expected,grade+'/'+format);
+    }
+    rememberQuestions(storage,bank.questions);
+    assert.equal(reserveUnseen(storage,bank,'current',[],random(17)),null);
+    const supplemental=elementaryOnlineSupplement(String(grade),bank);
+    assert.equal(supplemental.questions.length,count);
+    assert.ok(supplemental.sections.every(section=>section.pointsPerQuestion===1));
+    assert.ok(supplemental.questions.every(q=>q.examOnly&&q.sourceId));
+  }
+});
+
+test('keeps practice, unseen and support apart and updates manual grading without recounting',()=>{
+  globalThis.localStorage=store();
+  const legacy={version:1,weak:{old:2},attempts:{reading:{attempted:4,correct:3}},history:[{id:'old'}],saved:{id:'old',ids:['q']}};
+  localStorage.setItem(storageKey(7),JSON.stringify(legacy));
+  const saved=createStorage(7,assert.fail);
+  const mark={status:'review'};
+  const practice={id:'p',mock:false,assessmentMode:'practice',rows:[
+    {id:'assisted',sectionId:'reading',assisted:true,marks:[{status:'wrong'}]},
+    {id:'blank',sectionId:'reading',marks:[{status:'blank'}]},
+    {id:'pending',sectionId:'reading',marks:[mark]}
+  ]};
+  saved.finish(practice);
+  assert.equal(saved.state.saved.id,'old');
+  assert.deepEqual(saved.state.weak,legacy.weak);
+  assert.deepEqual(saved.state.assessmentsV1.practice.reading,assessmentSections(practice).reading);
+  saved.setManualMark(practice,'reading',mark,true);
+  saved.finish(practice,false);
+  assert.equal(assessmentText(saved.state.assessmentsV1.practice.reading),'100%（1/1）・未解答 1・支援あり 1');
+  const unseen={id:'m',mock:true,assessmentMode:'unseen',score:0,pending:0,rows:[
+    {id:'q',sectionId:'reading',marks:[{status:'wrong'}]}
+  ]};
+  saved.finish(unseen,true,{resultSlot:'lastUnseenResult'});
+  assert.equal(saved.state.assessmentsV1.unseen.reading.wrong,1);
+  assert.deepEqual(saved.state.history[0].questionIds,['q']);
+  assert.equal(saved.state.lastUnseenResult.id,'m');
+  assert.equal(saved.state.lastResult.id,'p');
+});
