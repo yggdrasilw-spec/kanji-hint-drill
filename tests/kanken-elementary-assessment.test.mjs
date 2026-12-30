@@ -11,6 +11,9 @@ import {expandGradePools} from '../kanken/shared/kanken-grade-pools.mjs';
 import {expandWritingPools} from '../kanken/shared/kanken-writing-pools.mjs';
 import {expandFinalQuestions} from '../kanken/shared/kanken-final-questions.mjs';
 import {expandDedicatedSections} from '../kanken/shared/kanken-dedicated-sections.mjs';
+import {mockQuestions} from '../kanken/shared/kanken-runner.mjs';
+import {questionsThrough,unitsFor} from '../kanken/shared/unit-filter.mjs';
+import {markReading} from '../kanken/shared/modules/reading-choice.mjs';
 
 const load = file=>JSON.parse(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'));
 const curriculum = load('data/curriculum.json');
@@ -152,4 +155,38 @@ test('教科語彙の説明は読みと出題形式の一致を要求し、同�
   assert.equal(vocabularyHint({...needle,target:'地震'}),null);
   assert.equal(vocabularyHint({...needle,answer:'ししん'}),null);
   assert.equal(vocabularyHint({...needle,type:'choice-generic'}),null);
+});
+
+test('grade six practises negating prefixes once all prompt characters are in scope',()=>{
+  const bank = bankFor(6);
+  const prefix = 'k6-practice-structure-negation-';
+  const questions = bank.questions.filter(q=>q.id.startsWith(prefix));
+  assert.equal(questions.length,16);
+  assert.equal(new Set(questions.map(q=>q.word)).size,questions.length);
+  assert.deepEqual(new Set(questions.map(q=>q.word[0])),new Set(['不','無','未']));
+  const gradeFour = unitsFor(curriculum,4);
+  const lastGradeThree = unitsFor(curriculum,3).at(-1).id;
+  assert.deepEqual(questionsThrough(questions,curriculum,5,lastGradeThree),[]);
+  for (const q of questions) {
+    assert.equal(q.practiceOnly,true,q.word);
+    assert.equal(q.choices.length,5,q.word);
+    assert.equal(new Set(q.choices).size,5,q.word);
+    assert.ok([...q.word].every(char=>q.targetChars.includes(char)),q.word);
+    for (const choice of q.choices) {
+      assert.equal(markReading(q,choice).status,choice===q.answer?'correct':'wrong',q.word);
+    }
+    const first = gradeFour.findIndex(unit=>questionsThrough([q],curriculum,5,unit.id).length);
+    assert.ok(first>=0,q.word);
+    if (first>0) assert.deepEqual(questionsThrough([q],curriculum,5,gradeFour[first-1].id),[]);
+  }
+  assert.deepEqual(questionsThrough(questions,curriculum,5,unitsFor(curriculum,5)[0].id),questions);
+  const comparisons = bank.questions.filter(q=>q.id.startsWith('k6-practice-structure-unit-'));
+  assert.equal(new Set(comparisons.map(q=>q.answer)).size,4);
+  assert.ok(comparisons.every(q=>q.choices.includes(questions[0].answer) &&
+    markReading(q,questions[0].answer).status==='wrong'));
+
+  const base = {...bank,questions:bank.questions.filter(q=>!q.id.startsWith(prefix))};
+  for (let seed=1;seed<=32;seed++) {
+    assert.deepEqual(mockQuestions(bank,random(seed)),mockQuestions(base,random(seed)));
+  }
 });
