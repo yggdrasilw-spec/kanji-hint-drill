@@ -114,3 +114,17 @@ test('語義ヒントは確認した問題と語義にだけ結びつき、正�
   assert.equal(vocabularyHint(writing).image,undefined);
   assert.doesNotMatch(vocabularyHint(writing).definition,/地図|ちず/);
 });
+
+test('語義ヒントは同じ字でも出題の読み・形式・意味が一致するときだけ使う', async () => {
+  const {vocabularyHint} = await import('../kanken/shared/kanken-vocabulary-hints.mjs');
+  const pressure = {id:'k6-elementary-wave4-g5-19-r-圧-圧力-あつりょく',type:'reading-choice',target:'圧力',answer:'あつりょく'};
+  assert.equal(vocabularyHint(pressure).senseId,6782);
+  assert.match(vocabularyHint(pressure).definition,/空気や 水/);
+  assert.equal(vocabularyHint(pressure).image,undefined);
+  assert.equal(vocabularyHint({...pressure,answer:'おす'}),null);
+  assert.equal(vocabularyHint({...pressure,id:'social-pressure-example'}),null);
+  assert.equal(vocabularyHint({...pressure,type:'choice-generic'}),null);
+  const organ = {id:'k5-elementary-next-g6-08-w-臓-内臓-ないぞう',type:'handwriting',answer:'内臓',reading:'ナイゾウ'};
+  assert.equal(vocabularyHint(organ).senseId,70704);
+  assert.doesNotMatch(vocabularyHint(organ).definition,/内臓|ないぞう/);
+});
