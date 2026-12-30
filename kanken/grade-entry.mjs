@@ -8,6 +8,7 @@ async function download(path) {
 
 const grade = Number(document.body.dataset.kankenGrade);
 const unitDedicated = grade >= 5 && grade <= 9;
+const unitVersion = grade === 6 ? 'elementary-early-units' : 'elementary-62';
 try {
   const [markup,bank,curriculum,practice,unitPractice] = await Promise.all([
     download('grade-page.html?v=20261218-2').then(response => response.text()),
@@ -16,7 +17,7 @@ try {
     [7,8,9].includes(grade) ?
       download('../kanken' + grade + '/data/whole-practice.json?v=20261220-11').then(response => response.json()) : [],
     unitDedicated ?
-      download('../kanken' + grade + '/data/unit-practice.json?v=elementary-62').then(response => response.json()) : []
+      download('../kanken' + grade + '/data/unit-practice.json?v=' + unitVersion).then(response => response.json()) : []
   ]);
   const shell = new DOMParser().parseFromString(markup,'text/html');
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));

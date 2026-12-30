@@ -10,7 +10,7 @@ try {
     readJSON(new URL('./data/kanken10-questions.json?v=20261219-3',import.meta.url)),
     readJSON(new URL('../data/curriculum.json',import.meta.url)),
     readJSON(new URL('./data/whole-practice.json?v=20261220-11',import.meta.url)),
-    readJSON(new URL('./data/unit-practice.json?v=elementary-264',import.meta.url))
+    readJSON(new URL('./data/unit-practice.json?v=elementary-early-units',import.meta.url))
   ]);
   startKanken({...bank,questions:[...bank.questions,...practice,...unitPractice]},curriculum,{unitDedicated:true});
 } catch (error) {
