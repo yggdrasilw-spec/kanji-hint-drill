@@ -142,3 +142,14 @@ test('同じ表記と読みの別義は問題IDで分け、関係する出題形
   assert.equal(vocabularyHint({...station,reading:'こうはん'}),null);
   assert.equal(vocabularyHint({...station,examOnly:true}),null);
 });
+
+test('教科語彙の説明は読みと出題形式の一致を要求し、同音の別語に出ない', async () => {
+  const {vocabularyHint} = await import('../kanken/shared/kanken-vocabulary-hints.mjs');
+  const needle = {id:'k5-elementary-wave5-g6-26-r-磁-磁針-じしん',type:'reading-choice',target:'磁針',answer:'じしん'};
+  const definition = vocabularyHint(needle).definition;
+  assert.match(definition,/南北/);
+  assert.doesNotMatch(definition,/磁針|じしん/);
+  assert.equal(vocabularyHint({...needle,target:'地震'}),null);
+  assert.equal(vocabularyHint({...needle,answer:'ししん'}),null);
+  assert.equal(vocabularyHint({...needle,type:'choice-generic'}),null);
+});
