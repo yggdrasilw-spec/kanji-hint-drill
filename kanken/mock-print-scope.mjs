@@ -71,3 +71,20 @@ export async function supplementaryMock(grade,bank,baseItems) {
   }
   return {sections:outline,items};
 }
+export function elementaryOnlineSupplement(grade,bank) {
+  const sections = [], questions = [];
+  const add = (key,title,instruction,rows) => {
+    if (!rows.length) return;
+    const id = 'assessment-'+key;
+    sections.push({id,title,instruction,sectionNo:sections.length+1,mockCount:rows.length,parts:1,pointsPerQuestion:1});
+    questions.push(...rows.map((q,index)=>({...q,sourceId:q.id,id:id+'-'+(q.id||index),sectionId:id,
+      retired:false,examLegacy:false,examOnly:true})));
+  };
+  const active = bank.questions.filter(q=>!q.retired&&!q.examLegacy);
+  if (totals[grade]) add('total','総画数',strokeInstructions[grade],totals[grade].map(char=>active.find(q=>
+    q.type==='stroke-order'&&q.subtype==='total-strokes'&&q.char===char)).filter(Boolean));
+  if (grade==='7') add('three-kanji','三字熟語','カタカナに当てはまる漢字一字を書きましょう。',active.filter(q=>k7Ids.has(q.id)));
+  if (grade==='5') add('correction','誤字訂正','誤った字を選び、正しい漢字を一字書きましょう。',active.filter(q=>k5Ids.has(q.id)));
+  if (['7','8'].includes(grade)) add('radical-name','部首名','示された漢字の部首名を選びましょう。',nameItems(radicalNames[grade]));
+  return {sections,questions};
+}

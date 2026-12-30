@@ -80,15 +80,22 @@ try {
       await page.goto(mockUrl);
       await page.locator('#print-mock').waitFor();
       if (mock || grade==='9') await format.selectOption(variant);
-      const storedBefore = await page.evaluate(()=>JSON.stringify(localStorage));
+      const records = ()=>JSON.stringify(Object.fromEntries(Object.entries(localStorage)
+        .filter(([key])=>key!=='kanken-elementary-exposure-v1')));
+      const storedBefore = await page.evaluate(records);
       await page.locator('#print-mock').click();
       await page.waitForURL('**/kanken/mock-print.html?paper=*');
       await page.waitForFunction(()=>!document.querySelector('#print').disabled ||
         document.querySelector('#status').textContent.includes('表示できません'));
       assert.ok(await page.locator('#print').isEnabled(),grade+': '+await page.locator('#status').innerText()+' '+failures.at(-1));
-      assert.equal(await page.evaluate(()=>JSON.stringify(localStorage)),storedBefore,grade+': must not affect learning records');
+      assert.equal(await page.evaluate(records),storedBefore,grade+': must not affect learning records');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390,grade+': narrow width');
       const snapshot = await page.evaluate(()=>JSON.parse(sessionStorage.getItem('kanken-b4-mock-v1:'+new URL(location).searchParams.get('paper'))));
+      if (Number(grade)>=5 && Number(grade)<=10) {
+        const seen = await page.evaluate(()=>JSON.parse(localStorage.getItem('kanken-elementary-exposure-v1')));
+        const ids = new Set(seen.map(([id])=>id));
+        assert.ok(snapshot.items.every(q=>ids.has(q.sourceId || q.id)),grade+': paper is marked seen');
+      }
       assert.equal(snapshot.grade,grade);
       const questions = page.locator('[data-part]');
       const expectedExtras = {...extras};

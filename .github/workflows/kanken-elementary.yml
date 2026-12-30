@@ -1,0 +1,16 @@
+name: Kanken elementary regression
+on:
+  push:
+    branches: [main, 'dot/**']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  elementary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/kanken-elementary-assessment.test.mjs tests/kanken-final.test.mjs tests/kanken-upper.test.mjs tests/kanken10.test.mjs tests/kanken-kanji-review.test.mjs tests/kanken-print.test.mjs

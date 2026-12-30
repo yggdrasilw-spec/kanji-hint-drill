@@ -1,4 +1,4 @@
-import {startKanken} from './shared/kanken-app.mjs?v=b4-full-2';
+import {startKanken} from './shared/kanken-app.mjs?v=assessment-1';
 
 async function download(path) {
   const response = await fetch(new URL(path,import.meta.url));
@@ -16,7 +16,7 @@ try {
     [7,8,9].includes(grade) ?
       download('../kanken' + grade + '/data/whole-practice.json?v=20261220-11').then(response => response.json()) : [],
     unitDedicated ?
-      download('../kanken' + grade + '/data/unit-practice.json?v=20261220-12').then(response => response.json()) : []
+      download('../kanken' + grade + '/data/unit-practice.json?v=elementary-wave-2').then(response => response.json()) : []
   ]);
   const shell = new DOMParser().parseFromString(markup,'text/html');
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));
