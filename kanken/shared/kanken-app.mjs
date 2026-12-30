@@ -10,6 +10,7 @@ import {judgeWriting} from '../../shared/writing-judge.mjs?v=k10-input-1';
 import {fitOverflowInk} from '../../shared/ink-overflow.mjs';
 import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-7';
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=all-grade-ink-1';
+import {kankenReviewReference,kankenTeacherContext} from './kanken-teacher-review.mjs';
 import {assessmentSections,assessmentText} from './kanken-assessment.mjs';
 import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs';
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
@@ -336,19 +337,48 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   }
 
   let reviewOrigin = null;
+  let teacherProblem = null, teacherPart, teacherPosition;
+  const teacherEnabled = elementaryAssessment && Boolean(document.querySelector('[data-edu-teacher-review]'));
+  function teacherFocus(q,position,part) {
+    if (!teacherEnabled) return;
+    teacherProblem = q;
+    teacherPosition = position;
+    teacherPart = part;
+  }
+  if (teacherEnabled) window.eduTeacherContext = () => {
+    const home = !$('home').hidden;
+    const play = !$('play').hidden;
+    const review = !$('result').hidden;
+    const q = play || review ? teacherProblem : null;
+    const row = play ? checked : q && result?.rows.find(item=>item.id===q.id);
+    const sessionMode = play ? session?.assessmentMode || (session?.mock ? 'retry' : 'practice') :
+      review ? result?.assessmentMode || (result?.mock ? 'retry' : 'practice') : 'practice';
+    const hint = row?.revealed ? 'shown' : row?.assisted || (play && !session?.mock &&
+      (q?.items || q?.pair || (q ? [q] : [])).some(part=>part.practiceCue && part.cue)) ? 'cue' : 'none';
+    const stage = home ? 'entry' : review ? 'results' : !play ? 'entry' :
+      hint!=='none' ? 'hint' : row ? 'explanation' : session?.mock && session.deadline===null ? 'paused' : 'question';
+    const grading = busy ? 'checking' : row?.marks.some(isPendingMark) ? 'pending' : row ? 'confirmed' : 'ready';
+    return kankenTeacherContext({grade:bank.kankenGrade,unit:home ? $('unit').value : play ? session?.unitId : result?.unitId,
+      section:q?.sectionId || (home ? $('section').value : undefined),problem:q?.id,
+      question:q ? teacherPosition : undefined,part:q ? teacherPart : undefined,mode:sessionMode,stage,hint,grading});
+  };
+
   const kanjiPanel = element('div');
   const resultHome = $('result-home');
   const resultHomeLabel = resultHome.textContent;
   $('result-bars').parentElement.after(kanjiPanel);
 
-  function begin(items,mock = false,format,fromReview = null,assessmentMode) {
+  function begin(items,mock = false,format,fromReview = null,assessmentMode,unitId) {
     if (!items.length) return;
     reviewOrigin = fromReview;
     const duration = bank.timeLimitMinutes * 60000;
     session = {id:crypto.randomUUID(),mock,ids:items.map(q => q.id),index:0,answers:{},rows:{},
       remaining:duration,deadline:mock ? Date.now() + duration : null,choices:{},kanaInk:{},reviewedBank:true,reviewRevision,
       format,examRevision:2};
-    if (elementaryAssessment) session.assessmentMode = assessmentMode || (mock ? 'retry' : 'practice');
+    if (elementaryAssessment) {
+      session.assessmentMode = assessmentMode || (mock ? 'retry' : 'practice');
+      if (unitId) session.unitId = unitId;
+    }
     session.choices = mockChoices(items,mock);
     openSession();
   }
@@ -450,6 +480,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   function renderQuestion(focus = true) {
     const q = byId.get(session.ids[session.index]);
     if (!session.mock) remember([q]);
+    teacherFocus(q,session.index+1,partCount(q)===1 ? 1 : undefined);
     const section = sectionFor(q,session.format);
     const {first,last} = numberAt(session.index);
     const count = session.ids.map(id => byId.get(id)).filter(item => item.sectionId === q.sectionId)
@@ -549,6 +580,11 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
           (q.sectionId === 'homophone' && part.type === 'handwriting')) && Boolean(part.reading) :
           bank.kankenGrade <= 7 && ['sentence-writing','homophone','three-kanji','four-kanji'].includes(q.sectionId));
       const display = {...part,hidePrompt:Boolean(q.context),blankWithoutReading:sharedKana || part.blankWithoutReading,underlineReading};
+      if (teacherEnabled && !stepReading) {
+        const record = () => teacherFocus(q,session.index+1,index+1);
+        group.addEventListener('focusin',record);
+        group.addEventListener('pointerdown',record);
+      }
       group.append(gradePart(display,choices,values[index],value => {
         values[index] = value;
         answerTo(q,pair ? values.slice() : value);
@@ -572,6 +608,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       function show(index, control) {
         if (index < 0 || index >= readingGroups.length) return;
         active = index;
+        teacherFocus(q,session.index+1,index+1);
         for (const [i,group] of readingGroups.entries()) group.hidden = i !== active;
         for (const marker of markers) {
           const current = Number(marker.dataset.readingSlot) === active;
@@ -687,6 +724,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     checked = await evaluate(q,value,reveal ? undefined : session.kanaInk[q.id]);
     if (elementaryAssessment && (reveal || (q.items || q.pair || [q]).some(part=>part.practiceCue && part.cue))) {
       checked.assisted = true;
+      if (reveal) checked.revealed = true;
     }
     session.rows[q.id] = checked;
     $('play-status').textContent = '';
@@ -757,7 +795,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
         rows.push(row);
       }
       result = {id:session.id,date:Date.now(),mock:session.mock,rows,reviewedBank:true,reviewRevision,format:session.format};
-      if (elementaryAssessment) result.assessmentMode = session.assessmentMode || (session.mock ? 'retry' : 'practice');
+      if (elementaryAssessment) {
+        result.assessmentMode = session.assessmentMode || (session.mock ? 'retry' : 'practice');
+        if (session.unitId) result.unitId = session.unitId;
+      }
       if (result.mock || prototype) {
         result.kanjiReviewVersion = kanjiReviewVersion;
         result.kanjiReviewTimedOut = timedOut;
@@ -876,8 +917,9 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     resultHome.textContent = reviewOrigin ? (prototype && !reviewOrigin.mock ? '練習の振り返りへ' : 'もぎテストの ふりかえりへ') : resultHomeLabel;
     $('review').replaceChildren();
     reviewQuestions.clear();
+    teacherFocus(null);
     const counter = new Map();
-    for (const row of result.rows) {
+    for (const [rowIndex,row] of result.rows.entries()) {
       const q = byId.get(row.id);
       const section = sectionFor(q,result.format);
       const number = (counter.get(section.id) || 0) + 1;
@@ -890,6 +932,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
         ((q.pair || q.items) ? (partCount(q) > 2 ? '〜' : '・') + (number + (splitCounts ? section.mockCount : partCount(q) - 1)) : '') + '　' + row.marks.map(statusText).join(' ');
       const summary = element('summary',summaryText());
       review.append(summary);
+      if (teacherEnabled) {
+        summary.addEventListener('focusin',()=>teacherFocus(q,rowIndex+1,partCount(q)===1 ? 1 : undefined));
+        summary.addEventListener('click',()=>teacherFocus(q,rowIndex+1,partCount(q)===1 ? 1 : undefined));
+      }
       if (q.retired || (q.revised && !result.reviewedBank) || q.reviewRevision > (result.reviewRevision || 0)) {
         review.append(element('p','この問題はその後に修正しました。表示の採点は修正前の記録です。'));
         $('review').append(review);
@@ -929,6 +975,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
           const autoLabel = prototype?.trackReviewedProgress ? '確認を保留' : 'じどうの てんすう';
           for (const [value,text] of [['auto',autoLabel],['yes','○にする'],['no','×にする']]) select.add(new Option(text,value));
           select.value = mark.manual === undefined ? 'auto' : mark.manual ? 'yes' : 'no';
+          if (teacherEnabled) select.addEventListener('focusin',()=>teacherFocus(q,rowIndex+1,index+1));
           select.onchange = () => {
             const manual = select.value === 'auto' ? undefined : select.value === 'yes';
             storage.setManualMark(result,row.sectionId,mark,manual);
@@ -1051,6 +1098,29 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   const formatSelect = $('mock-format');
   const selectedFormat = () => formatSelect?.value || 'current';
   const entryUrl = new URL(location.href);
+  if (teacherEnabled) {
+    const reference = kankenReviewReference(entryUrl.searchParams,{
+      hasUnit:id=>Array.from($('unit').options).some(option=>option.value===id),
+      hasSection:id=>sections.has(id),
+      hasProblem:id=>byId.has(id)
+    });
+    if (Object.keys(reference).length) {
+      const note = element('aside');
+      note.id = 'teacher-review-reference';
+      const labels = [reference.unit ? '単元 '+reference.unit : '',
+        reference.concept ? '形式 '+sections.get(reference.concept).title : '',
+        reference.problem ? '問ID '+reference.problem : '',reference.step ? '位置 '+reference.step : ''].filter(Boolean);
+      note.append(element('p','先生のレビュー '+labels.join('・')));
+      if (reference.unit) note.append(button('報告された単元を選ぶ',()=>{
+        $('unit').value = reference.unit;
+        if (reference.concept && Array.from($('section').options).some(option=>option.value===reference.concept)) {
+          $('section').value = reference.concept;
+        }
+        refreshPool();
+      }));
+      $('home').prepend(note);
+    }
+  }
   const fromPrintShortcut = entryUrl.searchParams.get('print')==='full';
   if (fromPrintShortcut) entryUrl.searchParams.delete('print');
   function refreshOutline() {
@@ -1081,11 +1151,11 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     }
     const draw = (pool,limit) => practiceQuestions(pool,limit,bank,curriculum,unitId);
     if (!current) {
-      begin(draw(questions,requested));
+      begin(draw(questions,requested),false,undefined,null,undefined,unitId);
       return;
     }
     const first = draw(current,Math.min(size,current.length));
-    begin([...first,...draw(review,size-first.length)]);
+    begin([...first,...draw(review,size-first.length)],false,undefined,null,undefined,unitId);
   };
   function selectedMock() {
     const format = selectedFormat();
