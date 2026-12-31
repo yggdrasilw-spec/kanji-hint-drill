@@ -9,6 +9,7 @@ import * as next from './practice-next.mjs';
 import * as dictionary from './practice-dictionary.mjs';
 import * as depth from './practice-depth.mjs';
 import * as breadth from './practice-breadth.mjs';
+import * as contextual from './practice-context.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -151,6 +152,47 @@ function articlePractice(make,articles,sectionId,kind) {
   }));
 }
 
+function commonPractice(make,groups) {
+  return make('common',groups.flatMap((rows,group)=>{
+    const kanaBank=rows.map(row=>row[1]).sort();
+    return rows.map(([char,kana,first,second])=>({group,...ink(char,{
+      before:first+'\n'+second+'\n解答欄　',after:'',blankWithoutReading:true,kanaBank,
+      ...comment(char+'（'+kana+'）',first.replace('□',char)+' ／ '+second.replace('□',char)),
+    })}));
+  }));
+}
+function relationPractice(make,groups) {
+  return make('relations',groups.flatMap((list,group)=>relations(list.map(([word,,answer,kana,kind])=>[word,answer,kana,kind]))
+    .map((q,index)=>({group,...q,kanaBank:q.sharedKanaBank,...comment(q.answer,list[index][5])}))));
+}
+function idiomPractice(make,groups) {
+  const fill=groups.flatMap((list,group)=>
+    list.map(([word,,offset,kana,note])=>{
+      const start=Number(offset);
+      return {group,...ink(word.slice(start,start+2),{
+        before:word.slice(0,start)+'□',after:word.slice(start+2),blankWithoutReading:true,
+        kanaBank:list.map(row=>row[3]).sort(),idiomWord:word,subtype:'completion',
+        groupInstruction:'読みの候補から選び、空欄の漢字二字を書きましょう。',
+        ...comment(word,note),
+      })};
+    }));
+  const meaning=groups.flatMap((list,group)=>
+    list.map(([word,,offset,kana,note])=>({
+      group:group+groups.length,type:'reading-choice',word:note,requireHiragana:true,answer:kana,
+      kanaBank:list.map(([option,,start])=>option.slice(0,Number(start))+'〈'+
+        option.slice(Number(start),Number(start)+2)+'〉'+option.slice(Number(start)+2)),
+      idiomWord:word,subtype:'meaning',
+      groupInstruction:'意味に合う語を選び、〈 〉の部分をひらがなで答えましょう。',
+      ...comment(word+'（空欄の読み：'+kana+'）',note),
+    })));
+  return make('four-kanji',[...fill,...meaning]);
+}
+function proverbPractice(make,source,size) {
+  return make('proverbs',source.map(([word,,part,kana,text,note],index)=>({
+    group:Math.floor(index/size),...writing([part,kana,text],comment(word,note)),
+  })));
+}
+
 function depthPractice(prior) {
   const make=practiceBatch(prior,'depth');
   const write=make('sentence-writing',depth.writing.map(([word,kana,text,note],index)=>{
@@ -161,43 +203,14 @@ function depthPractice(prior) {
       comment(word+'（'+kana+'）',note),
     )};
   }));
-  const common=make('common',depth.common.map(([char,kana,first,second],index)=>{
-    const group=Math.floor(index/5);
-    return {group,...ink(char,{
-      before:first+'\n'+second+'\n解答欄　',after:'',blankWithoutReading:true,
-      kanaBank:depth.common.slice(group*5,(group+1)*5).map(row=>row[1]).sort(),
-      ...comment(char+'（'+kana+'）',first.replace('□',char)+' ／ '+second.replace('□',char)),
-    })};
-  }));
-  const pairs=make('relations',[
+  const common=commonPractice(make,[depth.common.slice(0,5),depth.common.slice(5,10),depth.common.slice(10)]);
+  const pairs=relationPractice(make,[
     depth.relationRows.slice(0,4),depth.relationRows.slice(4,7),
     depth.relationRows.slice(7,11),depth.relationRows.slice(11),
-  ].flatMap((list,group)=>relations(list.map(([word,,answer,kana,kind])=>[word,answer,kana,kind]))
-    .map((q,index)=>({group,...q,kanaBank:q.sharedKanaBank,...comment(q.answer,list[index][5])}))));
-  const idioms=[depth.idioms.slice(0,5),depth.idioms.slice(5)];
-  const fill=idioms.flatMap((list,group)=>
-    list.map(([word,,offset,kana,note])=>{
-      const start=Number(offset);
-      return {group,...ink(word.slice(start,start+2),{
-        before:word.slice(0,start)+'□',after:word.slice(start+2),blankWithoutReading:true,
-        kanaBank:list.map(row=>row[3]).sort(),idiomWord:word,subtype:'completion',
-        groupInstruction:'読みの候補から選び、空欄の漢字二字を書きましょう。',
-        ...comment(word,note),
-      })};
-    }));
-  const meaning=idioms.flatMap((list,group)=>
-    list.map(([word,,offset,kana,note])=>({
-      group:group+idioms.length,type:'reading-choice',word:note,requireHiragana:true,answer:kana,
-      kanaBank:list.map(([option,,start])=>option.slice(0,Number(start))+'〈'+
-        option.slice(Number(start),Number(start)+2)+'〉'+option.slice(Number(start)+2)),
-      idiomWord:word,subtype:'meaning',
-      groupInstruction:'意味に合う語を選び、〈 〉の部分をひらがなで答えましょう。',
-      ...comment(word+'（空欄の読み：'+kana+'）',note),
-    })));
-  const proverbs=make('proverbs',depth.proverbs.map(([word,,part,kana,text,note],index)=>({
-    group:Math.floor(index/7),...writing([part,kana,text],comment(word,note)),
-  })));
-  return [...write,...common,...pairs,...make('four-kanji',[...fill,...meaning]),...proverbs,
+  ]);
+  const idioms=idiomPractice(make,[depth.idioms.slice(0,5),depth.idioms.slice(5)]);
+  const proverbs=proverbPractice(make,depth.proverbs,7);
+  return [...write,...common,...pairs,...idioms,...proverbs,
     ...articlePractice(make,depth.articles,'article-write','W'),
     ...articlePractice(make,depth.articles,'article-read','R')];
 }
@@ -218,10 +231,26 @@ function breadthPractice(prior) {
     ...articlePractice(make,breadth.articles,'article-write','W'),
     ...articlePractice(make,breadth.articles,'article-read','R')];
 }
+function contextPractice(prior) {
+  const make=practiceBatch(prior,'context');
+  const opposites=contextual.relationRows.filter(row=>row[4]==='対義語');
+  const synonyms=contextual.relationRows.filter(row=>row[4]==='類義語');
+  const halves=list=>[list.slice(0,Math.ceil(list.length/2)),list.slice(Math.ceil(list.length/2))];
+  return [
+    ...commonPractice(make,[contextual.common.slice(0,4),contextual.common.slice(4,7),
+      contextual.common.slice(7,10),contextual.common.slice(10)]),
+    ...relationPractice(make,[...halves(opposites),...halves(synonyms)]),
+    ...proverbPractice(make,contextual.proverbs,5),
+    ...idiomPractice(make,[contextual.idioms.slice(0,4),contextual.idioms.slice(4,8),contextual.idioms.slice(8)]),
+    ...articlePractice(make,contextual.articles,'article-write','W'),
+    ...articlePractice(make,contextual.articles,'article-read','R'),
+  ];
+}
 const priorPractice=[...releasedPractice,...addedPractice];
 priorPractice.push(...dictionaryPractice(priorPractice));
 priorPractice.push(...depthPractice(priorPractice));
-export const practiceItems=[...priorPractice,...breadthPractice(priorPractice)];
+priorPractice.push(...breadthPractice(priorPractice));
+export const practiceItems=[...priorPractice,...contextPractice(priorPractice)];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
   const number=index+1;
