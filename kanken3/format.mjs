@@ -27,7 +27,7 @@ function appSection(section, index, mock) {
 }
 
 export const mockSections = grade3.paper.sections.map((section,index) => appSection(section,index,true));
-export const practiceSections = ['reading','sentence-writing','four-kanji'].map((id,index) =>
+export const practiceSections = ['reading','sentence-writing','four-kanji','structure','homophone','okurigana','correction'].map((id,index) =>
   appSection(grade3.paper.sections.find(section=>section.id===id),index,false));
 
 export function grade3Scope(elementary, grade4, allocation) {

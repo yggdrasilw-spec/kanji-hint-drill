@@ -9,7 +9,7 @@ const item = (pool,sectionId,index,fields) => ({
 });
 const practice = (section,index,fields) => item('p1',section,index,{practiceOnly:true,...fields});
 
-const structureOptions = [
+export const structureOptions = [
   '意味の近い字を重ねる','反対または対になる字を重ねる',
   '上の字が下の字を説明する','下の字が上の字の目的語や補語になる',
   '上の字が下の字の意味を打ち消す',

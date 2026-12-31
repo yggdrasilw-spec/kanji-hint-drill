@@ -9,7 +9,7 @@ import {secondContextsD} from './practice-second-d.mjs';
 import {secondContextsE} from './practice-second-e.mjs';
 import {secondContextsF} from './practice-second-f.mjs';
 import {secondContextsG} from './practice-second-g.mjs';
-import {extras} from './practice-formats.mjs';
+import {extras,formatDepth} from './practice-formats.mjs?v=format-depth-1';
 import {fourKanji,question} from './items.mjs';
 
 const practice = (section,key,set,fields)=>question(section,key,{...fields,practiceOnly:true,set});
@@ -46,6 +46,11 @@ const supplemental = [
   ['correction',extras.correction.map(correction)],
   ['okurigana',extras.okurigana.map(okurigana)],
 ];
+const formatDepthRows = [
+  ['homophone',formatDepth.homophones.map(rows=>({items:rows.map(row=>writing(row))}))],
+  ['correction',formatDepth.correction.map(correction)],
+  ['okurigana',formatDepth.okurigana.map(okurigana)],
+];
 export const practiceItems = [
   ...contextualQuestions(firstContextsA,1,'first-a'),
   ...contextualQuestions(firstContextsB,7,'first-b'),
@@ -58,4 +63,5 @@ export const practiceItems = [
   ...contextualQuestions(secondContextsF,37,'second-f'),
   ...contextualQuestions(secondContextsG,41,'second-g'),
   ...supplemental.flatMap(([section,items])=>items.map((fields,index)=>practice(section,'format-'+(index+1),1,fields))),
+  ...formatDepthRows.flatMap(([section,items])=>items.map((fields,index)=>practice(section,'format-depth-'+(index+1),2,fields))),
 ];

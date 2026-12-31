@@ -1,6 +1,6 @@
 import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-2';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
-import {grade3,grade3Scope,mockSections,practiceSections} from './format.mjs';
+import {grade3,grade3Scope,mockSections,practiceSections} from './format.mjs?v=practice-formats-1';
 import {firstGrade3Paper,grade3Practice} from './questions.mjs';
 import {grade3PracticeExpansion} from './practice-expansion.mjs';
 import {secondGrade3Paper} from './paper2.mjs';
@@ -44,11 +44,12 @@ try {
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));
   document.querySelector('footer').prepend(shell.getElementById('grade-credits').content.cloneNode(true));
   document.body.append(shell.getElementById('grade-dialogs').content.cloneNode(true));
-  const [coverageReferences,coverageItems] = mockPage ? [{},[]] : await Promise.all([
+  const [coverageReferences,coverageItems,formatItems] = mockPage ? [{},[],[]] : await Promise.all([
     fetchFromHere('./data/kanjivg-practice-coverage-paths.json'),
     import('./practice-coverage.mjs').then(module=>module.grade3PracticeCoverage),
+    import('./practice-formats.mjs').then(module=>module.grade3PracticeFormats),
   ]);
-  const practiceItems = [...practiceBank,...coverageItems];
+  const practiceItems = [...practiceBank,...coverageItems,...formatItems];
   $('grade-title').textContent = mockPage ? '漢検3級 模擬テスト' : '漢検3級 練習';
   $('grade-scope').textContent = mockPage ? '2026年度の出題形式で解く、このアプリの独自問題です。' :
     `中学校卒業程度。3級の新出漢字を中心にした独自問題 ${practiceItems.length}問。`;
@@ -65,7 +66,7 @@ try {
   outline.querySelector('summary').textContent = mockPage ? '模試の構成' : '3級の出題範囲';
   outline.querySelector('p').textContent = mockPage ?
     '日本漢字能力検定協会の2026年度第1回Aに合わせた構成です。得点の目安は140点です。' :
-    '対象漢字は1,623字です。読み・書き取り・四字熟語をセットごとに練習できます。';
+    '対象漢字は1,623字です。分野とセットを選んで練習できます。';
 
   if (mockPage) {
     document.querySelector('.practice-card').hidden = true;

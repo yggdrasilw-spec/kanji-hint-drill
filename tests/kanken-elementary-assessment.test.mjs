@@ -233,3 +233,32 @@ test('grade eight and nine format practice stays in scope and out of every mock'
     }
   }
 });
+
+test('grade nine kana fill adds distinct one-character answers to the first unit',()=>{
+  const bank=bankFor(9);
+  const added=bank.questions.filter(q=>q.id.startsWith('k9-format-kana-fill-'));
+  assert.equal(added.length,30);
+  const seen=exposureIndex(added.map(q=>[q.id,questionFingerprints(q)]));
+  const baseline={...bank,questions:bank.questions.filter(q=>!added.includes(q))};
+  const otherWords=new Set(baseline.questions.filter(q=>q.sectionId==='kana-fill').flatMap(parts).map(q=>q.word));
+  assert.equal(new Set(added.map(q=>q.word)).size,added.length);
+  for (const q of added) {
+    assert.equal(q.practiceOnly,true,q.id);
+    assert.ok(!otherWords.has(q.word),q.id);
+    assert.ok(q.targetChars.every(c=>curriculum.glyphs[c]?.grade<=2),q.id);
+    assert.ok(q.choices.every(choice=>/^\p{Script=Hiragana}$/u.test(choice)),q.id);
+    assert.equal(q.choices.filter(choice=>markReading(q,choice).status==='correct').length,1,q.id);
+  }
+  for (const q of baseline.questions.filter(q=>!q.practiceOnly&&!q.retired&&!q.examLegacy)) {
+    assert.ok(!seen.has(q.id,questionFingerprints(q)),q.id);
+  }
+  const unit=unitsFor(curriculum,2)[0].id;
+  assert.ok(questionsThrough(added,curriculum,2,unit).length>=20);
+  for (const format of ['current','stroke-ending']) {
+    for (const seed of [1,7,23,99]) {
+      assert.deepEqual(mockQuestions(bank,random(seed),format),mockQuestions(baseline,random(seed),format));
+      assert.deepEqual(drawUnseen(bank,format,added.map(q=>[q.id,questionFingerprints(q)]),random(seed)),
+        drawUnseen(baseline,format,[],random(seed)));
+    }
+  }
+});

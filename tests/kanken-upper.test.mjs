@@ -1,3 +1,6 @@
+import {practiceItems as gradeTwoPractice} from '../kanken2/practice.mjs';
+import {papers as gradeTwoPapers} from '../kanken2/papers.mjs';
+import {exposureIndex,questionFingerprints} from '../kanken/shared/kanken-unseen.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -7,6 +10,13 @@ import {expandMockBank} from '../kanken/shared/kanken-mock-content.mjs';
 import {expandGradePools} from '../kanken/shared/kanken-grade-pools.mjs';
 import {questionsThrough} from '../kanken/shared/unit-filter.mjs';
 import {markReading} from '../kanken/shared/modules/reading-choice.mjs';
+
+import {grade3PracticeFormats} from '../kanken3/practice-formats.mjs';
+import {practiceSections as grade3PracticeSections} from '../kanken3/format.mjs';
+import {firstGrade3Paper} from '../kanken3/questions.mjs';
+import {secondGrade3Paper} from '../kanken3/paper2.mjs';
+import {thirdGrade3Paper} from '../kanken3/paper3.mjs';
+import {exposureIndex as grade3ExposureIndex,questionFingerprints as grade3Fingerprints} from '../kanken/shared/kanken-unseen.mjs';
 
 const read = path => JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const curriculum = read('../data/curriculum.json');
@@ -19,6 +29,46 @@ const reference = {
 };
 const glyphs = curriculum.glyphs;
 const han = text => (text || '').match(/\p{Unified_Ideograph}/gu) || [];
+
+test('grade three practice adds four formats with spelling paths and distinct fixed papers',()=>{
+  assert.equal(grade3PracticeFormats.length,51);
+  assert.equal(grade3PracticeFormats.flatMap(q=>q.items||[q]).length,63);
+  const scope=new Set([...Object.keys(glyphs),...read('../kanken/data/upper-allocation.json')['4'],...read('../kanken3/data/allocation.json')]);
+  const paths=Object.assign({},...['kanjivg-paths','kanjivg-practice-expansion-paths','kanjivg-practice-coverage-paths']
+    .map(name=>read('../kanken3/data/'+name+'.json')));
+  const paper=[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper].flatMap(p=>p.questions);
+  const normalize=text=>(text||'').replace(/[\p{P}\p{Z}\s]/gu,'');
+  const signatures=q=>q.sectionId==='homophone'?
+    (q.items||[q]).map(part=>['homophone-context',normalize(part.before)+part.answer+normalize(part.after)]):
+    grade3Fingerprints(q);
+  const seen=grade3ExposureIndex(paper.map(q=>[q.id,signatures(q)]));
+  const sections=new Set(grade3PracticeSections.map(s=>s.id));
+  const structureSets=Map.groupBy(grade3PracticeFormats.filter(q=>q.sectionId==='structure'),q=>q.set);
+  for(const set of structureSets.values()) assert.equal(new Set(set.map(q=>q.answer)).size,5);
+  for(const q of grade3PracticeFormats){
+    assert.ok(q.practiceOnly&&sections.has(q.sectionId),q.id);
+    assert.ok(!seen.has(q.id,signatures(q)),q.id);
+    seen.add(q.id,signatures(q));
+    if(q.type==='choice-generic'||q.items){
+      for(const part of q.items||[q]){
+        assert.equal(new Set(part.choices).size,part.choices.length,q.id);
+        assert.equal(part.choices.filter(choice=>markReading(part,choice).status==='correct').length,1,q.id);
+        assert.ok(han((part.word||'')+(part.before||'')+(part.after||'')).every(c=>scope.has(c)),q.id);
+      }
+    }
+    if(q.type==='handwriting'){
+      assert.ok(han((q.word||'')+(q.before||'')+(q.after||'')+q.answer).every(c=>scope.has(c)),q.id);
+      assert.ok([...q.answer].every(c=>(glyphs[c]?.paths||paths[c])?.length),q.id);
+      if(q.boxLabels){
+        const [wrong,right]=q.answer;
+        assert.equal([...q.word].filter(c=>c===wrong).length,1,q.id);
+        assert.ok(!q.word.includes(right),q.id);
+      }else{
+        assert.ok(q.kanaTail&&q.reading.endsWith(q.kanaTail),q.id);
+      }
+    }
+  }
+});
 
 for (const [grade,[count,time,max,counts,points]] of Object.entries(reference)) {
   const bank = read('../kanken' + grade + '/data/questions.json');
@@ -313,4 +363,64 @@ test('6級の同音・同訓異字はシード459を含めて異なる読みの4
   }
   assert.equal(triples.size,4);
   assert.ok(triples.has(supplemental.id));
+});
+
+test('grade two added spelling formats have in-scope handwriting and distinct mock prompts',()=>{
+  const additions=gradeTwoPractice.filter(q=>q.id.includes('-format-depth-'));
+  assert.equal(additions.length,24);
+  assert.equal(additions.flatMap(q=>q.items||[q]).length,30);
+  assert.equal(new Set(gradeTwoPractice.map(q=>q.id)).size,gradeTwoPractice.length);
+  const four=read('../kanken/data/upper-allocation.json')['4'];
+  const allocation=[3,'pre2',2].flatMap(g=>[...read('../kanken'+(g==='pre2'?'-pre2':g)+'/data/allocation.json')]);
+  const characters=new Set([...Object.keys(glyphs),...four,...allocation]);
+  const tier2Paths=read('../kanken2/data/paths.json');
+  const pre2Paths=read('../kanken-pre2/data/paths.json');
+  const fixed=gradeTwoPapers.flatMap(p=>p.questions);
+  const seen=exposureIndex(fixed.map(q=>[q.id,questionFingerprints(q)]));
+  for(const q of additions){
+    assert.equal(q.set,2,q.id);
+    assert.equal(q.practiceOnly,true,q.id);
+    assert.ok(!seen.has(q.id,questionFingerprints(q)),q.id);
+    for(const part of q.items||[q]){
+      const context=(part.before||'')+(part.after||'')+(part.word||'');
+      assert.ok(han(context+part.answer).every(char=>characters.has(char)),q.id);
+      assert.ok([...part.answer].every(char=>(glyphs[char]?.paths||tier2Paths[char]||pre2Paths[char])?.length),q.id);
+      if(q.sectionId==='correction'){
+        const [wrong,right]=part.answer;
+        assert.equal([...context].filter(c=>c===wrong).length,1,q.id);
+        assert.ok(!context.includes(right),q.id);
+      }else{
+        assert.ok(!context.includes(part.answer),q.id);
+      }
+    }
+    if(q.items){
+      assert.equal(q.items[0].reading,q.items[1].reading,q.id);
+      assert.notEqual(q.items[0].answer,q.items[1].answer,q.id);
+    }
+  }
+});
+
+test('grade four practices three official formats with single answers and distinct fixed-paper prompts',async()=>{
+  const [{grade4PracticeFormats:rows},{validateGrade4Questions},
+    {grade4MockQuestions},{secondGrade4Paper},{thirdGrade4Paper},{exposureIndex,questionFingerprints}]=await Promise.all([
+    import('../kanken4/grade4-practice-formats.mjs'),import('../kanken4/grade4-validation.mjs'),
+    import('../kanken4/grade4-mock-questions.mjs'),import('../kanken4/grade4-mock-paper2.mjs'),
+    import('../kanken4/grade4-mock-paper3.mjs'),import('../kanken/shared/kanken-unseen.mjs'),
+  ]);
+  const scope=new Set([...Object.keys(glyphs),...read('../kanken/data/upper-allocation.json')['4']]);
+  const paths=Object.assign({},...['kanjivg-paths','kanjivg-practice-expansion','kanjivg-practice-batch2',
+    'kanjivg-practice-batch3','kanjivg-practice-coverage'].map(name=>read('../kanken4/data/'+name+'.json')));
+  validateGrade4Questions(rows,scope,char=>glyphs[char]?.paths||paths[char]||[]);
+  assert.equal(rows.length,35);
+  const papers=[grade4MockQuestions,secondGrade4Paper.questions,thirdGrade4Paper.questions].flat();
+  const known=exposureIndex(papers.map(q=>[q.id,questionFingerprints(q)]));
+  const words=new Set(papers.filter(q=>q.word).map(q=>q.sectionId+'/'+q.word));
+  const structured=Map.groupBy(rows.filter(q=>q.sectionId==='structure'),q=>q.set);
+  for(const set of structured.values()) assert.equal(new Set(set.map(q=>q.answer)).size,5);
+  for(const q of rows){
+    assert.ok(q.practiceOnly&&!known.has(q.id,questionFingerprints(q)),q.id);
+    assert.ok(!q.word||!words.has(q.sectionId+'/'+q.word),q.id);
+    if(q.choices) assert.equal(q.choices.filter(value=>markReading(q,value).status==='correct').length,1,q.id);
+    if(q.kanaTail) assert.ok(q.reading.endsWith(q.kanaTail)&&!(q.before+q.after).includes(q.answer),q.id);
+  }
 });

@@ -1,7 +1,7 @@
 const kana = text => text.replace(/[ぁ-ゖ]/gu,c => String.fromCharCode(c.charCodeAt(0)+96));
 const choice = (answer,choices,fields) => ({type:'choice-generic',answer,choices,...fields});
 const ink = (answer,fields) => ({type:'handwriting',answer,boxes:[...answer].length,...fields});
-const structureOptions = [
+export const structureOptions = [
   '意味の近い字を組み合わせる','反対または対になる字を組み合わせる',
   '上の字が下の字を詳しく説明する','下の字が上の字の動作の対象になる',
   '上の字が下の字を打ち消す',
