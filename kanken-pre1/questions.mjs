@@ -15,6 +15,7 @@ import * as pairedLiteracy from './practice-paired-literacy.mjs';
 import * as rareLiteracy from './practice-rare-literacy.mjs';
 import * as nonstandardContexts from './practice-nonstandard-contexts.mjs';
 import * as formatCoverage from './practice-format-coverage.mjs';
+import * as balancedLiteracy from './practice-balanced-literacy.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -295,8 +296,7 @@ priorPractice.push(
 priorPractice.push(...characterPractice(priorPractice,nonstandardContexts,'longform'));
 const makeFormatPractice=practiceBatch(priorPractice,'formats');
 const formatSynonyms=formatCoverage.relations.filter(row=>row[4]==='類義語');
-export const practiceItems=[
-  ...priorPractice,
+priorPractice.push(
   ...characterPractice(priorPractice,formatCoverage,'formats'),
   ...onkunPractice(makeFormatPractice,formatCoverage.onkun,8),
   ...relationPractice(makeFormatPractice,[
@@ -307,6 +307,22 @@ export const practiceItems=[
   ...idiomPractice(makeFormatPractice,[formatCoverage.idioms.slice(0,5),formatCoverage.idioms.slice(5)]),
   ...makeFormatPractice('jukujikun',formatCoverage.jukujikun.map((row,index)=>({
     group:Math.floor(index/5),...readRow(row),
+  }))),
+);
+
+const makeBalancedPractice=practiceBatch(priorPractice,'balanced');
+export const practiceItems=[
+  ...priorPractice,
+  ...characterPractice(priorPractice,balancedLiteracy,'balanced'),
+  ...commonPractice(makeBalancedPractice,[balancedLiteracy.common.slice(0,5),balancedLiteracy.common.slice(5)]),
+  ...relationPractice(makeBalancedPractice,[
+    balancedLiteracy.relations.filter(row=>row[4]==='対義語'),
+    balancedLiteracy.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...proverbPractice(makeBalancedPractice,balancedLiteracy.proverbs,5),
+  ...idiomPractice(makeBalancedPractice,[balancedLiteracy.idioms]),
+  ...makeBalancedPractice('jukujikun',balancedLiteracy.jukujikun.map((row,index)=>({
+    group:Math.floor(index/3),...readRow(row),
   }))),
 ];
 
