@@ -531,7 +531,7 @@ test('pre-one dictionary practice keeps the fixed papers separate and keeps sele
   const [{practiceItems,mockPapers,practiceSections},{exposureIndex,questionFingerprints}]=await Promise.all([
     import('../kanken-pre1/questions.mjs'),import('../kanken/shared/kanken-unseen.mjs'),
   ]);
-  const added=practiceItems.filter(q=>q.practiceOnly);
+  const added=practiceItems.filter(q=>q.id.startsWith('kp1-dictionary-'));
   assert.equal(added.length,88);
   assert.equal(new Set(practiceItems.map(q=>q.id)).size,practiceItems.length);
   const old=practiceItems.filter(q=>!q.practiceOnly);
@@ -559,4 +559,42 @@ test('pre-one dictionary practice keeps the fixed papers separate and keeps sele
   }
   const meaningSets=Map.groupBy(added.filter(q=>q.sectionId==='four-kanji'),q=>q.set);
   for(const set of meaningSets.values()) assert.equal(new Set(set.map(q=>q.answer)).size,set.length);
+});
+
+test('pre-one depth sets add reviewed writing and vocabulary without exposing the fixed papers',async()=>{
+  const {practiceItems,mockPapers,practiceSections}=await import('../kanken-pre1/questions.mjs');
+  const {confirmWriting}=await import('../kanken-pre1/writing-policy.mjs');
+  const added=practiceItems.filter(q=>q.id.startsWith('kp1-depth-'));
+  assert.deepEqual(Object.fromEntries([...Map.groupBy(added,q=>q.sectionId)].map(([id,group])=>[id,group.length])),{
+    'sentence-writing':18,common:13,relations:14,'four-kanji':18,proverbs:7,'article-write':9,'article-read':9,
+  });
+  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-depth-'));
+  const papers=mockPapers.flatMap(p=>p.questions);
+  const existing=exposureIndex([...prior,...papers].map(q=>[q.id,questionFingerprints(q)]));
+  const addedIndex=exposureIndex();
+  for(const q of added){
+    assert.ok(q.practiceOnly && q.explanation && practiceSections.some(s=>s.id===q.sectionId),q.id);
+    const fingerprints=questionFingerprints(q);
+    assert.ok(!existing.has(q.id,fingerprints),q.id);
+    // Intentionally shared passages still have separate answer slots.
+    const unique=q.sectionId.startsWith('article-') ? fingerprints.filter(([key])=>key!=='sentence') : fingerprints;
+    assert.ok(unique.length && !addedIndex.has(q.id,unique),q.id);
+    addedIndex.add(q.id,unique);
+    if(q.type==='handwriting'){
+      assert.equal(q.boxes,[...q.answer].length,q.id);
+      assert.match(q.answer,/^\p{Unified_Ideograph}+$/u,q.id);
+      for(const char of q.answer) assert.equal(confirmWriting(char,[[{x:0,y:0},{x:1,y:1}]]).status,'unavailable',q.id);
+      if(q.sectionId==='sentence-writing'||q.sectionId==='article-write'){
+        assert.ok(!(q.before+q.after).includes(q.answer),q.id);
+      }
+    }else{
+      assert.equal(markReading(q,q.answer).status,'correct',q.id);
+      assert.equal(markReading(q,'あいうえお').status,'wrong',q.id);
+    }
+  }
+  const oldSets=Map.groupBy(prior,q=>q.sectionId);
+  for(const q of added) assert.ok(q.set>Math.max(...oldSets.get(q.sectionId).map(old=>old.set)),q.id);
+  const variant=added.find(q=>q.answer==='遥');
+  assert.equal(variant.after.startsWith('か'),true);
+  assert.match(variant.explanation,/遙か/u);
 });

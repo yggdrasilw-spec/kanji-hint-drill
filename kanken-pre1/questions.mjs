@@ -7,6 +7,7 @@ import * as practice from './practice-data.mjs';
 import * as extra from './practice-extra.mjs';
 import * as next from './practice-next.mjs';
 import * as dictionary from './practice-dictionary.mjs';
+import * as depth from './practice-depth.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -101,15 +102,18 @@ for (const q of addedPractice) {
   q.set = (lastSet.get(q.sectionId) || 0) + 1 + group;
   sectionCounts.set(q.sectionId,count + 1);
 }
-function dictionaryPractice() {
+function practiceBatch(prior,series) {
   const latestSets=new Map();
-  for(const q of [...releasedPractice,...addedPractice]){
+  for(const q of prior){
     latestSets.set(q.sectionId,Math.max(latestSets.get(q.sectionId)||0,q.set));
   }
-  const make=(sectionId,list)=>list.map(({group,...fields},index)=>({
-    ...fields,id:'kp1-dictionary-'+sectionId+'-'+String(index+1).padStart(2,'0'),
+  return (sectionId,list)=>list.map(({group,...fields},index)=>({
+    ...fields,id:'kp1-'+series+'-'+sectionId+'-'+String(index+1).padStart(2,'0'),
     sectionId,gradeId:'pre1',practiceOnly:true,set:(latestSets.get(sectionId)||0)+1+group,
   }));
+}
+function dictionaryPractice(prior) {
+  const make=practiceBatch(prior,'dictionary');
   const reads=['reading','outside','jukujikun'].flatMap(id=>
     make(id,rows(dictionary[id]).map((row,index)=>({...readRow(row),group:Math.floor(index/10)}))));
   const four=rows(dictionary.four);
@@ -134,7 +138,67 @@ function dictionaryPractice() {
   }));
   return [...reads,...meanings,...proverbs,...passages];
 }
-export const practiceItems=[...releasedPractice,...addedPractice,...dictionaryPractice()];
+function depthPractice(prior) {
+  const make=practiceBatch(prior,'depth');
+  const write=make('sentence-writing',depth.writing.map(([word,kana,text,note],index)=>{
+    const suffix=word.match(/[ぁ-ゖ]+$/u)?.[0] || '';
+    const end=word.length-suffix.length;
+    return {group:Math.floor(index/9),...writing(
+      [word.slice(0,end),kana.slice(0,kana.length-suffix.length),text.replace('□','□'+suffix)],
+      comment(word+'（'+kana+'）',note),
+    )};
+  }));
+  const common=make('common',depth.common.map(([char,kana,first,second],index)=>{
+    const group=Math.floor(index/5);
+    return {group,...ink(char,{
+      before:first+'\n'+second+'\n解答欄　',after:'',blankWithoutReading:true,
+      kanaBank:depth.common.slice(group*5,(group+1)*5).map(row=>row[1]).sort(),
+      ...comment(char+'（'+kana+'）',first.replace('□',char)+' ／ '+second.replace('□',char)),
+    })};
+  }));
+  const pairs=make('relations',[
+    depth.relationRows.slice(0,4),depth.relationRows.slice(4,7),
+    depth.relationRows.slice(7,11),depth.relationRows.slice(11),
+  ].flatMap((list,group)=>relations(list.map(([word,,answer,kana,kind])=>[word,answer,kana,kind]))
+    .map((q,index)=>({group,...q,kanaBank:q.sharedKanaBank,...comment(q.answer,list[index][5])}))));
+  const idioms=[depth.idioms.slice(0,5),depth.idioms.slice(5)];
+  const fill=idioms.flatMap((list,group)=>
+    list.map(([word,,offset,kana,note])=>{
+      const start=Number(offset);
+      return {group,...ink(word.slice(start,start+2),{
+        before:word.slice(0,start)+'□',after:word.slice(start+2),blankWithoutReading:true,
+        kanaBank:list.map(row=>row[3]).sort(),idiomWord:word,subtype:'completion',
+        groupInstruction:'読みの候補から選び、空欄の漢字二字を書きましょう。',
+        ...comment(word,note),
+      })};
+    }));
+  const meaning=idioms.flatMap((list,group)=>
+    list.map(([word,,offset,kana,note])=>({
+      group:group+idioms.length,type:'reading-choice',word:note,requireHiragana:true,answer:kana,
+      kanaBank:list.map(([option,,start])=>option.slice(0,Number(start))+'〈'+
+        option.slice(Number(start),Number(start)+2)+'〉'+option.slice(Number(start)+2)),
+      idiomWord:word,subtype:'meaning',
+      groupInstruction:'意味に合う語を選び、〈 〉の部分をひらがなで答えましょう。',
+      ...comment(word+'（空欄の読み：'+kana+'）',note),
+    })));
+  const proverbs=make('proverbs',depth.proverbs.map(([word,,part,kana,text,note],index)=>({
+    group:Math.floor(index/7),...writing([part,kana,text],comment(word,note)),
+  })));
+  const passages=(sectionId,kind)=>make(sectionId,depth.articles.flatMap(({label,text,cards},group)=>{
+    const writeTargets=new Map(cards.filter(([type])=>type==='W').map(([,word,kana])=>[word,katakana(kana)]));
+    return cards.filter(([type])=>type===kind).map(([,word,kana,note,aliases])=>{
+      const excerpt=label+'\n'+text.replace(/〔([^〕]+)〕/gu,(_,term)=>
+        term===word ? '□' : writeTargets.get(term) || term);
+      const row=[word,kana,excerpt,note,aliases];
+      return {group,...(kind==='W' ? writeRow(row) : readRow(row))};
+    });
+  }));
+  return [...write,...common,...pairs,...make('four-kanji',[...fill,...meaning]),...proverbs,
+    ...passages('article-write','W'),...passages('article-read','R')];
+}
+const priorPractice=[...releasedPractice,...addedPractice];
+priorPractice.push(...dictionaryPractice(priorPractice));
+export const practiceItems=[...priorPractice,...depthPractice(priorPractice)];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
   const number=index+1;
