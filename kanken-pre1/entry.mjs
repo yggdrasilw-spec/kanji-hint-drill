@@ -1,5 +1,5 @@
 import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-2';
-import {practiceItems,mockPapers,practiceSections,mockSections} from './questions.mjs';
+import {practiceItems,mockPapers,practiceSections,mockSections} from './questions.mjs?v=dictionary-practice-1';
 import {confirmWriting} from './writing-policy.mjs';
 const $ = id => document.getElementById(id);
 const mock = document.body.hasAttribute('data-pre1-mock');
@@ -33,7 +33,7 @@ try {
   document.body.append(clone('grade-dialogs'));
   $('grade-title').textContent=mock?'漢検準1級　模試':'漢検準1級　練習';
   $('grade-scope').textContent=mock?'2026年度の公式例を参考にした独自模試'+mockPapers.length+'回。':
-    '表外の読み、熟字訓・当て字、書き取り、故事・諺を学ぶ練習'+practiceItems.length+'問。';
+    '読み、書き取り、四字熟語、故事・ことわざなどの練習'+practiceItems.length+'問。';
   const notice=document.createElement('p');
   notice.className='pre1-notice';
   notice.textContent='手書きは結果画面の解答例で自己確認します。保留中の欄は正解率に含まれません。';
@@ -62,7 +62,7 @@ try {
   }
   const letters=text=>text?.match(/\p{Unified_Ideograph}/gu) || [];
   const studied=new Set([...mockItems,...practiceItems].flatMap(q=>(q.items||[q]).flatMap(part=>[
-    ...letters(part.target),...(part.type==='handwriting' ? letters(part.answer) : []),
+    ...letters(part.target),...letters(part.idiomWord||part.practiceWord),...(part.type==='handwriting' ? letters(part.answer) : []),
   ])));
   startKanken({
     kankenGrade:'pre1',title:$('grade-title').textContent,

@@ -526,3 +526,37 @@ test('pre-two spelling and grade-two lexical sets stay inside grade and outside 
     }
   }
 });
+
+test('pre-one dictionary practice keeps the fixed papers separate and keeps selectable sets valid',async()=>{
+  const [{practiceItems,mockPapers,practiceSections},{exposureIndex,questionFingerprints}]=await Promise.all([
+    import('../kanken-pre1/questions.mjs'),import('../kanken/shared/kanken-unseen.mjs'),
+  ]);
+  const added=practiceItems.filter(q=>q.practiceOnly);
+  assert.equal(added.length,88);
+  assert.equal(new Set(practiceItems.map(q=>q.id)).size,practiceItems.length);
+  const old=practiceItems.filter(q=>!q.practiceOnly);
+  const fixed=mockPapers.flatMap(p=>p.questions);
+  assert.deepEqual(mockPapers.map(p=>p.questions.reduce((n,q)=>n+(q.items?.length||1),0)),[130,130,130]);
+  const existing=exposureIndex([...old,...fixed].map(q=>[q.id,questionFingerprints(q)]));
+  const seen=exposureIndex();
+  const targets=new Set([...old,...fixed].flatMap(q=>(q.items||[q]).flatMap(p=>[p.target,p.idiomWord,p.type==='handwriting'?p.answer:null])).filter(Boolean));
+  for(const q of added){
+    assert.ok(!existing.has(q.id,questionFingerprints(q)),q.id);
+    assert.ok(practiceSections.some(s=>s.id===q.sectionId),q.id);
+    assert.ok(q.explanation&&!q.examOnly,q.id);
+    assert.ok(!targets.has(q.target||q.idiomWord||q.practiceWord),q.id);
+    const fingerprints=questionFingerprints(q).filter(([kind])=>q.sectionId!=='article-read'||kind!=='sentence');
+    // Passage sets deliberately share their paragraph, but their reading slots differ.
+    assert.ok(!seen.has(q.id,fingerprints),q.id);
+    seen.add(q.id,fingerprints);
+    if(q.choices){
+      assert.equal(new Set(q.choices).size,3,q.id);
+      assert.equal(q.choices.filter(c=>markReading(q,c).status==='correct').length,1,q.id);
+      assert.ok(!q.choices.some(c=>c.includes(q.word)),q.id);
+    }
+    if(q.acceptedReadings) assert.deepEqual(q.acceptedReadings,['よし']);
+    if(q.kanaBank) assert.ok(q.kanaBank.length===4&&q.kanaBank.filter(c=>c.replace(/[〈〉]/gu,'')===q.idiomWord).length===1,q.id);
+  }
+  const meaningSets=Map.groupBy(added.filter(q=>q.sectionId==='four-kanji'),q=>q.set);
+  for(const set of meaningSets.values()) assert.equal(new Set(set.map(q=>q.answer)).size,set.length);
+});
