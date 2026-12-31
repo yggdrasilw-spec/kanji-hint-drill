@@ -17,6 +17,7 @@ import * as nonstandardContexts from './practice-nonstandard-contexts.mjs';
 import * as formatCoverage from './practice-format-coverage.mjs';
 import * as balancedLiteracy from './practice-balanced-literacy.mjs';
 import * as crossSkills from './practice-cross-skills.mjs';
+import * as meaningDepth from './practice-meaning-depth.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -327,8 +328,7 @@ priorPractice.push(
 );
 
 const makeCrossPractice=practiceBatch(priorPractice,'cross');
-export const practiceItems=[
-  ...priorPractice,
+priorPractice.push(
   ...characterPractice(priorPractice,crossSkills,'cross'),
   ...relationPractice(makeCrossPractice,[
     crossSkills.relations.filter(row=>row[4]==='対義語'),
@@ -339,6 +339,15 @@ export const practiceItems=[
   ...makeCrossPractice('jukujikun',crossSkills.jukujikun.map((row,index)=>({
     group:Math.floor(index/5),...readRow(row),
   }))),
+);
+
+const makeMeaningPractice=practiceBatch(priorPractice,'meaning');
+export const practiceItems=[
+  ...priorPractice,
+  ...characterPractice(priorPractice,meaningDepth,'meaning'),
+  ...onkunPractice(makeMeaningPractice,meaningDepth.onkun,7),
+  ...proverbPractice(makeMeaningPractice,meaningDepth.proverbs,5),
+  ...idiomPractice(makeMeaningPractice,[meaningDepth.idioms.slice(0,4),meaningDepth.idioms.slice(4)]),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
