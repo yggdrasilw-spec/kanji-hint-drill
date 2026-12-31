@@ -15,7 +15,7 @@ try {
     download('../kanken' + grade + '/data/questions.json?v=20261219-' + (grade === 6 ? '4' : '3')).then(response => response.json()),
     download('../data/curriculum.json').then(response => response.json()),
     [7,8,9].includes(grade) ?
-      download('../kanken' + grade + '/data/whole-practice.json?v=' + (grade === 7 ? 'elementary-early-units' : '20261220-11')).then(response => response.json()) : [],
+      download('../kanken' + grade + '/data/whole-practice.json?v=' + (grade === 7 ? 'elementary-early-units' : 'elementary-format-depth-1')).then(response => response.json()) : [],
     unitDedicated ?
       download('../kanken' + grade + '/data/unit-practice.json?v=' + unitVersion).then(response => response.json()) : []
   ]);

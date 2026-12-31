@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import {questionFingerprints,legacyExposures,reserveUnseen,rememberQuestions} from '../kanken/shared/kanken-unseen.mjs';
+import {drawUnseen,exposureIndex,questionFingerprints,legacyExposures,reserveUnseen,rememberQuestions} from '../kanken/shared/kanken-unseen.mjs';
 import {assessmentSections,assessmentText} from '../kanken/shared/kanken-assessment.mjs';
 import {createStorage,storageKey} from '../kanken/shared/kanken-storage.mjs';
 import {elementaryOnlineSupplement} from '../kanken/mock-print-scope.mjs';
@@ -188,5 +188,48 @@ test('grade six practises negating prefixes once all prompt characters are in sc
   const base = {...bank,questions:bank.questions.filter(q=>!q.id.startsWith(prefix))};
   for (let seed=1;seed<=32;seed++) {
     assert.deepEqual(mockQuestions(bank,random(seed)),mockQuestions(base,random(seed)));
+  }
+});
+
+test('grade eight and nine format practice stays in scope and out of every mock',()=>{
+  for (const [grade,depth] of [[8,{'homophone':10}],[9,{'kanji-choice':10,'word-writing':10}]]) {
+    const bank=bankFor(grade);
+    const added=bank.questions.filter(q=>q.id.includes('-format-depth-'));
+    assert.equal(added.length,grade===8?15:38);
+    assert.equal(new Set(bank.questions.map(q=>q.id)).size,bank.questions.length);
+    const seen=exposureIndex(added.map(q=>[q.id,questionFingerprints(q)]));
+    for (const q of added) {
+      assert.equal(q.practiceOnly,true,q.id);
+      for (const part of parts(q)) {
+        const text=part.before+part.after;
+        assert.ok(!text.includes(part.answer),q.id);
+        assert.ok([...text+part.answer+(part.choices||[]).join('')].filter(c=>/\p{Unified_Ideograph}/u.test(c))
+          .every(c=>q.targetChars.includes(c)&&curriculum.glyphs[c]?.grade<=bank.schoolGrade),q.id);
+        if (part.choices) {
+          assert.equal(part.choices.length,2,q.id);
+          assert.equal(part.choices.filter(choice=>markReading(part,choice).status==='correct').length,1,q.id);
+        }
+      }
+      if (q.sectionId==='homophone') {
+        assert.equal(q.items[0].reading,q.items[1].reading,q.id);
+        assert.notEqual(q.items[0].answer,q.items[1].answer,q.id);
+      }
+    }
+    for (const q of bank.questions.filter(q=>!q.practiceOnly&&!q.retired&&!q.examLegacy)) {
+      assert.ok(!seen.has(q.id,questionFingerprints(q)),q.id);
+    }
+    const baseline={...bank,questions:bank.questions.filter(q=>!added.includes(q))};
+    const unit=unitsFor(curriculum,bank.schoolGrade)[0].id;
+    for (const [section,min] of Object.entries(depth)) {
+      const pool=bank.questions.filter(q=>q.sectionId===section&&!q.retired&&!q.examOnly&&!q.examLegacy);
+      assert.ok(questionsThrough(pool,curriculum,bank.schoolGrade,unit).flatMap(parts).length>=min,section);
+    }
+    for (const format of grade===9?['current','stroke-ending']:['current']) {
+      for (const seed of [1,7,23,99]) {
+        assert.deepEqual(mockQuestions(bank,random(seed),format),mockQuestions(baseline,random(seed),format));
+        assert.deepEqual(drawUnseen(bank,format,added.map(q=>[q.id,questionFingerprints(q)]),random(seed)),
+          drawUnseen(baseline,format,[],random(seed)));
+      }
+    }
   }
 });
