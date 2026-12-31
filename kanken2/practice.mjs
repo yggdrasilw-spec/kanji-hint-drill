@@ -9,6 +9,7 @@ import {secondContextsD} from './practice-second-d.mjs';
 import {secondContextsE} from './practice-second-e.mjs';
 import {secondContextsF} from './practice-second-f.mjs';
 import {secondContextsG} from './practice-second-g.mjs';
+import {lexicalDepth} from './practice-lexical.mjs';
 import {extras,formatDepth} from './practice-formats.mjs?v=format-depth-1';
 import {fourKanji,question} from './items.mjs';
 
@@ -63,5 +64,8 @@ export const practiceItems = [
   ...contextualQuestions(secondContextsF,37,'second-f'),
   ...contextualQuestions(secondContextsG,41,'second-g'),
   ...supplemental.flatMap(([section,items])=>items.map((fields,index)=>practice(section,'format-'+(index+1),1,fields))),
+  ...lexicalDepth.structure.map((row,index)=>practice('structure','lexical-'+(index+1),2+Math.floor(index/5),structure(row))),
+  ...[lexicalDepth.opposites,lexicalDepth.synonyms].flatMap((rows,set)=>relations(rows).map((q,index)=>
+    practice('relations','lexical-'+(set+1)+'-'+(index+1),set+2,{...q,kanaBank:q.sharedKanaBank}))),
   ...formatDepthRows.flatMap(([section,items])=>items.map((fields,index)=>practice(section,'format-depth-'+(index+1),2,fields))),
 ];

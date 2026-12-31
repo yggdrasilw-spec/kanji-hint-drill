@@ -12,6 +12,7 @@ import {finishingPracticeSets,lastPracticeSet} from './grade4-practice-finish.mj
 import {grade4SelectionPractice} from './grade4-practice-selection.mjs';
 import {judgeGrade4Writing} from './grade4-writing.mjs';
 import {grade4PracticeFormats} from './grade4-practice-formats.mjs';
+import {grade4PracticeExtra} from './grade4-practice-extra.mjs';
 import {validateGrade4Questions} from './grade4-validation.mjs';
 
 const $ = id => document.getElementById(id);
@@ -54,7 +55,7 @@ try {
   const grade = upperGradeFormats[document.body.dataset.kankenGrade];
   const {added,characters} = upperGradeScope(grade.id,allocation,new Set(Object.keys(curriculum.glyphs)));
   const paths = char => curriculum.glyphs[char]?.paths || references[char] || expansionPaths[char] || batch2Paths[char] || batch3Paths[char] || coveragePaths[char] || [];
-  const questions = [...grade4Questions,...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35,...practiceSets36To43,...finishingPracticeSets,...grade4SelectionPractice,...grade4PracticeFormats];
+  const questions = [...grade4Questions,...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35,...practiceSets36To43,...finishingPracticeSets,...grade4SelectionPractice,...grade4PracticeFormats,...grade4PracticeExtra];
   validateGrade4Questions(questions,characters,paths);
 
   const shell = new DOMParser().parseFromString(markup,'text/html');
@@ -83,6 +84,8 @@ try {
     kankenGrade:grade.id, title:$('grade-title').textContent, questions,
     sections:[
       ...grade.practiceSections,
+      {id:'relations',title:'対義語・類義語',instruction:'読みの候補を手がかりに、空欄の漢字を一字書きましょう。',pointsPerQuestion:1,parts:1,mockCount:0},
+      {id:'correction',title:'誤字訂正',instruction:'誤った字と正しい字を順に書きましょう。',pointsPerQuestion:1,parts:1,mockCount:0},
       {id:'structure',title:'熟語の構成',instruction:'二字の意味の関係を一つ選びましょう。',pointsPerQuestion:1,parts:1,mockCount:0},
       {id:'radical-pair',title:'部首名',instruction:'表示された漢字の部首名を選びましょう。',pointsPerQuestion:1,parts:1,mockCount:0},
       {id:'okurigana',title:'漢字と送り仮名',instruction:'カタカナを漢字一字と送り仮名に直しましょう。',pointsPerQuestion:1,parts:1,mockCount:0},
