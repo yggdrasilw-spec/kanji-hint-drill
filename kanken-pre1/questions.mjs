@@ -16,6 +16,7 @@ import * as rareLiteracy from './practice-rare-literacy.mjs';
 import * as nonstandardContexts from './practice-nonstandard-contexts.mjs';
 import * as formatCoverage from './practice-format-coverage.mjs';
 import * as balancedLiteracy from './practice-balanced-literacy.mjs';
+import * as crossSkills from './practice-cross-skills.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -311,8 +312,7 @@ priorPractice.push(
 );
 
 const makeBalancedPractice=practiceBatch(priorPractice,'balanced');
-export const practiceItems=[
-  ...priorPractice,
+priorPractice.push(
   ...characterPractice(priorPractice,balancedLiteracy,'balanced'),
   ...commonPractice(makeBalancedPractice,[balancedLiteracy.common.slice(0,5),balancedLiteracy.common.slice(5)]),
   ...relationPractice(makeBalancedPractice,[
@@ -323,6 +323,21 @@ export const practiceItems=[
   ...idiomPractice(makeBalancedPractice,[balancedLiteracy.idioms]),
   ...makeBalancedPractice('jukujikun',balancedLiteracy.jukujikun.map((row,index)=>({
     group:Math.floor(index/3),...readRow(row),
+  }))),
+);
+
+const makeCrossPractice=practiceBatch(priorPractice,'cross');
+export const practiceItems=[
+  ...priorPractice,
+  ...characterPractice(priorPractice,crossSkills,'cross'),
+  ...relationPractice(makeCrossPractice,[
+    crossSkills.relations.filter(row=>row[4]==='対義語'),
+    crossSkills.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...proverbPractice(makeCrossPractice,crossSkills.proverbs,5),
+  ...idiomPractice(makeCrossPractice,[crossSkills.idioms]),
+  ...makeCrossPractice('jukujikun',crossSkills.jukujikun.map((row,index)=>({
+    group:Math.floor(index/5),...readRow(row),
   }))),
 ];
 
