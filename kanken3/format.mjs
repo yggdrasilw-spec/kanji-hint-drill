@@ -22,12 +22,12 @@ export const grade3 = {
 function appSection(section, index, mock) {
   return {
     id:section.id,title:section.title,sectionNo:index+1,mockCount:mock ? section.count : 0,parts:1,
-    pointsPerQuestion:section.points,instruction:section.instruction,
+    pointsPerQuestion:section.points,instruction:!mock && section.id==='radical-pair' ? '表示された漢字の部首名を一つ選びましょう。' : section.instruction,
   };
 }
 
 export const mockSections = grade3.paper.sections.map((section,index) => appSection(section,index,true));
-export const practiceSections = ['reading','sentence-writing','four-kanji','structure','homophone','okurigana','correction'].map((id,index) =>
+export const practiceSections = ['reading','sentence-writing','four-kanji','structure','homophone','okurigana','correction','radical-pair','relations','kanji-identification'].map((id,index) =>
   appSection(grade3.paper.sections.find(section=>section.id===id),index,false));
 
 export function grade3Scope(elementary, grade4, allocation) {

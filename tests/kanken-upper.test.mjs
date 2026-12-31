@@ -424,3 +424,105 @@ test('grade four practices three official formats with single answers and distin
     if(q.kanaTail) assert.ok(q.reading.endsWith(q.kanaTail)&&!(q.before+q.after).includes(q.answer),q.id);
   }
 });
+
+test('grades three and four add scoped practice for the remaining question types',async()=>{
+  const [{grade3PracticeExtra},{grade4PracticeExtra},{validateGrade4Questions},
+    {firstGrade3Paper},{secondGrade3Paper},{thirdGrade3Paper},
+    {grade4MockQuestions},{secondGrade4Paper},{thirdGrade4Paper},
+    {exposureIndex,questionFingerprints}]=await Promise.all([
+    import('../kanken3/practice-extra.mjs'),import('../kanken4/grade4-practice-extra.mjs'),
+    import('../kanken4/grade4-validation.mjs'),import('../kanken3/questions.mjs'),
+    import('../kanken3/paper2.mjs'),import('../kanken3/paper3.mjs'),import('../kanken4/grade4-mock-questions.mjs'),
+    import('../kanken4/grade4-mock-paper2.mjs'),import('../kanken4/grade4-mock-paper3.mjs'),
+    import('../kanken/shared/kanken-unseen.mjs'),
+  ]);
+  const grade4=[...Object.keys(glyphs),...read('../kanken/data/upper-allocation.json')['4']];
+  const matches = (grade, names) => Object.assign({},...names.map(name=>read('../kanken'+grade+'/data/'+name+'.json')));
+  const paths3=matches(3,['kanjivg-paths','kanjivg-practice-expansion-paths','kanjivg-practice-coverage-paths']);
+  const paths4=matches(4,['kanjivg-paths','kanjivg-practice-expansion','kanjivg-practice-batch2','kanjivg-practice-batch3','kanjivg-practice-coverage']);
+  const groups=[
+    {rows:grade3PracticeExtra,count:42,scope:new Set([...grade4,...read('../kanken3/data/allocation.json')]),paths:paths3,
+      paper:[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper].flatMap(p=>p.questions)},
+    {rows:grade4PracticeExtra,count:32,scope:new Set(grade4),paths:paths4,
+      paper:[grade4MockQuestions,secondGrade4Paper.questions,thirdGrade4Paper.questions].flat()},
+  ];
+  validateGrade4Questions(grade4PracticeExtra,groups[1].scope,c=>glyphs[c]?.paths||paths4[c]||[]);
+  for(const {rows,count,scope,paths,paper} of groups){
+    assert.equal(rows.length,count);
+    const prior=exposureIndex(paper.map(q=>[q.id,questionFingerprints(q)]));
+    const words=new Set(paper.filter(q=>q.word).map(q=>q.sectionId+'/'+q.word));
+    for(const q of rows){
+      const context=(q.word||'')+(q.before||'')+(q.after||'');
+      assert.ok(han(context+q.answer+(q.choices||[]).join('')).every(c=>scope.has(c)),q.id);
+      assert.ok(q.practiceOnly&&!prior.has(q.id,questionFingerprints(q)),q.id);
+      assert.ok(!q.word||!words.has(q.sectionId+'/'+q.word),q.id);
+      prior.add(q.id,questionFingerprints(q));
+      if(q.word) words.add(q.sectionId+'/'+q.word);
+      if(q.type==='handwriting'){
+        assert.ok([...q.answer].every(c=>(glyphs[c]?.paths||paths[c])?.length),q.id);
+      }
+      if(q.sectionId==='relations'){
+        assert.equal(q.kanaBank.length,new Set(q.kanaBank).size,q.id);
+        assert.equal(q.kanaBank.filter(reading=>reading===q.reading).length,1,q.id);
+        assert.ok(!(q.before+q.after).includes(q.answer),q.id);
+      }
+      if(q.sectionId==='correction'){
+        const [wrong,right]=q.answer;
+        assert.equal([...q.word].filter(c=>c===wrong).length,1,q.id);
+        assert.ok(!q.word.includes(right),q.id);
+      }
+      if(q.choices) assert.equal(q.choices.filter(c=>markReading(q,c).status==='correct').length,1,q.id);
+      if(q.words){
+        assert.equal(q.words.length,3,q.id);
+        assert.ok(q.words.every(word=>[...word].filter(char=>char==='□').length===1),q.id);
+      }
+    }
+  }
+});
+
+test('pre-two spelling and grade-two lexical sets stay inside grade and outside fixed papers',async()=>{
+  const [{practiceItems:pre},{practiceItems:two},{papers:prePapers},{papers:twoPapers}, {exposureIndex,questionFingerprints}]=await Promise.all([
+    import('../kanken-pre2/practice.mjs'),import('../kanken2/practice.mjs'),import('../kanken-pre2/papers.mjs'),import('../kanken2/papers.mjs'),
+    import('../kanken/shared/kanken-unseen.mjs'),
+  ]);
+  const common=[...Object.keys(glyphs),...read('../kanken/data/upper-allocation.json')['4'],
+    ...read('../kanken3/data/allocation.json'),...read('../kanken-pre2/data/allocation.json')];
+  const prePaths=read('../kanken-pre2/data/paths.json'), twoPaths={...prePaths,...read('../kanken2/data/paths.json')};
+  for(const [all,papers,tag,count,scope,paths] of [
+    [pre,prePapers,'-spelling-',24,new Set(common),prePaths],
+    [two,twoPapers,'-lexical-',23,new Set([...common,...read('../kanken2/data/allocation.json')]),twoPaths],
+  ]){
+    const newRows=all.filter(q=>q.id.includes(tag));
+    assert.equal(newRows.length,count);
+    assert.equal(new Set(all.map(q=>q.id)).size,all.length);
+    const fixed=papers.flatMap(p=>p.questions);
+    const known=exposureIndex(fixed.map(q=>[q.id,questionFingerprints(q)]));
+    const words=new Set(fixed.filter(q=>q.word).map(q=>q.sectionId+'/'+q.word));
+    const structures=Map.groupBy(newRows.filter(q=>q.sectionId==='structure'),q=>q.set);
+    for(const set of structures.values()) assert.equal(new Set(set.map(q=>q.answer)).size,5);
+    for(const q of newRows){
+      const context=(q.word||'')+(q.before||'')+(q.after||'');
+      assert.ok(q.practiceOnly&&!known.has(q.id,questionFingerprints(q)),q.id);
+      assert.ok(!q.word||!words.has(q.sectionId+'/'+q.word),q.id);
+      known.add(q.id,questionFingerprints(q));
+      if(q.word) words.add(q.sectionId+'/'+q.word);
+      assert.ok(han(context+(q.type==='handwriting'?q.answer:'')).every(c=>scope.has(c)),q.id);
+      if(q.type==='handwriting'){
+        assert.ok([...q.answer].every(c=>(glyphs[c]?.paths||paths[c])?.length),q.id);
+      }
+      if(q.sectionId==='correction'){
+        const [wrong,right]=q.answer;
+        assert.equal([...q.word].filter(c=>c===wrong).length,1,q.id);
+        assert.ok(!q.word.includes(right),q.id);
+      }else if(q.kanaTail){
+        assert.ok(q.reading.endsWith(q.kanaTail)&&!context.includes(q.answer),q.id);
+      }else if(q.sectionId==='relations'){
+        assert.equal(q.kanaBank.length,new Set(q.kanaBank).size,q.id);
+        assert.equal(q.kanaBank.filter(reading=>reading===q.reading).length,1,q.id);
+        assert.ok(!context.includes(q.answer),q.id);
+      }else{
+        assert.equal(q.choices.filter(c=>markReading(q,c).status==='correct').length,1,q.id);
+      }
+    }
+  }
+});

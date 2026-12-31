@@ -2,6 +2,7 @@ import {coreA} from './practice-core-a.mjs';
 import {coreB} from './practice-core-b.mjs';
 import {secondContexts} from './practice-second-context.mjs';
 import {moreContexts} from './practice-more-contexts.mjs';
+import {extraSpelling} from './practice-spelling.mjs';
 import {extras} from './practice-extras.mjs';
 import {correction,fourKanji,okurigana,onkun,question,radical,reading,relations,structure,writing} from './items.mjs';
 
@@ -44,6 +45,9 @@ export const practiceItems = [
     const set = Math.max(0,...core.filter(q=>q.sectionId===section).map(q=>q.set))+1;
     return items.map((fields,index)=>practice(section,'extension-'+(index+1),set,fields));
   }),
+  ...extraSpelling.correction.map((fields,index)=>practice('correction','spelling-'+(index+1),2+Math.floor(index/6),correction(fields))),
+  ...extraSpelling.okurigana.map(([answer,stem,tail,word,explanation],index)=>
+    practice('okurigana','spelling-'+(index+1),2+Math.floor(index/6),{...okurigana([answer,stem,tail,word]),explanation})),
   ...contextualQuestions(secondContexts,30,'context2'),
   ...contextualQuestions(moreContexts,32,'context3'),
 ];

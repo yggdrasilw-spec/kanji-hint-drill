@@ -1,7 +1,7 @@
 import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-2';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
 import {grade2,mockSections,practiceSections} from './format.mjs';
-import {practiceItems} from './practice.mjs?v=format-depth-1';
+import {practiceItems} from './practice.mjs?v=lexical-depth-1';
 import {papers} from './papers.mjs';
 
 const $ = id => document.getElementById(id);
