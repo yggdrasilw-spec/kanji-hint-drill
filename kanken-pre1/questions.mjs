@@ -10,6 +10,7 @@ import * as dictionary from './practice-dictionary.mjs';
 import * as depth from './practice-depth.mjs';
 import * as breadth from './practice-breadth.mjs';
 import * as contextual from './practice-context.mjs';
+import * as gapCharacters from './practice-gap-characters.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -193,16 +194,19 @@ function proverbPractice(make,source,size) {
   })));
 }
 
+function practiceWriteRow([word,kana,text,note,aliases]) {
+  const suffix=word.match(/[ぁ-ゖ]+$/u)?.[0] || '';
+  if (!suffix) return writeRow([word,kana,text,note,aliases]);
+  const stem=word.slice(0,-suffix.length);
+  const reading=kana.slice(0,-suffix.length);
+  return writing([stem,reading,text.replace('□','□'+suffix)],comment(word+'（'+kana+'）',note));
+}
+
 function depthPractice(prior) {
   const make=practiceBatch(prior,'depth');
-  const write=make('sentence-writing',depth.writing.map(([word,kana,text,note],index)=>{
-    const suffix=word.match(/[ぁ-ゖ]+$/u)?.[0] || '';
-    const end=word.length-suffix.length;
-    return {group:Math.floor(index/9),...writing(
-      [word.slice(0,end),kana.slice(0,kana.length-suffix.length),text.replace('□','□'+suffix)],
-      comment(word+'（'+kana+'）',note),
-    )};
-  }));
+  const write=make('sentence-writing',depth.writing.map((row,index)=>({
+    group:Math.floor(index/9),...practiceWriteRow(row),
+  })));
   const common=commonPractice(make,[depth.common.slice(0,5),depth.common.slice(5,10),depth.common.slice(10)]);
   const pairs=relationPractice(make,[
     depth.relationRows.slice(0,4),depth.relationRows.slice(4,7),
@@ -214,13 +218,18 @@ function depthPractice(prior) {
     ...articlePractice(make,depth.articles,'article-write','W'),
     ...articlePractice(make,depth.articles,'article-read','R')];
 }
+function correctionPractice(make,source) {
+  return make('correction',source.map(([text,wrong,right,word,kana,note],index)=>({
+    group:Math.floor(index/8),...ink(wrong+right,{word:text,boxLabels:['誤字','正字'],
+      ...comment(wrong+' → '+right+'　'+word+'（'+kana+'）',note),
+    }),
+  })));
+}
+
 function breadthPractice(prior) {
   const make=practiceBatch(prior,'breadth');
   const split=(list,size,build)=>list.map((row,index)=>({group:Math.floor(index/size),...build(row)}));
-  const corrections=make('correction',split(breadth.correction,8,([text,wrong,right,word,kana,note])=>
-    ink(wrong+right,{word:text,boxLabels:['誤字','正字'],
-      ...comment(wrong+' → '+right+'　'+word+'（'+kana+'）',note),
-    })));
+  const corrections=correctionPractice(make,breadth.correction);
   const onkun=make('onkun',split(breadth.onkun,7,([char,word,on,kun,text,written,fullKun,kunNote,onNote])=>({
     targetChar:char,
     items:[readRow([word,on,'音　□',onNote]),readRow([char,kun,'訓　'+text])],
@@ -246,11 +255,26 @@ function contextPractice(prior) {
     ...articlePractice(make,contextual.articles,'article-read','R'),
   ];
 }
+function characterPractice(prior) {
+  const make=practiceBatch(prior,'characters');
+  const grouped=(sectionId,source,build)=>make(sectionId,source.map((row,index)=>({
+    group:Math.floor(index/9),...build(row),
+  })));
+  return [
+    ...grouped('sentence-writing',gapCharacters.writing,practiceWriteRow),
+    ...grouped('reading',gapCharacters.reading,readRow),
+    ...grouped('outside',gapCharacters.outside,readRow),
+    ...correctionPractice(make,gapCharacters.correction),
+    ...articlePractice(make,gapCharacters.articles,'article-write','W'),
+    ...articlePractice(make,gapCharacters.articles,'article-read','R'),
+  ];
+}
 const priorPractice=[...releasedPractice,...addedPractice];
 priorPractice.push(...dictionaryPractice(priorPractice));
 priorPractice.push(...depthPractice(priorPractice));
 priorPractice.push(...breadthPractice(priorPractice));
-export const practiceItems=[...priorPractice,...contextPractice(priorPractice)];
+priorPractice.push(...contextPractice(priorPractice));
+export const practiceItems=[...priorPractice,...characterPractice(priorPractice)];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
   const number=index+1;
