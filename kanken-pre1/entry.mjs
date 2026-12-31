@@ -1,5 +1,5 @@
 import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-2';
-import {practiceItems,mockPapers,practiceSections,mockSections} from './questions.mjs?v=character-practice-1';
+import {practiceItems,mockPapers,practiceSections,mockSections} from './questions.mjs?v=paired-practice-1';
 import {confirmWriting} from './writing-policy.mjs';
 const $ = id => document.getElementById(id);
 const mock = document.body.hasAttribute('data-pre1-mock');
