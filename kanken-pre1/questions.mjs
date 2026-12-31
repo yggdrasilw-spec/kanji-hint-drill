@@ -14,6 +14,7 @@ import * as gapCharacters from './practice-gap-characters.mjs';
 import * as pairedLiteracy from './practice-paired-literacy.mjs';
 import * as rareLiteracy from './practice-rare-literacy.mjs';
 import * as nonstandardContexts from './practice-nonstandard-contexts.mjs';
+import * as formatCoverage from './practice-format-coverage.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -229,15 +230,20 @@ function correctionPractice(make,source) {
   })));
 }
 
-function breadthPractice(prior) {
-  const make=practiceBatch(prior,'breadth');
-  const split=(list,size,build)=>list.map((row,index)=>({group:Math.floor(index/size),...build(row)}));
-  const corrections=correctionPractice(make,breadth.correction);
-  const onkun=make('onkun',split(breadth.onkun,7,([char,word,on,kun,text,written,fullKun,kunNote,onNote])=>({
+function onkunPractice(make,source,size) {
+  return make('onkun',source.map(([char,word,on,kun,text,written,fullKun,kunNote,onNote],index)=>({
+    group:Math.floor(index/size),
     targetChar:char,
     items:[readRow([word,on,'音　□',onNote]),readRow([char,kun,'訓　'+text])],
     ...comment(word+'（'+on+'）と'+written+'（'+fullKun+'）',onNote+' '+kunNote),
   })));
+}
+
+function breadthPractice(prior) {
+  const make=practiceBatch(prior,'breadth');
+  const split=(list,size,build)=>list.map((row,index)=>({group:Math.floor(index/size),...build(row)}));
+  const corrections=correctionPractice(make,breadth.correction);
+  const onkun=onkunPractice(make,breadth.onkun,7);
   const words=['outside','jukujikun'].flatMap(id=>make(id,split(breadth[id],9,readRow)));
   return [...corrections,...onkun,...words,
     ...articlePractice(make,breadth.articles,'article-write','W'),
@@ -286,7 +292,23 @@ priorPractice.push(
   ...idiomPractice(makeRarePractice,[rareLiteracy.idioms.slice(0,4),rareLiteracy.idioms.slice(4)]),
   ...makeRarePractice('jukujikun',rareLiteracy.jukujikun.map(row=>({group:0,...readRow(row)}))),
 );
-export const practiceItems=[...priorPractice,...characterPractice(priorPractice,nonstandardContexts,'longform')];
+priorPractice.push(...characterPractice(priorPractice,nonstandardContexts,'longform'));
+const makeFormatPractice=practiceBatch(priorPractice,'formats');
+const formatSynonyms=formatCoverage.relations.filter(row=>row[4]==='類義語');
+export const practiceItems=[
+  ...priorPractice,
+  ...characterPractice(priorPractice,formatCoverage,'formats'),
+  ...onkunPractice(makeFormatPractice,formatCoverage.onkun,8),
+  ...relationPractice(makeFormatPractice,[
+    formatCoverage.relations.filter(row=>row[4]==='対義語'),
+    formatSynonyms.slice(0,4),formatSynonyms.slice(4),
+  ]),
+  ...proverbPractice(makeFormatPractice,formatCoverage.proverbs,4),
+  ...idiomPractice(makeFormatPractice,[formatCoverage.idioms.slice(0,5),formatCoverage.idioms.slice(5)]),
+  ...makeFormatPractice('jukujikun',formatCoverage.jukujikun.map((row,index)=>({
+    group:Math.floor(index/5),...readRow(row),
+  }))),
+];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
   const number=index+1;

@@ -568,7 +568,7 @@ test('pre-one depth sets add reviewed writing and vocabulary without exposing th
   assert.deepEqual(Object.fromEntries([...Map.groupBy(added,q=>q.sectionId)].map(([id,group])=>[id,group.length])),{
     'sentence-writing':18,common:13,relations:14,'four-kanji':18,proverbs:7,'article-write':9,'article-read':9,
   });
-  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-depth-')&&!q.id.startsWith('kp1-breadth-')&&!q.id.startsWith('kp1-context-')&&!q.id.startsWith('kp1-characters-')&&!q.id.startsWith('kp1-paired-')&&!q.id.startsWith('kp1-rare-')&&!q.id.startsWith('kp1-longform-'));
+  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-depth-')&&!q.id.startsWith('kp1-breadth-')&&!q.id.startsWith('kp1-context-')&&!q.id.startsWith('kp1-characters-')&&!q.id.startsWith('kp1-paired-')&&!q.id.startsWith('kp1-rare-')&&!q.id.startsWith('kp1-longform-')&&!q.id.startsWith('kp1-formats-'));
   const papers=mockPapers.flatMap(p=>p.questions);
   const existing=exposureIndex([...prior,...papers].map(q=>[q.id,questionFingerprints(q)]));
   const addedIndex=exposureIndex();
@@ -625,7 +625,7 @@ test('pre-one breadth adds independent practice in correction, on-kun and passag
   assert.deepEqual(Object.fromEntries([...Map.groupBy(added,q=>q.sectionId)].map(([id,group])=>[id,group.length])),{
     correction:24,onkun:28,outside:9,jukujikun:6,'article-write':6,'article-read':6,
   });
-  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-breadth-')&&!q.id.startsWith('kp1-context-')&&!q.id.startsWith('kp1-characters-')&&!q.id.startsWith('kp1-paired-')&&!q.id.startsWith('kp1-rare-')&&!q.id.startsWith('kp1-longform-'));
+  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-breadth-')&&!q.id.startsWith('kp1-context-')&&!q.id.startsWith('kp1-characters-')&&!q.id.startsWith('kp1-paired-')&&!q.id.startsWith('kp1-rare-')&&!q.id.startsWith('kp1-longform-')&&!q.id.startsWith('kp1-formats-'));
   const fixed=mockPapers.flatMap(p=>p.questions);
   const baseline=exposureIndex([...prior,...fixed].map(q=>[q.id,questionFingerprints(q)]));
   const batch=exposureIndex();
@@ -665,7 +665,7 @@ test('pre-one contextual sets expand both passage skills and keep clue groups in
   assert.deepEqual(Object.fromEntries([...Map.groupBy(added,q=>q.sectionId)].map(([id,group])=>[id,group.length])),{
     common:13,relations:12,proverbs:9,'four-kanji':24,'article-write':12,'article-read':12,
   });
-  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-context-')&&!q.id.startsWith('kp1-characters-')&&!q.id.startsWith('kp1-paired-')&&!q.id.startsWith('kp1-rare-')&&!q.id.startsWith('kp1-longform-'));
+  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-context-')&&!q.id.startsWith('kp1-characters-')&&!q.id.startsWith('kp1-paired-')&&!q.id.startsWith('kp1-rare-')&&!q.id.startsWith('kp1-longform-')&&!q.id.startsWith('kp1-formats-'));
   const fixed=mockPapers.flatMap(p=>p.questions);
   const priorKeys=exposureIndex([...prior,...fixed].map(q=>[q.id,questionFingerprints(q)]));
   const batch=exposureIndex();
@@ -708,7 +708,7 @@ test('pre-one direct-character practice introduces reviewed targets with stable 
   assert.deepEqual(Object.fromEntries([...Map.groupBy(added,q=>q.sectionId)].map(([id,group])=>[id,group.length])),{
     'sentence-writing':42,reading:41,outside:7,correction:7,'article-write':6,'article-read':6,
   });
-  const baseline=practiceItems.filter(q=>!q.id.startsWith('kp1-characters-')&&!q.id.startsWith('kp1-paired-')&&!q.id.startsWith('kp1-rare-')&&!q.id.startsWith('kp1-longform-'));
+  const baseline=practiceItems.filter(q=>!q.id.startsWith('kp1-characters-')&&!q.id.startsWith('kp1-paired-')&&!q.id.startsWith('kp1-rare-')&&!q.id.startsWith('kp1-longform-')&&!q.id.startsWith('kp1-formats-'));
   const fixed=mockPapers.flatMap(p=>p.questions);
   const indexed=exposureIndex([...baseline,...fixed].map(q=>[q.id,questionFingerprints(q)]));
   const batch=exposureIndex();
@@ -750,7 +750,7 @@ test('pre-one paired-literacy adds independent coverage while preserving the est
   assert.deepEqual(Object.fromEntries([...Map.groupBy(added,q=>q.sectionId)].map(([id,rows])=>[id,rows.length])),{
     'sentence-writing':29,reading:62,outside:2,'article-write':6,'article-read':6,
   });
-  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-paired-')&&!q.id.startsWith('kp1-rare-')&&!q.id.startsWith('kp1-longform-'));
+  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-paired-')&&!q.id.startsWith('kp1-rare-')&&!q.id.startsWith('kp1-longform-')&&!q.id.startsWith('kp1-formats-'));
   const fixed=mockPapers.flatMap(p=>p.questions);
   const existing=exposureIndex([...prior,...fixed].map(q=>[q.id,questionFingerprints(q)]));
   const batch=exposureIndex();
@@ -793,7 +793,7 @@ test('pre-one rare-character practice covers both passage skills and keeps added
     'sentence-writing':50,reading:7,outside:2,'article-write':6,'article-read':6,
     proverbs:9,'four-kanji':16,jukujikun:5,
   });
-  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-rare-')&&!q.id.startsWith('kp1-longform-'));
+  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-rare-')&&!q.id.startsWith('kp1-longform-')&&!q.id.startsWith('kp1-formats-'));
   const fixed=mockPapers.flatMap(p=>p.questions);
   const existing=exposureIndex([...prior,...fixed].map(q=>[q.id,questionFingerprints(q)]));
   const batch=exposureIndex();
@@ -841,7 +841,7 @@ test('pre-one extends uncommon vocabulary with attested readings and writing gui
   assert.deepEqual(Object.fromEntries([...Map.groupBy(added,q=>q.sectionId)].map(([id,rows])=>[id,rows.length])),{
     'sentence-writing':41,reading:51,outside:4,'article-write':9,'article-read':9,
   });
-  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-longform-'));
+  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-longform-')&&!q.id.startsWith('kp1-formats-'));
   const fixed=mockPapers.flatMap(p=>p.questions);
   const existing=exposureIndex([...prior,...fixed].map(q=>[q.id,questionFingerprints(q)]));
   const batch=exposureIndex();
@@ -874,6 +874,67 @@ test('pre-one extends uncommon vocabulary with attested readings and writing gui
     assert.ok(strokes.every(path=>typeof path==='string'&&/^[Mm]/u.test(path)),char);
   }
   for(const [word,other] of [['閏月','じゅんげつ'],['笈摺','おいずり']]){
+    assert.deepEqual(added.find(q=>q.target===word).acceptedReadings,[other],word);
+  }
+  assert.equal(new Set(practiceItems.map(q=>q.id)).size,practiceItems.length);
+});
+
+test('pre-one adds varied practice formats with separate question histories and verified writing guides',async()=>{
+  const {practiceItems,mockPapers,practiceSections}=await import('../kanken-pre1/questions.mjs');
+  const {confirmWriting}=await import('../kanken-pre1/writing-policy.mjs');
+  const data=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
+  const guides=data('../kanken-pre1/data/format-paths.json');
+  const curriculum=data('../data/curriculum.json').glyphs;
+  const oldGuides={...data('../kanken-pre1/data/paths.json'),...data('../kanken-pre2/data/paths.json'),
+    ...data('../kanken2/data/paths.json'),...data('../kanken-pre1/data/rare-paths.json'),
+    ...data('../kanken-pre1/data/nonstandard-paths.json')};
+  const added=practiceItems.filter(q=>q.id.startsWith('kp1-formats-'));
+  assert.deepEqual(Object.fromEntries([...Map.groupBy(added,q=>q.sectionId)].map(([id,rows])=>[id,rows.length])),{
+    'sentence-writing':14,reading:7,outside:1,correction:15,'article-write':6,'article-read':6,
+    onkun:22,relations:11,proverbs:8,'four-kanji':20,jukujikun:9,
+  });
+  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-formats-'));
+  const fixed=mockPapers.flatMap(p=>p.questions);
+  const existing=exposureIndex([...prior,...fixed].map(q=>[q.id,questionFingerprints(q)]));
+  const batch=exposureIndex();
+  const sets=Map.groupBy(prior,q=>q.sectionId);
+  const used=new Set();
+  for(const q of added){
+    assert.ok(q.practiceOnly&&q.explanation&&practiceSections.some(s=>s.id===q.sectionId),q.id);
+    assert.ok(q.set>Math.max(...sets.get(q.sectionId).map(p=>p.set)),q.id);
+    const signatures=questionFingerprints(q);
+    assert.ok(!existing.has(q.id,signatures),q.id);
+    const own=q.sectionId.startsWith('article-')?signatures.filter(([key])=>key!=='sentence'):signatures;
+    assert.ok(own.length&&!batch.has(q.id,own),q.id);
+    batch.add(q.id,own);
+    if(q.type==='handwriting'){
+      assert.match(q.answer,/^\p{Unified_Ideograph}+$/u,q.id);
+      assert.equal(q.boxes,[...q.answer].length,q.id);
+      if(q.before!=null) assert.ok(!(q.before+q.after).includes(q.answer),q.id);
+      for(const char of q.answer){
+        assert.ok((curriculum[char]?.paths||oldGuides[char]||guides[char])?.length,q.id+' '+char);
+        assert.equal(confirmWriting(char,[[{x:0,y:0},{x:1,y:1}]]).status,'unavailable',q.id);
+        if(guides[char]) used.add(char);
+      }
+      if(q.sectionId==='correction'){
+        const [wrong,right]=q.answer;
+        assert.equal(q.word.split(wrong).length,2,q.id);
+        assert.ok(!q.word.includes(right),q.id);
+      }
+    }else{
+      for(const part of q.items||[q]) assert.equal(markReading(part,part.answer).status,'correct',q.id);
+      if(q.sectionId==='onkun'){
+        assert.equal(q.items.length,2,q.id);
+        assert.equal(q.items[1].target,q.targetChar,q.id);
+      }
+    }
+  }
+  assert.deepEqual([...used].sort(),Object.keys(guides).sort());
+  for(const [char,strokes] of Object.entries(guides)){
+    assert.ok(!curriculum[char]?.paths?.length&&!oldGuides[char],char);
+    assert.ok(strokes.every(path=>typeof path==='string'&&/^[Mm]/u.test(path)),char);
+  }
+  for(const [word,other] of [['海象','かいぞう'],['東風','とうふう']]){
     assert.deepEqual(added.find(q=>q.target===word).acceptedReadings,[other],word);
   }
   assert.equal(new Set(practiceItems.map(q=>q.id)).size,practiceItems.length);
