@@ -893,7 +893,11 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       ? '採点済みの解答はありません'
       : result.score + ' / ' + possible + 'てん' +
         (result.mock && result.score >= bank.passScore ? '　ごうかくの めやすに とどいたよ！' : '');
-    if (result.assessmentMode) {
+    if (result.assessmentMode === 'practice' && !possible) {
+      const assisted = result.rows.some(row => row.assisted) ? 'ヒントを見て練習したよ。' : '';
+      const pending = result.pending ? 'まだ、答えを確認できていない問題があるよ。' : '';
+      $('result-score').textContent = assisted + pending + 'ひとりで答えた問題の点数は、まだありません。';
+    } else if (result.assessmentMode) {
       const threshold = result.assessmentMode==='unseen' ?
         (result.pending ? '採点が確定してから判定します' :
           result.score >= bank.passScore ? '合格の目安に到達' : '合格の目安まで '+(bank.passScore-result.score)+'点') :
