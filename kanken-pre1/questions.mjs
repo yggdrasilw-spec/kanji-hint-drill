@@ -13,6 +13,7 @@ import * as contextual from './practice-context.mjs';
 import * as gapCharacters from './practice-gap-characters.mjs';
 import * as pairedLiteracy from './practice-paired-literacy.mjs';
 import * as rareLiteracy from './practice-rare-literacy.mjs';
+import * as nonstandardContexts from './practice-nonstandard-contexts.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -279,13 +280,13 @@ priorPractice.push(...contextPractice(priorPractice));
 priorPractice.push(...characterPractice(priorPractice,gapCharacters,'characters'));
 priorPractice.push(...characterPractice(priorPractice,pairedLiteracy,'paired'));
 const makeRarePractice=practiceBatch(priorPractice,'rare');
-export const practiceItems=[
-  ...priorPractice,
+priorPractice.push(
   ...characterPractice(priorPractice,rareLiteracy,'rare'),
   ...proverbPractice(makeRarePractice,rareLiteracy.proverbs,5),
   ...idiomPractice(makeRarePractice,[rareLiteracy.idioms.slice(0,4),rareLiteracy.idioms.slice(4)]),
   ...makeRarePractice('jukujikun',rareLiteracy.jukujikun.map(row=>({group:0,...readRow(row)}))),
-];
+);
+export const practiceItems=[...priorPractice,...characterPractice(priorPractice,nonstandardContexts,'longform')];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
   const number=index+1;
