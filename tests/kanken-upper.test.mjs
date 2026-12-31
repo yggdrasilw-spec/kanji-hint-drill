@@ -554,7 +554,7 @@ test('pre-one dictionary practice keeps the fixed papers separate and keeps sele
       assert.equal(q.choices.filter(c=>markReading(q,c).status==='correct').length,1,q.id);
       assert.ok(!q.choices.some(c=>c.includes(q.word)),q.id);
     }
-    if(q.acceptedReadings) assert.deepEqual(q.acceptedReadings,['よし']);
+    if(q.acceptedReadings) assert.equal(new Set(q.acceptedReadings).size,q.acceptedReadings.length,q.id);
     if(q.kanaBank) assert.ok(q.kanaBank.length===4&&q.kanaBank.filter(c=>c.replace(/[〈〉]/gu,'')===q.idiomWord).length===1,q.id);
   }
   const meaningSets=Map.groupBy(added.filter(q=>q.sectionId==='four-kanji'),q=>q.set);
@@ -568,7 +568,7 @@ test('pre-one depth sets add reviewed writing and vocabulary without exposing th
   assert.deepEqual(Object.fromEntries([...Map.groupBy(added,q=>q.sectionId)].map(([id,group])=>[id,group.length])),{
     'sentence-writing':18,common:13,relations:14,'four-kanji':18,proverbs:7,'article-write':9,'article-read':9,
   });
-  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-depth-'));
+  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-depth-')&&!q.id.startsWith('kp1-breadth-'));
   const papers=mockPapers.flatMap(p=>p.questions);
   const existing=exposureIndex([...prior,...papers].map(q=>[q.id,questionFingerprints(q)]));
   const addedIndex=exposureIndex();
@@ -597,4 +597,64 @@ test('pre-one depth sets add reviewed writing and vocabulary without exposing th
   const variant=added.find(q=>q.answer==='遥');
   assert.equal(variant.after.startsWith('か'),true);
   assert.match(variant.explanation,/遙か/u);
+});
+
+test('pre-one contextual readings accept both attested variants without changing the canonical answers',async()=>{
+  const {practiceItems}=await import('../kanken-pre1/questions.mjs');
+  const targets=[
+    ['kp1-dictionary-article-read-09','汀','みぎわ','なぎさ','しおさい'],
+    ['kp1-dictionary-article-read-11','葦','あし','よし','すすき'],
+    ['kp1-breadth-article-read-01','氷柱','つらら','ひょうちゅう','つゆ'],
+    ['kp1-breadth-article-read-05','斑','むら','まだら','もよう'],
+  ];
+  for(const [id,target,canonical,alias,wrong] of targets){
+    const q=practiceItems.find(q=>q.id===id);
+    assert.ok(q,id);
+    assert.equal(q.target,target,id);
+    assert.equal(q.answer,canonical,id);
+    assert.equal(markReading(q,canonical).status,'correct',id);
+    assert.deepEqual(q.acceptedReadings,[alias],id);
+    assert.equal(markReading(q,wrong).status,'wrong',id);
+  }
+});
+
+test('pre-one breadth adds independent practice in correction, on-kun and passage formats',async()=>{
+  const {practiceItems,mockPapers,practiceSections}=await import('../kanken-pre1/questions.mjs');
+  const {confirmWriting}=await import('../kanken-pre1/writing-policy.mjs');
+  const added=practiceItems.filter(q=>q.id.startsWith('kp1-breadth-'));
+  assert.deepEqual(Object.fromEntries([...Map.groupBy(added,q=>q.sectionId)].map(([id,group])=>[id,group.length])),{
+    correction:24,onkun:28,outside:9,jukujikun:6,'article-write':6,'article-read':6,
+  });
+  const prior=practiceItems.filter(q=>!q.id.startsWith('kp1-breadth-'));
+  const fixed=mockPapers.flatMap(p=>p.questions);
+  const baseline=exposureIndex([...prior,...fixed].map(q=>[q.id,questionFingerprints(q)]));
+  const batch=exposureIndex();
+  const setFloor=Map.groupBy(prior,q=>q.sectionId);
+  for(const q of added){
+    assert.ok(q.practiceOnly && q.explanation && practiceSections.some(s=>s.id===q.sectionId),q.id);
+    assert.ok(q.set>Math.max(...setFloor.get(q.sectionId).map(p=>p.set)),q.id);
+    const signatures=questionFingerprints(q);
+    assert.ok(!baseline.has(q.id,signatures),q.id);
+    const own=q.sectionId.startsWith('article-') ? signatures.filter(([key])=>key!=='sentence') : signatures;
+    assert.ok(own.length&&!batch.has(q.id,own),q.id);
+    batch.add(q.id,own);
+    if(q.sectionId==='correction'){
+      const [wrong,right]=q.answer;
+      assert.equal(q.word.split(wrong).length,2,q.id);
+      assert.ok(wrong!==right&&q.boxes===2,q.id);
+      assert.equal(confirmWriting(right,[[{x:0,y:0},{x:1,y:1}]]).status,'unavailable',q.id);
+    }
+    if(q.sectionId==='onkun'){
+      assert.deepEqual(q.items.map(p=>p.target.includes(q.targetChar)),[true,true],q.id);
+      const [on,kun]=q.items;
+      assert.ok(on.target.length>1&&kun.target===q.targetChar,q.id);
+      for(const part of q.items){
+        assert.equal(markReading(part,part.answer).status,'correct',q.id);
+        assert.equal(markReading(part,'あいうえお').status,'wrong',q.id);
+      }
+    }
+    if(q.sectionId==='article-write') assert.ok(!(q.before+q.after).includes(q.answer),q.id);
+  }
+  assert.equal(new Set(practiceItems.map(q=>q.id)).size,practiceItems.length);
+  assert.ok(fixed.every(q=>!q.practiceOnly));
 });

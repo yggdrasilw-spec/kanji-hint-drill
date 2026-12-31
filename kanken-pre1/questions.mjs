@@ -8,6 +8,7 @@ import * as extra from './practice-extra.mjs';
 import * as next from './practice-next.mjs';
 import * as dictionary from './practice-dictionary.mjs';
 import * as depth from './practice-depth.mjs';
+import * as breadth from './practice-breadth.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -138,6 +139,18 @@ function dictionaryPractice(prior) {
   }));
   return [...reads,...meanings,...proverbs,...passages];
 }
+function articlePractice(make,articles,sectionId,kind) {
+  return make(sectionId,articles.flatMap(({label,text,cards},group)=>{
+    const writeTargets=new Map(cards.filter(([type])=>type==='W').map(([,word,kana])=>[word,katakana(kana)]));
+    return cards.filter(([type])=>type===kind).map(([,word,kana,note,aliases])=>{
+      const excerpt=label+'\n'+text.replace(/〔([^〕]+)〕/gu,(_,term)=>
+        term===word ? '□' : writeTargets.get(term) || term);
+      const row=[word,kana,excerpt,note,aliases];
+      return {group,...(kind==='W' ? writeRow(row) : readRow(row))};
+    });
+  }));
+}
+
 function depthPractice(prior) {
   const make=practiceBatch(prior,'depth');
   const write=make('sentence-writing',depth.writing.map(([word,kana,text,note],index)=>{
@@ -184,21 +197,31 @@ function depthPractice(prior) {
   const proverbs=make('proverbs',depth.proverbs.map(([word,,part,kana,text,note],index)=>({
     group:Math.floor(index/7),...writing([part,kana,text],comment(word,note)),
   })));
-  const passages=(sectionId,kind)=>make(sectionId,depth.articles.flatMap(({label,text,cards},group)=>{
-    const writeTargets=new Map(cards.filter(([type])=>type==='W').map(([,word,kana])=>[word,katakana(kana)]));
-    return cards.filter(([type])=>type===kind).map(([,word,kana,note,aliases])=>{
-      const excerpt=label+'\n'+text.replace(/〔([^〕]+)〕/gu,(_,term)=>
-        term===word ? '□' : writeTargets.get(term) || term);
-      const row=[word,kana,excerpt,note,aliases];
-      return {group,...(kind==='W' ? writeRow(row) : readRow(row))};
-    });
-  }));
   return [...write,...common,...pairs,...make('four-kanji',[...fill,...meaning]),...proverbs,
-    ...passages('article-write','W'),...passages('article-read','R')];
+    ...articlePractice(make,depth.articles,'article-write','W'),
+    ...articlePractice(make,depth.articles,'article-read','R')];
+}
+function breadthPractice(prior) {
+  const make=practiceBatch(prior,'breadth');
+  const split=(list,size,build)=>list.map((row,index)=>({group:Math.floor(index/size),...build(row)}));
+  const corrections=make('correction',split(breadth.correction,8,([text,wrong,right,word,kana,note])=>
+    ink(wrong+right,{word:text,boxLabels:['誤字','正字'],
+      ...comment(wrong+' → '+right+'　'+word+'（'+kana+'）',note),
+    })));
+  const onkun=make('onkun',split(breadth.onkun,7,([char,word,on,kun,text,written,fullKun,kunNote,onNote])=>({
+    targetChar:char,
+    items:[readRow([word,on,'音　□',onNote]),readRow([char,kun,'訓　'+text])],
+    ...comment(word+'（'+on+'）と'+written+'（'+fullKun+'）',onNote+' '+kunNote),
+  })));
+  const words=['outside','jukujikun'].flatMap(id=>make(id,split(breadth[id],9,readRow)));
+  return [...corrections,...onkun,...words,
+    ...articlePractice(make,breadth.articles,'article-write','W'),
+    ...articlePractice(make,breadth.articles,'article-read','R')];
 }
 const priorPractice=[...releasedPractice,...addedPractice];
 priorPractice.push(...dictionaryPractice(priorPractice));
-export const practiceItems=[...priorPractice,...depthPractice(priorPractice)];
+priorPractice.push(...depthPractice(priorPractice));
+export const practiceItems=[...priorPractice,...breadthPractice(priorPractice)];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
   const number=index+1;
