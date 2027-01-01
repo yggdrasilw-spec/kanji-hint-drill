@@ -24,6 +24,7 @@ import * as reinforcement from './practice-reinforcement.mjs';
 import * as appliedVocabulary from './practice-applied-vocabulary.mjs';
 import * as readingWriting from './practice-reading-writing.mjs';
 import * as literatePractice from './practice-literate.mjs';
+import * as balancedCoverage from './practice-balanced-coverage.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -427,13 +428,21 @@ priorPractice.push(
 );
 
 const makeLiteratePractice=practiceBatch(priorPractice,'literate');
-export const practiceItems=[
-  ...priorPractice,
+priorPractice.push(
   ...characterPractice(priorPractice,literatePractice,'literate'),
   ...onkunPractice(makeLiteratePractice,literatePractice.onkun,4),
   ...commonPractice(makeLiteratePractice,[literatePractice.common]),
   ...idiomPractice(makeLiteratePractice,[literatePractice.idioms.slice(0,4),literatePractice.idioms.slice(4)]),
   ...makeLiteratePractice('jukujikun',literatePractice.jukujikun.map(row=>({group:0,...readRow(row)}))),
+);
+
+const makeBalancedCoverage=practiceBatch(priorPractice,'coverage');
+export const practiceItems=[
+  ...priorPractice,
+  ...characterPractice(priorPractice,balancedCoverage,'coverage'),
+  ...commonPractice(makeBalancedCoverage,[balancedCoverage.common]),
+  ...idiomPractice(makeBalancedCoverage,[balancedCoverage.idioms]),
+  ...makeBalancedCoverage('jukujikun',balancedCoverage.jukujikun.map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
