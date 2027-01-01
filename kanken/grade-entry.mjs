@@ -28,10 +28,10 @@ try {
       ]).then(groups => groups.flat()) :
         grade >= 7 && grade <= 8 ? import('./shared/elementary-radical-review.mjs').then(module => module.elementaryRadicalReview(grade)) : [],
     grade >= 5 && grade <= 8 ? import('./shared/elementary-reading-sources.mjs?v=shared-reading-review-3').then(module => [...module.readingSourceReferences,...module.sharedReadingSourceReferences]).catch(()=>[]) : [],
-    grade >= 5 && grade <= 8 ? import('./shared/elementary-writing-sources.mjs?v=elementary-writing-contexts-2').then(module => module.sharedWritingSourceReferences).catch(()=>[]) : [],
+    grade >= 5 && grade <= 8 ? import('./shared/elementary-writing-sources.mjs?v=elementary-writing-contexts-3').then(module => module.sharedWritingSourceReferences).catch(()=>[]) : [],
     grade >= 5 && grade <= 8 ? import('./shared/elementary-reading-detail.mjs').then(module => module.elementaryReadingDetail(grade)).catch(()=>[]) : [],
     grade >= 5 && grade <= 9 ? import('./shared/grade7-word-reading.mjs?v=elementary-word-review').then(module => module.elementaryWordReadingReview(grade)) : [],
-    import('./shared/elementary-shared-review.mjs?v=elementary-writing-contexts-2')
+    import('./shared/elementary-shared-review.mjs?v=elementary-writing-contexts-3')
   ]);
   const shell = new DOMParser().parseFromString(markup,'text/html');
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));

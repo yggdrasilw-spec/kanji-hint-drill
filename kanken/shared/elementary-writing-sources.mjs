@@ -221,6 +221,24 @@ export const sharedWritingSourceReferences = `
 56|置|お|kanken7/data/unit-practice.json|k7-unit-coverage6-w-7f6e
 56|良|よ|kanken7/data/unit-practice.json|k7-unit-coverage4-w-826f
 56|量|はか|kanken7/data/unit-practice.json|k7-unit-coverage2-w-91cf-pattern
+57|週|しゅう|kanken9/data/unit-practice.json|k9-unit-elementary2-g2-23-週-w
+57|習|なら|kanken8/data/unit-practice.json|k8-unit-coverage2-w-7fd2
+57|間|ま|kanken9/data/whole-practice.json|k9-whole-practice-write-合間
+57|教|きょう|kanken9/data/unit-practice.json|k9-unit-variant-a-教-w
+57|感|かん|kanken8/data/unit-practice.json|k8-unit-g3-01-w-611f
+57|題|だい|kanken8/data/unit-practice.json|k8-unit-coverage2-w-984c
+57|第|だい|kanken8/data/unit-practice.json|k8-unit-coverage4-w-7b2c
+57|動|うご|kanken8/data/unit-practice.json|k8-unit-coverage2-w-52d5
+57|道|みち|kanken9/data/unit-practice.json|k9-unit-elementary2-g2-27-道-w
+57|時|じ|kanken9/data/whole-practice.json|k9-whole-practice-write-時こく
+578|算|さん|kanken9/data/unit-practice.json|k9-unit-elementary2-g2-11-算-w
+57|遠|とお|kanken9/data/unit-practice.json|k9-unit-elementary2-g2-34-遠-w
+57|心|こころ|kanken9/data/whole-practice.json|k9-whole-practice-write-心づよい
+57|野|や|kanken9/data/unit-practice.json|k9-unit-variant-a-野-w
+56|課|か|kanken7/data/unit-practice.json|k7-unit-coverage7-w-8ab2
+56|軍|ぐん|kanken7/data/unit-practice.json|k7-unit-coverage6-w-8ecd
+56|好|す|kanken7/data/whole-practice.json|k7-whole-practice-250
+56|夫|おっと|kanken7/data/unit-practice.json|k7-unit-coverage6-w-592b
 `.trim().split('\n').flatMap(row=>{
   const [grades,...reference] = row.split('|');
   return [...grades].map(grade=>[grade,...reference]);

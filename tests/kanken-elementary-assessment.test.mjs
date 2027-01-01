@@ -730,8 +730,8 @@ test('5〜10級の模試の直接一字課題には既出と異なる同技能�
         const direct=key(q,p);
         if(!direct||p.cue||wordReadingFor(q,index)) continue;
         const candidates=byKey.get(direct)||[];
-        const expandedWriting=candidates.some(item=>item.id.endsWith('-writing-context-2'));
-        const minimum=grade>=9||expandedWriting?2:1;
+        const expandedWriting=candidates.some(item=>/-writing-context-[23]$/.test(item.id));
+        const minimum=grade>=9||(direct.startsWith('w/')&&grade>=6)||expandedWriting?2:1;
         const available=distinctPracticeQuestions(candidates,[[q.id,reviewQuestionFingerprints(q)]],minimum);
         assert.equal(available.length,minimum,grade+'級 '+q.id+'/'+index+' '+direct);
         checked++;
