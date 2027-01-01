@@ -41,6 +41,7 @@ import * as transferPractice from './practice-transfer.mjs';
 import * as horizonPractice from './practice-horizon.mjs';
 import * as reachPractice from './practice-reach.mjs';
 import * as depthThreePractice from './practice-depth3.mjs';
+import * as nuancePractice from './practice-nuance.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -640,7 +641,7 @@ const throughReach=[
 ];
 
 const makeDepthThreePractice=practiceBatch(throughReach,'depth3');
-export const practiceItems=[
+const throughDepthThree=[
   ...throughReach,
   ...characterPractice(throughReach,depthThreePractice,'depth3'),
   ...commonPractice(makeDepthThreePractice,[depthThreePractice.common.slice(0,4),depthThreePractice.common.slice(4)]),
@@ -652,6 +653,21 @@ export const practiceItems=[
   ...proverbPractice(makeDepthThreePractice,depthThreePractice.proverbs,7),
   ...onkunPractice(makeDepthThreePractice,depthThreePractice.onkun ?? [],6),
   ...makeDepthThreePractice('jukujikun',(depthThreePractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeNuancePractice=practiceBatch(throughDepthThree,'nuance');
+export const practiceItems=[
+  ...throughDepthThree,
+  ...characterPractice(throughDepthThree,nuancePractice,'nuance'),
+  ...commonPractice(makeNuancePractice,[nuancePractice.common]),
+  ...relationPractice(makeNuancePractice,[
+    nuancePractice.relations.filter(row=>row[4]==='対義語'),
+    nuancePractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeNuancePractice,[nuancePractice.idioms]),
+  ...proverbPractice(makeNuancePractice,nuancePractice.proverbs,7),
+  ...onkunPractice(makeNuancePractice,nuancePractice.onkun ?? [],6),
+  ...makeNuancePractice('jukujikun',(nuancePractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
