@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=relation-review';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=word-formation-review';
 import {studiedCharacters} from './studied-characters.mjs';
 import {confirmWriting} from './writing-policy.mjs';
 const $ = id => document.getElementById(id);
@@ -27,7 +27,7 @@ try {
     mock ? null : import('./practice-linked-review.mjs?v=linked-literacy'),
   ]);
   const {mockPapers,mockSections,practiceSections}=bank;
-  const repeat = mock ? [] : await import('../kanken/shared/fixed-review-practice.mjs?v=relation-review').then(module=>module.fixedReviewWithPhrases('pre1'));
+  const repeat = mock ? [] : await import('../kanken/shared/fixed-review-practice.mjs?v=word-formation-review').then(module=>module.fixedReviewWithPhrases('pre1'));
   const practiceItems = mock ? [] : [...bank.practiceItems,...reviewBank.linkedReviewPractice,...repeat];
   const mockItems=mockPapers.flatMap(paper=>paper.questions);
   const outlineSections = [...mockSections.slice(0,9).map(section=>({...section,count:section.mockCount,points:section.pointsPerQuestion})),

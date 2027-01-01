@@ -17,6 +17,10 @@ import {grade4PracticeExamDepth} from '../kanken4/grade4-practice-exam-depth.mjs
 import {grade4PracticeFull} from '../kanken4/grade4-practice-full.mjs';
 import {grade3PracticeIdiomRadical} from '../kanken3/practice-idiom-radical.mjs';
 import {grade3PracticeWordRelations} from '../kanken3/practice-word-relations.mjs';
+import {homophoneContextPractice,structureContextPractice} from '../kanken/shared/structure-homophone-practice.mjs';
+import {grade3PracticeExamDepth} from '../kanken3/practice-exam-depth.mjs';
+import {grade3PracticeFormats} from '../kanken3/practice-formats.mjs';
+import {grade4PracticeFormats} from '../kanken4/grade4-practice-formats.mjs';
 import {relationPractice} from '../kanken/shared/relation-context-practice.mjs';
 import {compoundWritingPractice} from '../kanken/shared/compound-writing-practice.mjs';
 import {compoundReadingPractice} from '../kanken/shared/compound-reading-practice.mjs';
@@ -402,7 +406,7 @@ test('4級の語句別文脈は練習バンクの配当と表示契約を満た�
   const school = load('../data/curriculum.json');
   const allocation = load('../kanken/data/upper-allocation.json');
   const scope = new Set([...Object.keys(school.glyphs),...allocation['4']]);
-  validateGrade4Questions([...phraseContextPractice('4'),...compoundReadingPractice('4'),...compoundWritingPractice('4'),...relationPractice('4')],scope,()=>[1]);
+  validateGrade4Questions([...phraseContextPractice('4'),...compoundReadingPractice('4'),...compoundWritingPractice('4'),...relationPractice('4'),...homophoneContextPractice('4'),...structureContextPractice('4')],scope,()=>[1]);
 });
 
 
@@ -565,4 +569,54 @@ test('固定模試の対義語75欄・類義語75欄は別々の技能として�
       }
     }
   }
+});
+
+
+test('熟語構成120欄と同音・同訓114欄は固定模試の基準を保持して別文脈に進める',()=>{
+  const grades=[
+    ['4',[{questions:grade4MockQuestions},secondGrade4Paper,thirdGrade4Paper],
+      [...grade4PracticeExamDepth,...grade4PracticeFull,...grade4PracticeFormats]],
+    ['3',[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper],
+      [...grade3PracticeExamDepth,...grade3PracticeFormats,...grade3PracticeWordRelations]],
+    ['pre2',pre2Papers,pre2Practice],['2',grade2Papers,grade2Practice],
+  ];
+  const counts={structure:0,'homophone-on':0,'homophone-kun':0};
+  let reused=0;
+  for(const [grade,papers,existing] of grades){
+    const originals=papers.flatMap(p=>p.questions);
+    const byId=new Map(originals.map(q=>[q.id,q]));
+    const exclusions=originals.map(q=>[q.id,phraseReviewFingerprints(q)]);
+    const authored=[...structureContextPractice(grade),...homophoneContextPractice(grade)];
+    const practice=[...existing,...authored];
+    assert(authored.every(q=>q.practiceOnly&&!byId.has(q.id)),grade);
+    assert.equal(new Set(authored.map(q=>q.id)).size,authored.length,grade);
+    for(const q of originals)for(const [index] of (q.items||q.pair||[q]).entries()){
+      const target=phraseReviewTarget(q,index);
+      if(!target || !Object.hasOwn(counts,target.skill))continue;
+      counts[target.skill]++;
+      const row={id:q.id,sectionId:q.sectionId,marks:(q.items||q.pair||[q]).map((_,i)=>
+        i===index?{status:'wrong'}:{status:'blank'})};
+      const result={mock:true,reviewedBank:true,reviewRevision:999,kanjiReviewVersion,rows:[row]};
+      assert.deepEqual(phraseReviewErrors(result,byId).map(x=>x.index),[index],q.id);
+      const same=phraseReviewPractice(practice,target,'same',exclusions);
+      assert.equal(same.length,1,q.id+'/'+index);
+      const candidate=phraseReviewTarget(same[0]);
+      assert.equal(candidate.term,target.term,q.id);
+      assert.equal(candidate.reading,target.reading,q.id);
+      assert.equal(candidate.answer,target.answer,q.id);
+      assert.notEqual(candidate.context,target.context,q.id);
+      if(!authored.includes(same[0]))reused++;
+      const others=phraseReviewPractice(practice,target,'other',exclusions);
+      assert(others.length>=2,q.id+'/'+index);
+      for(const other of others)for(const [i] of (other.items||[other]).entries()){
+        const alternate=phraseReviewTarget(other,i);
+        assert.equal(alternate.skill,target.skill,q.id);
+        assert.equal(alternate.category,target.category,q.id);
+        assert.equal(alternate.type,target.type,q.id);
+        assert.notEqual(alternate.term,target.term,q.id);
+      }
+    }
+  }
+  assert.deepEqual(counts,{structure:120,'homophone-on':108,'homophone-kun':6});
+  assert.equal(reused,1);
 });

@@ -2,6 +2,8 @@ import {assessmentMark} from './kanken-assessment.mjs';
 import {kanjiReviewVersion,reviewQuestionFingerprints} from './kanji-review.mjs';
 import {exposureIndex} from './kanken-unseen.mjs';
 import {relationReviewSources} from './relation-review-sources.mjs';
+import {kunReviewSources,soundReviewSources,structureReviewSources} from './structure-homophone-sources.mjs';
+import {normalizeReading} from '../../reading.mjs';
 
 const parts = q=>q.items || q.pair || [q];
 const normal = value=>String(value ?? '').normalize('NFKC').replace(/[□\p{P}\p{Z}\s]/gu,'');
@@ -52,11 +54,35 @@ function relationTarget(q,p,type) {
     answer:p.answer,reading:p.reading,boxes:p.boxes,withBank:false};
 }
 
+function structureTarget(q,p,type) {
+  if (!upperGrades.has(q.gradeId) || q.sectionId !== 'structure' || type !== 'choice-generic' ||
+      !p.word || p.choices?.length !== 5) return null;
+  const category = p.choices.indexOf(p.answer);
+  if (category<0) return null;
+  const term = p.structureWord || p.word;
+  return {section:q.sectionId,skill:'structure',category,type,grade:q.gradeId,examId:q.id,
+    word:term,term,context:normal(p.word),answer:p.answer,boxes:0,withBank:false};
+}
+
+function soundTarget(q,p,type,index) {
+  if (q.sectionId !== 'homophone' || !p.answer || !p.reading || !(p.before || p.after)) return null;
+  const supported = (q.gradeId === '4' || q.gradeId === '3') && type === 'choice-generic' ||
+    q.gradeId === 'grade2' && type === 'handwriting' && p.boxes === 2;
+  if (!supported) return null;
+  const origin = p.soundSource?.split('/')[0] || q.id;
+  const skill = kunReviewSources.has(origin) ? 'homophone-kun' : 'homophone-on';
+  const reading = normalizeReading(p.reading);
+  return {section:q.sectionId,skill,type,grade:q.gradeId,examId:q.id,index,
+    word:p.focusWord || p.answer,term:p.answer+'/'+reading,reading,
+    context:normal((p.before || '')+'□'+(p.after || '')),answer:p.answer,boxes:p.boxes || 0,withBank:false};
+}
+
 export function phraseReviewTarget(q,index=0) {
   const p = parts(q)[index];
   if (!p || q.retired || q.examLegacy || q.radical || p.cue || p.givenKanji) return null;
   const type = p.type || q.type;
-  const wordQuestion = compoundTarget(q,p,type) || writingTarget(q,p,type);
+  const wordQuestion = compoundTarget(q,p,type) || writingTarget(q,p,type) ||
+    structureTarget(q,p,type) || soundTarget(q,p,type,index);
   if (wordQuestion) return wordQuestion;
   const relation = relationTarget(q,p,type);
   if (relation) return relation;
@@ -81,11 +107,20 @@ export function phraseReviewTarget(q,index=0) {
 }
 
 export function phraseReviewFingerprints(q) {
-  return [...reviewQuestionFingerprints(q),...parts(q).flatMap((_,index)=>{
+  const base = reviewQuestionFingerprints(q);
+  // The generic choice fingerprint would identify these questions by kana alone.
+  // For review, keep the complete sentence and the position of its target instead.
+  const fingerprints = q.sectionId === 'homophone' ?
+    base.filter(([key])=>key!=='prompt/choicegeneric') : base;
+  return [...fingerprints,...parts(q).flatMap((part,index)=>{
     const target = phraseReviewTarget(q,index);
     if (!target) return [];
     const signature = ['slot/phrase/'+target.section+'/'+target.skill+'/'+target.term,target.context];
-    return target.section === 'relations' ? [signature,relationPair(target)] : [signature];
+    if (target.section === 'relations') return [signature,relationPair(target)];
+    if (target.section === 'homophone') {
+      return [signature,['sentence',normal((part.before || '')+part.answer+(part.after || ''))]];
+    }
+    return [signature];
   })];
 }
 
@@ -110,7 +145,7 @@ export function phraseReviewPractice(questions,target,mode,exclusions,limit=3) {
   const terms = new Set();
   const candidates = [];
   for (const q of questions) {
-    if (q.items || q.pair || q.examOnly) continue;
+    if (q.examOnly || ((q.items || q.pair) && target.section !== 'homophone')) continue;
     const next = phraseReviewTarget(q);
     if (!next || next.section !== target.section || next.grade !== target.grade || next.skill !== target.skill || next.type !== target.type ||
         next.boxes !== target.boxes || next.withBank !== target.withBank) continue;
@@ -124,6 +159,18 @@ export function phraseReviewPractice(questions,target,mode,exclusions,limit=3) {
       if (mode === 'same' && (next.reading !== target.reading ||
           (q.id !== 'compound-writing-'+target.examId && q.id !== reusedWriting.get(target.examId)))) continue;
       if (mode === 'other' && next.reading === target.reading) continue;
+    }
+    if (target.section === 'structure') {
+      if (next.category !== target.category) continue;
+      if (mode==='same' ? q.structureSource !== target.examId : !structureReviewSources.has(q.id)) continue;
+    }
+    if (target.section === 'homophone') {
+      const source = target.examId+'/'+target.index;
+      if (mode==='same') {
+        if (q.soundSource !== source &&
+            !(source==='k4-m2-homophone-02-r2/2' && q.id==='k4-practice-exam-depth-homophone-3')) continue;
+      } else if (!soundReviewSources.has(q.id) ||
+          parts(q).some((p,i)=>p.answer===target.answer || phraseReviewTarget(q,i)?.skill!==target.skill)) continue;
     }
     const isRelation = target.section === 'relations';
     if (isRelation) {
@@ -152,6 +199,13 @@ export function phraseReviewPractice(questions,target,mode,exclusions,limit=3) {
 }
 
 export function phraseReviewLabels(target) {
+  if (target.section === 'structure') {
+    return {family:'熟語構成',skill:'成り立ち',same:'同じ熟語の成り立ちを確認',other:'別の熟語で同じ成り立ちを練習'};
+  }
+  if (target.section === 'homophone') {
+    const family = target.skill === 'homophone-kun' ? '同訓異字' : '同音異字';
+    return {family,skill:'漢字',same:'同じ語の漢字を別の文脈で確認',other:'別の語で'+family+'を練習'};
+  }
   if (target.section === 'relations') {
     const family = target.skill === 'antonym' ? '対義語' : '類義語';
     return {family,skill:'漢字',same:'同じ語の'+family+'を別の文脈で確認',other:'別の語で'+family+'を練習'};
@@ -208,4 +262,4 @@ kp1-m3-proverbs-08/0
 kp1-m3-proverbs-09/0
 `.trim().split('\n'));
 
-export const hasSamePhraseReview = (id,index,target)=>target?.skill === 'reading' || target?.skill === 'writing' || target?.section === 'relations' || sameTermSlots.has(id+'/'+index);
+export const hasSamePhraseReview = (id,index,target)=>target?.skill === 'reading' || target?.skill === 'writing' || ['relations','structure','homophone'].includes(target?.section) || sameTermSlots.has(id+'/'+index);

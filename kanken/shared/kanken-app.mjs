@@ -17,7 +17,7 @@ import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.m
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
 import {collectKanjiReview, distinctPracticeQuestions, fixedKanjiReviewPractice, kanjiPracticePool, readingReviewPractice, matchesReadingReference, matchesWritingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=fixed-context-finish';
-import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewLabels,phraseReviewPractice,phraseReviewTarget,relationReviewNotation} from './phrase-review.mjs?v=relation-review';
+import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewLabels,phraseReviewPractice,phraseReviewTarget,relationReviewNotation} from './phrase-review.mjs?v=word-formation-review';
 import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review-2';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=fixed-context-finish';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
@@ -1115,7 +1115,9 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         const item = element('li','','kanji-review-item');
         const labels = phraseReviewLabels(target);
         const number = origin.rows.findIndex(row=>row.id===id)+1;
-        const label = '問題'+number+'　'+labels.family+'・'+labels.skill;
+        const question = byId.get(id);
+        const subpart = (question?.items || question?.pair)?.length > 1 ? 'の'+(index+1) : '';
+        const label = '問題'+number+subpart+'　'+labels.family+'・'+labels.skill;
         item.append(element('strong',label));
         if (id === relationReviewNotation) {
           item.append(element('p','模試欄は「事□」と表示されます。復習では標準の表記で漢字の位置を確かめます。'));
