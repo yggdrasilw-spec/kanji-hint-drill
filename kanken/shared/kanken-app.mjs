@@ -12,11 +12,12 @@ import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, 
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=all-grade-ink-1';
 import {vocabularyHint} from './kanken-vocabulary-hints.mjs?v=school-words-1';
 import {kankenReviewReference,kankenTeacherContext} from './kanken-teacher-review.mjs';
-import {assessmentSections,assessmentText} from './kanken-assessment.mjs';
+import {assessmentMark,assessmentSections,assessmentText} from './kanken-assessment.mjs';
 import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs';
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
 import {collectKanjiReview, distinctPracticeQuestions, fixedKanjiReviewPractice, kanjiPracticePool, readingReviewPractice, matchesReadingReference, matchesWritingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=fixed-context-finish';
+import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewLabels,phraseReviewPractice} from './phrase-review.mjs?v=phrase-review';
 import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review-2';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=fixed-context-finish';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
@@ -139,18 +140,18 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     location.assign(new URL('mock/#kanji-review-result',reviewRoute));
   }
 
-  function launchLinkedPractice(char,skill,expectedReadings) {
+  function launchLinkedPractice(selection) {
     const exclusions = new Map();
     for (const q of [...fixedPapers.values()].flatMap(paper=>paper.questions)) {
-      exclusions.set(q.id,reviewQuestionFingerprints(q));
+      exclusions.set(q.id,selection.phrase ? phraseReviewFingerprints(q) : reviewQuestionFingerprints(q));
     }
     for (const row of result.rows) {
       const q = byId.get(row.id);
-      if (q) exclusions.set(q.id,reviewQuestionFingerprints(q));
+      if (q) exclusions.set(q.id,selection.phrase ? phraseReviewFingerprints(q) : reviewQuestionFingerprints(q));
     }
     try {
       sessionStorage.setItem(reviewTicketKey,JSON.stringify({
-        resultId:result.id,char,skill,expectedReadings,exclusions:[...exclusions],
+        resultId:result.id,...selection,exclusions:[...exclusions],
       }));
     } catch {
       $('review-link-status').textContent = '別の問題を開けません。このブラウザーの保存設定を確認してください。';
@@ -1058,7 +1059,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
           const q = byId.get(id);
           return q && (q.items || q.pair || [q])[index]?.answer;
         }).filter(Boolean))];
-        return () => launchLinkedPractice(char,skill,expectedReadings);
+        return () => launchLinkedPractice({char,skill,expectedReadings});
       }
       const key = char + '/' + skill;
       if (!practiceButtons.has(key)) {
@@ -1091,6 +1092,37 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       prototype ? {label:prototype.newCharacterLabel || prototype.grade.label+'の新出漢字（5級との差）',
         priorLabel:prototype.priorCharacterLabel,wrongOnly:Boolean(mockLink)} :
         {focusSkills:[...(focusReading ? ['reading','writing'] : []),...(membershipPractice.length ? ['radical'] : [])]}));
+    const phraseErrors = mockLink ? phraseReviewErrors(result,byId) : [];
+    if (phraseErrors.length) {
+      const block = element('section','','kanji-review');
+      const title = element('h2','四字熟語・故事の誤答を練習');
+      title.id = 'phrase-review-title';
+      block.setAttribute('aria-labelledby',title.id);
+      block.append(title);
+      if (phraseErrors.some(({id,index})=>!hasSamePhraseReview(id,index))) {
+        block.append(element('p','同じ語の別文脈がない欄では、元の問題から語の意味や表記を確認できます。'));
+      }
+      const list = element('ul','','kanji-review-list');
+      for (const {id,index,target} of phraseErrors) {
+        const item = element('li','','kanji-review-item');
+        const labels = phraseReviewLabels(target);
+        const number = origin.rows.findIndex(row=>row.id===id)+1;
+        const label = '問題'+number+'　'+labels.family+'・'+labels.skill;
+        item.append(element('strong',label));
+        const start = (mode,text) => {
+          const action = button(text,()=>launchLinkedPractice({phrase:{id,index,target,mode}}));
+          action.setAttribute('aria-label',label+'：'+text);
+          action.dataset.phraseReviewSlot = id+'/'+index+'/'+mode;
+          item.append(action);
+        };
+        start('other',labels.other);
+        if (hasSamePhraseReview(id,index)) start('same',labels.same);
+        item.append(button('元の問題を見る',()=>openQuestion(id)));
+        list.append(item);
+      }
+      block.append(list);
+      kanjiPanel.prepend(block);
+    }
     if (model.wordMistakes.length) {
       const block = element('section','','kanji-review');
       block.append(element('h2','まちがえた ことばの読みを練習'));
@@ -1560,9 +1592,20 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
   if (fromPrintShortcut) $('print-mock')?.click();
   else if (fixedPapers && reviewRoute.hash === '#kanji-review-result' && !$('last-result').hidden) {
     $('last-result').click();
-    const title = $('kanji-review-title');
+    let phraseButton;
+    try {
+      const restored = JSON.parse(sessionStorage.getItem(reviewTicketKey));
+      if (restored?.phrase && restored.resultId === result?.id) {
+        const {id,index,mode} = restored.phrase;
+        phraseButton = [...kanjiPanel.querySelectorAll('[data-phrase-review-slot]')]
+          .find(action=>action.dataset.phraseReviewSlot === id+'/'+index+'/'+mode);
+      }
+    } catch {
+      // The result remains available if a browser blocks session storage.
+    }
+    const title = phraseButton || $('kanji-review-title');
     if (title) {
-      title.tabIndex = -1;
+      if (!phraseButton) title.tabIndex = -1;
       title.focus();
     }
   } else if (prototype && !fixedPapers && reviewRoute.hash === '#kanji-review-practice') {
@@ -1570,8 +1613,17 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     let candidates = [];
     try {
       ticket = JSON.parse(sessionStorage.getItem(reviewTicketKey));
-      if (ticket?.resultId && ticket.resultId === state.lastMockResult?.id &&
-          /^[\p{Unified_Ideograph}]$/u.test(ticket.char) && Object.hasOwn(reviewSkills,ticket.skill)) {
+      const savedResult = state.lastMockResult;
+      if (!ticket?.resultId || ticket.resultId !== savedResult?.id) ticket = null;
+      else if (ticket.phrase) {
+        const {id,index,target,mode} = ticket.phrase;
+        const row = savedResult.rows.find(row=>row.id===id);
+        const mark = row?.marks?.[index];
+        if (savedResult.mock && savedResult.kanjiReviewVersion === kanjiReviewVersion && row?.sectionId === target?.section &&
+            mark && mark.status!=='blank' && assessmentMark(row,mark)==='wrong') {
+          candidates = phraseReviewPractice(shuffle(bank.questions),target,mode,ticket.exclusions);
+        } else ticket = null;
+      } else if (/^[\p{Unified_Ideograph}]$/u.test(ticket.char) && Object.hasOwn(reviewSkills,ticket.skill)) {
         candidates = fixedKanjiReviewPractice(bank,ticket.char,ticket.skill,ticket.exclusions,ticket.expectedReadings,shuffle);
       } else ticket = null;
     } catch {
@@ -1584,7 +1636,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     } else {
       const notice = element('section','','home-card');
       notice.setAttribute('aria-labelledby','linked-review-status');
-      const title = element('h2',ticket ? '「'+ticket.char+'」の'+reviewSkills[ticket.skill]+'の別問題はありません。' : '模試の復習情報を読み込めませんでした。');
+      const unavailable = ticket?.phrase ? (ticket.phrase.mode==='same' ?
+        '同じ語を別の文脈で確認できる問題はありません。' : '同じ技能を練習できる別の語の問題はありません。') :
+        ticket ? '「'+ticket.char+'」の'+reviewSkills[ticket.skill]+'の別問題はありません。' : '模試の復習情報を読み込めませんでした。';
+      const title = element('h2',unavailable);
       title.id = 'linked-review-status';
       title.tabIndex = -1;
       notice.append(title,button('模試の結果へ戻る',returnToMockReview));

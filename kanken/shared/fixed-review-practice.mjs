@@ -1,3 +1,4 @@
+import {phraseContextPractice} from './phrase-context-practice.mjs';
 import {reading,writing} from '../../kanken-pre2/items.mjs';
 
 const text = `
@@ -454,4 +455,8 @@ export async function fixedReviewPractice(grade,fetchFile=fetch) {
   }));
   const reused = banks.flatMap(result=>result.status==='fulfilled'?result.value:[]);
   return [...authored,...reused.map((q,index)=>({...q,set:firstSet[grade]+Math.floor((previousLength(grade)+index)/10)}))];
+}
+
+export async function fixedReviewWithPhrases(grade) {
+  return [...await fixedReviewPractice(grade),...phraseContextPractice(grade)];
 }

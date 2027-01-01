@@ -8,9 +8,15 @@ import {mockPapers as pre1Papers} from '../kanken-pre1/mock-questions.mjs';
 import {practiceItems as pre1Practice} from '../kanken-pre1/questions.mjs';
 import {linkedReviewPractice} from '../kanken-pre1/practice-linked-review.mjs';
 import {studiedCharacters} from '../kanken-pre1/studied-characters.mjs';
-import {firstGrade3Paper} from '../kanken3/questions.mjs';
+import {firstGrade3Paper,grade3Practice} from '../kanken3/questions.mjs';
 import {secondGrade3Paper} from '../kanken3/paper2.mjs';
 import {thirdGrade3Paper} from '../kanken3/paper3.mjs';
+import {grade4Questions} from '../kanken4/grade4-questions.mjs';
+import {validateGrade4Questions} from '../kanken4/grade4-validation.mjs';
+import {grade4PracticeExamDepth} from '../kanken4/grade4-practice-exam-depth.mjs';
+import {grade3PracticeIdiomRadical} from '../kanken3/practice-idiom-radical.mjs';
+import {phraseContextPractice} from '../kanken/shared/phrase-context-practice.mjs';
+import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewPractice,phraseReviewTarget} from '../kanken/shared/phrase-review.mjs';
 import {grade4MockQuestions} from '../kanken4/grade4-mock-questions.mjs';
 import {secondGrade4Paper} from '../kanken4/grade4-mock-paper2.mjs';
 import {thirdGrade4Paper} from '../kanken4/grade4-mock-paper3.mjs';
@@ -325,4 +331,71 @@ test('準1級の表外訓「将いる」は下線の「ひき」で採点し、�
     assert(!q.before.includes('将'),q.id);
     assert(q.practiceOnly,q.id);
   }
+});
+
+test('固定模試の四字熟語195欄と故事30欄に同形式の別語があり、同じ語は別文脈だけを出す',()=>{
+  const grades=[
+    ['4',[{questions:grade4MockQuestions},secondGrade4Paper,thirdGrade4Paper],[...grade4Questions,...grade4PracticeExamDepth]],
+    ['3',[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper],[...grade3Practice,...grade3PracticeIdiomRadical]],
+    ['pre2',pre2Papers,pre2Practice],['2',grade2Papers,grade2Practice],['pre1',pre1Papers,pre1Practice],
+  ];
+  let idioms=0,proverbs=0,sameCount=0;
+  for(const [grade,fixed,practice] of grades){
+    const originals=fixed.flatMap(p=>p.questions);
+    const seen=originals.map(q=>[q.id,phraseReviewFingerprints(q)]);
+    const bank=[...practice,...phraseContextPractice(grade)];
+    for(const q of originals)for(const [index] of (q.items||q.pair||[q]).entries()){
+      const target=phraseReviewTarget(q,index);
+      if(!target)continue;
+      if(target.section==='four-kanji')idioms++;
+      else proverbs++;
+      const other=phraseReviewPractice(bank,target,'other',seen);
+      assert(other.length>=2,q.id);
+      assert.equal(new Set(other.map(item=>phraseReviewTarget(item).term)).size,other.length,q.id);
+      for(const item of other){
+        const t=phraseReviewTarget(item);
+        assert.notEqual(t.term,target.term,q.id);
+        assert.deepEqual([t.section,t.skill,t.type,t.boxes,t.withBank],
+          [target.section,target.skill,target.type,target.boxes,target.withBank],q.id);
+      }
+      const same=phraseReviewPractice(bank,target,'same',seen);
+      assert.equal(same.length>0,hasSamePhraseReview(q.id,index),q.id);
+      if(same.length)sameCount++;
+      for(const item of same){
+        const candidate=phraseReviewTarget(item);
+        assert.equal(candidate.term,target.term,q.id);
+        assert.equal(candidate.answer,target.answer,q.id);
+        assert.notEqual(candidate.context,target.context,q.id);
+        if(item.choices)assert.equal(item.choices.filter(choice=>choice===item.answer).length,1,item.id);
+      }
+    }
+  }
+  assert.equal(idioms,195);
+  assert.equal(proverbs,30);
+  assert.equal(sameCount,37);
+});
+
+test('語句の復習は採点済みの誤答だけを扱い、候補が尽きたら空のまま返す',()=>{
+  const q=grade2Papers[0].questions.find(item=>item.id==='k2-four-kanji-m1-01');
+  const byId=new Map([[q.id,q]]);
+  const row={id:q.id,sectionId:q.sectionId,marks:[{status:'review'}]};
+  const result={mock:true,kanjiReviewVersion,reviewedBank:true,reviewRevision:999,rows:[row]};
+  assert.equal(phraseReviewErrors(result,byId).length,0);
+  row.marks[0].manual=false;
+  const [mistake]=phraseReviewErrors(result,byId);
+  assert.equal(mistake.target.skill,'completion');
+  assert.equal(phraseReviewErrors({...result,mock:false},byId).length,0);
+  assert.equal(phraseReviewErrors({...result,rows:[{...row,assisted:true}]},byId).length,0);
+  const bank=phraseContextPractice('2');
+  const exclusions=bank.map(item=>[item.id,phraseReviewFingerprints(item)]);
+  assert.deepEqual(phraseReviewPractice(bank,mistake.target,'same',exclusions),[]);
+  assert.deepEqual(phraseReviewPractice(bank,mistake.target,'other',exclusions),[]);
+});
+
+test('4級の語句別文脈は練習バンクの配当と表示契約を満たす',()=>{
+  const load = path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
+  const school = load('../data/curriculum.json');
+  const allocation = load('../kanken/data/upper-allocation.json');
+  const scope = new Set([...Object.keys(school.glyphs),...allocation['4']]);
+  validateGrade4Questions(phraseContextPractice('4'),scope,()=>[1]);
 });
