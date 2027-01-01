@@ -16,7 +16,7 @@ import {assessmentSections,assessmentText} from './kanken-assessment.mjs';
 import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs';
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
-import {collectKanjiReview, distinctPracticeQuestions, kanjiPracticePool, kanjiReviewVersion, reviewQuestionFingerprints} from './kanji-review.mjs?v=review-practice';
+import {collectKanjiReview, distinctPracticeQuestions, kanjiPracticePool, kanjiReviewVersion, reviewQuestionFingerprints} from './kanji-review.mjs?v=radical-name-review';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=review-practice';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
 import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=all-grade-ink-1';

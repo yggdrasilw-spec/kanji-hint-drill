@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=linked-review';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=radical-name-review';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
 import {grade3,grade3Scope,mockSections,practiceSections} from './format.mjs?v=practice-idiom-radical';
 import {firstGrade3Paper,grade3Practice,grade3PracticeBatches} from './questions.mjs';
@@ -44,7 +44,7 @@ try {
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));
   document.querySelector('footer').prepend(shell.getElementById('grade-credits').content.cloneNode(true));
   document.body.append(shell.getElementById('grade-dialogs').content.cloneNode(true));
-  const [coverageReferences,coverageItems,formatItems,extraItems,examDepthItems,idiomRadicalItems,wordRelationItems] = mockPage ? [{},[],[],[],[],[],[]] : await Promise.all([
+  const [coverageReferences,coverageItems,formatItems,extraItems,examDepthItems,idiomRadicalItems,wordRelationItems,reviewRadicals] = mockPage ? [{},[],[],[],[],[],[],[]] : await Promise.all([
     fetchFromHere('./data/kanjivg-practice-coverage-paths.json'),
     import('./practice-coverage.mjs?v=linked-review').then(({grade3PracticeCoverage,grade3ReviewReading})=>[...grade3PracticeCoverage,...grade3ReviewReading]),
     import('./practice-formats.mjs').then(module=>module.grade3PracticeFormats),
@@ -52,8 +52,9 @@ try {
     import('./practice-exam-depth.mjs').then(module=>module.grade3PracticeExamDepth),
     import('./practice-idiom-radical.mjs').then(module=>module.grade3PracticeIdiomRadical),
     import('./practice-word-relations.mjs').then(module=>module.grade3PracticeWordRelations),
+    import('../kanken/shared/linked-radical-practice.mjs').then(module=>module.radicalReviewPractice('3')),
   ]);
-  const practiceItems = [...practiceBank,...coverageItems,...formatItems,...extraItems,...examDepthItems,...idiomRadicalItems,...wordRelationItems];
+  const practiceItems = [...practiceBank,...coverageItems,...formatItems,...extraItems,...examDepthItems,...idiomRadicalItems,...wordRelationItems,...reviewRadicals];
   $('grade-title').textContent = mockPage ? '漢検3級 模擬テスト' : '漢検3級 練習';
   $('grade-scope').textContent = mockPage ? '2026年度の出題形式で解く、このアプリの独自問題です。' :
     `中学校卒業程度。3級の新出漢字を中心にした独自問題 ${practiceItems.reduce((n,q)=>n+(q.items?.length || 1),0)}小問。`;

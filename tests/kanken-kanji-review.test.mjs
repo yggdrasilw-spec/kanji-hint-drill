@@ -3,6 +3,18 @@ import test from 'node:test';
 import {collectKanjiReview,distinctPracticeQuestions,kanjiPracticePool,kanjiReviewVersion,reviewQuestionFingerprints} from '../kanken/shared/kanji-review.mjs';
 import {createStorage} from '../kanken/shared/kanken-storage.mjs';
 
+import {mockPapers as pre1Papers} from '../kanken-pre1/mock-questions.mjs';
+import {practiceItems as pre1Practice} from '../kanken-pre1/questions.mjs';
+import {linkedReviewPractice} from '../kanken-pre1/practice-linked-review.mjs';
+import {studiedCharacters} from '../kanken-pre1/studied-characters.mjs';
+import {firstGrade3Paper} from '../kanken3/questions.mjs';
+import {secondGrade3Paper} from '../kanken3/paper2.mjs';
+import {thirdGrade3Paper} from '../kanken3/paper3.mjs';
+import {grade4MockQuestions} from '../kanken4/grade4-mock-questions.mjs';
+import {secondGrade4Paper} from '../kanken4/grade4-mock-paper2.mjs';
+import {thirdGrade4Paper} from '../kanken4/grade4-mock-paper3.mjs';
+import {radicalReviewPractice} from '../kanken/shared/linked-radical-practice.mjs';
+
 const curriculum = {
   grades:[{grade:1},{grade:5},{grade:6}],
   glyphs:{一:{grade:1},姿:{grade:6},認:{grade:6},筋:{grade:6},改:{grade:4},整:{grade:3},健:{grade:4},
@@ -156,4 +168,56 @@ test('compares writing sentences by their kanji and context, including when the 
   const duplicate={...first,id:'w-copy'};
   const different={...first,id:'w-practice',before:'古い絵から、武将が頭に載せた',after:'の飾りを描き写した。'};
   assert.deepEqual(distinctPracticeQuestions([duplicate,different],[[first.id,reviewQuestionFingerprints(first)]]),[different]);
+});
+
+
+test('部首の形と名前を区別し、3・4級の固定模試で問う全対象字に部首名の復習がある',()=>{
+  const groups = {
+    '3':[firstGrade3Paper.questions,secondGrade3Paper.questions,thirdGrade3Paper.questions],
+    '4':[grade4MockQuestions,secondGrade4Paper.questions,thirdGrade4Paper.questions],
+  };
+  for (const [grade,papers] of Object.entries(groups)) {
+    const targets = papers.flat().filter(q=>q.sectionId==='radical-pair');
+    const drills = radicalReviewPractice(grade);
+    const signatures = targets.map(q=>[q.id,reviewQuestionFingerprints(q)]);
+    assert.deepEqual(new Set(drills.map(q=>q.targetChar)),new Set(targets.map(q=>q.targetChar || q.target)));
+    assert.equal(drills.length,30);
+    assert.deepEqual([...Map.groupBy(drills,q=>q.set).values()].map(list=>list.length),[10,10,10]);
+    for (const q of drills) {
+      assert.equal(q.practiceOnly,true);
+      assert.equal(q.choices.length,4);
+      assert.equal(new Set(q.choices).size,4);
+      assert.ok(q.choices.includes(q.answer));
+      assert.match(q.answer,/^[ぁ-ゖ]+$/u);
+      const pool = kanjiPracticePool({questions:drills},q.targetChar,'radical',new Set());
+      const copy = {...q,id:q.id+'-copy',choices:q.choices.slice().reverse()};
+      assert.deepEqual(distinctPracticeQuestions([...pool,copy],signatures),[q]);
+    }
+  }
+});
+
+test('準1級の別文脈の練習は模試の一字課題に対応し、模試の題を再利用しない',()=>{
+  const fixed = pre1Papers.flatMap(paper=>paper.questions);
+  const signatures = fixed.map(q=>[q.id,reviewQuestionFingerprints(q)]);
+  const scope = new Set(studiedCharacters);
+  const observed = new Set();
+  const prior = [...signatures,...pre1Practice.map(q=>[q.id,reviewQuestionFingerprints(q)])];
+  assert.equal(distinctPracticeQuestions(linkedReviewPractice,prior,linkedReviewPractice.length).length,linkedReviewPractice.length);
+  for (const q of linkedReviewPractice) {
+    const skill = q.type==='handwriting' ? 'writing' : 'reading';
+    const target = skill==='writing' ? q.answer : q.target;
+    assert.deepEqual((q.before+target+q.after).match(/\p{Unified_Ideograph}/gu).filter(char=>!scope.has(char)),[],q.id);
+    assert.equal(q.practiceOnly,true);
+    assert.ok(typeof q.before==='string' && q.after && !q.before.includes('□') && !q.after.includes('□'),q.id);
+    assert.ok(fixed.some(p=>(p.items || [p]).some(part=>
+      skill==='writing' ? part.type==='handwriting' && part.answer===target :
+      part.type==='reading-choice' && part.target===target)),q.id);
+    assert.equal(observed.has(skill+target),false,q.id);
+    observed.add(skill+target);
+    assert.deepEqual(distinctPracticeQuestions([q],signatures),[q]);
+    if (skill==='writing') {
+      assert.equal(q.boxes,1);
+      assert.equal((q.before+q.after).includes(q.answer),false,q.id);
+    } else assert.equal(q.requireHiragana,true);
+  }
 });

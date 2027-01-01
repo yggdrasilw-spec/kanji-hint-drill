@@ -142,8 +142,12 @@ export function kanjiPracticePool(bank, char, skill, excluded) {
 export function reviewQuestionFingerprints(q) {
   // The kana printed next to a writing blank is a clue, not the filled-in text.
   const writingAnswer = part => (part.type || q.type) === 'handwriting' ? {...part,target:undefined} : part;
-  return questionFingerprints(q.items ? {...q,items:q.items.map(writingAnswer)} :
+  const fingerprints = questionFingerprints(q.items ? {...q,items:q.items.map(writingAnswer)} :
     q.pair ? {...q,pair:q.pair.map(writingAnswer)} : writingAnswer(q));
+  if (q.sectionId !== 'radical-pair') return fingerprints;
+  // Choosing a radical's shape and recalling its name are distinct tasks.
+  const isName = partsOf(q).every(part=>/^[ぁ-ゖー]+$/u.test(part.answer));
+  return fingerprints.map(([key,text])=>[key+(isName ? '/radical-name' : '/radical-shape'),text]);
 }
 
 export function distinctPracticeQuestions(candidates,exclusions,limit=3) {

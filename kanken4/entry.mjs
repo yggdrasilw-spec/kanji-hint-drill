@@ -1,4 +1,5 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=linked-review';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=radical-name-review';
+import {radicalReviewPractice} from '../kanken/shared/linked-radical-practice.mjs';
 import {upperGradeFormats,upperGradeScope} from '../kanken/upper-grade-formats.mjs';
 import {grade4Questions} from './grade4-questions.mjs';
 import {practiceSets4To6} from './grade4-practice-sets-4-6.mjs';
@@ -57,7 +58,7 @@ try {
   const grade = upperGradeFormats[document.body.dataset.kankenGrade];
   const {added,characters} = upperGradeScope(grade.id,allocation,new Set(Object.keys(curriculum.glyphs)));
   const paths = char => curriculum.glyphs[char]?.paths || references[char] || expansionPaths[char] || batch2Paths[char] || batch3Paths[char] || coveragePaths[char] || [];
-  const questions = [...grade4Questions,...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35,...practiceSets36To43,...finishingPracticeSets,...grade4SelectionPractice,...grade4PracticeFormats,...grade4PracticeExtra,...grade4PracticeFull,...grade4PracticeExamDepth];
+  const questions = [...grade4Questions,...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35,...practiceSets36To43,...finishingPracticeSets,...grade4SelectionPractice,...grade4PracticeFormats,...grade4PracticeExtra,...grade4PracticeFull,...grade4PracticeExamDepth,...radicalReviewPractice('4')];
   validateGrade4Questions(questions,characters,paths);
 
   const shell = new DOMParser().parseFromString(markup,'text/html');

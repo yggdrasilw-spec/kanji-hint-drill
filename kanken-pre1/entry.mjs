@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=linked-review';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=radical-name-review';
 import {studiedCharacters} from './studied-characters.mjs';
 import {confirmWriting} from './writing-policy.mjs';
 const $ = id => document.getElementById(id);
@@ -19,13 +19,15 @@ function formatPrompt(root) {
   }
 }
 try {
-  const [bank,guideLoader,markup,curriculum,extra,pre2,grade2]=await Promise.all([
-    mock ? import('./mock-questions.mjs') : import('./questions.mjs?v=format-final-1'),
+  const [bank,guideLoader,markup,curriculum,extra,pre2,grade2,reviewBank]=await Promise.all([
+    mock ? import('./mock-questions.mjs') : import('./questions.mjs?v=radical-name-review'),
     mock ? null : import('./practice-guide-loader.mjs'),
     load('../kanken/grade-page.html','text'),load('../data/curriculum.json'),load('./data/paths.json'),
     load('../kanken-pre2/data/paths.json'),load('../kanken2/data/paths.json'),
+    mock ? null : import('./practice-linked-review.mjs'),
   ]);
-  const {mockPapers,mockSections,practiceItems,practiceSections}=bank;
+  const {mockPapers,mockSections,practiceSections}=bank;
+  const practiceItems = mock ? [] : [...bank.practiceItems,...reviewBank.linkedReviewPractice];
   const mockItems=mockPapers.flatMap(paper=>paper.questions);
   const outlineSections = [...mockSections.slice(0,9).map(section=>({...section,count:section.mockCount,points:section.pointsPerQuestion})),
     {id:'article-write',title:'文章題（書き取り5・読み10）',count:15,totalPoints:20}];
