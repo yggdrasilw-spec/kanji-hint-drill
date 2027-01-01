@@ -1,7 +1,7 @@
 import {startKanken} from '../kanken/shared/kanken-app.mjs?v=linked-review';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
 import {gradePre2,gradePre2Scope,mockSections,practiceSections} from './format.mjs';
-import {practiceItems as regularPractice} from './practice.mjs?v=new-direct';
+import {practiceItems as regularPractice} from './practice.mjs?v=direct-finish';
 import {papers} from './papers.mjs';
 
 const $ = id => document.getElementById(id);

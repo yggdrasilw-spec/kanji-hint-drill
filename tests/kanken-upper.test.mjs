@@ -6110,49 +6110,54 @@ test('準2級と2級の新出字を、別々の文脈で一字ずつ読み書き
   }
 });
 
-test('2級の新出字を一字ずつ読む・書く練習が全てそろい、固定模試や既存文と分離する',()=>{
-  const allocation=[...read('../kanken2/data/allocation.json')];
-  const allocated=new Set(allocation);
-  const allowed=new Set([...Object.keys(glyphs),...read('../kanken/data/upper-allocation.json')['4'],
-    ...read('../kanken3/data/allocation.json'),...read('../kanken-pre2/data/allocation.json'),...allocation]);
-  const paths=read('../kanken2/data/paths.json');
-  const labels=new Set(read('../assets/labels.json'));
-  const added=gradeTwoPractice.filter(q=>q.id.includes('direct-finish'));
-  const old=[...gradeTwoPractice.filter(q=>!added.includes(q)),...grade2LinkedPractice];
-  const newTargets=(items,skill)=>new Set(items.flatMap(q=>{
-    if (q.retired || q.examOnly || q.examLegacy || q.radical) return [];
-    return (q.items||q.pair||[q]).filter(p=>!p.givenKanji && (!p.cue || p.practiceCue)).flatMap(p=>{
-      if (skill==='reading' && ['reading','reading-choice'].includes(p.type||q.type)) return allocated.has(p.target)?[p.target]:[];
-      if (skill==='writing' && p.type==='handwriting' && p.boxes===1 && !p.kanaTail &&
-        !['relations','antonym','four-kanji','proverbs','common'].includes(q.sectionId)) return allocated.has(p.answer)?[p.answer]:[];
-      return [];
-    });
-  }));
-  for(const skill of ['reading','writing']){
-    const prior=newTargets(old,skill);
-    const fresh=newTargets(added,skill);
-    assert.deepEqual([...fresh].sort(),allocation.filter(c=>!prior.has(c)).sort());
-    assert.equal(added.filter(q=>q.sectionId===(skill==='reading'?'reading':'sentence-writing')).length,fresh.size);
-  }
-  const fixed=gradeTwoPapers.flatMap(p=>p.questions);
-  const seen=exposureIndex([...fixed,...old].map(q=>[q.id,reviewQuestionFingerprints(q)]));
-  const normalize=text=>text.normalize('NFKC').replace(/[ァ-ヶ]/gu,c=>String.fromCharCode(c.charCodeAt(0)-96))
-    .replace(/[\p{P}\p{Z}\p{S}\s]/gu,'');
-  const format=q=>normalize([q.before,['handwriting','correction'].includes(q.type)?q.answer:q.target,q.kanaTail,q.after].join(''));
-  const prompts=new Set([...old,...fixed].flatMap(q=>q.items||q.pair||[q]).filter(q=>q.before!=null).map(format));
-  const ids=new Set([...old,...fixed].map(q=>q.id));
-  const sets=Map.groupBy(old,q=>q.sectionId);
-  for(const q of added){
-    const target=q.type==='handwriting'?q.answer:q.target;
-    const signatures=reviewQuestionFingerprints(q);
-    assert(q.practiceOnly && allocated.has(target) && !ids.has(q.id) &&
-      !(sets.get(q.sectionId)||[]).some(old=>old.set===q.set),q.id);
-    assert(han(q.before+q.after).every(c=>allowed.has(c)),q.id);
-    if(q.type==='handwriting') assert(q.boxes===1 && labels.has(target) && paths[target]?.length,q.id);
-    else assert(q.requireHiragana && /^[ぁ-ゖー]+$/u.test(q.answer),q.id);
-    assert(!seen.has(q.id,signatures) && !prompts.has(format(q)),q.id);
-    seen.add(q.id,signatures);
-    prompts.add(format(q));
-    ids.add(q.id);
-  }
-});
+for (const [folder,practice,linked,papers] of [
+  ['kanken2',gradeTwoPractice,grade2LinkedPractice,gradeTwoPapers],
+  ['kanken-pre2',preTwoPractice,pre2LinkedPractice,preTwoPapers],
+]) {
+  test(folder+'の新出字を一字ずつ読む・書く練習が全てそろい、固定模試や既存文と分離する',()=>{
+    const allocation=[...read('../'+folder+'/data/allocation.json')];
+    const allocated=new Set(allocation);
+    const allowed=new Set([...Object.keys(glyphs),...read('../kanken/data/upper-allocation.json')['4'],
+      ...read('../kanken3/data/allocation.json'),...read('../kanken-pre2/data/allocation.json'),...allocation]);
+    const paths=read('../'+folder+'/data/paths.json');
+    const labels=new Set(read('../assets/labels.json'));
+    const added=practice.filter(q=>q.id.includes('direct-finish'));
+    const old=[...practice.filter(q=>!added.includes(q)),...linked];
+    const newTargets=(items,skill)=>new Set(items.flatMap(q=>{
+      if (q.retired || q.examOnly || q.examLegacy || q.radical) return [];
+      return (q.items||q.pair||[q]).filter(p=>!p.givenKanji && (!p.cue || p.practiceCue)).flatMap(p=>{
+        if (skill==='reading' && ['reading','reading-choice'].includes(p.type||q.type)) return allocated.has(p.target)?[p.target]:[];
+        if (skill==='writing' && p.type==='handwriting' && p.boxes===1 && !p.kanaTail &&
+          !['relations','antonym','four-kanji','proverbs','common'].includes(q.sectionId)) return allocated.has(p.answer)?[p.answer]:[];
+        return [];
+      });
+    }));
+    for(const skill of ['reading','writing']){
+      const prior=newTargets(old,skill);
+      const fresh=newTargets(added,skill);
+      assert.deepEqual([...fresh].sort(),allocation.filter(c=>!prior.has(c)).sort());
+      assert.equal(added.filter(q=>q.sectionId===(skill==='reading'?'reading':'sentence-writing')).length,fresh.size);
+    }
+    const fixed=papers.flatMap(p=>p.questions);
+    const seen=exposureIndex([...fixed,...old].map(q=>[q.id,reviewQuestionFingerprints(q)]));
+    const normalize=text=>text.normalize('NFKC').replace(/[ァ-ヶ]/gu,c=>String.fromCharCode(c.charCodeAt(0)-96))
+      .replace(/[\p{P}\p{Z}\p{S}\s]/gu,'');
+    const format=q=>normalize([q.before,['handwriting','correction'].includes(q.type)?q.answer:q.target,q.kanaTail,q.after].join(''));
+    const prompts=new Set([...old,...fixed].flatMap(q=>q.items||q.pair||[q]).filter(q=>q.before!=null).map(format));
+    const ids=new Set([...old,...fixed].map(q=>q.id));
+    const sets=Map.groupBy(old,q=>q.sectionId);
+    for(const q of added){
+      const target=q.type==='handwriting'?q.answer:q.target;
+      const signatures=reviewQuestionFingerprints(q);
+      assert(q.practiceOnly && allocated.has(target) && !ids.has(q.id) &&
+        !(sets.get(q.sectionId)||[]).some(old=>old.set===q.set),q.id);
+      assert(han(q.before+q.after).every(c=>allowed.has(c)),q.id);
+      if(q.type==='handwriting') assert(q.boxes===1 && labels.has(target) && paths[target]?.length,q.id);
+      else assert(q.requireHiragana && /^[ぁ-ゖー]+$/u.test(q.answer),q.id);
+      assert(!seen.has(q.id,signatures) && !prompts.has(format(q)),q.id);
+      seen.add(q.id,signatures);
+      prompts.add(format(q));
+      ids.add(q.id);
+    }
+  });
+}
