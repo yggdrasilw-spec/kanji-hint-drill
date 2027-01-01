@@ -56,6 +56,7 @@ import * as breadthThreePractice from './practice-breadth3.mjs';
 import * as precisionPractice from './practice-precision.mjs';
 import * as literacyTwoPractice from './practice-literacy2.mjs';
 import * as breadthFourPractice from './practice-breadth4.mjs';
+import * as depthFivePractice from './practice-depth5.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -880,7 +881,7 @@ const throughLiteracyTwo=[
 ];
 
 const makeBreadthFourPractice=practiceBatch(throughLiteracyTwo,'breadth4');
-export const practiceItems=[
+const throughBreadthFour=[
   ...throughLiteracyTwo,
   ...characterPractice(throughLiteracyTwo,breadthFourPractice,'breadth4'),
   ...commonPractice(makeBreadthFourPractice,[breadthFourPractice.common]),
@@ -892,6 +893,21 @@ export const practiceItems=[
   ...proverbPractice(makeBreadthFourPractice,breadthFourPractice.proverbs,7),
   ...onkunPractice(makeBreadthFourPractice,breadthFourPractice.onkun ?? [],6),
   ...makeBreadthFourPractice('jukujikun',(breadthFourPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeDepthFivePractice=practiceBatch(throughBreadthFour,'depth5');
+export const practiceItems=[
+  ...throughBreadthFour,
+  ...characterPractice(throughBreadthFour,depthFivePractice,'depth5'),
+  ...commonPractice(makeDepthFivePractice,[depthFivePractice.common]),
+  ...relationPractice(makeDepthFivePractice,[
+    depthFivePractice.relations.filter(row=>row[4]==='対義語'),
+    depthFivePractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeDepthFivePractice,[depthFivePractice.idioms]),
+  ...proverbPractice(makeDepthFivePractice,depthFivePractice.proverbs,7),
+  ...onkunPractice(makeDepthFivePractice,depthFivePractice.onkun ?? [],6),
+  ...makeDepthFivePractice('jukujikun',(depthFivePractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
