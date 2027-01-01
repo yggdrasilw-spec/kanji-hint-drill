@@ -68,6 +68,7 @@ import * as craftPractice from './practice-craft.mjs';
 import * as botanyPractice from './practice-botany.mjs';
 import * as variedThreePractice from './practice-varied3.mjs';
 import * as repairPractice from './practice-repair.mjs';
+import * as balanceThreePractice from './practice-balance3.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -1092,7 +1093,7 @@ const throughVariedThree=[
 ];
 
 const makeRepairPractice=practiceBatch(throughVariedThree,'repair');
-export const practiceItems=[
+const throughRepair=[
   ...throughVariedThree,
   ...characterPractice(throughVariedThree,repairPractice,'repair'),
   ...commonPractice(makeRepairPractice,[repairPractice.common]),
@@ -1106,6 +1107,23 @@ export const practiceItems=[
   ...proverbPractice(makeRepairPractice,repairPractice.proverbs,7),
   ...onkunPractice(makeRepairPractice,repairPractice.onkun ?? [],6),
   ...makeRepairPractice('jukujikun',(repairPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeBalanceThreePractice=practiceBatch(throughRepair,'balance3');
+export const practiceItems=[
+  ...throughRepair,
+  ...characterPractice(throughRepair,balanceThreePractice,'balance3'),
+  ...commonPractice(makeBalanceThreePractice,[balanceThreePractice.common]),
+  ...relationPractice(makeBalanceThreePractice,[
+    balanceThreePractice.relations.filter(row=>row[4]==='対義語'),
+    balanceThreePractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeBalanceThreePractice,[
+    balanceThreePractice.idioms,
+  ]),
+  ...proverbPractice(makeBalanceThreePractice,balanceThreePractice.proverbs,7),
+  ...onkunPractice(makeBalanceThreePractice,balanceThreePractice.onkun ?? [],6),
+  ...makeBalanceThreePractice('jukujikun',(balanceThreePractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
