@@ -20,7 +20,7 @@ function formatPrompt(root) {
 }
 try {
   const [bank,guideLoader,markup,curriculum,extra,pre2,grade2]=await Promise.all([
-    mock ? import('./mock-questions.mjs') : import('./questions.mjs?v=pre1-split-1'),
+    mock ? import('./mock-questions.mjs') : import('./questions.mjs?v=scope-review-1'),
     mock ? null : import('./practice-guide-loader.mjs'),
     load('../kanken/grade-page.html','text'),load('../data/curriculum.json'),load('./data/paths.json'),
     load('../kanken-pre2/data/paths.json'),load('../kanken2/data/paths.json'),
@@ -99,6 +99,7 @@ try {
     './data/coverage13-paths.json',
     './data/coverage14-paths.json',
     './data/coverage15-paths.json',
+    './data/scope-review-paths.json',
   ],path=>load(path,'json',{signal:AbortSignal.timeout(3500)}),
   path=>load(path,'json',{cache:'reload',signal:AbortSignal.timeout(3500)}));
   const shell=new DOMParser().parseFromString(markup,'text/html');

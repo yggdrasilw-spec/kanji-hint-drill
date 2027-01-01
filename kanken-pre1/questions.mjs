@@ -81,6 +81,7 @@ import * as coverageTwelvePractice from './practice-coverage12.mjs';
 import * as coverageThirteenPractice from './practice-coverage13.mjs';
 import * as coverageFourteenPractice from './practice-coverage14.mjs';
 import * as coverageFifteenPractice from './practice-coverage15.mjs';
+import * as scopeReview from './practice-scope-review.mjs';
 
 const practicePools = [
   ['reading',rows(practice.readDrills).map(readRow)],
@@ -1270,7 +1271,7 @@ const throughCoverageFourteen=[
 ];
 
 const makeCoverageFifteenPractice=practiceBatch(throughCoverageFourteen,'coverage15');
-export const practiceItems=[
+const throughCoverageFifteen=[
   ...throughCoverageFourteen,
   ...makeCoverageFifteenPractice('sentence-writing',[
     ...coverageFifteenPractice.writing.map((row,index)=>({
@@ -1293,6 +1294,11 @@ export const practiceItems=[
   ...proverbPractice(makeCoverageFifteenPractice,coverageFifteenPractice.proverbs,7),
   ...onkunPractice(makeCoverageFifteenPractice,coverageFifteenPractice.onkun ?? [],6),
   ...makeCoverageFifteenPractice('jukujikun',(coverageFifteenPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+export const practiceItems=[
+  ...throughCoverageFifteen,
+  ...characterPractice(throughCoverageFifteen,scopeReview,'scope-review'),
 ];
 
 export {mockItems, mockPaper, mockPapers, mockSections} from './mock-questions.mjs';
