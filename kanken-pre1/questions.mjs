@@ -83,6 +83,7 @@ import * as coverageFourteenPractice from './practice-coverage14.mjs';
 import * as coverageFifteenPractice from './practice-coverage15.mjs';
 import * as scopeReview from './practice-scope-review.mjs';
 import * as formatRound from './practice-format-round.mjs';
+import * as formatFinal from './practice-format-final.mjs';
 
 const practicePools = [
   ['reading',rows(practice.readDrills).map(readRow)],
@@ -1303,7 +1304,7 @@ const throughScopeReview=[
 ];
 
 const makeFormatRound=practiceBatch(throughScopeReview,'format-round');
-export const practiceItems=[
+const throughFormatRound=[
   ...throughScopeReview,
   ...commonPractice(makeFormatRound,formatRound.common,formatRound.commonDistractors),
   ...relationPractice(makeFormatRound,formatRound.relations),
@@ -1313,6 +1314,17 @@ export const practiceItems=[
   ...correctionPractice(makeFormatRound,formatRound.corrections),
   ...articlePractice(makeFormatRound,formatRound.articles,'article-write','W'),
   ...articlePractice(makeFormatRound,formatRound.articles,'article-read','R'),
+];
+
+const makeFormatFinal=practiceBatch(throughFormatRound,'format-final');
+export const practiceItems=[
+  ...throughFormatRound,
+  ...commonPractice(makeFormatFinal,formatFinal.common,formatFinal.commonDistractors),
+  ...relationPractice(makeFormatFinal,formatFinal.relations),
+  ...idiomPractice(makeFormatFinal,formatFinal.idiomCompletion,formatFinal.idiomMeaning),
+  ...proverbPractice(makeFormatFinal,formatFinal.proverbs,10),
+  ...articlePractice(makeFormatFinal,formatFinal.articles,'article-write','W'),
+  ...articlePractice(makeFormatFinal,formatFinal.articles,'article-read','R'),
 ];
 
 export {mockItems, mockPaper, mockPapers, mockSections} from './mock-questions.mjs';

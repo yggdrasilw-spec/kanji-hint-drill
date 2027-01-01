@@ -20,7 +20,7 @@ function formatPrompt(root) {
 }
 try {
   const [bank,guideLoader,markup,curriculum,extra,pre2,grade2]=await Promise.all([
-    mock ? import('./mock-questions.mjs') : import('./questions.mjs?v=format-round-1'),
+    mock ? import('./mock-questions.mjs') : import('./questions.mjs?v=format-final-1'),
     mock ? null : import('./practice-guide-loader.mjs'),
     load('../kanken/grade-page.html','text'),load('../data/curriculum.json'),load('./data/paths.json'),
     load('../kanken-pre2/data/paths.json'),load('../kanken2/data/paths.json'),
