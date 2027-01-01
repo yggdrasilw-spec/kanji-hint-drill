@@ -49,6 +49,7 @@ import * as formatsTwoPractice from './practice-formats2.mjs';
 import * as contextThreePractice from './practice-context3.mjs';
 import * as formsThreePractice from './practice-forms3.mjs';
 import * as usageTwoPractice from './practice-usage2.mjs';
+import * as lexicalThreePractice from './practice-lexical3.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -768,7 +769,7 @@ const throughFormsThree=[
 ];
 
 const makeUsageTwoPractice=practiceBatch(throughFormsThree,'usage2');
-export const practiceItems=[
+const throughUsageTwo=[
   ...throughFormsThree,
   ...characterPractice(throughFormsThree,usageTwoPractice,'usage2'),
   ...commonPractice(makeUsageTwoPractice,[usageTwoPractice.common]),
@@ -780,6 +781,21 @@ export const practiceItems=[
   ...proverbPractice(makeUsageTwoPractice,usageTwoPractice.proverbs,7),
   ...onkunPractice(makeUsageTwoPractice,usageTwoPractice.onkun ?? [],6),
   ...makeUsageTwoPractice('jukujikun',(usageTwoPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeLexicalThreePractice=practiceBatch(throughUsageTwo,'lexical3');
+export const practiceItems=[
+  ...throughUsageTwo,
+  ...characterPractice(throughUsageTwo,lexicalThreePractice,'lexical3'),
+  ...commonPractice(makeLexicalThreePractice,[lexicalThreePractice.common]),
+  ...relationPractice(makeLexicalThreePractice,[
+    lexicalThreePractice.relations.filter(row=>row[4]==='対義語'),
+    lexicalThreePractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeLexicalThreePractice,[lexicalThreePractice.idioms]),
+  ...proverbPractice(makeLexicalThreePractice,lexicalThreePractice.proverbs,7),
+  ...onkunPractice(makeLexicalThreePractice,lexicalThreePractice.onkun ?? [],6),
+  ...makeLexicalThreePractice('jukujikun',(lexicalThreePractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
