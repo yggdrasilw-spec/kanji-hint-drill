@@ -18,7 +18,7 @@ import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
 import {collectKanjiReview, distinctPracticeQuestions, kanjiPracticePool, readingReviewPractice, matchesReadingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=whole-word-reading';
 import {wordReadingFor} from './grade7-word-reading.mjs';
-import {renderKanjiReview} from './kanji-review-view.mjs?v=elementary-reading-links';
+import {renderKanjiReview} from './kanji-review-view.mjs?v=shared-elementary-review';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
 import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=all-grade-ink-1';
 import {markReading, promptFor} from './modules/reading-choice.mjs?v=all-grade-ink-1';
@@ -1049,6 +1049,12 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         const useDedicated = skill === 'radical' && membershipPractice.length;
         if (focusReading && skill === 'reading' && readingMistakes.has(char)) {
           practiceButtons.set(key,startRelatedReading(char,readingMistakes.get(char)));
+        } else if (focusReading && skill === 'writing') {
+          const regular = distinctPracticeQuestions(shuffle(kanjiPracticePool(bank,char,skill,excluded)),reviewExclusions);
+          const shared = {questions:reviewPractice.filter(q=>q.ownerGrade)};
+          const practice = regular.length ? regular :
+            distinctPracticeQuestions(kanjiPracticePool(shared,char,skill,excluded),reviewExclusions);
+          practiceButtons.set(key,practice.length ? () => begin(practice,false,undefined,origin) : null);
         } else {
           const pool = shuffle(kanjiPracticePool(useDedicated ? {questions:membershipPractice} : bank,char,skill,excluded));
           const practice = useDedicated ? distinctPracticeQuestions(pool,reviewExclusions) : pool.slice(0,3);
@@ -1067,7 +1073,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     kanjiPanel.append(renderKanjiReview(model,result,newGroup?.grade ?? bank.schoolGrade,practiceFor,openQuestion,
       prototype ? {label:prototype.newCharacterLabel || prototype.grade.label+'の新出漢字（5級との差）',
         priorLabel:prototype.priorCharacterLabel,wrongOnly:Boolean(mockLink)} :
-        {focusSkills:[...(focusReading ? ['reading'] : []),...(membershipPractice.length ? ['radical'] : [])]}));
+        {focusSkills:[...(focusReading ? ['reading','writing'] : []),...(membershipPractice.length ? ['radical'] : [])]}));
     if (model.wordMistakes.length) {
       const block = element('section','','kanji-review');
       block.append(element('h2','まちがえた ことばの読みを練習'));

@@ -162,5 +162,5 @@ export function expandWritingPools(bank,curriculum) {
 }
 
 export function wholeGradeWritingPool(pool,unitId) {
-  return !unitId && pool.some(q=>q.wholeGradeWriting) ? pool.filter(q=>q.wholeGradeWriting) : pool;
+  return !unitId && pool.some(q=>q.wholeGradeWriting) ? pool.filter(q=>q.wholeGradeWriting || q.ownerGrade) : pool;
 }

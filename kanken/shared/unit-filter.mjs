@@ -27,7 +27,7 @@ export function dedicatedUnitPractice(pool, curriculum, schoolGrade, unitId) {
   const review = [];
   if (!unit) return {current,review};
   const newChars = new Set(unit.newCharacters.map(item => item.text));
-  const dedicated = pool.filter(q => isUnitPracticeQuestion(q) || q.wholeGradeReading || q.wholeGradeWriting);
+  const dedicated = pool.filter(q => isUnitPracticeQuestion(q) || q.wholeGradeReading || q.wholeGradeWriting || q.ownerGrade);
   for (const q of questionsThrough(dedicated,curriculum,schoolGrade,unitId)) {
     const tier = practiceTargets(q).some(char => newChars.has(char)) ? current : review;
     tier.push(q);

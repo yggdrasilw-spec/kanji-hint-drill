@@ -93,7 +93,7 @@ function radicalBank() {
 }
 
 export function dedicatedPracticePool(pool) {
-  return pool.some(q=>q.practiceDedicated) ? pool.filter(q=>q.practiceDedicated) : pool;
+  return pool.some(q=>q.practiceDedicated) ? pool.filter(q=>q.practiceDedicated || q.ownerGrade) : pool;
 }
 
 const gradeSixHomophoneParts = [

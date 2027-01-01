@@ -39,7 +39,7 @@ export function renderKanjiReview(model, result, grade, practiceFor, openQuestio
     const mistakes = model.groups.flatMap(row=>row.asked).filter(entry=>
       focusSkill ? entry.skills.get(focusSkill)?.wrong : [...entry.skills.values()].some(skill=>skill.wrong));
     if (mistakes.length) {
-      const heading = {radical:'まちがえた部首を練習',reading:'まちがえた読みを練習'}[focusSkill] || '誤答した字を練習';
+      const heading = {radical:'まちがえた部首を練習',reading:'まちがえた読みを練習',writing:'まちがえた書き取りを練習'}[focusSkill] || '誤答した字を練習';
       block.append(el('h3',heading),entryList(mistakes,true,true,focusSkill));
     }
   }

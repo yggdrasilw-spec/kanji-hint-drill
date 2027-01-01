@@ -1,4 +1,5 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=readiness-review-1';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=shared-elementary-review';
+import {assignedElementaryPractice} from '../kanken/shared/elementary-shared-review.mjs';
 
 async function readJSON(url) {
   const response = await fetch(url);
@@ -12,7 +13,7 @@ try {
     readJSON(new URL('./data/whole-practice.json?v=elementary-early-repeat',import.meta.url)),
     readJSON(new URL('./data/unit-practice.json?v=elementary-early-units',import.meta.url))
   ]);
-  startKanken({...bank,questions:[...bank.questions,...practice,...unitPractice]},curriculum,{unitDedicated:true});
+  startKanken({...bank,questions:[...bank.questions,...practice,...unitPractice,...assignedElementaryPractice(10)]},curriculum,{unitDedicated:true});
 } catch (error) {
   document.getElementById('boot').textContent = 'もんだいを よみこめませんでした。ページを ひらきなおしてください。';
   console.error(error);

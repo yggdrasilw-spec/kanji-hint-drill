@@ -286,5 +286,5 @@ export function expandGradePools(bank,curriculum) {
 }
 
 export function wholeGradeReadingPool(pool,unitId) {
-  return !unitId && pool.some(q=>q.wholeGradeReading) ? pool.filter(q=>q.wholeGradeReading) : pool;
+  return !unitId && pool.some(q=>q.wholeGradeReading) ? pool.filter(q=>q.wholeGradeReading || q.ownerGrade) : pool;
 }
