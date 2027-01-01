@@ -1,8 +1,10 @@
 import {gradeCharacters} from '../../core.mjs';
+import {exposureIndex,questionFingerprints} from './kanken-unseen.mjs';
 
 export const kanjiReviewVersion = 1;
 const han = text => typeof text === 'string' ? text.match(/\p{Unified_Ideograph}/gu) || [] : [];
 const single = text => typeof text === 'string' && /^\p{Unified_Ideograph}$/u.test(text);
+const lexicalWriting = new Set(['relations','antonym','four-kanji','proverbs','common']);
 const reading = type => type === 'reading-choice' || type === 'reading';
 const smallKana = text => typeof text === 'string' && /^[ぁ-ゖァ-ヶー\s]+$/u.test(text);
 const partsOf = q => q.items || q.pair || [q];
@@ -15,7 +17,7 @@ function targetOf(q, part) {
   const type = part.type || q.type;
   if (q.sectionId === 'radical-pair') return {skill:'radical', text:q.target || q.targetChar, direct:type === 'choice-generic'};
   if (type === 'handwriting' || type === 'correction') {
-    return {skill:'writing', text:part.answer, direct:type === 'handwriting' && part.boxes === 1 && !part.kanaTail && !part.givenKanji};
+    return {skill:'writing', text:part.answer, direct:type === 'handwriting' && part.boxes === 1 && !part.kanaTail && !part.givenKanji && !lexicalWriting.has(q.sectionId)};
   }
   if (reading(type)) return {skill:'reading', text:part.target || part.word, direct:Boolean(part.target)};
   if (type === 'compound-build') return {skill:'other', text:part.answer};
@@ -46,7 +48,7 @@ function outcome(q, part, detail, row, index, result) {
   const mark = row.marks?.[index];
   if (!mark) return 'unknown';
   if (mark.status === 'blank') return result.kanjiReviewTimedOut ? 'timeout' : 'blank';
-  if (q.radical || (part.cue && !part.practiceCue) || part.givenKanji) return 'hint';
+  if (row.assisted || q.radical || (part.cue && !part.practiceCue) || part.givenKanji) return 'hint';
   if (!detail.direct || !single(detail.text)) {
     return han(detail.text).length > 1 ? (mark.status === 'correct' ? 'wordCorrect' : 'word') : 'other';
   }
@@ -129,10 +131,31 @@ export function collectKanjiReview(result, byId, curriculum, history, newGroup) 
 export function kanjiPracticePool(bank, char, skill, excluded) {
   return bank.questions.filter(q=>{
     if (excluded.has(q.id) || q.retired || q.examOnly || q.examLegacy || q.radical) return false;
-    if (skill === 'radical') return q.sectionId === 'radical-pair' && q.target === char &&
+    if (skill === 'radical') return q.sectionId === 'radical-pair' && (q.target || q.targetChar) === char &&
       partsOf(q).every(part=>part.type === 'choice-generic');
     if (q.items || q.pair) return false;
     const detail = targetOf(q,q);
     return detail.skill === skill && detail.direct && detail.text === char && !q.cue;
   });
+}
+
+export function reviewQuestionFingerprints(q) {
+  // The kana printed next to a writing blank is a clue, not the filled-in text.
+  const writingAnswer = part => (part.type || q.type) === 'handwriting' ? {...part,target:undefined} : part;
+  return questionFingerprints(q.items ? {...q,items:q.items.map(writingAnswer)} :
+    q.pair ? {...q,pair:q.pair.map(writingAnswer)} : writingAnswer(q));
+}
+
+export function distinctPracticeQuestions(candidates,exclusions,limit=3) {
+  const seen = exposureIndex(exclusions);
+  const items = [];
+  for (const q of candidates) {
+    const signatures = reviewQuestionFingerprints(q);
+    if (seen.has(q.id,signatures) || (q.sourceId && seen.has(q.sourceId,signatures))) continue;
+    seen.add(q.id,signatures);
+    if (q.sourceId) seen.add(q.sourceId,signatures);
+    items.push(q);
+    if (items.length === limit) break;
+  }
+  return items;
 }

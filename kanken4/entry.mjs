@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=practice-exam-depth';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=linked-review';
 import {upperGradeFormats,upperGradeScope} from '../kanken/upper-grade-formats.mjs';
 import {grade4Questions} from './grade4-questions.mjs';
 import {practiceSets4To6} from './grade4-practice-sets-4-6.mjs';

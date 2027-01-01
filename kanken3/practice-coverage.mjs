@@ -24,6 +24,17 @@ function sourceForBatch(source,firstSet) {
 
 const alternativeReadings = new Map([['甲板',['こうはん']]]);
 
+export const grade3ReviewReading = [
+  ['賢','かしこ','うちの犬は家族の声を聞き分ける','い犬だ。'],
+  ['惜','お','集めた本を手放すのが','しくなり、何冊か手元に残した。'],
+  ['棄','す','健康に悪い習慣を','て、新しい生活を始めた。'],
+  ['免','まぬが','川から離れた倉庫は浸水を','れた。',['まぬか']],
+  ['搾','しぼ','料理に使う分だけ、すだちを手で','った。'],
+].map(([target,answer,before,after,acceptedReadings],index)=>({
+  id:'k3-review-reading-'+(index+1),gradeId:'3',sectionId:'reading',set:22,
+  practiceOnly:true,type:'reading-choice',target,answer,before,after,acceptedReadings,requireHiragana:true,
+}));
+
 export const grade3PracticeCoverage = [coverageA,coverageB,coverageC]
   .flatMap((source,index)=>buildPractice(sourceForBatch(source,10+4*index),'p3'))
   .map(question=>{

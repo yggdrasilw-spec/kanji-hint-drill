@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {collectKanjiReview,kanjiPracticePool,kanjiReviewVersion} from '../kanken/shared/kanji-review.mjs';
+import {collectKanjiReview,distinctPracticeQuestions,kanjiPracticePool,kanjiReviewVersion,reviewQuestionFingerprints} from '../kanken/shared/kanji-review.mjs';
 import {createStorage} from '../kanken/shared/kanken-storage.mjs';
 
 const curriculum = {
@@ -122,4 +122,38 @@ test('stores only the evidence needed for recurrence in existing mock history',(
     assert.deepEqual(state.history[0].kanjiErrors,[]);
     assert.equal(state.weak[q.id],1);
   } finally {delete globalThis.localStorage;}
+});
+
+
+test('keeps assisted and one-box vocabulary answers out of individual weaknesses',()=>{
+  const relation={...write('relation','認'),sectionId:'relations'};
+  const idiom={...write('idiom','筋'),sectionId:'four-kanji'};
+  const assisted=read('assisted','姿');
+  const group=paper([
+    mark(relation,'review',confirmInk,{manual:false}),
+    mark(idiom,'review',confirmInk,{manual:false}),
+    {...mark(assisted,'wrong'),assisted:true},
+  ]);
+  const data=model(group,[relation,idiom,assisted]);
+  assert.deepEqual(data.errors,[]);
+  assert.equal(data.followups.get('hint').has('assisted'),true);
+  assert.deepEqual(kanjiPracticePool({questions:[relation,idiom]},'認','writing',new Set()),[]);
+});
+
+test('filters out every fixed paper ID and equivalent practice prompts',()=>{
+  const first={...read('fixed-paper','姿','練習の前に、鏡の前で立つ'),after:'を確かめた。'};
+  const near={...first,id:'near',after:'を確かめろ。'};
+  const same={...first,id:'copy'};
+  const alias={...first,id:'reused',sourceId:first.id,before:'別の文章'};
+  const later=read('later','姿','山で遠ざかる動物の');
+  const duplicate={...later,id:'later-copy'};
+  assert.deepEqual(distinctPracticeQuestions([first,same,near,alias,later,duplicate],[[first.id,reviewQuestionFingerprints(first)]]),[later]);
+});
+
+
+test('compares writing sentences by their kanji and context, including when the printed clue is kana',()=>{
+  const first=write('w-mock','兜',{target:'カブト',reading:'かぶと',before:'武具の展示で、頭を守る',after:'を横から観察した。'});
+  const duplicate={...first,id:'w-copy'};
+  const different={...first,id:'w-practice',before:'古い絵から、武将が頭に載せた',after:'の飾りを描き写した。'};
+  assert.deepEqual(distinctPracticeQuestions([duplicate,different],[[first.id,reviewQuestionFingerprints(first)]]),[different]);
 });

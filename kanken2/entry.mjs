@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=coverage-round-3';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=linked-review';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
 import {grade2,mockSections,practiceSections} from './format.mjs';
 import {practiceItems} from './practice.mjs?v=coverage-round-5';

@@ -16,8 +16,8 @@ import {assessmentSections,assessmentText} from './kanken-assessment.mjs';
 import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs';
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
-import {collectKanjiReview, kanjiPracticePool, kanjiReviewVersion} from './kanji-review.mjs?v=grade4-practice-1';
-import {renderKanjiReview} from './kanji-review-view.mjs?v=grade4-practice-1';
+import {collectKanjiReview, distinctPracticeQuestions, kanjiPracticePool, kanjiReviewVersion, reviewQuestionFingerprints} from './kanji-review.mjs?v=review-practice';
+import {renderKanjiReview} from './kanji-review-view.mjs?v=review-practice';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
 import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=all-grade-ink-1';
 import {markReading, promptFor} from './modules/reading-choice.mjs?v=all-grade-ink-1';
@@ -111,6 +111,34 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   const sectionFor = (q,format) => (format ? examSections(bank,format).find(section => section.id === q.sectionId) : null) || sections.get(q.sectionId);
   const fixedPapers = prototype?.papers;
   const resultSlot = fixedPapers ? "lastMockResult" : "lastResult";
+  const reviewRoute = new URL(location.href);
+  const reviewTicketKey = 'kanken-review-practice-' + bank.kankenGrade;
+  const reviewSkills = {reading:'読み',writing:'書き',radical:'部首'};
+  let linkedReview = false;
+
+  function returnToMockReview() {
+    location.assign(new URL('mock/#kanji-review-result',reviewRoute));
+  }
+
+  function launchLinkedPractice(char,skill) {
+    const exclusions = new Map();
+    for (const q of [...fixedPapers.values()].flatMap(paper=>paper.questions)) {
+      exclusions.set(q.id,reviewQuestionFingerprints(q));
+    }
+    for (const row of result.rows) {
+      const q = byId.get(row.id);
+      if (q) exclusions.set(q.id,reviewQuestionFingerprints(q));
+    }
+    try {
+      sessionStorage.setItem(reviewTicketKey,JSON.stringify({
+        resultId:result.id,char,skill,exclusions:[...exclusions],
+      }));
+    } catch {
+      $('review-link-status').textContent = '別の問題を開けません。このブラウザーの保存設定を確認してください。';
+      return;
+    }
+    location.assign(new URL('../#kanji-review-practice',reviewRoute));
+  }
   const paths = prototype?.paths || (char => curriculum.glyphs[char]?.paths || []);
   function strokeGuide(char, options) {
     const available = paths(char);
@@ -303,6 +331,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
 
   function home() {
     reviewOrigin = null;
+    linkedReview = false;
     show('home');
     refreshPool();
     const saved = savedTest();
@@ -948,9 +977,11 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     const origin = result;
     const excluded = new Set(result.rows.map(row=>row.id));
     const model = collectKanjiReview(result,byId,curriculum,state.history,newGroup);
+    const mockLink = fixedPapers && result.mock && state.lastMockResult?.id === result.id;
     const practiceButtons = new Map();
     const practiceFor = (char,skill) => {
       if (skill === 'other') return null;
+      if (mockLink) return () => launchLinkedPractice(char,skill);
       const key = char + '/' + skill;
       if (!practiceButtons.has(key)) {
         const pool = kanjiPracticePool(bank,char,skill,excluded);
@@ -967,7 +998,13 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     };
     kanjiPanel.append(renderKanjiReview(model,result,newGroup?.grade ?? bank.schoolGrade,practiceFor,openQuestion,
       prototype ? {label:prototype.newCharacterLabel || prototype.grade.label+'の新出漢字（5級との差）',
-        priorLabel:prototype.priorCharacterLabel} : undefined));
+        priorLabel:prototype.priorCharacterLabel,wrongOnly:Boolean(mockLink)} : undefined));
+    if (mockLink) {
+      const status = element('p');
+      status.id = 'review-link-status';
+      status.role = 'status';
+      kanjiPanel.append(status);
+    }
   }
 
   function renderResult() {
@@ -977,7 +1014,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       $('result-title').textContent = paper ? paper.label+'の振り返り' : 'ふりかえり';
     }
     updateScore();
-    resultHome.textContent = reviewOrigin ? (prototype && !reviewOrigin.mock ? '練習の振り返りへ' : 'もぎテストの ふりかえりへ') : resultHomeLabel;
+    resultHome.textContent = linkedReview ? '模試の結果へ戻る' : reviewOrigin ? (prototype && !reviewOrigin.mock ? '練習の振り返りへ' : 'もぎテストの ふりかえりへ') : resultHomeLabel;
     $('review').replaceChildren();
     reviewQuestions.clear();
     teacherFocus(null);
@@ -1054,6 +1091,9 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
         }
       }
       if (q.type === 'handwriting') review.append(button('もういちど かく',() => retry(q)));
+      for (const part of prototype ? q.items || q.pair || [] : []) {
+        if (part.type === 'handwriting') review.append(button('「'+part.answer+'」を書き直す',() => retry(part)));
+      }
       if (q.explanation) review.append(element('p',q.explanation));
       prototype?.formatPrompt?.(review);
       $('review').append(review);
@@ -1330,7 +1370,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       }
       persistTest();
       home();
-    } else confirm('れんしゅうを おえる？','ホームへ',home);
+    } else if (linkedReview) confirm('練習を終えますか？','模試の結果へ戻る',returnToMockReview);
+    else confirm('れんしゅうを おえる？','ホームへ',home);
   };
   $('submit').onclick = () => confirm('もぎテストを おえる？','こたえあわせ',finish);
   $('check').onclick = () => checkPractice();
@@ -1343,6 +1384,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   $('previous').onclick = () => next(-1);
   $('next').onclick = () => next(1);
   resultHome.onclick = () => {
+    if (linkedReview) return returnToMockReview();
     if (!reviewOrigin) return home();
     result = reviewOrigin;
     reviewOrigin = null;
@@ -1373,6 +1415,41 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   $('boot').hidden = true;
   home();
   if (fromPrintShortcut) $('print-mock')?.click();
+  else if (fixedPapers && reviewRoute.hash === '#kanji-review-result' && !$('last-result').hidden) {
+    $('last-result').click();
+    const title = $('kanji-review-title');
+    if (title) {
+      title.tabIndex = -1;
+      title.focus();
+    }
+  } else if (prototype && !fixedPapers && reviewRoute.hash === '#kanji-review-practice') {
+    let ticket;
+    let candidates = [];
+    try {
+      ticket = JSON.parse(sessionStorage.getItem(reviewTicketKey));
+      if (ticket?.resultId && ticket.resultId === state.lastMockResult?.id &&
+          /^[\p{Unified_Ideograph}]$/u.test(ticket.char) && Object.hasOwn(reviewSkills,ticket.skill)) {
+        const pool = kanjiPracticePool(bank,ticket.char,ticket.skill,new Set());
+        candidates = distinctPracticeQuestions(shuffle(pool),ticket.exclusions);
+      } else ticket = null;
+    } catch {
+      ticket = null;
+    }
+    if (candidates.length) {
+      begin(candidates);
+      linkedReview = true;
+      $('leave-play').textContent = '模試の結果へ戻る';
+    } else {
+      const notice = element('section','','home-card');
+      notice.setAttribute('aria-labelledby','linked-review-status');
+      const title = element('h2',ticket ? '「'+ticket.char+'」の'+reviewSkills[ticket.skill]+'の別問題はありません。' : '模試の復習情報を読み込めませんでした。');
+      title.id = 'linked-review-status';
+      title.tabIndex = -1;
+      notice.append(title,button('模試の結果へ戻る',returnToMockReview));
+      document.querySelector('.home-grid').before(notice);
+      title.focus();
+    }
+  }
   setInterval(tick,250);
 }
 

@@ -25,7 +25,7 @@ function fold(title) {
   return details;
 }
 
-export function renderKanjiReview(model, result, grade, practiceFor, openQuestion, {label,priorLabel} = {}) {
+export function renderKanjiReview(model, result, grade, practiceFor, openQuestion, {label,priorLabel,wrongOnly = false} = {}) {
   const block = el('section',null,'kanji-review');
   const title = el('h2','漢字ごとの ふりかえり');
   title.id = 'kanji-review-title';
@@ -35,6 +35,13 @@ export function renderKanjiReview(model, result, grade, practiceFor, openQuestio
   if (!model.recorded) block.append(el('p','前の記録には、字ごとの正誤をたしかめる情報がありません。'));
   const group = model.groups.find(row=>row.grade === grade);
   if (!group) return block;
+  if (wrongOnly) {
+    const mistakes = model.groups.flatMap(row=>row.asked).filter(entry=>
+      [...entry.skills.values()].some(skill=>skill.wrong));
+    if (mistakes.length) {
+      block.append(el('h3','誤答した字を練習'),entryList(mistakes,true,true));
+    }
+  }
   block.append(el('h3',label || '小学'+grade+'年の漢字'));
   block.append(el('p','今回出題 '+group.asked.length+'字 ／ 配当 '+group.total+'字。未確認 '+group.unknown+
     '字（出題された字のうち）。'+(model.recorded ? '未出題 ' : 'この記録に出題の情報がない字 ')+group.unasked.length+'字。','kanji-review-count'));
@@ -82,7 +89,7 @@ export function renderKanjiReview(model, result, grade, practiceFor, openQuestio
   }
   return block;
 
-  function entryList(entries,compact) {
+  function entryList(entries,compact,onlyMistakes = false) {
     const list = el('ul',null,'kanji-review-list');
     for (const entry of entries) {
       const item = el('li',null,'kanji-review-item');
@@ -92,6 +99,7 @@ export function renderKanjiReview(model, result, grade, practiceFor, openQuestio
       const linked = [];
       const ordered = [...entry.skills.values()].sort((a,b)=>Number(Boolean(b.wrong))-Number(Boolean(a.wrong)));
       for (const skill of ordered) {
+        if (onlyMistakes && !skill.wrong) continue;
         const line = skills[skill.kind]+'　'+status(skill);
         const evidence = [
           skill.wrong ? '誤答 '+skill.wrong+'欄' : '',
@@ -107,11 +115,14 @@ export function renderKanjiReview(model, result, grade, practiceFor, openQuestio
           const ref = skill.refs.find(row=>row.status==='wrong') || skill.refs[0];
           info.append(button(skills[skill.kind]+'の問題を見る',()=>openQuestion(ref.id)));
         }
-        const practice = practiceFor(entry.char,skill.kind);
-        if (practice) linked.push({practice,kind:skill.kind});
+        if (!wrongOnly || skill.wrong) {
+          const practice = practiceFor(entry.char,skill.kind);
+          if (practice) linked.push({practice,kind:skill.kind});
+          else if (skill.wrong && skill.kind !== 'other') info.append(el('p','この字の'+skills[skill.kind]+'の別問題はありません。'));
+        }
       }
       item.append(info);
-      for (const {practice,kind} of compact ? linked.slice(0,1) : linked) {
+      for (const {practice,kind} of compact && !onlyMistakes ? linked.slice(0,1) : linked) {
         const action = button('この字を練習（'+skills[kind]+'）',practice);
         action.setAttribute('aria-label',entry.char+'を練習（'+skills[kind]+'）');
         item.append(action);

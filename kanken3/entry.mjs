@@ -1,7 +1,7 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=practice-exam-depth';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=linked-review';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
 import {grade3,grade3Scope,mockSections,practiceSections} from './format.mjs?v=practice-idiom-radical';
-import {firstGrade3Paper,grade3Practice} from './questions.mjs';
+import {firstGrade3Paper,grade3Practice,grade3PracticeBatches} from './questions.mjs';
 import {grade3PracticeExpansion} from './practice-expansion.mjs';
 import {secondGrade3Paper} from './paper2.mjs';
 
@@ -46,7 +46,7 @@ try {
   document.body.append(shell.getElementById('grade-dialogs').content.cloneNode(true));
   const [coverageReferences,coverageItems,formatItems,extraItems,examDepthItems,idiomRadicalItems,wordRelationItems] = mockPage ? [{},[],[],[],[],[],[]] : await Promise.all([
     fetchFromHere('./data/kanjivg-practice-coverage-paths.json'),
-    import('./practice-coverage.mjs').then(module=>module.grade3PracticeCoverage),
+    import('./practice-coverage.mjs?v=linked-review').then(({grade3PracticeCoverage,grade3ReviewReading})=>[...grade3PracticeCoverage,...grade3ReviewReading]),
     import('./practice-formats.mjs').then(module=>module.grade3PracticeFormats),
     import('./practice-extra.mjs').then(module=>module.grade3PracticeExtra),
     import('./practice-exam-depth.mjs').then(module=>module.grade3PracticeExamDepth),
@@ -99,7 +99,10 @@ try {
   const papers = mockPage ? new Map(availablePapers.map(paper => [paper.id,paper])) : undefined;
   startKanken(bank,curriculum,{prototype:{
     grade:grade3,paths:char=>coverageReferences[char] || paths(char),newCharacters:added,
+    newCharacterLabel:'3級の新出漢字（4級との差）',priorCharacterLabel:'4級までに習った漢字',
+    priorCharacterGroups:[{grade:'4',label:'4級',characters:[...prior['4']]}],
     judgeWriting,acceptedForms:{},papers,formatPrompt:layoutKanaBank,countPracticeParts:!mockPage,
+    practiceBatches:grade3PracticeBatches,
   }});
   if (mockPage) $('mock-details').textContent = '120問・60分・200点';
 } catch (error) {

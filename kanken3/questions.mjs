@@ -9,6 +9,8 @@ const item = (pool,sectionId,index,fields) => ({
 });
 const practice = (section,index,fields) => item('p1',section,index,{practiceOnly:true,...fields});
 
+export const grade3PracticeBatches = {reading:[[1,12],[10,19]]};
+
 export const structureOptions = [
   '意味の近い字を重ねる','反対または対になる字を重ねる',
   '上の字が下の字を説明する','下の字が上の字の目的語や補語になる',

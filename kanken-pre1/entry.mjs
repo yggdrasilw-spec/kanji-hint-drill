@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=pre1-split-1';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=linked-review';
 import {studiedCharacters} from './studied-characters.mjs';
 import {confirmWriting} from './writing-policy.mjs';
 const $ = id => document.getElementById(id);

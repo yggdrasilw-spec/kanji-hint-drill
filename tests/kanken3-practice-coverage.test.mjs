@@ -1,10 +1,13 @@
+import {grade3PracticeBatches} from '../kanken3/questions.mjs';
+import {thirdGrade3Paper} from '../kanken3/paper3.mjs';
+import {exposureIndex,questionFingerprints} from '../kanken/shared/kanken-unseen.mjs';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {resolve,sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import test from 'node:test';
 import {inventory} from '../kanken3/practice-coverage-inventory.mjs';
-import {grade3PracticeCoverage as coverage} from '../kanken3/practice-coverage.mjs';
+import {grade3PracticeCoverage as coverage,grade3ReviewReading} from '../kanken3/practice-coverage.mjs';
 import {normalizeReading} from '../reading.mjs';
 
 const root = new URL('../',import.meta.url);
@@ -263,3 +266,26 @@ const reviewed = {
     "高低"
   ]
 };
+
+
+test('3級は本番と重ならない30問の読みを2セットと、同じ字の別問題を用意する',()=>{
+  const known=exposureIndex([firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper].flatMap(paper=>
+    paper.questions.map(q=>[q.id,questionFingerprints(q)])));
+  for (const sets of grade3PracticeBatches.reading) {
+    const questions=[...baseline,...coverage].filter(q=>reading(q)&&sets.includes(q.set));
+    assert.equal(questions.length,30);
+    for (const q of questions) {
+      const signatures=questionFingerprints(q);
+      assert.equal(known.has(q.id,signatures),false,q.id);
+      known.add(q.id,signatures);
+    }
+  }
+  for (const q of grade3ReviewReading) {
+    assert.equal(q.practiceOnly,true);
+    assert.equal(q.requireHiragana,true);
+    assert.equal(q.target.length,1);
+    assert.deepEqual(kanji(q.before+q.target+q.after).filter(char=>!scope.has(char)),[],q.id);
+    assert.ok(!known.has(q.id,questionFingerprints(q)),q.id);
+    assert.ok(firstGrade3Paper.questions.some(p=>reading(p)&&p.target===q.target),q.id);
+  }
+});
