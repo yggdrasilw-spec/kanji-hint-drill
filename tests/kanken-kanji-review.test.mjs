@@ -532,6 +532,7 @@ test('固定模試の対義語75欄・類義語75欄は別々の技能として�
     assert.equal(authored.length,30,grade);
     assert.equal(new Set(authored.map(q=>q.id)).size,30,grade);
     assert(authored.every(q=>q.practiceOnly&&!byId.has(q.id)));
+    for(const q of authored) assert(!(q.word+q.before+q.after).includes(q.answer),q.id);
     for(const q of sources){
       const row={id:q.id,sectionId:q.sectionId,answer:confirmInk,marks:[{status:'unavailable',manual:false}]};
       const result={mock:true,reviewedBank:true,reviewRevision:999,kanjiReviewVersion,rows:[row]};
@@ -545,13 +546,12 @@ test('固定模試の対義語75欄・類義語75欄は別々の技能として�
       assert.equal(target.word,error.target.word,q.id);
       assert.equal(target.skill,error.target.skill,q.id);
       assert.equal(target.answer,error.target.answer,q.id);
-      if(q.id==='k4-m2-relations-09'){
-        assert.equal(error.target.partner,'事仕');
+      assert.equal(target.partner,error.target.partner,q.id);
+      assert.equal(target.reading,error.target.reading,q.id);
+      if(q.id==='k4-m2-relations-09-r2'){
         assert.equal(target.partner,'仕事');
-        assert.equal(target.reading,'し');
-      }else{
-        assert.equal(target.partner,error.target.partner,q.id);
-        assert.equal(target.reading,error.target.reading,q.id);
+        assert.equal(same[0].answer,'事');
+        assert.equal(target.reading,'じ');
       }
       const alternatives=phraseReviewPractice(practice,error.target,'other',exclusions);
       assert(alternatives.length>=3,q.id);

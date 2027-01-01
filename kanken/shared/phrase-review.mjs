@@ -38,7 +38,6 @@ function writingTarget(q,p,type) {
 }
 
 const relationKind = value=>value==='対義語' ? 'antonym' : value==='類義語' ? 'synonym' : null;
-export const relationReviewNotation = 'k4-m2-relations-09';
 const relationKey = 'relation/pair/';
 const relationPair = target=>[relationKey+target.skill,[target.word,target.partner].sort().join('/')];
 
@@ -175,16 +174,13 @@ export function phraseReviewPractice(questions,target,mode,exclusions,limit=3) {
     const isRelation = target.section === 'relations';
     if (isRelation) {
       if (mode === 'same' && (q.relationSource !== target.examId ||
-          (target.examId !== relationReviewNotation &&
-          (next.partner !== target.partner || next.reading !== target.reading)))) continue;
+          next.partner !== target.partner || next.reading !== target.reading)) continue;
       if (mode === 'other' && (!relationReviewSources.has(q.id) ||
           [next.word,next.partner].some(word=>word===target.word || word===target.partner))) continue;
     }
     const overlappingProverb = target.section === 'proverbs' &&
       (next.term.includes(target.term) || target.term.includes(next.term));
-    const differentTerm = isRelation && target.examId === relationReviewNotation ? next.word !== target.word :
-      next.term !== target.term;
-    if (mode === 'same' ? differentTerm || next.answer !== target.answer || !next.context || next.context === target.context :
+    if (mode === 'same' ? next.term !== target.term || next.answer !== target.answer || !next.context || next.context === target.context :
         next.term === target.term || overlappingProverb || terms.has(next.term)) continue;
     const fingerprints = phraseReviewFingerprints(q);
     const signatures = isRelation && mode === 'same' ? fingerprints.filter(([key])=>!key.startsWith(relationKey)) : fingerprints;

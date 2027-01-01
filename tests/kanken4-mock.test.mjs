@@ -160,3 +160,20 @@ test('実際に展開される5～10級・4級通常練習と設問文の同文�
   }
   assert.deepEqual(overlaps,[]);
 });
+
+
+test('第2回の作業は「仕□」に「事」を書き、旧記録の採点キーを別IDのまま保持する',()=>{
+  const current=secondGrade4Paper.questions.find(q=>q.id==='k4-m2-relations-09-r2');
+  const legacy=secondGrade4Previous.find(q=>q.id==='k4-m2-relations-09');
+  assert.equal(current.before,'作業 ― 仕');
+  assert.equal(current.after,'');
+  assert.equal(current.answer,'事');
+  assert.equal(current.reading,'じ');
+  assert.deepEqual(current.sharedKanaBank,legacy.sharedKanaBank);
+  assert.equal(legacy.before,'作業 ― 事');
+  assert.equal(legacy.answer,'仕');
+  assert.equal(legacy.supersededBy,current.id);
+  assert(legacy.examLegacy);
+  assert.match(legacy.archiveNote,/受験時のまま/);
+  assert(!secondGrade4Paper.questions.some(q=>q.id===legacy.id));
+});

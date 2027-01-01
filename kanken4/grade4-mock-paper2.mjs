@@ -1,4 +1,4 @@
-import {reviseGrade4Paper} from './grade4-mock-revision.mjs';
+import {reviseGrade4Paper} from './grade4-mock-revision.mjs?v=work-key-r2';
 import {buildPaper,rows} from './grade4-mock-build.mjs';
 
 const original = buildPaper(2,{
@@ -92,7 +92,7 @@ const original = buildPaper(2,{
 保管|存|保|ぞん|類義語|後
 周辺|付|近|ふ|類義語
 欠点|短|所|たん|類義語
-作業|仕|事|じ|類義語|後
+作業|事|仕|じ|類義語|後
 新設|創|設|そう|類義語
 `),
   okurigana:rows(`

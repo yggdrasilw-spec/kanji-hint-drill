@@ -94,6 +94,12 @@ export function reviseGrade4Paper(original,number) {
   const indices = {homophone:0,identification:0};
   const previous = [];
   const questions = original.map(question => {
+    if (number === 2 && question.id === 'k4-m2-relations-09') {
+      const revisedId = question.id+'-r2';
+      previous.push({...question,answer:'仕',before:'作業 ― 事',examLegacy:true,supersededBy:revisedId,
+        archiveNote:'この問題は訂正前の記録です。現在は「仕□」の空欄に「事」を書きます。この結果の点数は受験時のままです。'});
+      return {...question,id:revisedId};
+    }
     let edits;
     if (question.sectionId === 'reading' || question.sectionId === 'okurigana') {
       edits = {requireHiragana:true};

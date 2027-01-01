@@ -17,7 +17,7 @@ import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.m
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
 import {collectKanjiReview, distinctPracticeQuestions, fixedKanjiReviewPractice, kanjiPracticePool, readingReviewPractice, matchesReadingReference, matchesWritingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=fixed-context-finish';
-import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewLabels,phraseReviewPractice,phraseReviewTarget,relationReviewNotation} from './phrase-review.mjs?v=word-formation-review';
+import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewLabels,phraseReviewPractice,phraseReviewTarget} from './phrase-review.mjs?v=work-key-r2';
 import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review-2';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=fixed-context-finish';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
@@ -507,6 +507,22 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     busy = false;
     session.kanaInk ??= {};
     let revisedAnswer = false;
+    if (session.mock && fixedPapers) {
+      const currentIds = new Set(fixedPapers.get(session.format)?.questions.map(q=>q.id));
+      session.ids = session.ids.map(id=>{
+        const replacementId = byId.get(id)?.supersededBy;
+        if (!currentIds.has(replacementId)) return id;
+        const replacement = byId.get(replacementId);
+        session.choices[replacementId] = (replacement.items || replacement.pair || [replacement])
+          .map(part=>part.choices ? shuffle(part.choices) : null);
+        delete session.choices[id];
+        delete session.kanaInk[id];
+        delete session.answers[id];
+        delete session.rows[id];
+        revisedAnswer = true;
+        return replacementId;
+      });
+    }
     if (session.assessmentMode==='unseen' && session.ids.some(id=>{
       const q = byId.get(id);
       return q.retired || q.reviewRevision > (session.reviewRevision || 0);
@@ -1119,9 +1135,6 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         const subpart = (question?.items || question?.pair)?.length > 1 ? 'の'+(index+1) : '';
         const label = '問題'+number+subpart+'　'+labels.family+'・'+labels.skill;
         item.append(element('strong',label));
-        if (id === relationReviewNotation) {
-          item.append(element('p','模試欄は「事□」と表示されます。復習では標準の表記で漢字の位置を確かめます。'));
-        }
         const start = (mode,text) => {
           const action = button(text,()=>launchLinkedPractice({phrase:{id,index,target,mode}}));
           action.setAttribute('aria-label',label+'：'+text);
@@ -1227,6 +1240,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         $('review').append(review);
         continue;
       }
+      if (q.archiveNote) review.append(element('p',q.archiveNote));
       const radical = q.radical ? radicalClue(q) : radicalHint(q.id,{afterAnswer:q.sectionId === 'radical-pair',answerForm:q.radicalAnswerForm});
       if (radical) review.append(radical);
       if (q.context) review.append(contextPrompt(q,number));
@@ -1257,7 +1271,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         if (part.type === 'exam-ink') review.append(examInkComparison(part,userValue,paths));
         else if (part.type === 'correction') review.append(comparison(answer,userValue?.[1]));
         else [...answer].forEach((char,position) => review.append(comparison(char,userValue?.[position])));
-        if ((result.mock || result.confirmedProgress) && ['review','unavailable'].includes(mark.status)) {
+        if (!q.supersededBy && (result.mock || result.confirmedProgress) && ['review','unavailable'].includes(mark.status)) {
           const label = element('label',prototype?.trackReviewedProgress ? '解答例で自己確認' : '先生や おうちの 人と たしかめる');
           const select = document.createElement('select');
           const autoLabel = prototype?.trackReviewedProgress ? '確認を保留' : 'じどうの てんすう';

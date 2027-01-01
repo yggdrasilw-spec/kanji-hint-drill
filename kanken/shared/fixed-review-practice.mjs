@@ -1,7 +1,7 @@
 import {phraseContextPractice} from './phrase-context-practice.mjs';
 import {compoundReadingPractice} from './compound-reading-practice.mjs';
 import {compoundWritingPractice} from './compound-writing-practice.mjs';
-import {relationPractice} from './relation-context-practice.mjs';
+import {relationPractice} from './relation-context-practice.mjs?v=work-key-r2';
 import {homophoneContextPractice,structureContextPractice} from './structure-homophone-practice.mjs';
 import {reading,writing} from '../../kanken-pre2/items.mjs';
 
