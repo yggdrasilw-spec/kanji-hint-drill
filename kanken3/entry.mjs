@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=radical-name-review';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=fixed-context-review';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
 import {grade3,grade3Scope,mockSections,practiceSections} from './format.mjs?v=practice-idiom-radical';
 import {firstGrade3Paper,grade3Practice,grade3PracticeBatches} from './questions.mjs';
@@ -56,7 +56,8 @@ try {
     import('./practice-single-writing.mjs').then(({grade3SingleWriting,grade3SingleReading})=>[...grade3SingleWriting,...grade3SingleReading]),
     import('./practice-direct-reading.mjs').then(module=>module.grade3DirectReading),
   ]);
-  const practiceItems = [...practiceBank,...coverageItems,...formatItems,...extraItems,...examDepthItems,...idiomRadicalItems,...wordRelationItems,...reviewRadicals,...singleLiteracy,...directReading];
+  const repeat = mockPage ? [] : await import('../kanken/shared/fixed-review-practice.mjs').then(module=>module.fixedReviewPractice('3'));
+  const practiceItems = [...practiceBank,...coverageItems,...formatItems,...extraItems,...examDepthItems,...idiomRadicalItems,...wordRelationItems,...reviewRadicals,...singleLiteracy,...directReading,...repeat];
   $('grade-title').textContent = mockPage ? '漢検3級 模擬テスト' : '漢検3級 練習';
   $('grade-scope').textContent = mockPage ? '2026年度の出題形式で解く、このアプリの独自問題です。' :
     `中学校卒業程度。3級の新出漢字を中心にした独自問題 ${practiceItems.reduce((n,q)=>n+(q.items?.length || 1),0)}小問。`;

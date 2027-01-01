@@ -16,9 +16,9 @@ import {assessmentSections,assessmentText} from './kanken-assessment.mjs';
 import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs';
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
-import {collectKanjiReview, distinctPracticeQuestions, kanjiPracticePool, readingReviewPractice, matchesReadingReference, matchesWritingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=elementary-repeat-review';
+import {collectKanjiReview, distinctPracticeQuestions, fixedKanjiReviewPractice, kanjiPracticePool, readingReviewPractice, matchesReadingReference, matchesWritingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=fixed-exact-review';
 import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review-2';
-import {renderKanjiReview} from './kanji-review-view.mjs?v=shared-elementary-review';
+import {renderKanjiReview} from './kanji-review-view.mjs?v=fixed-context-review';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
 import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=all-grade-ink-1';
 import {markReading, promptFor} from './modules/reading-choice.mjs?v=all-grade-ink-1';
@@ -139,7 +139,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     location.assign(new URL('mock/#kanji-review-result',reviewRoute));
   }
 
-  function launchLinkedPractice(char,skill) {
+  function launchLinkedPractice(char,skill,expectedReadings) {
     const exclusions = new Map();
     for (const q of [...fixedPapers.values()].flatMap(paper=>paper.questions)) {
       exclusions.set(q.id,reviewQuestionFingerprints(q));
@@ -150,7 +150,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     }
     try {
       sessionStorage.setItem(reviewTicketKey,JSON.stringify({
-        resultId:result.id,char,skill,exclusions:[...exclusions],
+        resultId:result.id,char,skill,expectedReadings,exclusions:[...exclusions],
       }));
     } catch {
       $('review-link-status').textContent = '別の問題を開けません。このブラウザーの保存設定を確認してください。';
@@ -1051,7 +1051,15 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     };
     const practiceFor = (char,skill) => {
       if (skill === 'other') return null;
-      if (mockLink) return () => launchLinkedPractice(char,skill);
+      if (mockLink) {
+        const refs = skill === 'reading' ? model.groups.flatMap(group=>group.asked.find(entry=>entry.char===char)?.skills.get(skill)?.refs || []) : [];
+        const wrong = refs.filter(ref=>ref.status === 'wrong');
+        const expectedReadings = [...new Set((wrong.length ? wrong : refs).map(({id,index})=>{
+          const q = byId.get(id);
+          return q && (q.items || q.pair || [q])[index]?.answer;
+        }).filter(Boolean))];
+        return () => launchLinkedPractice(char,skill,expectedReadings);
+      }
       const key = char + '/' + skill;
       if (!practiceButtons.has(key)) {
         const useDedicated = skill === 'radical' && membershipPractice.length;
@@ -1564,8 +1572,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       ticket = JSON.parse(sessionStorage.getItem(reviewTicketKey));
       if (ticket?.resultId && ticket.resultId === state.lastMockResult?.id &&
           /^[\p{Unified_Ideograph}]$/u.test(ticket.char) && Object.hasOwn(reviewSkills,ticket.skill)) {
-        const pool = kanjiPracticePool(bank,ticket.char,ticket.skill,new Set());
-        candidates = distinctPracticeQuestions(shuffle(pool),ticket.exclusions);
+        candidates = fixedKanjiReviewPractice(bank,ticket.char,ticket.skill,ticket.exclusions,ticket.expectedReadings,shuffle);
       } else ticket = null;
     } catch {
       ticket = null;

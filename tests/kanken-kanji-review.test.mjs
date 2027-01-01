@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {collectKanjiReview,distinctPracticeQuestions,kanjiPracticePool,kanjiReviewVersion,reviewQuestionFingerprints} from '../kanken/shared/kanji-review.mjs';
+import {fixedKanjiReviewPractice,collectKanjiReview,distinctPracticeQuestions,kanjiPracticePool,kanjiReviewVersion,reviewQuestionFingerprints} from '../kanken/shared/kanji-review.mjs';
+import {fixedReviewPractice} from '../kanken/shared/fixed-review-practice.mjs';
 import {createStorage} from '../kanken/shared/kanken-storage.mjs';
 
 import {mockPapers as pre1Papers} from '../kanken-pre1/mock-questions.mjs';
@@ -263,5 +264,48 @@ test('準2・2級の追加復習は同じ字と技能に対応し、固定模試
         assert.equal((q.before+q.after).includes(target),false,q.id);
       }
     }
+  }
+});
+
+test('固定模試の復習は同字同読・許容読みを使い、表層が同じ出題を除く',()=>{
+  const old={...read('old','退','横に'),after:'いた。',answer:'しりぞ'};
+  const repeat={...old,id:'repeat'};
+  const different={...read('different','退','予定より早く'),after:'職した。',answer:'たい'};
+  const alternate={...read('alternate','退','危険な現場から'),after:'いた。',answer:'しりぞ'};
+  assert.deepEqual(fixedKanjiReviewPractice({questions:[repeat,different,alternate]},'退','reading',
+    [[old.id,reviewQuestionFingerprints(old)]],['しりぞ']).map(q=>q.id),['alternate']);
+  const k={...read('hammer','鎚','木に'),after:'を打ちつけた。',answer:'つち',acceptedReadings:['かなづち']};
+  assert.deepEqual(fixedKanjiReviewPractice({questions:[k]},'鎚','reading',[],['かなづち']),[k]);
+});
+
+test('準1級の熟字訓や異体字の保留欄は、字別の誤答に数えず表記を確認できる',()=>{
+  const byId=new Map(pre1Papers.flatMap(p=>p.questions).map(q=>[q.id,q]));
+  for(const id of ['kp1-m3-outside-03','kp1-m2-outside-10','kp1-m2-onkun-05','kp1-m1-sentence-writing-08',
+    'kp1-m2-sentence-writing-14','kp1-m2-sentence-writing-15','kp1-m2-article-write-04']){
+    const q=byId.get(id);
+    const parts=q.items||[q];
+    const result={id:'form-review',date:2,kanjiReviewVersion,mock:true,rows:[
+      {id,sectionId:q.sectionId,answer:'あ',marks:parts.map(()=>({status:'wrong'})),kanjiKanaInk:parts.map(()=>false)},
+    ]};
+    const model=collectKanjiReview(result,byId,curriculum,[],null);
+    assert(model.followups.get('form')?.get(id)?.note,id);
+    assert(!model.errors.some(e=>e.id===id),id);
+  }
+});
+
+test('上位の追加復習は全固定模試と重複せず、再利用は元のIDを保つ',async ()=>{
+  const all=[
+    ...grade4MockQuestions,...secondGrade4Paper.questions,...thirdGrade4Paper.questions,
+    ...[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper,...pre2Papers,...grade2Papers,...pre1Papers].flatMap(p=>p.questions),
+  ];
+  const prior=all.map(q=>[q.id,reviewQuestionFingerprints(q)]);
+  const localFetch=async url=>({ok:true,json:()=>JSON.parse(readFileSync(url,'utf8'))});
+  for(const grade of ['4','3','pre2','2','pre1']){
+    const practice=await fixedReviewPractice(grade,localFetch);
+    assert(practice.length>0);
+    assert(practice.every(q=>q.practiceOnly&&q.gradeId===grade));
+    assert.equal(distinctPracticeQuestions(practice,prior,practice.length).length,practice.length,grade);
+    if(grade==='4')assert(practice.some(q=>q.id==='k5-unit-practice-046'));
+    if(grade==='3')assert(practice.some(q=>q.id==='k4-x56-w-8352'));
   }
 });

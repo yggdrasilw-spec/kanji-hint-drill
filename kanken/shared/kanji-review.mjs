@@ -1,8 +1,23 @@
+import {normalizeReading} from '../../reading.mjs';
 import {gradeCharacters} from '../../core.mjs';
 import {exposureIndex,questionFingerprints} from './kanken-unseen.mjs';
-import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review';
+import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review-2';
 
 export const kanjiReviewVersion = 1;
+// Fixed papers keep their printed form and scoring. These slots are reviewed in context.
+const fixedReviewExceptions = new Map([
+  ['kp1-m3-outside-03/0','所謂（いわゆる）は語全体の表記を確かめる。'],
+  ['kp1-m2-outside-10/0','一に（ひとえに・いつに）は語の形と読みを確かめる。'],
+  ['kp1-m2-onkun-05/1','擢んでる（ぬきんでる）は送り仮名を含む表記を確かめる。'],
+  ['kp1-m1-sentence-writing-08/0','とりでには、砦・塞・寨の表記がある。'],
+  ['kp1-m2-sentence-writing-14/0','たこには、蛸・鮹の表記がある。'],
+  ['kp1-m2-sentence-writing-15/0','はえには、蝿・蠅の表記がある。'],
+  ['kp1-m2-article-write-04/0','燈は灯の旧字体。'],
+]);
+
+export const fixedReviewException = (id,index) => fixedReviewExceptions.get(id+'/'+index);
+
+
 const han = text => typeof text === 'string' ? text.match(/\p{Unified_Ideograph}/gu) || [] : [];
 const single = text => typeof text === 'string' && /^\p{Unified_Ideograph}$/u.test(text);
 const lexicalWriting = new Set(['relations','antonym','four-kanji','proverbs','common']);
@@ -39,6 +54,7 @@ const labels = {
   blank:'未解答・飛ばした問題',
   timeout:'時間切れまでに未解答',
   ink:'手書きの判定を見直す',
+  form:'語の形・表記の違いを確認する問題',
   unknown:'採点の根拠を確認できない問題'
 };
 export const kanjiReviewReasons = labels;
@@ -93,6 +109,12 @@ export function collectKanjiReview(result, byId, curriculum, history, newGroup) 
     const q = byId.get(row.id);
     if (!q) continue;
     for (const [index,part] of partsOf(q).entries()) {
+      const note = result.mock && fixedReviewException(q.id,index);
+      if (note && result.kanjiReviewVersion === kanjiReviewVersion) {
+        if (!followups.has('form')) followups.set('form',new Map());
+        followups.get('form').set(q.id,{id:q.id,index,note});
+        continue;
+      }
       const term = wordReadingFor(q,index);
       if (term) {
         const status = outcome(q,part,{skill:'reading',text:term.word,direct:false},row,index,result);
@@ -221,6 +243,17 @@ export function readingReviewPractice(bank, reviewPractice, char, exclusions, sh
     [...expectedReadings].map(reading=>candidates.filter(q=>q.answer === reading)) : [candidates];
   const firstChoices = grouped.flatMap(items=>distinctPracticeQuestions(items,exclusions,1));
   return distinctPracticeQuestions([...firstChoices,...candidates],exclusions);
+}
+
+export function fixedKanjiReviewPractice(bank,char,skill,exclusions,expectedReadings,shuffle = items=>items,limit=3) {
+  const expected = new Set(Array.isArray(expectedReadings) ? expectedReadings.map(normalizeReading) : []);
+  const pool = shuffle(kanjiPracticePool(bank,char,skill,new Set())).filter(q=>
+    skill !== 'writing' || !q.blankWithoutReading);
+  if (skill !== 'reading' || !expected.size) return distinctPracticeQuestions(pool,exclusions,limit);
+  const matching = [...expected].map(kana=>pool.filter(q=>
+    [q.answer,...(q.acceptedReadings || [])].some(value=>normalizeReading(value) === kana)));
+  const firstChoices = matching.flatMap(items=>distinctPracticeQuestions(items,exclusions,1));
+  return distinctPracticeQuestions([...firstChoices,...matching.flat()],exclusions,limit);
 }
 
 export function matchesReadingReference(q, reference, curriculum, schoolGrade) {

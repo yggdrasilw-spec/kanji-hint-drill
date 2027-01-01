@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=radical-name-review';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=fixed-context-review';
 import {studiedCharacters} from './studied-characters.mjs';
 import {confirmWriting} from './writing-policy.mjs';
 const $ = id => document.getElementById(id);
@@ -27,7 +27,8 @@ try {
     mock ? null : import('./practice-linked-review.mjs?v=linked-literacy'),
   ]);
   const {mockPapers,mockSections,practiceSections}=bank;
-  const practiceItems = mock ? [] : [...bank.practiceItems,...reviewBank.linkedReviewPractice];
+  const repeat = mock ? [] : await import('../kanken/shared/fixed-review-practice.mjs').then(module=>module.fixedReviewPractice('pre1'));
+  const practiceItems = mock ? [] : [...bank.practiceItems,...reviewBank.linkedReviewPractice,...repeat];
   const mockItems=mockPapers.flatMap(paper=>paper.questions);
   const outlineSections = [...mockSections.slice(0,9).map(section=>({...section,count:section.mockCount,points:section.pointsPerQuestion})),
     {id:'article-write',title:'文章題（書き取り5・読み10）',count:15,totalPoints:20}];

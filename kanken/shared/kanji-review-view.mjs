@@ -1,4 +1,4 @@
-import {kanjiReviewReasons} from './kanji-review.mjs';
+import {kanjiReviewReasons} from './kanji-review.mjs?v=fixed-exact-review';
 
 const dateTime = value => new Date(value).toLocaleString('ja-JP',{dateStyle:'short',timeStyle:'short'});
 const skills = {reading:'読み',writing:'書き',radical:'部首',other:'その他の形式'};
@@ -78,9 +78,10 @@ export function renderKanjiReview(model, result, grade, practiceFor, openQuestio
     for (const [reason,questions] of model.followups) {
       const reasonDetails = fold(kanjiReviewReasons[reason]+'（'+questions.size+'問）');
       const list = el('ul');
-      for (const {id,word} of questions.values()) {
+      for (const {id,word,note} of questions.values()) {
         const row = el('li');
         row.append(button(word ? '「'+word+'」の問題を見る' : '問題を見る',()=>openQuestion(id)));
+        if (note) row.append(el('p',note));
         list.append(row);
       }
       reasonDetails.append(list);
