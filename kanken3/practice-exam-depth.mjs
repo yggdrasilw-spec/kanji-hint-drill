@@ -101,13 +101,13 @@ const identification = `
 `;
 
 const rows = text => text.trim().split('\n').map(line=>line.split('|'));
-const context = sentence => {
+export const practiceContext = sentence => {
   const [before,after] = sentence.split('□');
   return {before,after};
 };
 const katakana = kana => kana.replace(/[ぁ-ゖ]/gu,letter=>String.fromCharCode(letter.charCodeAt(0)+96));
-const make = (section,items,firstSet,size) => items.map((item,i)=>({
-  id:`k3-practice-exam-depth-${section}-${i+1}`,gradeId:'3',sectionId:section,
+export const makePracticeSet = (section,items,firstSet,size,series = 'exam-depth') => items.map((item,i)=>({
+  id:`k3-practice-${series}-${section}-${i+1}`,gradeId:'3',sectionId:section,
   set:firstSet+Math.floor(i/size),practiceOnly:true,practiceInOrder:true,...item,
 }));
 
@@ -119,23 +119,23 @@ const groups = homophones.trim().split('\n').reduce((groups,line)=>{
 },[]);
 
 export const grade3PracticeExamDepth = [
-  ...make('homophone',groups.map(({reading,choices,examples})=>({
+  ...makePracticeSet('homophone',groups.map(({reading,choices,examples})=>({
     sameChoices:true,
     explanation:examples.map(([,word,kana,,meaning])=>`${word}（${kana}） ${meaning}`).join(' '),
     items:examples.map(([answer,word,wordReading,sentence])=>({
-      type:'choice-generic',answer,choices,target:katakana(reading),reading,word,wordReading,...context(sentence),
+      type:'choice-generic',answer,choices,target:katakana(reading),reading,word,wordReading,...practiceContext(sentence),
     })),
   })),4,5),
-  ...make('okurigana',rows(okurigana).map(([answer,stem,kanaTail,sentence,meaning])=>({
-    type:'handwriting',answer,boxes:1,reading:stem+kanaTail,kanaTail,...context(sentence),
+  ...makePracticeSet('okurigana',rows(okurigana).map(([answer,stem,kanaTail,sentence,meaning])=>({
+    type:'handwriting',answer,boxes:1,reading:stem+kanaTail,kanaTail,...practiceContext(sentence),
     requireHiragana:true,requireWholeAnswer:true,explanation:`${answer}${kanaTail}（${stem}${kanaTail}） ${meaning}`,
   })),3,5),
-  ...make('correction',rows(corrections).map(([wrong,right,correctionWord,correctionReading,correctionSound,word,meaning])=>({
+  ...makePracticeSet('correction',rows(corrections).map(([wrong,right,correctionWord,correctionReading,correctionSound,word,meaning])=>({
     type:'handwriting',word,answer:wrong+right,boxes:2,boxLabels:['誤字','正字'],
     correctionWord,correctionReading,correctionSound,
     explanation:`「${wrong}」を「${right}」に直すと、${correctionWord}（${correctionReading}）になります。${meaning}`,
   })),3,5),
-  ...make('kanji-identification',rows(identification).map(([answer,word,other,explanation])=>({
+  ...makePracticeSet('kanji-identification',rows(identification).map(([answer,word,other,explanation])=>({
     type:'choice-generic',answer,choices:[answer,...other],word,words:word.split('・'),explanation,
   })),3,5),
 ];

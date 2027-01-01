@@ -22,7 +22,7 @@ import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFo
 import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=all-grade-ink-1';
 import {markReading, promptFor} from './modules/reading-choice.mjs?v=all-grade-ink-1';
 import {recognizeVerticalKana} from './modules/vertical-kana.mjs?v=20261218-2';
-import {addPracticeContent} from './kanken-practice-content.mjs?v=elementary-idiom-depth';
+import {addPracticeContent} from './kanken-practice-content.mjs?v=elementary-early-compounds';
 import {dedicatedPracticePool,expandMockBank} from './kanken-mock-content.mjs?v=20261220-4';
 import {expandGradePools,wholeGradeReadingPool} from './kanken-grade-pools.mjs';
 import {expandWritingPools,wholeGradeWritingPool} from './kanken-writing-pools.mjs';

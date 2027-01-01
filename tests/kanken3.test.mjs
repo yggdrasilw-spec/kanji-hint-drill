@@ -328,3 +328,93 @@ test('6・7級の追加熟語は一字記入で配当内に収まり、模試の
     }
   }
 });
+
+test('3級の二字補充と部首は各10小問の独立セットを3回分追加する',async()=>{
+  const [{grade3PracticeIdiomRadical:fresh},{grade3PracticeExtra},{secondGrade3Paper},{thirdGrade3Paper},
+    {exposureIndex,questionFingerprints}]=await Promise.all([
+    import('../kanken3/practice-idiom-radical.mjs'),import('../kanken3/practice-extra.mjs'),
+    import('../kanken3/paper2.mjs'),import('../kanken3/paper3.mjs'),
+    import('../kanken/shared/kanken-unseen.mjs'),
+  ]);
+  const previous=[...grade3Practice,...grade3PracticeExtra,
+    ...[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper].flatMap(p=>p.questions)];
+  const priorIds=new Set(previous.map(q=>q.id));
+  const known=exposureIndex(previous.map(q=>[q.id,questionFingerprints(q)]));
+  const usedIdioms=new Set(previous.map(q=>q.idiomWord).filter(Boolean));
+  const usedRadicalTargets=new Set(previous.filter(q=>q.sectionId==='radical-pair').map(q=>q.word));
+  for(const [section,sets] of Map.groupBy(fresh,q=>q.sectionId)){
+    const expected=mockSections.find(x=>x.id===section).mockCount;
+    const bySet=Map.groupBy(sets,q=>q.set);
+    assert.equal(bySet.size,3);
+    for(const [set,questions] of bySet){
+      assert.equal(questions.flatMap(parts).length,expected);
+      assert.ok(!previous.some(q=>q.practiceOnly&&q.sectionId===section&&q.set===set),section+'/'+set);
+    }
+  }
+  assert.equal(fresh.length,60);
+  for(const q of fresh){
+    assert.ok(q.practiceOnly&&q.practiceInOrder&&!q.examOnly&&!priorIds.has(q.id),q.id);
+    const fp=questionFingerprints(q);
+    assert.ok(fp.length&&!known.has(q.id,fp),q.id+' 類似');
+    known.add(q.id,fp);
+    if(q.sectionId==='four-kanji'){
+      assert.equal(q.boxes,2);
+      assert.equal(q.type,'handwriting');
+      assert.equal(q.idiomWord.length,4);
+      assert.ok(!usedIdioms.has(q.idiomWord),q.idiomWord);
+      usedIdioms.add(q.idiomWord);
+      const [start,end]=q.slotIndices;
+      assert.ok(start===0||start===2);
+      assert.equal(end,start+1);
+      assert.equal(q.answer,q.idiomWord.slice(start,end+1));
+      assert.ok(q.idiomReading.includes(q.reading)&&normalizeReading(q.target)===q.reading);
+      assert.ok((q.before+q.answer+q.after).includes(q.idiomWord));
+      assert.ok(!(q.before+q.after).includes(q.answer));
+      assert.ok(han(q.idiomWord+q.before+q.after).every(c=>characters.has(c)),q.id+' 配当');
+      assert.ok([...q.answer].every(c=>labels.has(c)&&(curriculum.glyphs[c]?.paths?.length||references[c]?.length)),q.id);
+    }else{
+      assert.equal(q.sectionId,'radical-pair');
+      assert.equal(q.type,'choice-generic');
+      assert.ok(characters.has(q.targetChar)&&q.word===q.targetChar&&!usedRadicalTargets.has(q.word),q.id);
+      usedRadicalTargets.add(q.word);
+      assert.equal(new Set(q.choices).size,4);
+      assert.ok(q.choices.every(c=>[...c].length===1)&&q.choices.includes(q.answer));
+      assert.ok(q.radicalNumber>=1&&q.radicalNumber<=214&&q.explanation);
+    }
+  }
+});
+
+test('6・7級の追加熟語は序盤単元から練習でき、模試の出題候補には入らない',async()=>{
+  const [{dedicatedPracticePool},{questionsThrough,unitsFor}]=await Promise.all([
+    import('../kanken/shared/kanken-mock-content.mjs'),import('../kanken/shared/unit-filter.mjs'),
+  ]);
+  const expected={
+    6:{relations:{full:53,early:27,added:12}},
+    7:{antonym:{full:69,early:28,added:8},'three-kanji':{full:49,early:30,added:12}},
+  };
+  const newTriples=new Set('楽器店 倉庫番 感覚器 失業者 例文集 案内板 変声期 変化球 伝言板 地下鉄 分度器 花時計'.split(' '));
+  const newAntonyms=new Set('続行 内面 南下 後方 入国 出力 高温 入庫'.split(' '));
+  const complete=q=>q.before+q.answer+q.after;
+  for(const grade of [6,7]){
+    const raw=json('kanken'+grade+'/data/questions.json');
+    const whole=grade===7?json('kanken7/data/whole-practice.json'):[];
+    const unit=json('kanken'+grade+'/data/unit-practice.json');
+    let bank=addPracticeContent({...raw,questions:[...raw.questions,...whole,...unit]},curriculum);
+    for(const expand of [expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections])bank=expand(bank,curriculum);
+    for(const [section,{full,early,added:count}] of Object.entries(expected[grade])){
+      const candidates=bank.questions.filter(q=>q.sectionId===section&&!q.retired&&!q.examLegacy);
+      const pool=dedicatedPracticePool(candidates.filter(q=>!q.examOnly));
+      const additions=pool.filter(q=>section==='relations'?q.id.startsWith('k6-early-relations-'):
+        section==='antonym'?newAntonyms.has(complete(q)):newTriples.has(complete(q)));
+      const examWords=new Set(candidates.filter(q=>!q.practiceOnly).map(complete));
+      assert.equal(pool.length,full);
+      assert.equal(questionsThrough(pool,curriculum,bank.schoolGrade,unitsFor(curriculum,bank.schoolGrade)[0].id).length,early);
+      assert.equal(additions.length,count);
+      for(const q of additions){
+        assert.ok(q.practiceOnly&&q.type==='handwriting'&&q.boxes===1,q.id);
+        assert.ok(q.targetChars.every(c=>curriculum.glyphs[c]?.grade<=raw.schoolGrade),q.id);
+        assert.ok(!examWords.has(complete(q))&&!(q.cue||'').includes(q.answer),q.id);
+      }
+    }
+  }
+});

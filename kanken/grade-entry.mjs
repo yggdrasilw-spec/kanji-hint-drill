@@ -1,4 +1,4 @@
-import {startKanken} from './shared/kanken-app.mjs?v=elementary-idiom-depth';
+import {startKanken} from './shared/kanken-app.mjs?v=elementary-early-compounds';
 
 async function download(path) {
   const response = await fetch(new URL(path,import.meta.url));
@@ -12,10 +12,10 @@ const unitVersion = ({5:'early-unit-formats-1',6:'elementary-structure-negation'
 try {
   const [markup,bank,curriculum,practice,unitPractice] = await Promise.all([
     download('grade-page.html?v=20261218-2').then(response => response.text()),
-    download('../kanken' + grade + '/data/questions.json?v=20261219-' + (grade === 6 ? '4' : '3')).then(response => response.json()),
+    download('../kanken' + grade + '/data/questions.json?v=20261219-' + (grade === 6 ? '5' : '3')).then(response => response.json()),
     download('../data/curriculum.json').then(response => response.json()),
     [7,8,9].includes(grade) ?
-      download('../kanken' + grade + '/data/whole-practice.json?v=' + (grade === 9 ? 'elementary-format-depth-2' : grade === 7 ? 'elementary-idiom-depth' : 'elementary-format-depth-1')).then(response => response.json()) : [],
+      download('../kanken' + grade + '/data/whole-practice.json?v=' + (grade === 9 ? 'elementary-format-depth-2' : grade === 7 ? 'elementary-early-compounds' : 'elementary-format-depth-1')).then(response => response.json()) : [],
     unitDedicated ?
       download('../kanken' + grade + '/data/unit-practice.json?v=' + unitVersion).then(response => response.json()) : []
   ]);

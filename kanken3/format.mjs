@@ -22,7 +22,7 @@ export const grade3 = {
 function appSection(section, index, mock) {
   return {
     id:section.id,title:section.title,sectionNo:index+1,mockCount:mock ? section.count : 0,parts:1,
-    pointsPerQuestion:section.points,instruction:!mock && section.id==='radical-pair' ? '表示された漢字の部首名を一つ選びましょう。' : section.instruction,
+    pointsPerQuestion:section.points,instruction:!mock && section.id==='radical-pair' ? '表示された漢字の部首を選びましょう。選択肢は部首の形、または部首名です。' : section.instruction,
   };
 }
 
