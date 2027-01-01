@@ -1268,7 +1268,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       printStatus.textContent = '印刷用の問題を準備中…';
       try {
         const [{saveMockPrint},{supplementaryMock}] = await Promise.all([
-          import('../mock-print-data.mjs?v=1'),import('../mock-print-scope.mjs?v=2')
+          import('../mock-print-data.mjs?v=1'),import('../mock-print-scope.mjs?v=pre1-split-1')
         ]);
         const mock = selectedMock();
         if (!mock?.items.length) throw Error('No mock items');

@@ -64,8 +64,8 @@ export async function supplementaryMock(grade,bank,baseItems) {
   }
   if (radicalNames[grade]) add('radical-name','部首名','示された漢字の部首の名前を選び、記号で答えましょう。',nameItems(radicalNames[grade]));
   if (grade==='pre1') {
-    const {practiceItems} = await import('../kanken-pre1/questions.mjs');
-    add('jukujikun','熟字訓・当て字','傍線部の読みを、ひらがなで書きなさい。',practiceItems.filter(q=>q.sectionId==='jukujikun').slice(0,8));
+    const {jukujikunSupplement} = await import('../kanken-pre1/jukujikun-supplement.mjs');
+    add('jukujikun','熟字訓・当て字','傍線部の読みを、ひらがなで書きなさい。',jukujikunSupplement);
     add('forms','別の表記・旧字体','示された指示に従って漢字で書きなさい。',alternate);
     add('classic','古典調の文章','教材用の短い古典調の例文です。傍線部の読みを、ひらがなで書きなさい。',classic);
   }

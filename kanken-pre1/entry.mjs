@@ -1,12 +1,8 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=pre1-guide-1';
-import {createPracticeGuideLoader} from './practice-guide-loader.mjs';
-import {practiceItems,mockPapers,practiceSections,mockSections} from './questions.mjs?v=coverage15-practice-1';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=pre1-split-1';
+import {studiedCharacters} from './studied-characters.mjs';
 import {confirmWriting} from './writing-policy.mjs';
 const $ = id => document.getElementById(id);
 const mock = document.body.hasAttribute('data-pre1-mock');
-const mockItems=mockPapers.flatMap(paper=>paper.questions);
-const outlineSections = [...mockSections.slice(0,9).map(section=>({...section,count:section.mockCount,points:section.pointsPerQuestion})),
-  {id:'article-write',title:'文章題（書き取り5・読み10）',count:15,totalPoints:20}];
 async function load(path,type='json',options) {
   const response=await fetch(new URL(path,import.meta.url),options);
   if (!response.ok) throw Error(path);
@@ -23,11 +19,17 @@ function formatPrompt(root) {
   }
 }
 try {
-  const [markup,curriculum,extra,pre2,grade2]=await Promise.all([
+  const [bank,guideLoader,markup,curriculum,extra,pre2,grade2]=await Promise.all([
+    mock ? import('./mock-questions.mjs') : import('./questions.mjs?v=pre1-split-1'),
+    mock ? null : import('./practice-guide-loader.mjs'),
     load('../kanken/grade-page.html','text'),load('../data/curriculum.json'),load('./data/paths.json'),
     load('../kanken-pre2/data/paths.json'),load('../kanken2/data/paths.json'),
   ]);
-  const loadPracticePaths=mock?undefined:createPracticeGuideLoader([
+  const {mockPapers,mockSections,practiceItems,practiceSections}=bank;
+  const mockItems=mockPapers.flatMap(paper=>paper.questions);
+  const outlineSections = [...mockSections.slice(0,9).map(section=>({...section,count:section.mockCount,points:section.pointsPerQuestion})),
+    {id:'article-write',title:'文章題（書き取り5・読み10）',count:15,totalPoints:20}];
+  const loadPracticePaths=guideLoader?.createPracticeGuideLoader([
     './data/rare-paths.json',
     './data/nonstandard-paths.json',
     './data/format-paths.json',
@@ -133,17 +135,13 @@ try {
     $('count').closest('label').hidden=true;
     $('start-practice').textContent='練習を始める';
   }
-  const letters=text=>text?.match(/\p{Unified_Ideograph}/gu) || [];
-  const studied=new Set([...mockItems,...practiceItems].flatMap(q=>(q.items||[q]).flatMap(part=>[
-    ...letters(part.target),...letters(part.idiomWord||part.practiceWord),...(part.type==='handwriting' ? letters(part.answer) : []),
-  ])));
   startKanken({
     kankenGrade:'pre1',title:$('grade-title').textContent,
     questions:mock?mockItems:practiceItems,sections:mock?mockSections:practiceSections,
     timeLimitMinutes:60,maxScore:200,passScore:160,defaultKanaMode:'keyboard',
   },curriculum,{prototype:{
     grade:{id:'pre1',label:'準1級',paper:{timeLimitMinutes:60,maxScore:200,sections:outlineSections}},
-    newCharacters:[...studied],newCharacterLabel:'この試作で扱う漢字',priorCharacterLabel:'その他の漢字',
+    newCharacters:[...studiedCharacters],newCharacterLabel:'この試作で扱う漢字',priorCharacterLabel:'その他の漢字',
     paths:char=>curriculum.glyphs[char]?.paths||extra[char]||grade2[char]||pre2[char]||[],
     loadPaths:loadPracticePaths,
     keepLastMockResult:true,trackReviewedProgress:true,judgeWriting:confirmWriting,loadWritingRecognizer:false,acceptedForms:{},

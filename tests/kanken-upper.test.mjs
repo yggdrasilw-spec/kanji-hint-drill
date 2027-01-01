@@ -3,6 +3,7 @@ import {papers as gradeTwoPapers} from '../kanken2/papers.mjs';
 import {exposureIndex,questionFingerprints} from '../kanken/shared/kanken-unseen.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {examSections,mockQuestions,scoreRows,sharedExamChoices} from '../kanken/shared/kanken-runner.mjs';
 import {addPracticeContent} from '../kanken/shared/kanken-practice-content.mjs';
@@ -5737,4 +5738,40 @@ test('pre-one last coverage batch for names, historical vocabulary and single-ch
   assert.ok(!Object.hasOwn(guides,'菟'));
   assert.ok(!added.some(q=>q.type==='handwriting'&&q.answer.includes('菟')));
   assert.equal(new Set(practiceItems.map(q=>q.id)).size,practiceItems.length);
+});
+
+test('Pre-1 fixed mock and B4 supplements load without the practice bank',()=>{
+  const result=execFileSync(process.execPath,['--input-type=module','-e',String.raw`
+    import assert from 'node:assert/strict';
+    import {createHash} from 'node:crypto';
+    import {registerHooks} from 'node:module';
+    registerHooks({load(url,context,next){
+      if (/\/kanken-pre1\/(?:questions|practice-[^/]+)\.mjs(?:[?#]|$)/u.test(url)) {
+        throw Error('Unexpected practice bank load: '+url);
+      }
+      return next(url,context);
+    }});
+    const {mockPapers,mockSections}=await import('./kanken-pre1/mock-questions.mjs');
+    const {supplementaryMock}=await import('./kanken/mock-print-scope.mjs');
+    const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+    assert.equal(mockPapers.length,3);
+    assert.equal(hash(mockPapers),'ae1c2d47d343637b973e40618c2b619a39415089758f7c1adaca6d47c465d728');
+    for(const paper of mockPapers){
+      const parts=section=>paper.questions.filter(q=>q.sectionId===section.id)
+        .reduce((total,q)=>total+(q.items?.length??1),0);
+      assert.equal(mockSections.reduce((total,section)=>total+parts(section),0),130);
+      assert.equal(mockSections.reduce((total,section)=>total+parts(section)*section.pointsPerQuestion,0),200);
+    }
+    const supplements=await supplementaryMock('pre1',{questions:[]},mockPapers[0].questions);
+    assert.equal(hash(supplements),'4f455881fc7009a831506a8016c7c7b97dcc30db49b9ea9714b7879109675262');
+  `],{cwd:new URL('../',import.meta.url),encoding:'utf8'});
+  assert.equal(result,'');
+});
+
+test('Pre-1 review character metadata matches the fixed and practice questions',async()=>{
+  const {collectStudyCharacters}=await import('../scripts/build-pre1-study-characters.mjs');
+  const {studiedCharacters}=await import('../kanken-pre1/studied-characters.mjs');
+  const {mockPapers,practiceItems}=await import('../kanken-pre1/questions.mjs');
+  assert.equal(studiedCharacters,collectStudyCharacters([...mockPapers.flatMap(paper=>paper.questions),...practiceItems]),
+    'Regenerate with node scripts/build-pre1-study-characters.mjs');
 });
