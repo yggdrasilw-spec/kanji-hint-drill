@@ -17,7 +17,7 @@ import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.m
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
 import {collectKanjiReview, distinctPracticeQuestions, fixedKanjiReviewPractice, kanjiPracticePool, readingReviewPractice, matchesReadingReference, matchesWritingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=fixed-context-finish';
-import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewLabels,phraseReviewPractice} from './phrase-review.mjs?v=phrase-review';
+import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewLabels,phraseReviewPractice} from './phrase-review.mjs?v=compound-reading-review';
 import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review-2';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=fixed-context-finish';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
@@ -1095,11 +1095,11 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     const phraseErrors = mockLink ? phraseReviewErrors(result,byId) : [];
     if (phraseErrors.length) {
       const block = element('section','','kanji-review');
-      const title = element('h2','四字熟語・故事の誤答を練習');
+      const title = element('h2','語句の誤答を練習');
       title.id = 'phrase-review-title';
       block.setAttribute('aria-labelledby',title.id);
       block.append(title);
-      if (phraseErrors.some(({id,index})=>!hasSamePhraseReview(id,index))) {
+      if (phraseErrors.some(({id,index,target})=>!hasSamePhraseReview(id,index,target))) {
         block.append(element('p','同じ語の別文脈がない欄では、元の問題から語の意味や表記を確認できます。'));
       }
       const list = element('ul','','kanji-review-list');
@@ -1116,7 +1116,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
           item.append(action);
         };
         start('other',labels.other);
-        if (hasSamePhraseReview(id,index)) start('same',labels.same);
+        if (hasSamePhraseReview(id,index,target)) start('same',labels.same);
         item.append(button('元の問題を見る',()=>openQuestion(id)));
         list.append(item);
       }

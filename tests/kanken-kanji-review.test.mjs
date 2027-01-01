@@ -15,6 +15,7 @@ import {grade4Questions} from '../kanken4/grade4-questions.mjs';
 import {validateGrade4Questions} from '../kanken4/grade4-validation.mjs';
 import {grade4PracticeExamDepth} from '../kanken4/grade4-practice-exam-depth.mjs';
 import {grade3PracticeIdiomRadical} from '../kanken3/practice-idiom-radical.mjs';
+import {compoundReadingPractice} from '../kanken/shared/compound-reading-practice.mjs';
 import {phraseContextPractice} from '../kanken/shared/phrase-context-practice.mjs';
 import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewPractice,phraseReviewTarget} from '../kanken/shared/phrase-review.mjs';
 import {grade4MockQuestions} from '../kanken4/grade4-mock-questions.mjs';
@@ -346,7 +347,7 @@ test('固定模試の四字熟語195欄と故事30欄に同形式の別語があ
     const bank=[...practice,...phraseContextPractice(grade)];
     for(const q of originals)for(const [index] of (q.items||q.pair||[q]).entries()){
       const target=phraseReviewTarget(q,index);
-      if(!target)continue;
+      if(!target || target.skill==='reading')continue;
       if(target.section==='four-kanji')idioms++;
       else proverbs++;
       const other=phraseReviewPractice(bank,target,'other',seen);
@@ -397,5 +398,61 @@ test('4級の語句別文脈は練習バンクの配当と表示契約を満た�
   const school = load('../data/curriculum.json');
   const allocation = load('../kanken/data/upper-allocation.json');
   const scope = new Set([...Object.keys(school.glyphs),...allocation['4']]);
-  validateGrade4Questions(phraseContextPractice('4'),scope,()=>[1]);
+  validateGrade4Questions([...phraseContextPractice('4'),...compoundReadingPractice('4')],scope,()=>[1]);
+});
+
+
+test('上位5級の熟語読み318欄に独立した同語練習があり、異読と単字の扱いを維持する',()=>{
+  const grades=[
+    ['4',[{questions:grade4MockQuestions},secondGrade4Paper,thirdGrade4Paper],77],
+    ['3',[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper],63],
+    ['pre2',pre2Papers,60],['2',grade2Papers,58],['pre1',pre1Papers,60],
+  ];
+  const load=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
+  const scope=new Set(Object.keys(load('../data/curriculum.json').glyphs));
+  const allocations={
+    4:load('../kanken/data/upper-allocation.json')['4'],
+    3:load('../kanken3/data/allocation.json'),
+    pre2:load('../kanken-pre2/data/allocation.json'),
+    2:load('../kanken2/data/allocation.json'),
+  };
+  for(const [grade,papers,count] of grades){
+    for(const c of allocations[grade] || [])scope.add(c);
+    const originals=papers.flatMap(p=>p.questions);
+    const byId=new Map(originals.map(q=>[q.id,q]));
+    const exclusions=originals.map(q=>[q.id,phraseReviewFingerprints(q)]);
+    const reused=pre1Practice.filter(q=>q.id==='kp1-context-article-read-10');
+    const authored=compoundReadingPractice(grade);
+    if(allocations[grade])for(const q of authored){
+      const glyphs=(q.before+q.target+q.after).match(/\p{Unified_Ideograph}/gu);
+      assert(glyphs.every(c=>scope.has(c)),q.id);
+    }
+    const practice=grade==='pre1' ? [...authored,...reused] : authored;
+    const sources=originals.filter(q=>phraseReviewTarget(q)?.skill==='reading');
+    assert.equal(sources.length,count,grade);
+    assert.equal(practice.length,count,grade);
+    assert.equal(new Set(practice.map(q=>q.id)).size,count,grade);
+
+    for(const q of sources){
+      const result={mock:true,reviewedBank:true,reviewRevision:999,kanjiReviewVersion,
+        rows:[{id:q.id,sectionId:q.sectionId,answer:'あ',marks:[{status:'wrong'}]}]};
+      const [error]=phraseReviewErrors(result,byId);
+      assert.equal(error.target.term,q.target,q.id);
+      assert.equal(error.target.skill,'reading',q.id);
+      assert.equal(error.target.hiragana,true,q.id);
+      assert.equal(hasSamePhraseReview(q.id,0,error.target),true,q.id);
+      const [same,...others]=phraseReviewPractice(practice,error.target,'same',exclusions);
+      assert(same,q.id);
+      assert.equal(others.length,0,q.id);
+      assert.equal(same.target,q.target,q.id);
+      assert.equal(same.answer,q.answer,q.id);
+      assert.deepEqual(same.acceptedReadings||[],q.acceptedReadings||[],q.id);
+      assert.notEqual(phraseReviewTarget(same).context,error.target.context,q.id);
+      const alternatives=phraseReviewPractice(practice,error.target,'other',exclusions);
+      assert.equal(alternatives.length,3,q.id);
+      assert(alternatives.every(alt=>alt.target!==q.target && alt.gradeId===q.gradeId && alt.requireHiragana),q.id);
+    }
+    const single=originals.find(q=>q.sectionId==='reading' && /^\p{Unified_Ideograph}$/u.test(q.target));
+    assert(single && !phraseReviewTarget(single),grade);
+  }
 });

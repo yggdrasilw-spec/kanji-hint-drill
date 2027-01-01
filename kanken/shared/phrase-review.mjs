@@ -5,11 +5,27 @@ import {exposureIndex} from './kanken-unseen.mjs';
 const parts = q=>q.items || q.pair || [q];
 const normal = value=>String(value ?? '').normalize('NFKC').replace(/[□\p{P}\p{Z}\s]/gu,'');
 const isReading = type=>type==='reading-choice' || type==='reading';
+const upperGrades = new Set(['4','3','pre2','grade2','pre1']);
+const alternateArticle = 'kp1-context-article-read-10'; // 鬱蒼, already written and graded as a whole word.
+const compound = value=>/^(?=.{2,}$)[\p{Unified_Ideograph}々ぁ-ゖ]+$/u.test(value || '') &&
+  /\p{Unified_Ideograph}/u.test(value || '');
+
+function compoundTarget(q,p,type) {
+  if (!upperGrades.has(q.gradeId) || !isReading(type) || !compound(p.target) ||
+      !p.answer || !(p.before || p.after) || p.kanaBank?.length ||
+      (q.sectionId !== 'reading' && q.id !== alternateArticle)) return null;
+  const readings = [...new Set([p.answer,...(p.acceptedReadings || [])])].sort();
+  return {section:'reading',skill:'reading',type,grade:q.gradeId,examId:q.id,
+    word:p.target,term:p.target,context:normal((p.before || '')+'□'+(p.after || '')),
+    answer:p.answer,readings,hiragana:Boolean(p.requireHiragana),boxes:0,withBank:false};
+}
 
 export function phraseReviewTarget(q,index=0) {
   const p = parts(q)[index];
   if (!p || q.retired || q.examLegacy || q.radical || p.cue || p.givenKanji) return null;
   const type = p.type || q.type;
+  const wordReading = compoundTarget(q,p,type);
+  if (wordReading) return wordReading;
   const isIdiom = q.sectionId === 'four-kanji';
   const isProverb = q.sectionId === 'proverbs';
   if (!isIdiom && !isProverb) return null;
@@ -62,6 +78,12 @@ export function phraseReviewPractice(questions,target,mode,exclusions,limit=3) {
     const next = phraseReviewTarget(q);
     if (!next || next.section !== target.section || next.grade !== target.grade || next.skill !== target.skill || next.type !== target.type ||
         next.boxes !== target.boxes || next.withBank !== target.withBank) continue;
+    if (target.skill === 'reading') {
+      if (next.hiragana !== target.hiragana) continue;
+      if (mode === 'same' && (next.readings.join('/') !== target.readings.join('/') ||
+          (q.id !== 'compound-context-'+target.examId &&
+          !(target.examId === 'kp1-m2-reading-04' && q.id === alternateArticle)))) continue;
+    }
     const overlappingProverb = target.section === 'proverbs' &&
       (next.term.includes(target.term) || target.term.includes(next.term));
     if (mode === 'same' ? next.term !== target.term || next.answer !== target.answer || !next.context || next.context === target.context :
@@ -78,6 +100,9 @@ export function phraseReviewPractice(questions,target,mode,exclusions,limit=3) {
 }
 
 export function phraseReviewLabels(target) {
+  if (target.skill === 'reading') {
+    return {family:'熟語',skill:'読み',same:'同じ熟語の読みを別の文脈で確認',other:'別の熟語の読みを練習'};
+  }
   const family = target.section === 'four-kanji' ? '四字熟語' : '故事・ことわざ';
   const skill = target.skill === 'meaning' ? (isReading(target.type) ? '意味と読み' : '意味') : '補充';
   return {family,skill,same:'同じ語の'+skill+'を別の文脈で確認',other:'別の語で'+skill+'を練習'};
@@ -124,4 +149,4 @@ kp1-m3-proverbs-08/0
 kp1-m3-proverbs-09/0
 `.trim().split('\n'));
 
-export const hasSamePhraseReview = (id,index)=>sameTermSlots.has(id+'/'+index);
+export const hasSamePhraseReview = (id,index,target)=>target?.skill === 'reading' || sameTermSlots.has(id+'/'+index);
