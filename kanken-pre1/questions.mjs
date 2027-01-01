@@ -39,6 +39,7 @@ import * as fieldPractice from './practice-field.mjs';
 import * as contextualTwoPractice from './practice-context2.mjs';
 import * as transferPractice from './practice-transfer.mjs';
 import * as horizonPractice from './practice-horizon.mjs';
+import * as reachPractice from './practice-reach.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -608,7 +609,7 @@ const throughTransfer=[
 ];
 
 const makeHorizonPractice=practiceBatch(throughTransfer,'horizon');
-export const practiceItems=[
+const throughHorizon=[
   ...throughTransfer,
   ...characterPractice(throughTransfer,horizonPractice,'horizon'),
   ...commonPractice(makeHorizonPractice,[horizonPractice.common.slice(0,4),horizonPractice.common.slice(4)]),
@@ -620,6 +621,21 @@ export const practiceItems=[
   ...proverbPractice(makeHorizonPractice,horizonPractice.proverbs,7),
   ...onkunPractice(makeHorizonPractice,horizonPractice.onkun ?? [],7),
   ...makeHorizonPractice('jukujikun',(horizonPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeReachPractice=practiceBatch(throughHorizon,'reach');
+export const practiceItems=[
+  ...throughHorizon,
+  ...characterPractice(throughHorizon,reachPractice,'reach'),
+  ...commonPractice(makeReachPractice,[reachPractice.common.slice(0,4),reachPractice.common.slice(4)]),
+  ...relationPractice(makeReachPractice,[
+    reachPractice.relations.filter(row=>row[4]==='対義語'),
+    reachPractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeReachPractice,[reachPractice.idioms]),
+  ...proverbPractice(makeReachPractice,reachPractice.proverbs,7),
+  ...onkunPractice(makeReachPractice,reachPractice.onkun ?? [],6),
+  ...makeReachPractice('jukujikun',(reachPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
