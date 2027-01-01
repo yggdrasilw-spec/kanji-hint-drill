@@ -18,6 +18,7 @@ import * as formatCoverage from './practice-format-coverage.mjs';
 import * as balancedLiteracy from './practice-balanced-literacy.mjs';
 import * as crossSkills from './practice-cross-skills.mjs';
 import * as meaningDepth from './practice-meaning-depth.mjs';
+import * as contextualGaps from './practice-contextual-gaps.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -342,12 +343,44 @@ priorPractice.push(
 );
 
 const makeMeaningPractice=practiceBatch(priorPractice,'meaning');
-export const practiceItems=[
-  ...priorPractice,
+priorPractice.push(
   ...characterPractice(priorPractice,meaningDepth,'meaning'),
   ...onkunPractice(makeMeaningPractice,meaningDepth.onkun,7),
   ...proverbPractice(makeMeaningPractice,meaningDepth.proverbs,5),
   ...idiomPractice(makeMeaningPractice,[meaningDepth.idioms.slice(0,4),meaningDepth.idioms.slice(4)]),
+);
+
+function expandPracticeSets(anchorIds,build,groups) {
+  const anchors=anchorIds.map(id=>priorPractice.find(q=>q.id===id));
+  return build((sectionId,questions)=>questions.flatMap(({group,...q},index)=>{
+    const anchor=anchors[group];
+    if(q.idiomWord ? q.idiomWord===anchor.idiomWord : q.word===anchor.word){
+      // Preserve the original card and update the candidate bank for the same unit.
+      anchor.kanaBank=q.kanaBank;
+      if(q.sharedKanaBank) anchor.sharedKanaBank=q.sharedKanaBank;
+      return [];
+    }
+    return [{...q,id:'kp1-contextual-repair-'+sectionId+'-'+String(index+1).padStart(2,'0'),
+      sectionId,gradeId:'pre1',practiceOnly:true,set:anchor.set}];
+  }),groups);
+}
+const relationRepairs=expandPracticeSets(['kp1-balanced-relations-04','kp1-cross-relations-01'],relationPractice,[
+  [balancedLiteracy.relations.find(row=>row[0]==='拘泥'),...contextualGaps.relations.filter(row=>row[4]==='類義語')],
+  [crossSkills.relations.find(row=>row[0]==='廃絶'),...contextualGaps.relations.filter(row=>row[4]==='対義語')],
+]);
+const idiomRepairs=expandPracticeSets(['kp1-meaning-four-kanji-05','kp1-meaning-four-kanji-10'],idiomPractice,[
+  [meaningDepth.idioms.find(row=>row[0]==='天衣無縫'),...contextualGaps.idioms.slice(0,3)],
+]);
+const seedProverb=priorPractice.find(q=>q.id==='kp1-meaning-proverbs-01');
+seedProverb.explanation+=' 漢字ペディアには「播かぬ種は生えぬ」の表記もあります。';
+
+const makeContextualPractice=practiceBatch(priorPractice,'contextual');
+export const practiceItems=[
+  ...priorPractice,
+  ...relationRepairs,
+  ...idiomRepairs,
+  ...characterPractice(priorPractice,contextualGaps,'contextual'),
+  ...idiomPractice(makeContextualPractice,[contextualGaps.idioms.slice(3)]),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
