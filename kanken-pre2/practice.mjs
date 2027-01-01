@@ -1,3 +1,5 @@
+import {examPracticeSets} from './practice-exam-items.mjs';
+import * as roundThree from './practice-coverage-r3.mjs';
 import {directCharacterPractice} from './practice-direct-items.mjs';
 import {direct,idioms,relationRows} from './practice-coverage-round.mjs';
 import {coreA} from './practice-core-a.mjs';
@@ -56,4 +58,6 @@ export const practiceItems = [
   ...fourKanji(idioms).slice(0,15).map((row,index)=>practice('four-kanji','coverage-round-'+(index+1),2,{...row,practiceInOrder:true})),
   ...relations(relationRows).map((row,index)=>practice('relations','coverage-round-'+(index+1),2,
     {...row,practiceInOrder:true,kanaBank:row.sharedKanaBank,explanation:relationRows[index][4]})),
+  ...directCharacterPractice(roundThree.direct,practice,43,'r3-direct'),
+  ...examPracticeSets(roundThree,practice,{onkun:2,homophone:2,okurigana:4,correction:4}),
 ];

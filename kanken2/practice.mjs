@@ -1,3 +1,5 @@
+import {examPracticeSets} from '../kanken-pre2/practice-exam-items.mjs';
+import * as roundThree from './practice-coverage-r3.mjs';
 import {directCharacterPractice} from '../kanken-pre2/practice-direct-items.mjs';
 import {direct,idioms} from './practice-coverage-round.mjs';
 import {correction,okurigana,onkun,radical,reading,relations,structure,writing} from '../kanken-pre2/items.mjs';
@@ -72,4 +74,6 @@ export const practiceItems = [
   ...formatDepthRows.flatMap(([section,items])=>items.map((fields,index)=>practice(section,'format-depth-'+(index+1),2,fields))),
   ...directCharacterPractice(direct,practice,46),
   ...fourKanji(idioms,'practice-coverage-idioms').map((row,index)=>practice('four-kanji','coverage-round-'+(index+1),2,{...row,practiceInOrder:true})),
+  ...directCharacterPractice(roundThree.direct,practice,50,'r3-direct'),
+  ...examPracticeSets(roundThree,practice,{onkun:2,homophone:3,okurigana:3,correction:3}),
 ];
