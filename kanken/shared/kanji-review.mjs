@@ -216,9 +216,11 @@ export function readingReviewPractice(bank, reviewPractice, char, exclusions, sh
   const ids = new Set(exclusions.map(([id])=>id));
   const matching = source => kanjiPracticePool(source,char,'reading',ids)
     .filter(q=>!expectedReadings || expectedReadings.has(q.answer));
-  const existing = distinctPracticeQuestions(shuffle(matching(bank)),exclusions);
-  if (existing.length) return existing;
-  return distinctPracticeQuestions(matching({questions:reviewPractice}),exclusions);
+  const candidates = [...shuffle(matching(bank)),...matching({questions:reviewPractice})];
+  const grouped = expectedReadings && expectedReadings.size > 1 ?
+    [...expectedReadings].map(reading=>candidates.filter(q=>q.answer === reading)) : [candidates];
+  const firstChoices = grouped.flatMap(items=>distinctPracticeQuestions(items,exclusions,1));
+  return distinctPracticeQuestions([...firstChoices,...candidates],exclusions);
 }
 
 export function matchesReadingReference(q, reference, curriculum, schoolGrade) {

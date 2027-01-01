@@ -11,7 +11,7 @@ import {expandGradePools} from '../kanken/shared/kanken-grade-pools.mjs';
 import {expandWritingPools} from '../kanken/shared/kanken-writing-pools.mjs';
 import {expandFinalQuestions} from '../kanken/shared/kanken-final-questions.mjs';
 import {expandDedicatedSections} from '../kanken/shared/kanken-dedicated-sections.mjs';
-import {mockQuestions} from '../kanken/shared/kanken-runner.mjs';
+import {examSections,mockQuestions} from '../kanken/shared/kanken-runner.mjs';
 import {questionsThrough,unitsFor} from '../kanken/shared/unit-filter.mjs';
 import {elementaryRadicalReview} from '../kanken/shared/elementary-radical-review.mjs';
 import {elementaryReadingDetail} from '../kanken/shared/elementary-reading-detail.mjs';
@@ -645,7 +645,8 @@ test('配当級に一度だけ置いた設問を、上の級で同じID・技能
       assert(!all.get(grade).questions.some(item=>item.id===q.id),q.id);
       assert(!exposures.get(grade).has(q.id,reviewQuestionFingerprints(q)),q.id);
       const key=grade+'/'+(writing?'w/'+target:'r/'+target+'/'+expected);
-      assert(!sharedSet.has(key),q.id);
+      const earlier=sharedSet.get(key);
+      if(earlier) assert.equal(distinctPracticeQuestions([earlier,q],[]).length,2,q.id);
       sharedSet.set(key,q);
     }
     const pool={questions:[q]};
@@ -688,4 +689,61 @@ test('配当級に一度だけ置いた設問を、上の級で同じID・技能
       }
     }
   }
+});
+
+test('5〜10級の模試の直接一字課題には既出と異なる同技能の別問がある',()=>{
+  const sourceBanks=new Map();
+  for(const grade of [5,6,7,8,9,10]){
+    const bank=bankFor(grade,assignedElementaryPractice(grade));
+    const isReading=p=>['reading','reading-choice'].includes(p.type) && /^\p{Unified_Ideograph}$/u.test(p.target||'');
+    const isWriting=(q,p)=>p.type==='handwriting' && p.boxes===1 && !p.givenKanji && !p.kanaTail &&
+      /^\p{Unified_Ideograph}$/u.test(p.answer||'') && !['relations','antonym','four-kanji','proverbs','common'].includes(q.sectionId);
+    const key=(q,p)=>isReading(p)?'r/'+p.target+'/'+p.answer:isWriting(q,p)?'w/'+p.answer:null;
+    const pool=[...bank.questions,...sharedElementaryReviewFor(grade),...elementaryReadingDetail(grade),
+      ...(grade===5?grade5ReadingReview:grade===6?grade6ReadingReview:[])].filter(q=>
+      !q.items&&!q.pair&&!q.retired&&!q.examLegacy&&!q.examOnly&&!q.radical&&!q.cue&&!wordReadingFor(q,0));
+    for(const [references,matches] of [[readingSourceReferences,matchesReadingReference],
+      [sharedReadingSourceReferences,matchesReadingReference],[sharedWritingSourceReferences,matchesWritingReference]]){
+      for(const ref of references.filter(([destination])=>Number(destination)===grade)){
+        const [,,,file,id]=ref;
+        if(!sourceBanks.has(file)) sourceBanks.set(file,new Map(load(file).map(q=>[q.id,q])));
+        const q=sourceBanks.get(file).get(id);
+        if(matches(q,ref,curriculum,bank.schoolGrade)) pool.push(q);
+      }
+    }
+    const byKey=Map.groupBy(pool,q=>key(q,q));
+    const formats=grade===9?['current','stroke-ending']:['current'];
+    const mock=new Map();
+    for(const section of formats.flatMap(format=>examSections(bank,format))){
+      const active=bank.questions.filter(q=>q.sectionId===section.id&&!q.practiceOnly&&!q.retired&&!q.examLegacy);
+      const dedicated=active.filter(q=>q.dedicatedSection);
+      const candidates=dedicated.length?dedicated:section.examSizes?
+        active.filter(q=>(q.radical||q.examOnly)&&section.examSizes.includes(q.items?.length)):active;
+      for(const q of candidates) mock.set(q.id,q);
+    }
+    let checked=0;
+    for(const q of mock.values()){
+      if(q.radical) continue;
+      for(const [index,p] of parts(q).entries()){
+        const direct=key(q,p);
+        if(!direct||p.cue||wordReadingFor(q,index)) continue;
+        const minimum=grade>=9?2:1;
+        const available=distinctPracticeQuestions(byKey.get(direct)||[],[[q.id,reviewQuestionFingerprints(q)]],minimum);
+        assert.equal(available.length,minimum,grade+'級 '+q.id+'/'+index+' '+direct);
+        checked++;
+      }
+    }
+    assert(checked>0);
+  }
+});
+
+test('同字で別々の読みを誤ったときは、双方の別文を同時に選べる',()=>{
+  const reading=(id,answer,before,after)=>({id,answer,before,after,target:'日',type:'reading-choice'});
+  const a=reading('day-1','ひ','雨がやんで','が差した。');
+  const b=reading('day-2','ひ','雲にかくれて','が見えない。');
+  const c=reading('sun-1','にち','はがきに八月五','と書いた。');
+  const d=reading('sun-2','にち','夏休みは三十','ある。');
+  const other=reading('other-reading','び','日よう','に行く。');
+  const questions=readingReviewPractice({questions:[a,b,c,other]},[d],'日',[],items=>items,new Set(['ひ','にち']));
+  assert.deepEqual(questions.map(q=>q.id),['day-1','sun-1','day-2']);
 });
