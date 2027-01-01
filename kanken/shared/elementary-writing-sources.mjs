@@ -239,6 +239,18 @@ export const sharedWritingSourceReferences = `
 56|軍|ぐん|kanken7/data/unit-practice.json|k7-unit-coverage6-w-8ecd
 56|好|す|kanken7/data/whole-practice.json|k7-whole-practice-250
 56|夫|おっと|kanken7/data/unit-practice.json|k7-unit-coverage6-w-592b
+5|史|し|kanken6/data/unit-practice.json|k6-elementary-wave4-g5-11-w-史-史-し
+5|規|ぎ|kanken6/data/unit-practice.json|k6-elementary-wave5-g5-25-w-規-規-ぎ
+5|季|き|kanken7/data/unit-practice.json|k7-unit-coverage7-w-5b63
+5|研|と|kanken8/data/unit-practice.json|k8-unit-coverage4-w-7814
+5|科|か|kanken9/data/whole-practice.json|k9-whole-practice-write-図画工作科
+5|対|たい|kanken8/data/unit-practice.json|k8-unit-coverage4-w-5bfe
+5|図|ず|kanken9/data/unit-practice.json|k9-unit-elementary2-g2-19-図-w
+5|転|ころ|kanken8/data/whole-practice.json|k8-whole-practice-419
+5|演|えん|kanken6/data/unit-practice.json|k6-unit-zero-g5-34-w
+5|型|かた|kanken6/data/unit-practice.json|k6-elementary-wave4-g5-21-w-型-型-かた
+5|妻|つま|kanken6/data/unit-practice.json|k6-elementary-wave3-g5-23-w-妻-妻-つま
+5|際|さい|kanken6/data/unit-practice.json|k6-elementary-wave3-g5-04-w-際-際-さい
 `.trim().split('\n').flatMap(row=>{
   const [grades,...reference] = row.split('|');
   return [...grades].map(grade=>[grade,...reference]);

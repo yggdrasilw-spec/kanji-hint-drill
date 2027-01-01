@@ -15,7 +15,7 @@ import {examSections,mockQuestions} from '../kanken/shared/kanken-runner.mjs';
 import {questionsThrough,unitsFor} from '../kanken/shared/unit-filter.mjs';
 import {elementaryRadicalReview} from '../kanken/shared/elementary-radical-review.mjs';
 import {elementaryReadingDetail} from '../kanken/shared/elementary-reading-detail.mjs';
-import {elementaryWordReadingReview,grade7WordReadingReview,wordReadingFor} from '../kanken/shared/grade7-word-reading.mjs';
+import {elementaryWholeWordRepeatSlots,elementaryWordReadingReview,grade7WordReadingReview,wordReadingFor} from '../kanken/shared/grade7-word-reading.mjs';
 import {grade6ReadingReview} from '../kanken/shared/grade6-reading-review.mjs';
 import {assignedElementaryPractice,elementarySharedReview,sharedElementaryReviewFor} from '../kanken/shared/elementary-shared-review.mjs';
 import {sharedWritingSourceReferences} from '../kanken/shared/elementary-writing-sources.mjs';
@@ -621,6 +621,32 @@ test('地名と熟字訓は級をまたいで語全体の復習に進み、旧�
   }
 });
 
+test('地名・接尾要素の模試欄は元の採点を保持し、語全体で二つの別文を選べる',()=>{
+  const legacyAnswers={愛媛県:'ひめ',岡山県:'おか',埼玉県:'さい',宮崎県:'ざき',滋賀県:'し',
+    鹿児島県:'か',奈良県:'な',大阪府:'さか',佐賀県:'さ',子供:'ども',皇后:'ごう'};
+  const banks=new Map([5,6,7].map(grade=>[grade,bankFor(grade)]));
+  const indexes=new Map([...banks].map(([grade,bank])=>[grade,new Map(bank.questions.map(q=>[q.id,q]))]));
+  for(const [{word,reading},slots] of elementaryWholeWordRepeatSlots){
+    for(const slot of slots.split(' ')){
+      const [id,indexText]=slot.split('/');
+      const grade=Number(id[1]), index=Number(indexText);
+      const byId=indexes.get(grade), q=byId.get(id);
+      assert(q,id);
+      assert.equal(markReading(q,legacyAnswers[word]).status,'correct',id);
+      assert.deepEqual(wordReadingFor(q,index),{word,reading},id);
+      const result={id:'whole-word-review',date:2,kanjiReviewVersion,mock:true,reviewedBank:true,reviewRevision:999,
+        rows:[{id,sectionId:q.sectionId,answer:'あ',marks:[{status:'wrong'}],kanjiKanaInk:[false]}]};
+      const model=collectKanjiReview(result,byId,curriculum,[],null);
+      assert.deepEqual(model.errors,[],id);
+      assert.deepEqual(model.wordMistakes.map(item=>[item.word,item.reading]),[[word,reading]],id);
+      const candidates=elementaryWordReadingReview(grade).filter(p=>p.target===word&&p.answer===reading);
+      const independent=distinctPracticeQuestions(candidates,[[id,reviewQuestionFingerprints(q)]],2);
+      assert.equal(independent.length,2,id);
+      assert(independent.every(p=>p.practiceOnly&&!byId.has(p.id)),id);
+    }
+  }
+});
+
 test('配当級に一度だけ置いた設問を、上の級で同じID・技能の別問として使う',()=>{
   const digits=/^[ぁ-ゖー]+$/u;
   const ids=new Set();
@@ -693,7 +719,7 @@ test('配当級に一度だけ置いた設問を、上の級で同じID・技能
   }
 });
 
-test('5〜10級の模試の直接一字課題には既出と異なる同技能の別問がある',()=>{
+test('5〜10級の模試の直接一字課題には既出と異なる同技能の別問が二つある',()=>{
   const sourceBanks=new Map();
   for(const grade of [5,6,7,8,9,10]){
     const bank=bankFor(grade,assignedElementaryPractice(grade));
@@ -730,10 +756,8 @@ test('5〜10級の模試の直接一字課題には既出と異なる同技能�
         const direct=key(q,p);
         if(!direct||p.cue||wordReadingFor(q,index)) continue;
         const candidates=byKey.get(direct)||[];
-        const expandedWriting=candidates.some(item=>/-writing-context-[23]$/.test(item.id));
-        const minimum=grade>=9||(direct.startsWith('w/')&&grade>=6)||expandedWriting?2:1;
-        const available=distinctPracticeQuestions(candidates,[[q.id,reviewQuestionFingerprints(q)]],minimum);
-        assert.equal(available.length,minimum,grade+'級 '+q.id+'/'+index+' '+direct);
+        const available=distinctPracticeQuestions(candidates,[[q.id,reviewQuestionFingerprints(q)]],2);
+        assert.equal(available.length,2,grade+'級 '+q.id+'/'+index+' '+direct);
         checked++;
       }
     }
