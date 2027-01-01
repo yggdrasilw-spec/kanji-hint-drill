@@ -36,6 +36,7 @@ import * as fluencyPractice from './practice-fluency.mjs';
 import * as appliedTwoPractice from './practice-applied2.mjs';
 import * as literacyPractice from './practice-literacy.mjs';
 import * as fieldPractice from './practice-field.mjs';
+import * as contextualTwoPractice from './practice-context2.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -560,7 +561,7 @@ const throughLiteracy=[
 ];
 
 const makeFieldPractice=practiceBatch(throughLiteracy,'field');
-export const practiceItems=[
+const throughField=[
   ...throughLiteracy,
   ...characterPractice(throughLiteracy,fieldPractice,'field'),
   ...commonPractice(makeFieldPractice,[fieldPractice.common]),
@@ -572,6 +573,21 @@ export const practiceItems=[
   ...proverbPractice(makeFieldPractice,fieldPractice.proverbs,7),
   ...onkunPractice(makeFieldPractice,fieldPractice.onkun ?? [],7),
   ...makeFieldPractice('jukujikun',(fieldPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeContextualTwoPractice=practiceBatch(throughField,'context2');
+export const practiceItems=[
+  ...throughField,
+  ...characterPractice(throughField,contextualTwoPractice,'context2'),
+  ...commonPractice(makeContextualTwoPractice,[contextualTwoPractice.common]),
+  ...relationPractice(makeContextualTwoPractice,[
+    contextualTwoPractice.relations.filter(row=>row[4]==='対義語'),
+    contextualTwoPractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeContextualTwoPractice,[contextualTwoPractice.idioms]),
+  ...proverbPractice(makeContextualTwoPractice,contextualTwoPractice.proverbs,7),
+  ...onkunPractice(makeContextualTwoPractice,contextualTwoPractice.onkun ?? [],7),
+  ...makeContextualTwoPractice('jukujikun',(contextualTwoPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
