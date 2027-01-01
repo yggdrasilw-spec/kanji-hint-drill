@@ -22,6 +22,7 @@ import * as contextualGaps from './practice-contextual-gaps.mjs';
 import * as registerCoverage from './practice-register-coverage.mjs';
 import * as reinforcement from './practice-reinforcement.mjs';
 import * as appliedVocabulary from './practice-applied-vocabulary.mjs';
+import * as readingWriting from './practice-reading-writing.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -405,8 +406,7 @@ priorPractice.push(
 );
 
 const makeAppliedPractice=practiceBatch(priorPractice,'applied');
-export const practiceItems=[
-  ...priorPractice,
+priorPractice.push(
   ...characterPractice(priorPractice,appliedVocabulary,'applied'),
   ...relationPractice(makeAppliedPractice,[
     appliedVocabulary.relations.filter(row=>row[4]==='対義語'),
@@ -415,6 +415,15 @@ export const practiceItems=[
   ...proverbPractice(makeAppliedPractice,appliedVocabulary.proverbs,6),
   ...idiomPractice(makeAppliedPractice,[appliedVocabulary.idioms.slice(0,4),appliedVocabulary.idioms.slice(4)]),
   ...makeAppliedPractice('jukujikun',appliedVocabulary.jukujikun.map(row=>({group:0,...readRow(row)}))),
+);
+
+const makeReadingWriting=practiceBatch(priorPractice,'readwrite');
+export const practiceItems=[
+  ...priorPractice,
+  ...characterPractice(priorPractice,readingWriting,'readwrite'),
+  ...onkunPractice(makeReadingWriting,readingWriting.onkun,6),
+  ...proverbPractice(makeReadingWriting,readingWriting.proverbs,6),
+  ...idiomPractice(makeReadingWriting,[readingWriting.idioms.slice(0,3),readingWriting.idioms.slice(3)]),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
