@@ -1,7 +1,7 @@
 import {startKanken} from '../kanken/shared/kanken-app.mjs?v=coverage-round-3';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
 import {gradePre2,gradePre2Scope,mockSections,practiceSections} from './format.mjs';
-import {practiceItems} from './practice.mjs?v=coverage-round-3';
+import {practiceItems} from './practice.mjs?v=coverage-round-4';
 import {papers} from './papers.mjs';
 
 const $ = id => document.getElementById(id);
@@ -27,7 +27,7 @@ try {
     load('../kanken/grade-page.html','text'),load('../data/curriculum.json'),
     load('../kanken/data/upper-allocation.json'),load('../kanken3/data/allocation.json'),
     load('./data/allocation.json'),load('./data/paths.json'),
-    mock ? {} : load('./data/coverage-round-paths.json?v=coverage-round-3'),
+    mock ? {} : load('./data/coverage-round-paths.json?v=coverage-round-4'),
   ]);
   const {added} = gradePre2Scope(Object.keys(curriculum.glyphs),upper['4'],grade3,allocation);
   const shell = new DOMParser().parseFromString(markup,'text/html');
@@ -75,7 +75,7 @@ try {
     document.querySelector('.practice-card h2').textContent = '分野別の練習';
     $('start-practice').textContent = '練習を始める';
     const guide = document.createElement('p');
-    guide.textContent = '既習字の一字練習は、読みのセット39〜48と書き取りのセット39〜47です。音訓読み・同音同訓・誤字訂正・送り仮名にも、本番と同じ小問数のセットを用意しています。';
+    guide.textContent = '既習字の一字練習は、読みのセット39〜58と書き取りのセット39〜57です。音訓読み・同音同訓・誤字訂正・送り仮名にも、本番と同じ小問数のセットを用意しています。';
     $('start-practice').before(guide);
   }
 

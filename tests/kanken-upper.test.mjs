@@ -5966,7 +5966,7 @@ test('2級・準2級の既習字を直接問う練習と本番形式の組を追
   }
 });
 
-test('2級・準2級の片側不足と四つの本番形式を練習で補う',async()=>{
+for(const round of [3,4]) test(`2級・準2級の片側不足と四つの本番形式を練習で補う（第${round}便）`,async()=>{
   const [{practiceItems:pre2},{papers:pre2Mock},{papers:twoMock}]=await Promise.all([
     import('../kanken-pre2/practice.mjs'),import('../kanken-pre2/papers.mjs'),import('../kanken2/papers.mjs'),
   ]);
@@ -5978,7 +5978,7 @@ test('2級・準2級の片側不足と四つの本番形式を練習で補う',a
   const paths=Object.assign({},...['kanken2/data/paths.json','kanken-pre2/data/paths.json',
     'kanken-pre2/data/coverage-round-paths.json'].map(path=>read('../'+path)));
   const labels=new Set(Object.values(read('../assets/labels.json')));
-  const isAdded=q=>q.id.includes('-r3-');
+  const isAdded=q=>q.id.includes(`-r${round}-`);
   const parts=q=>q.items||[q];
   const normalizePart=p=>p.type==='handwriting' ? {...p,target:undefined} : p;
   const signatures=q=>questionFingerprints(q.items ? {...q,items:q.items.map(normalizePart)} : normalizePart(q));
@@ -5986,23 +5986,38 @@ test('2級・準2級の片側不足と四つの本番形式を練習で補う',a
     .concat([...twoMock,...pre2Mock].flatMap(paper=>paper.questions));
   const index=exposureIndex(previous.map(q=>[q.id,signatures(q)]));
   const configurations=[
-    {rows:gradeTwoPractice,prior:[...school,...four,...three,...pre2Chars],own:twoChars,compoundPairs:4},
-    {rows:pre2,prior:[...school,...four,...three],own:pre2Chars,compoundPairs:0},
+    {rows:gradeTwoPractice,prior:[...school,...four,...three,...pre2Chars],own:twoChars,compoundPairs:4,singleSided:31},
+    {rows:pre2,prior:[...school,...four,...three],own:pre2Chars,compoundPairs:0,singleSided:56},
   ];
-  for(const {rows,prior,own,compoundPairs} of configurations){
+  for(const {rows,prior,own,compoundPairs,singleSided} of configurations){
     const added=rows.filter(isAdded), scope=new Set([...prior,...own]);
-    assert.equal(added.flatMap(parts).length,130);
-    const direct=added.filter(q=>q.id.includes('-r3-direct-'));
-    assert.equal(direct.length,100);
+    const directCount=round===3?100:80+singleSided;
+    assert.equal(added.flatMap(parts).length,directCount+30);
+    const direct=added.filter(q=>q.id.includes(`-r${round}-direct-`));
+    assert.equal(direct.length,directCount);
     const letters=Map.groupBy(direct,q=>q.targetChar);
-    assert.equal(letters.size,60);
+    assert.equal(letters.size,directCount-40);
     assert.equal([...letters.values()].filter(qs=>qs.length===2).length,40);
+    if(round===4){
+      const old=rows.filter(q=>!isAdded(q)).flatMap(parts);
+      const reading=new Set(old.filter(q=>q.type==='reading-choice').flatMap(q=>Array.from(q.target||'')));
+      const writing=new Set(old.filter(q=>q.type==='handwriting').flatMap(q=>Array.from(q.answer)));
+      let filled=0;
+      for(const [char,questions] of letters){
+        if(questions.length!==1) continue;
+        const read=questions[0].type==='reading-choice';
+        assert.equal(reading.has(char),!read,char+' 既存の読み');
+        assert.equal(writing.has(char),read,char+' 既存の書き');
+        filled++;
+      }
+      assert.equal(filled,singleSided);
+    }
     for(const q of direct){
       const tested=q.type==='reading-choice' ? q.target : q.answer;
       assert.equal(tested,q.targetChar);
       assert.ok(prior.includes(tested),q.id+' 既習字');
     }
-    const formats=added.filter(q=>q.id.includes('-r3-exam-'));
+    const formats=added.filter(q=>q.id.includes(`-r${round}-exam-`));
     const grouped=Map.groupBy(formats,q=>q.sectionId);
     assert.deepEqual([...grouped].map(([section,set])=>[section,set.flatMap(parts).length]),
       [['onkun',10],['homophone',10],['correction',5],['okurigana',5]]);

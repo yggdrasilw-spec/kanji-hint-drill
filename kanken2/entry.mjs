@@ -1,7 +1,7 @@
 import {startKanken} from '../kanken/shared/kanken-app.mjs?v=coverage-round-3';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
 import {grade2,mockSections,practiceSections} from './format.mjs';
-import {practiceItems} from './practice.mjs?v=coverage-round-3';
+import {practiceItems} from './practice.mjs?v=coverage-round-4';
 import {papers} from './papers.mjs';
 
 const $ = id => document.getElementById(id);
@@ -28,7 +28,7 @@ try {
     load('../kanken/data/upper-allocation.json'),load('../kanken3/data/allocation.json'),
     load('../kanken-pre2/data/allocation.json'),load('./data/allocation.json'),load('./data/paths.json'),
     load('../kanken-pre2/data/paths.json'),
-    mock ? {} : load('../kanken-pre2/data/coverage-round-paths.json?v=coverage-round-3'),
+    mock ? {} : load('../kanken-pre2/data/coverage-round-paths.json?v=coverage-round-4'),
   ]);
   const added = [...allocation];
   const shell = new DOMParser().parseFromString(markup,'text/html');
@@ -76,7 +76,7 @@ try {
     document.querySelector('.practice-card h2').textContent = '分野別の練習';
     $('start-practice').textContent = '練習を始める';
     const guide = document.createElement('p');
-    guide.textContent = '既習字の一字練習は、読みのセット46〜55と書き取りのセット46〜54です。音訓読み・同音同訓・誤字訂正・送り仮名にも、本番と同じ小問数のセットを用意しています。';
+    guide.textContent = '既習字の一字練習は、読みのセット46〜62と書き取りのセット46〜60です。音訓読み・同音同訓・誤字訂正・送り仮名にも、本番と同じ小問数のセットを用意しています。';
     $('start-practice').before(guide);
   }
 

@@ -1,3 +1,4 @@
+import * as roundFour from './practice-coverage-r4.mjs';
 import {examPracticeSets} from '../kanken-pre2/practice-exam-items.mjs';
 import * as roundThree from './practice-coverage-r3.mjs';
 import {directCharacterPractice} from '../kanken-pre2/practice-direct-items.mjs';
@@ -76,4 +77,6 @@ export const practiceItems = [
   ...fourKanji(idioms,'practice-coverage-idioms').map((row,index)=>practice('four-kanji','coverage-round-'+(index+1),2,{...row,practiceInOrder:true})),
   ...directCharacterPractice(roundThree.direct,practice,50,'r3-direct'),
   ...examPracticeSets(roundThree,practice,{onkun:2,homophone:3,okurigana:3,correction:3}),
+  ...directCharacterPractice(roundFour.direct,practice,56,'r4-direct'),
+  ...examPracticeSets(roundFour,practice,{onkun:3,homophone:4,okurigana:4,correction:4},'r4-exam'),
 ];
