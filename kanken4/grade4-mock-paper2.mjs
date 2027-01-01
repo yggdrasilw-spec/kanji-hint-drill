@@ -1,6 +1,7 @@
+import {reviseGrade4Paper} from './grade4-mock-revision.mjs';
 import {buildPaper,rows} from './grade4-mock-build.mjs';
 
-export const secondGrade4Paper = buildPaper(2,{
+const original = buildPaper(2,{
   reading:rows(`
 侵入|しんにゅう|資料室への無断の|を防ぐため、戸を閉めた。
 継続|けいぞく|橋の工事は、冬の間も|する予定だ。
@@ -143,3 +144,7 @@ export const secondGrade4Paper = buildPaper(2,{
 石灰|せっかい|古い壁の修理に使うしっくいは、|を原料に作る。
 `),
 });
+
+const revised = reviseGrade4Paper(original.questions,2);
+export const secondGrade4Paper = {...original,questions:revised.questions};
+export const secondGrade4Previous = revised.previous;

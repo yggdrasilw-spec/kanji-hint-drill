@@ -1,3 +1,5 @@
+import {reviseGrade4Paper} from './grade4-mock-revision.mjs';
+
 const kana = text => text.replace(/[ぁ-ゖ]/gu,c => String.fromCharCode(c.charCodeAt(0)+96));
 const reading = [
   ['逆転','ぎゃくてん','残り時間が少ないところで','し、試合に勝った。'],
@@ -157,7 +159,7 @@ const choice = (answer,choices,fields) => ({type:'choice-generic',answer,choices
 const ink = (answer,fields) => ({type:'handwriting',answer,boxes:[...answer].length,...fields});
 const relationReadings = relations.map(row => row[3]).sort((a,b)=>a.localeCompare(b,'ja'));
 
-export const grade4MockQuestions = [
+const original = [
   ...reading.map(([target,answer,before,after],i) =>
     base('reading',i,{type:'reading-choice',target,answer,before,after})),
   ...homophones.map(({choices,kana:clue,rows},i) =>
@@ -180,3 +182,5 @@ export const grade4MockQuestions = [
     base('correction',i,ink(wrong+correct,{word,boxLabels:['誤っている漢字','正しい漢字'],explanation:'「'+wrong+'」を「'+correct+'」に直します。'}))),
   ...writing.map(([answer,reading,before,after],i) => base('sentence-writing',i,ink(answer,{reading,before,after}))),
 ];
+
+export const {questions:grade4MockQuestions,previous:firstGrade4Previous} = reviseGrade4Paper(original,1);

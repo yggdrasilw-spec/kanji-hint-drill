@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {grade4MockQuestions as first} from '../kanken4/grade4-mock-questions.mjs';
-import {secondGrade4Paper} from '../kanken4/grade4-mock-paper2.mjs';
-import {thirdGrade4Paper} from '../kanken4/grade4-mock-paper3.mjs';
+import {grade4MockQuestions as first,firstGrade4Previous} from '../kanken4/grade4-mock-questions.mjs';
+import {secondGrade4Paper,secondGrade4Previous} from '../kanken4/grade4-mock-paper2.mjs';
+import {thirdGrade4Paper,thirdGrade4Previous} from '../kanken4/grade4-mock-paper3.mjs';
 import {grade4Questions as practice} from '../kanken4/grade4-questions.mjs';
 import {normalized} from '../kanken4/grade4-validation.mjs';
 import {validateGrade4Mock,mockSections} from '../kanken4/grade4-mock-format.mjs';
@@ -71,6 +71,34 @@ test('第'+(index+1)+'回の候補と欄の組を確認し、正答が手がか�
   assert.ok(forSection('sentence-writing').some(q=>q.boxes>1));
 });
 }
+
+test('変更した小問の旧IDと解答条件を保持し、4級の新出字を公式例に近い割合で問う', () => {
+  const archives = [firstGrade4Previous,secondGrade4Previous,thirdGrade4Previous];
+  const added = new Set(scope.added);
+  for (const [index,questions] of allPapers.entries()) {
+    const previous = new Map(archives[index].map(question=>[question.id,question]));
+    const revised = questions.filter(question=>question.id.endsWith('-r2'));
+    assert.equal(previous.size,revised.length);
+    for (const question of revised) {
+      const legacy = previous.get(question.id.slice(0,-3));
+      assert.equal(question.sectionId,legacy.sectionId);
+      assert.equal(parts(question).length,parts(legacy).length);
+      assert.ok(!questions.some(current=>current.id===legacy.id));
+      if (question.sectionId==='reading' || question.sectionId==='okurigana') {
+        assert.equal(legacy.requireHiragana,undefined);
+        const {id,requireHiragana,...content} = question;
+        assert.equal(requireHiragana,true);
+        assert.deepEqual({...content,id:legacy.id},legacy);
+      }
+    }
+    const newAnswers = section => questions.filter(q=>q.sectionId===section)
+      .flatMap(parts).filter(part=>added.has(part.answer)).length;
+    assert.equal(newAnswers('homophone'),[15,12,13][index]);
+    assert.equal(newAnswers('kanji-identification'),4);
+    assert.equal(questions.filter(q=>q.sectionId==='reading' && q.requireHiragana).length,30);
+  }
+  assert.deepEqual(secondGrade4Paper.questions.find(q=>q.target==='紫色').acceptedReadings,['ししょく']);
+});
 
 test('四字熟語・補充字、漢字識別の組と解答字を3回で重複させない', () => {
   assert.equal(new Set(papers.flat().map(q=>q.id)).size,papers.flat().length);

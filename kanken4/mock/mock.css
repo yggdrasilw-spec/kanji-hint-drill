@@ -36,3 +36,11 @@
     width: 100%;
   }
 }
+
+[data-grade4-mock][data-vertical="true"] #question:is([data-section="correction"], [data-section="sentence-writing"]) .writing-problem {
+  flex-direction: column;
+  align-items: center;
+}
+[data-grade4-mock][data-vertical="true"] #question:is([data-section="correction"], [data-section="sentence-writing"]) .writing-board {
+  order: 0;
+}

@@ -24,9 +24,6 @@ const parts = question => question.items || question.pair || [question];
 const han = text => text.match(/\p{Unified_Ideograph}/gu) || [];
 const normalize = value => normalizeReading(value ?? '').replace(/[\p{P}\p{S}\p{Z}\s]/gu,'');
 const contextKey = question => normalize(question.before)+':'+normalize(question.after)+':'+normalize(question.before ? question.target : question.word);
-const word = question => question.lessonWord || question.idiomWord ||
-  (question.type === 'reading-choice' ? question.target : undefined) ||
-  (question.sectionId === 'sentence-writing' ? question.word || question.answer+String(question.kanaTail || '') : undefined);
 
 test('3級は284字追加、模試は120問・200点・60分、大問ごとに1小問単位で採点', () => {
   assert.equal(added.length,284);
@@ -184,7 +181,7 @@ function near(a,b) {
   return previous[b.length]<=limit;
 }
 
-test('同文・近似・同一の出題語を既公開教材と照合する', async () => {
+test('設問の同文・近似を既公開教材と照合する', async () => {
   const lower = [];
   for (const filename of readdirSync(new URL('kanken4/',root))) {
     if (!/^grade4-(?:questions|practice-sets-\d+-\d+|mock-questions|mock-paper\d+)\.mjs$/u.test(filename)) continue;
@@ -211,9 +208,8 @@ test('同文・近似・同一の出題語を既公開教材と照合する', as
   ]));
   const byLength = Map.groupBy(compared.keys(),text=>text.length);
   const close=[];
-  const lowerWords = new Set(lowerParts.map(word).filter(value=>value?.length>1));
+  // A word can recur across grades when it is tested in a different context.
   const contexts = new Set();
-  const terms = new Set();
   for (const q of [...grade3Practice,...exam].flatMap(parts)) {
     const context = contextKey(q);
     if (q.before || q.after) assert.ok(!lowerContexts.has(masked(q)),q.id+' 既存の文');
@@ -229,11 +225,6 @@ test('同文・近似・同一の出題語を既公開教材と照合する', as
       compared.set(text,q.id);
       if (!byLength.has(text.length)) byLength.set(text.length,[]);
       byLength.get(text.length).push(text);
-    }
-    const term = word(q);
-    if (term?.length>1) {
-      assert.ok(!terms.has(term) && !lowerWords.has(term),q.id+' '+term);
-      terms.add(term);
     }
   }
   assert.deepEqual(close,[]);

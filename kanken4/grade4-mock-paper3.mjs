@@ -1,6 +1,7 @@
+import {reviseGrade4Paper} from './grade4-mock-revision.mjs';
 import {buildPaper,rows} from './grade4-mock-build.mjs';
 
-export const thirdGrade4Paper = buildPaper(3,{
+const original = buildPaper(3,{
   reading:rows(`
 威力|いりょく|水の|で小さな発電機を回す仕組みを見た。
 鮮烈|せんれつ|赤と黒を使った壁画が目に強く残り、|な印象を受けた。
@@ -143,3 +144,7 @@ export const thirdGrade4Paper = buildPaper(3,{
 保護|ほご|巣から落ちた鳥を|し、専門の機関に引きわたした。
 `),
 });
+
+const revised = reviseGrade4Paper(original.questions,3);
+export const thirdGrade4Paper = {...original,questions:revised.questions};
+export const thirdGrade4Previous = revised.previous;

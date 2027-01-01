@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
 import {grade4Questions} from '../kanken4/grade4-questions.mjs';
-import {grade4MockQuestions} from '../kanken4/grade4-mock-questions.mjs';
-import {secondGrade4Paper} from '../kanken4/grade4-mock-paper2.mjs';
-import {thirdGrade4Paper} from '../kanken4/grade4-mock-paper3.mjs';
+import {grade4MockQuestions,firstGrade4Previous} from '../kanken4/grade4-mock-questions.mjs';
+import {secondGrade4Paper,secondGrade4Previous} from '../kanken4/grade4-mock-paper2.mjs';
+import {thirdGrade4Paper,thirdGrade4Previous} from '../kanken4/grade4-mock-paper3.mjs';
 
 const paperNumber = Number(process.env.GRADE4_MOCK_PAPER || 1);
 const questions = [grade4MockQuestions,secondGrade4Paper.questions,thirdGrade4Paper.questions][paperNumber-1];
@@ -51,13 +51,16 @@ async function trace(char,index=0,partial=false) {
   }
 }
 
+const katakana = value => value.replace(/[ぁ-ゖ]/gu,c=>String.fromCharCode(c.charCodeAt(0)+96));
+
 try {
   await page.goto(new URL('kanken4/mock/',root).href);
   await page.locator('#home h1').waitFor({timeout:10000});
   assert.match(await page.locator('#mock-details').textContent(),/120.*60.*200/);
   assert.equal(await page.locator('#exam-outline li').count(),10);
   await page.goto(new URL('kanken5/',root).href);
-  await page.getByRole('link',{name:'4級・練習版',exact:true}).click();
+  await page.getByRole('link',{name:'きゅうを えらぶ',exact:true}).click();
+  await page.locator('.kanken-directory li a[href="../kanken4/"]').click();
   await page.locator('#home h1').waitFor();
   assert.equal(await page.locator('.mock-card').isVisible(),false);
   let practiceResult;
@@ -74,7 +77,7 @@ try {
     practiceResult = (await state()).lastResult.id;
     await page.click('#result-home');
   }
-  await page.getByRole('link',{name:'4級 模試3回',exact:true}).click();
+  await page.getByRole('link',{name:'4級 模試',exact:true}).click();
   await page.locator('#home h1').waitFor();
   assert.match(await page.locator('#grade-scope').textContent(),/独自問題/);
   await page.click('#open-settings');
@@ -90,9 +93,16 @@ try {
   assert.deepEqual(saved.ids,questions.map(q=>q.id));
 
   const read = await jump(1);
-  await question.locator('input').fill(read.answer);
+  await question.locator('input').fill(read.answer.normalize('NFD'));
   await page.click('#next');
   assert.equal(await question.getAttribute('data-question'),questions[1].id);
+  const wrongScript = await jump(1,1);
+  await question.locator('input').fill(katakana(wrongScript.answer));
+  const alternate = questions.find(q=>q.sectionId==='reading' && q.acceptedReadings?.length);
+  if (alternate) {
+    await jump(1,questions.indexOf(alternate));
+    await question.locator('input').fill(alternate.acceptedReadings[0]);
+  }
   const homophone = await jump(2);
   assert.equal(await question.locator('.problem-pair').count(),3);
   for (const [i,part] of homophone.items.entries()) {
@@ -125,7 +135,7 @@ try {
   assert.ok(saved.answers[suffix.id][0].length>1);
   assert.deepEqual(saved.answers[homophone.id],homophone.items.map(part=>part.answer));
   assert.equal(saved.answers[identify.id],identify.answer);
-  assert.equal(saved.answers[read.id],read.answer);
+  assert.equal(saved.answers[read.id].normalize('NFC'),read.answer);
   const idiom = await jump(8);
   assert.equal(await question.locator('canvas').count(),1);
   assert.ok(!(await question.locator('.prompt').textContent()).includes(idiom.idiomWord));
@@ -145,12 +155,12 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),section+' '+size.join('x'));
       const over = await question.evaluate(el=>{
         const box=el.getBoundingClientRect();
-        return [...el.querySelectorAll('.prompt,button,canvas,input')].some(control=>{
+        return [...el.querySelectorAll('.prompt,button,canvas,input')].flatMap(control=>{
           const rect=control.getBoundingClientRect();
-          return rect.width>0 && (rect.left<box.left-1 || rect.right>box.right+1);
+          return rect.width>0 && (rect.left<box.left-1 || rect.right>box.right+1) ? [{tag:control.tagName,cls:control.className,rect:rect.toJSON(),box:box.toJSON()}] : [];
         });
       });
-      assert.equal(over,false,section+' '+size.join('x')+' prompt/controls fit');
+      assert.deepEqual(over,[],section+' '+size.join('x')+' prompt/controls fit');
     }
   }
   await page.click('#submit');
@@ -161,7 +171,9 @@ try {
   assert.equal(result.sections.reduce((sum,s)=>sum+s.possible,0),200);
   assert.equal(result.format,paperId);
   assert.equal(result.rows.length,110);
-  assert.equal(result.score,16,'only the seven answered and confirmed groups contribute points');
+  assert.equal(result.score,16+(alternate ? 1 : 0));
+  assert.equal(result.rows.find(row=>row.id===wrongScript.id).marks[0].status,'wrong');
+  if (alternate) assert.equal(result.rows.find(row=>row.id===alternate.id).marks[0].status,'correct');
   for (const q of [read,identify,structure,radical]) {
     assert.equal(result.rows.find(row=>row.id===q.id).marks[0].status,'correct');
   }
@@ -176,6 +188,10 @@ try {
   assert.ok((await page.locator('#review details').nth(questions.indexOf(correction)).innerText())
     .includes('誤っている漢字「'+correction.answer[0]+'」、正しい漢字「'+correction.answer[1]+'」'));
   await page.click('#result-home');
+  await page.click('#start-weak');
+  assert.equal(await question.getAttribute('data-question'),wrongScript.id);
+  await page.click('#leave-play');
+  await page.click('#confirm-ok');
   await page.click('#start-mock');
   await page.evaluate(key => {
     const data = JSON.parse(localStorage.getItem(key));
@@ -196,6 +212,34 @@ try {
     await page.locator('#result h1').waitFor();
     assert.match(await page.locator('#result-score').textContent(),/10 \/ 10/);
   }
+  await page.goto(new URL('kanken4/mock/',root).href);
+  await page.locator('#home h1').waitFor();
+  await page.selectOption('#mock-format',paperId);
+  await page.click('#start-mock');
+  const legacy = [firstGrade4Previous,secondGrade4Previous,thirdGrade4Previous][paperNumber-1];
+  const originalIds = new Map(legacy.map(q=>[q.id+'-r2',q.id]));
+  const oldReading = legacy.find(q=>q.sectionId==='reading');
+  const oldHomophone = legacy.find(q=>q.sectionId==='homophone');
+  const oldChoices = Object.fromEntries(legacy.map(q=>[q.id,(q.items||[q]).map(part=>part.choices||null)]));
+  const oldAnswers = {[oldReading.id]:katakana(oldReading.answer),
+    [oldHomophone.id]:oldHomophone.items.map(part=>part.answer)};
+  await page.evaluate(({key,ids,oldChoices,oldAnswers}) => {
+    const data = JSON.parse(localStorage.getItem(key));
+    data.saved.ids = data.saved.ids.map(id=>ids[id] || id);
+    data.saved.choices = {...data.saved.choices,...oldChoices};
+    data.saved.answers = oldAnswers;
+    localStorage.setItem(key,JSON.stringify(data));
+  },{key,ids:Object.fromEntries(originalIds),oldChoices,oldAnswers});
+  await page.reload();
+  await page.click('#resume-mock');
+  assert.equal(await question.getAttribute('data-question'),oldReading.id);
+  assert.equal(await question.locator('input').inputValue(),katakana(oldReading.answer));
+  await page.click('#submit');
+  await page.click('#confirm-ok');
+  await page.locator('#result h1').waitFor();
+  const oldResult = (await state()).lastMockResult;
+  assert.equal(oldResult.rows.find(row=>row.id===oldReading.id).marks[0].status,'correct');
+  assert.ok(oldResult.rows.find(row=>row.id===oldHomophone.id).marks.every(mark=>mark.status==='correct'));
   assert.deepEqual(errors,[]);
   console.log('4級模試 第'+paperNumber+'回 10大問120問・200点・60分、初期出題順、全形式の欄、途中再開、時間切れ自動提出、要確認、320/390/1024px');
 } finally { await browser.close(); }

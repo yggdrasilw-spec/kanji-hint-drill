@@ -1,9 +1,9 @@
 import {startKanken} from '../../kanken/shared/kanken-app.mjs?v=b4-full-2';
 import {upperGradeFormats,upperGradeScope} from '../../kanken/upper-grade-formats.mjs';
 import {grade4Questions} from '../grade4-questions.mjs';
-import {grade4MockQuestions} from '../grade4-mock-questions.mjs';
-import {secondGrade4Paper} from '../grade4-mock-paper2.mjs';
-import {thirdGrade4Paper} from '../grade4-mock-paper3.mjs';
+import {grade4MockQuestions,firstGrade4Previous} from '../grade4-mock-questions.mjs?v=paper-revision-1';
+import {secondGrade4Paper,secondGrade4Previous} from '../grade4-mock-paper2.mjs?v=paper-revision-1';
+import {thirdGrade4Paper,thirdGrade4Previous} from '../grade4-mock-paper3.mjs?v=paper-revision-1';
 import {validateGrade4Mock,mockSections} from '../grade4-mock-format.mjs';
 import {judgeGrade4Writing} from '../grade4-writing.mjs';
 
@@ -49,7 +49,9 @@ try {
   outline.querySelector('p').textContent = '2026年度第1回A・第2回Vの構成を参照した独自問題です。';
   const bank = {
     kankenGrade:grade.id,title:$('grade-title').textContent,
-    questions:[...grade4Questions,...papers.flatMap(paper=>paper.questions)],sections,
+    // Keep replaced questions addressable by ID for saved answers and past results.
+    questions:[...grade4Questions,...papers.flatMap(paper=>paper.questions),
+      ...firstGrade4Previous,...secondGrade4Previous,...thirdGrade4Previous],sections,
     defaultKanaMode:'handwriting', timeLimitMinutes:grade.paper.timeLimitMinutes,
     maxScore:grade.paper.maxScore,passScore:Math.round(grade.paper.maxScore*grade.paper.passPercent/100),
   };
