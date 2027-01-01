@@ -1,4 +1,5 @@
-import {startKanken} from './shared/kanken-app.mjs?v=elementary-stroke-review';
+import {startKanken} from './shared/kanken-app.mjs?v=elementary-language-review';
+import {elementaryLanguageContexts} from './shared/elementary-language-contexts.mjs';
 
 async function download(path) {
   const response = await fetch(new URL(path,import.meta.url));
@@ -41,7 +42,7 @@ try {
   document.getElementById('grade-title').textContent = bank.title;
   document.getElementById('grade-scope').textContent = '小学1〜' + bank.schoolGrade + '年生の配当漢字 ' + bank.targetCount + '字';
   const homophonePractice=homophone ? homophone(curriculum,bank.schoolGrade) : [];
-  startKanken({...bank,questions:[...bank.questions,...practice,...unitPractice,...shared.assignedElementaryPractice(grade)]},curriculum,{unitDedicated,reviewPractice:[...reviewPractice,...readingDetail,...wordPractice,...shared.sharedElementaryReviewFor(grade),...homophonePractice],readingSources,writingSources});
+  startKanken({...bank,questions:[...bank.questions,...practice,...unitPractice,...shared.assignedElementaryPractice(grade)]},curriculum,{unitDedicated,reviewPractice:[...reviewPractice,...readingDetail,...wordPractice,...shared.sharedElementaryReviewFor(grade),...homophonePractice],readingSources,writingSources,languageContexts:elementaryLanguageContexts});
 } catch (error) {
   document.getElementById('boot').textContent = '問題を読み込めませんでした。ページを開き直してください。';
   console.error(error);

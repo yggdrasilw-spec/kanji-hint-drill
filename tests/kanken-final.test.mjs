@@ -260,3 +260,61 @@ test('elementary homophone revision keeps exam history and resumes only the corr
     }
   }
 });
+
+test('elementary language review keeps whole words and individual kana blanks distinct', async ()=>{
+  const {elementaryLanguageTarget,elementaryLanguageErrors,elementaryLanguageCandidates,elementaryLanguagePractice}=await import('../kanken/shared/elementary-language-review.mjs');
+  const {elementaryLanguageContexts}=await import('../kanken/shared/elementary-language-contexts.mjs');
+  const {collectKanjiReview,kanjiReviewVersion}=await import('../kanken/shared/kanji-review.mjs');
+  const wordQ={id:'k7-reading-631',sectionId:'reading',type:'reading-choice',target:'果',answer:'くだ',before:'店で',after:'物を買う。'};
+  const target=elementaryLanguageTarget(wordQ);
+  assert.deepEqual([target.word,target.reading],['果物','くだもの']);
+  assert.equal(elementaryLanguageTarget({...wordQ,id:'ordinary',target:'果'}),null);
+  const row={id:wordQ.id,sectionId:wordQ.sectionId,answer:'か',kanjiKanaInk:[false],marks:[{status:'wrong'}]};
+  const wordResult={mock:true,kanjiReviewVersion,rows:[row]};
+  const wordById=new Map([[wordQ.id,wordQ]]);
+  assert.equal(collectKanjiReview(wordResult,wordById,curriculum,[]).errors.length,0);
+  assert.equal(elementaryLanguageErrors(wordResult,wordById)[0].target.word,'果物');
+  assert.equal(elementaryLanguageErrors({...wordResult,rows:[{...row,assisted:true}]},wordById).length,0);
+  const same={id:'word-review',sectionId:'reading',type:'reading-choice',target:'果物',
+    answer:'くだもの',before:'あまい',after:'を食べた。',practiceOnly:true};
+  const other={...same,id:'other-review',target:'果汁',answer:'かじゅう'};
+  const possible=elementaryLanguageCandidates([same,other],[wordQ]);
+  assert.deepEqual(elementaryLanguagePractice(possible,target,'same'),[same]);
+  assert.deepEqual(elementaryLanguagePractice(possible,target,'other'),[other]);
+  assert.equal(elementaryLanguageCandidates([{...same,id:'copy'}],[same]).length,0);
+
+  for (const grade of [9,10]) {
+    const dir='kanken'+grade+'/data/';
+    const raw=read(dir+(grade===9?'questions':'kanken10-questions')+'.json');
+    const bank=[addPracticeContent,expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections]
+      .reduce((bank,fn)=>fn(bank,curriculum),{...raw,questions:[...raw.questions,...read(dir+'whole-practice.json'),...read(dir+'unit-practice.json')]});
+    const mocks=bank.questions.filter(q=>!q.practiceOnly);
+    const current=elementaryLanguageCandidates(bank.questions,mocks);
+    const newItems=elementaryLanguageContexts(bank,curriculum,current);
+    const candidates=[...current,...elementaryLanguageCandidates(newItems,mocks)];
+    let count=0;
+    for (const q of mocks.filter(q=>!q.retired && !q.examLegacy && q.contextKind==='kana' && q.examOnly)) {
+      const targets=parts(q).map((_,index)=>elementaryLanguageTarget(q,index));
+      assert.equal(new Set(targets.map(t=>t.key)).size,targets.length,q.id);
+      for (const t of targets) {
+        const same=elementaryLanguagePractice(candidates,t,'same',1)[0];
+        const other=elementaryLanguagePractice(candidates,t,'other',1)[0];
+        assert.equal(elementaryLanguageTarget(same).key,t.key,q.id);
+        assert.notEqual(elementaryLanguageTarget(other).word,t.word,q.id);
+        assert.equal(elementaryLanguageTarget(other).kind,t.kind,q.id);
+        count++;
+      }
+      const result={mock:true,kanjiReviewVersion,rows:[{id:q.id,sectionId:q.sectionId,
+        marks:parts(q).map((_,i)=>({status:i===0?'wrong':'blank'}))}]};
+      assert.deepEqual(elementaryLanguageErrors(result,new Map([[q.id,q]])).map(x=>x.target.key),[targets[0].key]);
+    }
+    assert.equal(count,grade===9?27:32);
+    for (const seed of [8,17,93]) {
+      assert.deepEqual(mockQuestions({...bank,questions:[...bank.questions,...newItems]},rng(seed)),
+        mockQuestions(bank,rng(seed)));
+    }
+  }
+  const exercise={answer:'ょ'};
+  assert.equal(markReading(exercise,'よ').status,'wrong');
+  assert.equal(markReading(exercise,'ょ').status,'correct');
+});

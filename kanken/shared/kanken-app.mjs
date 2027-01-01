@@ -10,7 +10,7 @@ import {judgeWriting} from '../../shared/writing-judge.mjs?v=k10-input-1';
 import {fitOverflowInk} from '../../shared/ink-overflow.mjs';
 import {examSections, mockQuestions, practiceQuestions, scoreRows, secondsLeft, sharedExamChoices, shuffle} from './kanken-runner.mjs?v=20261220-7';
 import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=all-grade-ink-1';
-import {vocabularyHint} from './kanken-vocabulary-hints.mjs?v=school-words-1';
+import {vocabularyHint} from './kanken-vocabulary-hints.mjs?v=elementary-language-review';
 import {kankenReviewReference,kankenTeacherContext} from './kanken-teacher-review.mjs';
 import {assessmentMark,assessmentSections,assessmentText} from './kanken-assessment.mjs';
 import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs?v=elementary-stroke-review';
@@ -21,6 +21,8 @@ import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseRe
 import {elementaryFormatCandidates,elementaryFormatErrors,elementaryFormatPractice,elementaryHomophoneNote} from './elementary-format-review.mjs';
 import {migrateElementaryHomophones} from './elementary-homophone-revision.mjs';
 import {renderElementaryStrokeReview} from './elementary-stroke-review-view.mjs';
+import {elementaryLanguageCandidates} from './elementary-language-review.mjs';
+import {renderElementaryLanguageReview} from './elementary-language-review-view.mjs';
 import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review-2';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=fixed-context-finish';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
@@ -91,7 +93,7 @@ const read = async path => {
   return response.json();
 };
 
-export function startKanken(bank,curriculum,{unitDedicated = false,prototype,reviewPractice = [],readingSources = [],writingSources = []} = {}) {
+export function startKanken(bank,curriculum,{unitDedicated = false,prototype,reviewPractice = [],readingSources = [],writingSources = [],languageContexts = ()=>[]} = {}) {
   loadInkLayout();
   if (!prototype) {
     bank = expandWritingPools(expandGradePools(expandMockBank(addPracticeContent(bank,curriculum),curriculum),curriculum),curriculum);
@@ -409,6 +411,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
 
   let reviewOrigin = null;
   let elementaryReviewSlot = null;
+  let languageCandidates;
   const meaningPanel = elementaryAssessment ? element('div') : null;
   if (meaningPanel) $('feedback').before(meaningPanel);
   let meaningViewedFor;
@@ -779,6 +782,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     if (part.type !== 'handwriting' && part.type !== 'correction') {
       if (part.requireHiragana && !isHiragana(value)) return {status:'wrong',text:'ひらがなで答えましょう。'};
       if (prototype && part.acceptedReadings?.includes(normalizeReading(value))) return {status:'correct'};
+      if (!session.mock && elementaryReviewSlot?.startsWith('language/') &&
+          part.acceptedReadings?.some(reading=>normalizeReading(reading)===normalizeReading(value))) {
+        return {status:'correct'};
+      }
       return markReading(part,value);
     }
     if (!session.mock && part.type === 'handwriting' && part.practiceOnly && part.practiceWritingVariant &&
@@ -1159,28 +1166,23 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       block.append(list);
       kanjiPanel.prepend(block);
     }
-    if (model.wordMistakes.length) {
-      const block = element('section','','kanji-review');
-      block.append(element('h2','まちがえた ことばの読みを練習'));
-      block.append(element('p','ことば全体の読みを練習できます。'));
-      const list = element('ul','','kanji-review-list');
-      for (const {word,reading,id} of model.wordMistakes) {
-        const item = element('li','','kanji-review-item');
-        item.append(element('strong',word));
-        const pool = [...bank.questions,...reviewPractice].filter(q=>
-          ['reading-choice','reading'].includes(q.type) && !q.items && !q.pair && !q.examOnly &&
-          !q.retired && !q.examLegacy && !q.cue && !q.radical && q.target === word && q.answer === reading);
-        const practice = distinctPracticeQuestions(pool,reviewExclusions);
-        if (practice.length) {
-          const action = button('別の文で練習',()=>begin(practice,false,undefined,origin));
-          action.setAttribute('aria-label',word+'を別の文で練習');
-          item.append(action);
+    if (focusReading) {
+      const getLanguageCandidates=()=>{
+        if (!languageCandidates) {
+          const mocks=bank.questions.filter(q=>!q.practiceOnly);
+          const existing=elementaryLanguageCandidates([...bank.questions,...reviewPractice],mocks);
+          const extras=languageContexts(bank,curriculum,existing);
+          const approved=elementaryLanguageCandidates(extras,mocks);
+          approved.forEach(({q})=>byId.set(q.id,q));
+          languageCandidates=[...existing,...approved].map(({q})=>q);
         }
-        item.append(button('元の問題を見る',()=>openQuestion(id)));
-        list.append(item);
-      }
-      block.append(list);
-      kanjiPanel.prepend(block);
+        return elementaryLanguageCandidates(languageCandidates,origin.rows.map(row=>byId.get(row.id)).filter(Boolean));
+      };
+      const languageReview=renderElementaryLanguageReview(origin,byId,getLanguageCandidates,openQuestion,(questions,slot)=>{
+        elementaryReviewSlot=slot;
+        begin(questions,false,undefined,origin);
+      });
+      if (languageReview) kanjiPanel.prepend(languageReview);
     }
     if (slotPractice.size) {
       const mistakes = radicalSlotMistakes(origin,byId);

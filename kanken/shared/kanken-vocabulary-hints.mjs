@@ -292,6 +292,12 @@ function kana(value = '') {
   return value.normalize('NFKC').replace(/[ァ-ヶ]/gu,char => String.fromCodePoint(char.codePointAt(0)-0x60));
 }
 
+export function vocabularyDefinition(word,reading) {
+  const definitions=new Set(entries.filter(([,term,yomi])=>term===word && kana(yomi)===reading)
+    .map(([, , ,definition])=>definition));
+  return definitions.size===1 ? definitions.values().next().value : null;
+}
+
 export function vocabularyHint(question) {
   if (question.items || question.pair || question.retired || question.examOnly || question.examLegacy) return null;
   const hint = hints.get(question.id);
