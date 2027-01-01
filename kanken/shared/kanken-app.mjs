@@ -112,6 +112,17 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   const fixedPapers = prototype?.papers;
   const resultSlot = fixedPapers ? "lastMockResult" : "lastResult";
   const paths = prototype?.paths || (char => curriculum.glyphs[char]?.paths || []);
+  function strokeGuide(char, options) {
+    const available = paths(char);
+    if (available.length || !prototype?.loadPaths) return kanjivgView(available, options);
+    const pending = element('span','筆順のお手本を読み込んでいます。');
+    pending.role = 'status';
+    prototype.loadPaths(char).then(strokes => {
+      if (strokes.length) pending.replaceWith(kanjivgView(strokes, options));
+      else pending.textContent = '筆順のお手本を表示できません。';
+    });
+    return pending;
+  }
   const questionTotal = bank.sections.reduce((sum,s) => sum + s.mockCount * s.parts,0);
   let recognitionPromise, shapePromise, session, result, busy = false, checked = null;
   const kanaPredictions = new WeakMap();
@@ -787,12 +798,12 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     if (radical) $('feedback').append(radical);
     if (q.explanation) $('feedback').append(element('p',q.explanation));
     if (meaningViewedFor === q.id) $('feedback').append(element('p','ことばの意味を見た問題です。'));
-    if (q.type === 'stroke-order' || q.items?.[0].type === 'stroke-order') $('feedback').append(kanjivgView(paths(q.char || q.items[0].char),{animate:true}));
+    if (q.type === 'stroke-order' || q.items?.[0].type === 'stroke-order') $('feedback').append(strokeGuide(q.char || q.items[0].char,{animate:true}));
     if (q.type === 'handwriting' && !correct) {
       [...q.answer].forEach((char,i) => {
         const frame = $('question').querySelectorAll('.ink-frame')[i];
-        if (frame) frame.prepend(kanjivgView(paths(char)));
-        $('feedback').append(kanjivgView(paths(char),{animate:true}));
+        if (frame) frame.prepend(strokeGuide(char));
+        $('feedback').append(strokeGuide(char,{animate:true}));
       });
     }
     $('question').inert = true;
@@ -920,7 +931,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     const group = element('div','','review-images');
     const self = element('figure'), model = element('figure');
     self.append(inkCanvas(strokes),element('figcaption','かいた 字'));
-    model.append(kanjivgView(paths(char)),element('figcaption','おてほん'));
+    model.append(strokeGuide(char),element('figcaption','おてほん'));
     group.append(self,model);
     return group;
   }
@@ -992,7 +1003,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       if (radical) review.append(radical);
       if (q.context) review.append(contextPrompt(q,number));
       for (const [index,part] of (q.items || q.pair || [q]).entries()) {
-        if (part.type === 'stroke-order') review.append(kanjivgView(paths(part.char),{highlight:part.highlightStroke}));
+        if (part.type === 'stroke-order') review.append(strokeGuide(part.char,{highlight:part.highlightStroke}));
         else if (part.type === 'correction') review.append(element('p',part.text));
         else review.append(promptFor(part));
         const mark = row.marks[index];

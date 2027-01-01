@@ -1,4 +1,5 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-2';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=pre1-guide-1';
+import {createPracticeGuideLoader} from './practice-guide-loader.mjs';
 import {practiceItems,mockPapers,practiceSections,mockSections} from './questions.mjs?v=breadth3-practice-1';
 import {confirmWriting} from './writing-policy.mjs';
 const $ = id => document.getElementById(id);
@@ -6,8 +7,8 @@ const mock = document.body.hasAttribute('data-pre1-mock');
 const mockItems=mockPapers.flatMap(paper=>paper.questions);
 const outlineSections = [...mockSections.slice(0,9).map(section=>({...section,count:section.mockCount,points:section.pointsPerQuestion})),
   {id:'article-write',title:'文章題（書き取り5・読み10）',count:15,totalPoints:20}];
-async function load(path,type='json') {
-  const response=await fetch(new URL(path,import.meta.url));
+async function load(path,type='json',options) {
+  const response=await fetch(new URL(path,import.meta.url),options);
   if (!response.ok) throw Error(path);
   return response[type]();
 }
@@ -22,51 +23,54 @@ function formatPrompt(root) {
   }
 }
 try {
-  const [markup,curriculum,extra,pre2,grade2,rare,nonstandard,formatGuides,balancedGuides,crossGuides,meaningGuides,contextualGuides,registerGuides,reinforcementGuides,appliedGuides,readwriteGuides,literateGuides,coverageGuides,usageGuides,practicalGuides,variedGuides,extendedGuides,rangeGuides,diverseGuides,depthTwoGuides,fluencyGuides,appliedTwoGuides,literacyGuides,fieldGuides,contextualTwoGuides,transferGuides,horizonGuides,reachGuides,depthThreeGuides,nuanceGuides,applicationGuides,pairedTwoGuides,depthFourGuides,formatsTwoGuides,contextThreeGuides,formsThreeGuides,usageTwoGuides,lexicalThreeGuides,practiceFourGuides,masteryGuides,breadthThreeGuides]=await Promise.all([
+  const [markup,curriculum,extra,pre2,grade2]=await Promise.all([
     load('../kanken/grade-page.html','text'),load('../data/curriculum.json'),load('./data/paths.json'),
     load('../kanken-pre2/data/paths.json'),load('../kanken2/data/paths.json'),
-    mock ? Promise.resolve({}) : load('./data/rare-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/nonstandard-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/format-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/balanced-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/cross-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/meaning-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/contextual-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/register-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/reinforcement-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/applied-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/readwrite-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/literate-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/balanced-coverage-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/usage-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/practical-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/varied-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/breadth2-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/range-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/diverse-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/depth2-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/fluency-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/applied2-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/literacy-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/field-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/context2-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/transfer-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/horizon-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/reach-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/depth3-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/nuance-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/application-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/paired2-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/depth4-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/formats2-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/context3-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/forms3-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/usage2-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/lexical3-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/practice4-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/mastery-paths.json'),
-    mock ? Promise.resolve({}) : load('./data/breadth3-paths.json'),
   ]);
+  const loadPracticePaths=mock?undefined:createPracticeGuideLoader([
+    './data/rare-paths.json',
+    './data/nonstandard-paths.json',
+    './data/format-paths.json',
+    './data/balanced-paths.json',
+    './data/cross-paths.json',
+    './data/meaning-paths.json',
+    './data/contextual-paths.json',
+    './data/register-paths.json',
+    './data/reinforcement-paths.json',
+    './data/applied-paths.json',
+    './data/readwrite-paths.json',
+    './data/literate-paths.json',
+    './data/balanced-coverage-paths.json',
+    './data/usage-paths.json',
+    './data/practical-paths.json',
+    './data/varied-paths.json',
+    './data/breadth2-paths.json',
+    './data/range-paths.json',
+    './data/diverse-paths.json',
+    './data/depth2-paths.json',
+    './data/fluency-paths.json',
+    './data/applied2-paths.json',
+    './data/literacy-paths.json',
+    './data/field-paths.json',
+    './data/context2-paths.json',
+    './data/transfer-paths.json',
+    './data/horizon-paths.json',
+    './data/reach-paths.json',
+    './data/depth3-paths.json',
+    './data/nuance-paths.json',
+    './data/application-paths.json',
+    './data/paired2-paths.json',
+    './data/depth4-paths.json',
+    './data/formats2-paths.json',
+    './data/context3-paths.json',
+    './data/forms3-paths.json',
+    './data/usage2-paths.json',
+    './data/lexical3-paths.json',
+    './data/practice4-paths.json',
+    './data/mastery-paths.json',
+    './data/breadth3-paths.json',
+  ],path=>load(path,'json',{signal:AbortSignal.timeout(3500)}),
+  path=>load(path,'json',{cache:'reload',signal:AbortSignal.timeout(3500)}));
   const shell=new DOMParser().parseFromString(markup,'text/html');
   const clone=id=>shell.getElementById(id).content.cloneNode(true);
   document.querySelector('main').replaceChildren(clone('grade-main'));
@@ -112,7 +116,8 @@ try {
   },curriculum,{prototype:{
     grade:{id:'pre1',label:'準1級',paper:{timeLimitMinutes:60,maxScore:200,sections:outlineSections}},
     newCharacters:[...studied],newCharacterLabel:'この試作で扱う漢字',priorCharacterLabel:'その他の漢字',
-    paths:char=>curriculum.glyphs[char]?.paths||extra[char]||grade2[char]||pre2[char]||rare[char]||nonstandard[char]||formatGuides[char]||balancedGuides[char]||crossGuides[char]||meaningGuides[char]||contextualGuides[char]||registerGuides[char]||reinforcementGuides[char]||appliedGuides[char]||readwriteGuides[char]||literateGuides[char]||coverageGuides[char]||usageGuides[char]||practicalGuides[char]||variedGuides[char]||extendedGuides[char]||rangeGuides[char]||diverseGuides[char]||depthTwoGuides[char]||fluencyGuides[char]||appliedTwoGuides[char]||literacyGuides[char]||fieldGuides[char]||contextualTwoGuides[char]||transferGuides[char]||horizonGuides[char]||reachGuides[char]||depthThreeGuides[char]||nuanceGuides[char]||applicationGuides[char]||pairedTwoGuides[char]||depthFourGuides[char]||formatsTwoGuides[char]||contextThreeGuides[char]||formsThreeGuides[char]||usageTwoGuides[char]||lexicalThreeGuides[char]||practiceFourGuides[char]||masteryGuides[char]||breadthThreeGuides[char]||[],
+    paths:char=>curriculum.glyphs[char]?.paths||extra[char]||grade2[char]||pre2[char]||[],
+    loadPaths:loadPracticePaths,
     keepLastMockResult:true,trackReviewedProgress:true,judgeWriting:confirmWriting,loadWritingRecognizer:false,acceptedForms:{},
     papers:mock?new Map(mockPapers.map(paper=>[paper.id,paper])):undefined,formatPrompt,
   }});

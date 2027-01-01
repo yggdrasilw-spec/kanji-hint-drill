@@ -3568,3 +3568,30 @@ test('pre-one balanced practice with contextual variants keeps distinct options,
   assert.ok(!added.some(q=>q.type==='handwriting'&&q.answer.includes('菟')));
   assert.equal(new Set(practiceItems.map(q=>q.id)).size,practiceItems.length);
 });
+
+test('pre-one practice guides load on demand and preserve source priority under retry',async()=>{
+  const {createPracticeGuideLoader}=await import('../kanken-pre1/practice-guide-loader.mjs');
+  const calls=[];
+  let allowFirst;
+  const blocked=new Promise(resolve=>{allowFirst=resolve;});
+  const load=createPracticeGuideLoader(['first','later','broken'],async file=>{
+    calls.push('read:'+file);
+    if(file==='first') await blocked;
+    if(file!=='later') throw Error('fixture 404');
+    return {友:['later'],和:['fallback']};
+  },async file=>{
+    calls.push('retry:'+file);
+    if(file==='broken') throw Error('fixture 404');
+    return {友:['preferred']};
+  });
+  assert.deepEqual(calls,[]);
+  const preferred=load('友');
+  const fallback=load('和');
+  assert.deepEqual(calls,['read:first','read:later','read:broken']);
+  allowFirst();
+  assert.deepEqual(await preferred,['preferred']);
+  assert.deepEqual(await fallback,['fallback']);
+  assert.deepEqual(await load('無'),[]);
+  assert.deepEqual(await load('友'),['preferred']);
+  assert.deepEqual(calls.sort(),['read:broken','read:first','read:later','retry:broken','retry:first']);
+});
