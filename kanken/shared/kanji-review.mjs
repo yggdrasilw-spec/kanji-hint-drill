@@ -228,3 +228,16 @@ export function matchesReadingReference(q, reference, curriculum, schoolGrade) {
     !q.retired && !q.examLegacy && typeof q.before === 'string' && typeof q.after === 'string' &&
     han(q.before+char+q.after).every(c=>curriculum.glyphs[c]?.grade<=schoolGrade);
 }
+
+export function matchesWritingReference(q, reference, curriculum, schoolGrade) {
+  const [,char,reading,path,id] = reference;
+  const sourceGrade = Number(/^kanken(\d+)\//u.exec(path)?.[1]);
+  const allocation = curriculum.glyphs[char]?.grade;
+  const section = sourceGrade === 10 ? 'sec7-sentence-write' : 'sentence-writing';
+  return sourceGrade === 11-allocation && allocation < schoolGrade &&
+    q?.id === id && q.practiceOnly === true && q.sectionId === section &&
+    q.type === 'handwriting' && q.boxes === 1 && q.answer === char && q.reading === reading &&
+    !q.items && !q.pair && !q.cue && !q.radical && !q.givenKanji && !q.kanaTail && !q.examOnly &&
+    !q.retired && !q.examLegacy && typeof q.before === 'string' && typeof q.after === 'string' &&
+    han(q.before+char+q.after).every(c=>curriculum.glyphs[c]?.grade<=allocation);
+}

@@ -18,10 +18,11 @@ import {elementaryReadingDetail} from '../kanken/shared/elementary-reading-detai
 import {grade7WordReadingReview,wordReadingFor} from '../kanken/shared/grade7-word-reading.mjs';
 import {grade6ReadingReview} from '../kanken/shared/grade6-reading-review.mjs';
 import {assignedElementaryPractice,elementarySharedReview,sharedElementaryReviewFor} from '../kanken/shared/elementary-shared-review.mjs';
+import {sharedWritingSourceReferences} from '../kanken/shared/elementary-writing-sources.mjs';
 import {readingSourceReferences,sharedReadingSourceReferences} from '../kanken/shared/elementary-reading-sources.mjs';
 import {grade5ReadingReview} from '../kanken/shared/grade5-reading-review.mjs';
 import {grade5RadicalReview} from '../kanken/shared/grade5-radical-review.mjs';
-import {collectKanjiReview,distinctPracticeQuestions,kanjiPracticePool,kanjiReviewVersion,matchesReadingReference,readingReviewPractice,radicalSlotMistakes,radicalSlotReviewSource,reviewQuestionFingerprints} from '../kanken/shared/kanji-review.mjs';
+import {collectKanjiReview,distinctPracticeQuestions,kanjiPracticePool,kanjiReviewVersion,matchesReadingReference,matchesWritingReference,readingReviewPractice,radicalSlotMistakes,radicalSlotReviewSource,reviewQuestionFingerprints} from '../kanken/shared/kanji-review.mjs';
 import {markReading} from '../kanken/shared/modules/reading-choice.mjs';
 
 const load = file=>JSON.parse(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'));
@@ -631,6 +632,21 @@ test('配当級に一度だけ置いた設問を、上の級で同じID・技能
     assert(!sharedSet.has(refKey),refKey);
     sharedSet.set(refKey,q);
     assert(!exposures.get(Number(grade)).has(q.id,reviewQuestionFingerprints(q)),q.id);
+  }
+  for(const reference of sharedWritingSourceReferences){
+    const [grade,target,,file,id]=reference;
+    if(!refs.has(file)) refs.set(file,new Map(load(file).map(q=>[q.id,q])));
+    const q=refs.get(file).get(id);
+    assert(matchesWritingReference(q,reference,curriculum,11-Number(grade)),id);
+    assert(!matchesWritingReference({...q,givenKanji:'字'},reference,curriculum,11-Number(grade)),id);
+    assert(!matchesWritingReference({...q,boxes:2},reference,curriculum,11-Number(grade)),id);
+    assert(!ids.has(id) && !all.get(Number(grade)).questions.some(item=>item.id===id),id);
+    const refKey=grade+'/w/'+target;
+    assert(!sharedSet.has(refKey),refKey);
+    sharedSet.set(refKey,q);
+    for(const exposuresForGrade of exposures.values()){
+      assert(!exposuresForGrade.has(id,reviewQuestionFingerprints(q)),id);
+    }
   }
   for(const [grade,bank] of all){
     const originals=assignedElementaryPractice(grade);
