@@ -17,7 +17,7 @@ import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.m
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
 import {collectKanjiReview, distinctPracticeQuestions, fixedKanjiReviewPractice, kanjiPracticePool, readingReviewPractice, matchesReadingReference, matchesWritingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=fixed-context-finish';
-import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewLabels,phraseReviewPractice} from './phrase-review.mjs?v=compound-reading-review';
+import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewLabels,phraseReviewPractice} from './phrase-review.mjs?v=compound-writing-review';
 import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review-2';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=fixed-context-finish';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
@@ -750,6 +750,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       if (part.requireHiragana && !isHiragana(value)) return {status:'wrong',text:'ひらがなで答えましょう。'};
       if (prototype && part.acceptedReadings?.includes(normalizeReading(value))) return {status:'correct'};
       return markReading(part,value);
+    }
+    if (!session.mock && part.type === 'handwriting' && part.practiceOnly && part.practiceWritingVariant &&
+        Array.from({length:part.boxes},(_,index)=>value?.[index]?.length).every(Boolean)) {
+      return {status:'unavailable',text:'「'+part.answer+'」「'+part.practiceWritingVariant+'」のどちらかを解答例で自己確認してください。'};
     }
     const correction = part.type === 'correction';
     const strokes = correction ? [value?.[1]] : value;

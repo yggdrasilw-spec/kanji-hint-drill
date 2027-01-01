@@ -1,5 +1,6 @@
 import {phraseContextPractice} from './phrase-context-practice.mjs';
 import {compoundReadingPractice} from './compound-reading-practice.mjs';
+import {compoundWritingPractice} from './compound-writing-practice.mjs';
 import {reading,writing} from '../../kanken-pre2/items.mjs';
 
 const text = `
@@ -459,5 +460,5 @@ export async function fixedReviewPractice(grade,fetchFile=fetch) {
 }
 
 export async function fixedReviewWithPhrases(grade) {
-  return [...await fixedReviewPractice(grade),...phraseContextPractice(grade),...compoundReadingPractice(grade)];
+  return [...await fixedReviewPractice(grade),...phraseContextPractice(grade),...compoundReadingPractice(grade),...compoundWritingPractice(grade)];
 }

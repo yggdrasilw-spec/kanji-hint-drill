@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=compound-reading-review';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=compound-writing-review';
 import {radicalReviewPractice} from '../kanken/shared/linked-radical-practice.mjs';
 import {upperGradeFormats,upperGradeScope} from '../kanken/upper-grade-formats.mjs';
 import {grade4Questions} from './grade4-questions.mjs';
@@ -58,7 +58,7 @@ try {
   const grade = upperGradeFormats[document.body.dataset.kankenGrade];
   const {added,characters} = upperGradeScope(grade.id,allocation,new Set(Object.keys(curriculum.glyphs)));
   const paths = char => curriculum.glyphs[char]?.paths || references[char] || expansionPaths[char] || batch2Paths[char] || batch3Paths[char] || coveragePaths[char] || [];
-  const repeat = await import('../kanken/shared/fixed-review-practice.mjs?v=compound-reading-review').then(module=>module.fixedReviewWithPhrases('4'));
+  const repeat = await import('../kanken/shared/fixed-review-practice.mjs?v=compound-writing-review').then(module=>module.fixedReviewWithPhrases('4'));
   const questions = [...grade4Questions,...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35,...practiceSets36To43,...finishingPracticeSets,...grade4SelectionPractice,...grade4PracticeFormats,...grade4PracticeExtra,...grade4PracticeFull,...grade4PracticeExamDepth,...radicalReviewPractice('4'),...repeat];
   validateGrade4Questions(questions,characters,paths);
 

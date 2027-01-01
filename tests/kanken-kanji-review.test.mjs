@@ -15,6 +15,7 @@ import {grade4Questions} from '../kanken4/grade4-questions.mjs';
 import {validateGrade4Questions} from '../kanken4/grade4-validation.mjs';
 import {grade4PracticeExamDepth} from '../kanken4/grade4-practice-exam-depth.mjs';
 import {grade3PracticeIdiomRadical} from '../kanken3/practice-idiom-radical.mjs';
+import {compoundWritingPractice} from '../kanken/shared/compound-writing-practice.mjs';
 import {compoundReadingPractice} from '../kanken/shared/compound-reading-practice.mjs';
 import {phraseContextPractice} from '../kanken/shared/phrase-context-practice.mjs';
 import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewPractice,phraseReviewTarget} from '../kanken/shared/phrase-review.mjs';
@@ -347,7 +348,7 @@ test('固定模試の四字熟語195欄と故事30欄に同形式の別語があ
     const bank=[...practice,...phraseContextPractice(grade)];
     for(const q of originals)for(const [index] of (q.items||q.pair||[q]).entries()){
       const target=phraseReviewTarget(q,index);
-      if(!target || target.skill==='reading')continue;
+      if(!target || !['four-kanji','proverbs'].includes(target.section))continue;
       if(target.section==='four-kanji')idioms++;
       else proverbs++;
       const other=phraseReviewPractice(bank,target,'other',seen);
@@ -398,7 +399,7 @@ test('4級の語句別文脈は練習バンクの配当と表示契約を満た�
   const school = load('../data/curriculum.json');
   const allocation = load('../kanken/data/upper-allocation.json');
   const scope = new Set([...Object.keys(school.glyphs),...allocation['4']]);
-  validateGrade4Questions([...phraseContextPractice('4'),...compoundReadingPractice('4')],scope,()=>[1]);
+  validateGrade4Questions([...phraseContextPractice('4'),...compoundReadingPractice('4'),...compoundWritingPractice('4')],scope,()=>[1]);
 });
 
 
@@ -455,4 +456,52 @@ test('上位5級の熟語読み318欄に独立した同語練習があり、異�
     const single=originals.find(q=>q.sectionId==='reading' && /^\p{Unified_Ideograph}$/u.test(q.target));
     assert(single && !phraseReviewTarget(single),grade);
   }
+});
+
+
+test('固定模試229欄の語句書き取りは、同語別文脈と同じ字数の別語へ進める',()=>{
+  const grades=[
+    ['4',[{questions:grade4MockQuestions},secondGrade4Paper,thirdGrade4Paper],48],
+    ['3',[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper],47],
+    ['pre2',pre2Papers,51],['2',grade2Papers,55],['pre1',pre1Papers,28],
+  ];
+  let reused=0;
+  for(const [grade,papers,count] of grades){
+    const originals=papers.flatMap(p=>p.questions);
+    const byId=new Map(originals.map(q=>[q.id,q]));
+    const exclusions=originals.map(q=>[q.id,phraseReviewFingerprints(q)]);
+    const authored=compoundWritingPractice(grade);
+    const practice=grade==='4' ? [...authored,...grade4Questions] : authored;
+    const sources=originals.filter(q=>phraseReviewTarget(q)?.skill==='writing');
+    assert.equal(sources.length,count,grade);
+    assert.equal(new Set(authored.map(q=>q.id)).size,authored.length,grade);
+    for(const q of sources){
+      const row={id:q.id,sectionId:q.sectionId,answer:Array.from({length:q.boxes},()=>confirmInk),
+        marks:[{status:'unavailable',manual:false}]};
+      const result={mock:true,reviewedBank:true,reviewRevision:999,kanjiReviewVersion,rows:[row]};
+      const [error]=phraseReviewErrors(result,byId);
+      assert(error,q.id);
+      assert.equal(error.target.term,q.answer,q.id);
+      assert.equal(hasSamePhraseReview(q.id,0,error.target),true,q.id);
+      assert.deepEqual(collectKanjiReview(result,byId,curriculum,[]).errors,[],q.id);
+      const same=phraseReviewPractice(practice,error.target,'same',exclusions);
+      assert.equal(same.length,1,q.id);
+      const [candidate]=same;
+      assert.equal(candidate.answer,q.answer,q.id);
+      assert.equal(candidate.reading,q.reading,q.id);
+      assert.equal(candidate.boxes,q.boxes,q.id);
+      assert.notEqual(phraseReviewTarget(candidate).context,error.target.context,q.id);
+      if(!candidate.id.startsWith('compound-writing-'))reused++;
+      const alternatives=phraseReviewPractice(practice,error.target,'other',exclusions);
+      assert(alternatives.length>=2,q.id);
+      assert(alternatives.every(alt=>alt.answer!==q.answer && alt.boxes===q.boxes && alt.reading!==q.reading),q.id);
+      assert(!q.practiceWritingVariant,q.id);
+    }
+    const single=originals.find(q=>q.sectionId==='sentence-writing'&&q.boxes===1);
+    assert(single && !phraseReviewTarget(single),grade);
+  }
+  assert.equal(reused,2);
+  const futon=compoundWritingPractice('pre1').find(q=>q.answer==='蒲団');
+  assert.equal(futon.practiceWritingVariant,'布団');
+  assert.match(futon.explanation,/布団/u);
 });
