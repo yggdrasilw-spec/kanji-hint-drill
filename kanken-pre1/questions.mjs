@@ -65,6 +65,7 @@ import * as consolidationPractice from './practice-consolidation.mjs';
 import * as varietyTwoPractice from './practice-variety2.mjs';
 import * as fieldTwoPractice from './practice-field2.mjs';
 import * as craftPractice from './practice-craft.mjs';
+import * as botanyPractice from './practice-botany.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -1038,7 +1039,7 @@ const throughFieldTwo=[
 ];
 
 const makeCraftPractice=practiceBatch(throughFieldTwo,'craft');
-export const practiceItems=[
+const throughCraft=[
   ...throughFieldTwo,
   ...characterPractice(throughFieldTwo,craftPractice,'craft'),
   ...commonPractice(makeCraftPractice,[craftPractice.common]),
@@ -1052,6 +1053,23 @@ export const practiceItems=[
   ...proverbPractice(makeCraftPractice,craftPractice.proverbs,7),
   ...onkunPractice(makeCraftPractice,craftPractice.onkun ?? [],6),
   ...makeCraftPractice('jukujikun',(craftPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeBotanyPractice=practiceBatch(throughCraft,'botany');
+export const practiceItems=[
+  ...throughCraft,
+  ...characterPractice(throughCraft,botanyPractice,'botany'),
+  ...commonPractice(makeBotanyPractice,[botanyPractice.common]),
+  ...relationPractice(makeBotanyPractice,[
+    botanyPractice.relations.filter(row=>row[4]==='対義語'),
+    botanyPractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeBotanyPractice,[
+    botanyPractice.idioms,
+  ]),
+  ...proverbPractice(makeBotanyPractice,botanyPractice.proverbs,7),
+  ...onkunPractice(makeBotanyPractice,botanyPractice.onkun ?? [],6),
+  ...makeBotanyPractice('jukujikun',(botanyPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
