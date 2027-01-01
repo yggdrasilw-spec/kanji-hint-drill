@@ -38,6 +38,7 @@ import * as literacyPractice from './practice-literacy.mjs';
 import * as fieldPractice from './practice-field.mjs';
 import * as contextualTwoPractice from './practice-context2.mjs';
 import * as transferPractice from './practice-transfer.mjs';
+import * as horizonPractice from './practice-horizon.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -592,7 +593,7 @@ const throughContextualTwo=[
 ];
 
 const makeTransferPractice=practiceBatch(throughContextualTwo,'transfer');
-export const practiceItems=[
+const throughTransfer=[
   ...throughContextualTwo,
   ...characterPractice(throughContextualTwo,transferPractice,'transfer'),
   ...commonPractice(makeTransferPractice,[transferPractice.common.slice(0,4),transferPractice.common.slice(4)]),
@@ -604,6 +605,21 @@ export const practiceItems=[
   ...proverbPractice(makeTransferPractice,transferPractice.proverbs,7),
   ...onkunPractice(makeTransferPractice,transferPractice.onkun,4),
   ...makeTransferPractice('jukujikun',(transferPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeHorizonPractice=practiceBatch(throughTransfer,'horizon');
+export const practiceItems=[
+  ...throughTransfer,
+  ...characterPractice(throughTransfer,horizonPractice,'horizon'),
+  ...commonPractice(makeHorizonPractice,[horizonPractice.common.slice(0,4),horizonPractice.common.slice(4)]),
+  ...relationPractice(makeHorizonPractice,[
+    horizonPractice.relations.filter(row=>row[4]==='対義語'),
+    horizonPractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeHorizonPractice,[horizonPractice.idioms]),
+  ...proverbPractice(makeHorizonPractice,horizonPractice.proverbs,7),
+  ...onkunPractice(makeHorizonPractice,horizonPractice.onkun ?? [],7),
+  ...makeHorizonPractice('jukujikun',(horizonPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
