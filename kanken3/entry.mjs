@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-2';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=practice-exam-depth';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
 import {grade3,grade3Scope,mockSections,practiceSections} from './format.mjs?v=practice-formats-2';
 import {firstGrade3Paper,grade3Practice} from './questions.mjs';
@@ -44,16 +44,17 @@ try {
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));
   document.querySelector('footer').prepend(shell.getElementById('grade-credits').content.cloneNode(true));
   document.body.append(shell.getElementById('grade-dialogs').content.cloneNode(true));
-  const [coverageReferences,coverageItems,formatItems,extraItems] = mockPage ? [{},[],[],[]] : await Promise.all([
+  const [coverageReferences,coverageItems,formatItems,extraItems,examDepthItems] = mockPage ? [{},[],[],[],[]] : await Promise.all([
     fetchFromHere('./data/kanjivg-practice-coverage-paths.json'),
     import('./practice-coverage.mjs').then(module=>module.grade3PracticeCoverage),
     import('./practice-formats.mjs').then(module=>module.grade3PracticeFormats),
     import('./practice-extra.mjs').then(module=>module.grade3PracticeExtra),
+    import('./practice-exam-depth.mjs').then(module=>module.grade3PracticeExamDepth),
   ]);
-  const practiceItems = [...practiceBank,...coverageItems,...formatItems,...extraItems];
+  const practiceItems = [...practiceBank,...coverageItems,...formatItems,...extraItems,...examDepthItems];
   $('grade-title').textContent = mockPage ? '漢検3級 模擬テスト' : '漢検3級 練習';
   $('grade-scope').textContent = mockPage ? '2026年度の出題形式で解く、このアプリの独自問題です。' :
-    `中学校卒業程度。3級の新出漢字を中心にした独自問題 ${practiceItems.length}問。`;
+    `中学校卒業程度。3級の新出漢字を中心にした独自問題 ${practiceItems.reduce((n,q)=>n+(q.items?.length || 1),0)}小問。`;
   $('kana-mode').querySelectorAll('[value="auto"],[value="choice"]').forEach(option => option.remove());
   $('kana-mode').querySelector('[value="handwriting"]').textContent = '手書き';
   $('leave-play').textContent = 'ホームへ';
@@ -96,7 +97,7 @@ try {
   const papers = mockPage ? new Map(availablePapers.map(paper => [paper.id,paper])) : undefined;
   startKanken(bank,curriculum,{prototype:{
     grade:grade3,paths:char=>coverageReferences[char] || paths(char),newCharacters:added,
-    judgeWriting,acceptedForms:{},papers,formatPrompt:layoutKanaBank,
+    judgeWriting,acceptedForms:{},papers,formatPrompt:layoutKanaBank,countPracticeParts:!mockPage,
   }});
   if (mockPage) $('mock-details').textContent = '120問・60分・200点';
 } catch (error) {

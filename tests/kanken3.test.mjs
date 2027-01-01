@@ -234,3 +234,97 @@ if (process.env.GRADE3_COVERAGE) {
   console.log('字,3級新出,読みの文脈,書きの文脈,両形式,異なる読み');
   for (const row of lessonCoverage()) console.log(Object.values(row).join(','));
 }
+
+test('3級の本番形式練習は同音・同訓異字を15小問で3回、ほか3分野を各5小問で2回解ける',async()=>{
+  const [{grade3PracticeExamDepth:fresh},{grade3PracticeFormats},{grade3PracticeExtra},
+    {grade3PracticeCoverage},{grade3PracticeExpansion},{secondGrade3Paper},{thirdGrade3Paper},
+    {exposureIndex,questionFingerprints}]=await Promise.all([
+    import('../kanken3/practice-exam-depth.mjs'),import('../kanken3/practice-formats.mjs'),
+    import('../kanken3/practice-extra.mjs'),import('../kanken3/practice-coverage.mjs'),
+    import('../kanken3/practice-expansion.mjs'),import('../kanken3/paper2.mjs'),import('../kanken3/paper3.mjs'),
+    import('../kanken/shared/kanken-unseen.mjs'),
+  ]);
+  const older=[...grade3Practice,...grade3PracticeFormats,...grade3PracticeExtra,...grade3PracticeCoverage,
+    ...grade3PracticeExpansion,...[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper].flatMap(p=>p.questions)];
+  const known=exposureIndex(older.map(q=>[q.id,questionFingerprints(q)]));
+  const sections=Map.groupBy(fresh,q=>q.sectionId);
+  assert.equal(fresh.flatMap(parts).length,75);
+  for(const [section,groups] of sections){
+    const sets=Map.groupBy(groups,q=>q.set);
+    const expected=mockSections.find(x=>x.id===section).mockCount;
+    assert.equal(sets.size,section==='homophone'?3:2);
+    for(const [set,questions] of sets){
+      assert.equal(questions.flatMap(parts).length,expected);
+      assert.ok(!older.some(q=>q.practiceOnly&&q.sectionId===section&&q.set===set));
+    }
+  }
+  for(const q of fresh){
+    const fp=questionFingerprints(q);
+    assert.ok(q.practiceOnly&&q.practiceInOrder&&fp.length&&!known.has(q.id,fp),q.id);
+    known.add(q.id,fp);
+    for(const p of parts(q)){
+      assert.ok(han([p.word,p.before,p.after,p.answer,...(p.choices||[])].filter(Boolean).join(''))
+        .every(c=>characters.has(c)),q.id+' 配当');
+      if(p.type==='handwriting')assert.ok([...p.answer].every(c=>labels.has(c)&&
+        (curriculum.glyphs[c]?.paths?.length||references[c]?.length)),q.id+' 筆順見本');
+    }
+    if(q.sectionId==='homophone'){
+      const [first]=q.items;
+      assert.ok(q.sameChoices&&first.choices.length===5&&new Set(first.choices).size===5);
+      assert.equal(q.items.length,3);
+      assert.equal(new Set(q.items.map(p=>p.answer)).size,3);
+      for(const p of q.items){
+        assert.deepEqual(p.choices,first.choices);
+        assert.equal(normalizeReading(p.target),p.reading);
+        assert.equal(p.reading,first.reading);
+        assert.ok(p.choices.includes(p.answer)&&p.word.includes(p.answer)&&p.wordReading.includes(p.reading));
+        assert.ok(!(p.before+p.after).includes(p.word));
+      }
+    }else if(q.sectionId==='okurigana'){
+      assert.ok(q.boxes===1&&q.requireHiragana&&q.requireWholeAnswer&&q.reading.endsWith(q.kanaTail));
+      assert.ok(!(q.before+q.after).includes(q.answer));
+    }else if(q.sectionId==='correction'){
+      const [wrong,right]=q.answer;
+      assert.notEqual(wrong,right);
+      assert.equal(q.boxes,2);
+      assert.deepEqual(q.boxLabels,['誤字','正字']);
+      const faulty=q.correctionWord.replace(right,wrong);
+      assert.equal(q.word.split(faulty).length,2);
+      assert.equal(q.word.split(wrong).length,2);
+      assert.ok(q.correctionReading.includes(q.correctionSound));
+    }else if(q.sectionId==='kanji-identification'){
+      assert.equal(q.words.length,3);
+      assert.ok(q.words.every(w=>w.split('□').length===2));
+      assert.equal(new Set(q.choices).size,5);
+    }
+  }
+});
+
+test('6・7級の追加熟語は一字記入で配当内に収まり、模試の候補に入らない',()=>{
+  const targets = {
+    6:{relations:'欠席 消火 旧式 地下 説明 永遠 晴天 給付',
+      'three-kanji':'酸化物 手数料 輸送船 現住所 有効性 過不足 反比例 再利用 逆効果 新幹線'},
+    7:{antonym:'弱気 左側 夜間 好転 高学年 帰り 真冬 小文字','three-kanji':'学芸会 道案内 工芸品 機関車 熱気球 信号機 印刷機 改札口 英会話 加熱器'},
+  };
+  for(const grade of [6,7]){
+    const raw=json('kanken'+grade+'/data/questions.json');
+    const whole=grade===7?json('kanken7/data/whole-practice.json'):[];
+    const unit=json('kanken'+grade+'/data/unit-practice.json');
+    let bank=addPracticeContent({...raw,questions:[...raw.questions,...whole,...unit]},curriculum);
+    for(const expand of [expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections]){
+      bank=expand(bank,curriculum);
+    }
+    const word=q=>q.before+q.answer+q.after;
+    const examWords=new Set(bank.questions.filter(q=>!q.practiceOnly&&!q.retired&&!q.examLegacy&&q.before!==undefined).map(word));
+    for(const [section,words] of Object.entries(targets[grade])){
+      for(const spelling of words.split(' ')){
+        const out=bank.questions.filter(q=>q.sectionId===section&&(q.id.startsWith('k'+grade+'-practice-expansion-')||q.id.startsWith('k7-practice-idiom-antonym-'))&&word(q)===spelling);
+        assert.equal(out.length,1,spelling);
+        const [q]=out;
+        assert.ok(q.practiceOnly&&q.type==='handwriting'&&q.boxes===1,spelling);
+        assert.ok(q.targetChars.every(c=>curriculum.glyphs[c]?.grade<=raw.schoolGrade),spelling);
+        assert.ok(!examWords.has(spelling),spelling+' 模試と重複');
+      }
+    }
+  }
+});

@@ -22,7 +22,7 @@ import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFo
 import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=all-grade-ink-1';
 import {markReading, promptFor} from './modules/reading-choice.mjs?v=all-grade-ink-1';
 import {recognizeVerticalKana} from './modules/vertical-kana.mjs?v=20261218-2';
-import {addPracticeContent} from './kanken-practice-content.mjs';
+import {addPracticeContent} from './kanken-practice-content.mjs?v=elementary-idiom-depth';
 import {dedicatedPracticePool,expandMockBank} from './kanken-mock-content.mjs?v=20261220-4';
 import {expandGradePools,wholeGradeReadingPool} from './kanken-grade-pools.mjs';
 import {expandWritingPools,wholeGradeWritingPool} from './kanken-writing-pools.mjs';
@@ -209,7 +209,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     const pool = bank.questions.filter(q => q.sectionId === section && !q.retired && !q.examLegacy && !q.examOnly);
     if (prototype) {
       const questions = pool.filter(q => q.set === Number(unitId));
-      return {questions,count:questions.length};
+      const count = prototype.countPracticeParts ? questions.reduce((sum,q)=>sum+partCount(q),0) : questions.length;
+      return {questions,count};
     }
     if (unitDedicated && unitId && unitPracticeSections.has(section)) {
       const {current,review} = dedicatedUnitPractice(pool,curriculum,bank.schoolGrade,unitId);
@@ -233,7 +234,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       select.closest('label').hidden = sets.length < 2;
       const {count} = practiceSelection();
       startPractice.disabled = count === 0;
-      $('available').textContent = count+'問';
+      $('available').textContent = count+(prototype.countPracticeParts?'小問':'問');
       return;
     }
     const {count,size,requested,current} = practiceSelection();
