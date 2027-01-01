@@ -53,7 +53,7 @@ try {
     import('./practice-idiom-radical.mjs').then(module=>module.grade3PracticeIdiomRadical),
     import('./practice-word-relations.mjs').then(module=>module.grade3PracticeWordRelations),
     import('../kanken/shared/linked-radical-practice.mjs').then(module=>module.radicalReviewPractice('3')),
-    import('./practice-single-writing.mjs').then(module=>module.grade3SingleWriting),
+    import('./practice-single-writing.mjs').then(({grade3SingleWriting,grade3SingleReading})=>[...grade3SingleWriting,...grade3SingleReading]),
   ]);
   const practiceItems = [...practiceBank,...coverageItems,...formatItems,...extraItems,...examDepthItems,...idiomRadicalItems,...wordRelationItems,...reviewRadicals,...singleWriting];
   $('grade-title').textContent = mockPage ? '漢検3級 模擬テスト' : '漢検3級 練習';

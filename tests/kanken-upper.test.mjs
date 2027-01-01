@@ -1,3 +1,6 @@
+import {pre2LinkedPractice,grade2LinkedPractice} from '../kanken/shared/linked-literacy-practice.mjs';
+import {practiceItems as preTwoPractice} from '../kanken-pre2/practice.mjs';
+import {papers as preTwoPapers} from '../kanken-pre2/papers.mjs';
 import {practiceItems as gradeTwoPractice} from '../kanken2/practice.mjs';
 import {papers as gradeTwoPapers} from '../kanken2/papers.mjs';
 import {exposureIndex,questionFingerprints} from '../kanken/shared/kanken-unseen.mjs';
@@ -6064,5 +6067,44 @@ for(const round of [3,4,5]) test(`2級・準2級の片側不足と追加練習�
         }
       }
     }
+  }
+});
+
+test('準2級と2級の新出字を、別々の文脈で一字ずつ読み書きする',()=>{
+  const grade3=read('../kanken3/data/allocation.json');
+  const grade4=read('../kanken/data/upper-allocation.json')['4'];
+  const pre2=read('../kanken-pre2/data/allocation.json');
+  const commonScope=new Set([...Object.keys(glyphs),...grade3,...grade4,...pre2]);
+  const marks=new Set(read('../assets/labels.json'));
+  const refs=folder=>read('../'+folder+'/data/paths.json');
+  for(const [practice,papers,allocation,paths] of [
+    [[...preTwoPractice,...pre2LinkedPractice],preTwoPapers,pre2,refs('kanken-pre2')],
+    [[...gradeTwoPractice,...grade2LinkedPractice],gradeTwoPapers,read('../kanken2/data/allocation.json'),refs('kanken2')],
+  ]){
+    const scope=new Set([...commonScope,...allocation]);
+    const fresh=practice.filter(q=>q.id.includes('new-direct'));
+    const original=practice.filter(q=>!q.id.includes('new-direct'));
+    const originalRead=new Set(original.flatMap(q=>(q.items||q.pair||[q]).filter(p=>p.type==='reading-choice').map(p=>p.target)));
+    const originalWrite=new Set(original.flatMap(q=>(q.items||q.pair||[q]).filter(p=>p.type==='handwriting'&&p.boxes===1&&!p.kanaTail&&!p.givenKanji&&!p.cue).map(p=>p.answer)));
+    const exposed=exposureIndex(papers.flatMap(p=>p.questions).map(q=>[q.id,questionFingerprints(q)]));
+    const sets=Map.groupBy(original,q=>q.sectionId);
+    const ids=new Set(original.map(q=>q.id));
+    for(const reading of fresh.filter(q=>q.type==='reading-choice')){
+      const writing=fresh.find(q=>q.type==='handwriting'&&q.answer===reading.target);
+      assert(writing && writing.boxes===1 && writing.reading===reading.answer,reading.id);
+      assert(!originalRead.has(reading.target) && !originalWrite.has(writing.answer),reading.id);
+      assert(allocation.includes(reading.target) && marks.has(writing.answer) && paths[writing.answer]?.length,reading.id);
+      assert(reading.requireHiragana && reading.practiceOnly && writing.practiceOnly,reading.id);
+      assert(reading.before!==writing.before || reading.after!==writing.after,reading.id);
+      for(const q of [reading,writing]){
+        assert(!ids.has(q.id) && !(sets.get(q.sectionId)||[]).some(old=>old.set===q.set),q.id);
+        assert(han(q.before+q.after).every(char=>scope.has(char)),q.id);
+        const fingerprints=questionFingerprints(q.type==='handwriting'?{...q,target:undefined}:q);
+        assert(!exposed.has(q.id,fingerprints),q.id);
+        ids.add(q.id);
+        exposed.add(q.id,fingerprints);
+      }
+    }
+    assert.equal(fresh.length,fresh.filter(q=>q.sectionId==='reading').length*2);
   }
 });

@@ -1,3 +1,4 @@
+import {newCharacterPrompts} from './practice-literacy-new.mjs';
 import * as roundFive from './practice-coverage-r5.mjs';
 import * as roundFour from './practice-coverage-r4.mjs';
 import {examPracticeSets} from './practice-exam-items.mjs';
@@ -65,4 +66,5 @@ export const practiceItems = [
   ...directCharacterPractice(roundFour.direct,practice,49,'r4-direct'),
   ...examPracticeSets(roundFour,practice,{onkun:3,homophone:3,okurigana:5,correction:5},'r4-exam'),
   ...directCharacterPractice(roundFive.direct,practice,59,'r5-direct'),
+  ...directCharacterPractice(newCharacterPrompts,practice,70,'new-direct'),
 ];

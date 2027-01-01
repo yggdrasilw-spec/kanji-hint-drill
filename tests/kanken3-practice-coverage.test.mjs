@@ -8,7 +8,7 @@ import {pathToFileURL} from 'node:url';
 import test from 'node:test';
 import {inventory} from '../kanken3/practice-coverage-inventory.mjs';
 import {grade3PracticeCoverage as coverage,grade3ReviewReading} from '../kanken3/practice-coverage.mjs';
-import {grade3SingleWriting} from '../kanken3/practice-single-writing.mjs';
+import {grade3SingleWriting,grade3SingleReading} from '../kanken3/practice-single-writing.mjs';
 import {normalizeReading} from '../reading.mjs';
 
 const root = new URL('../',import.meta.url);
@@ -308,4 +308,30 @@ test('3級の新出字を一字だけ書く練習は模試と重ならず、手�
     assert(!seen.has(q.id,signatures) && !exactMockSentences.has(sentence(q)),q.id);
     seen.add(q.id,signatures);
   }
+});
+
+test('3級の全新出字に一字書きがあり、補完した字は一字読みも練習できる',()=>{
+  const tested=new Set(grade3SingleWriting.map(q=>q.answer));
+  assert.equal(tested.size,grade3SingleWriting.length);
+  const upperFormats=['practice-formats','practice-extra','practice-exam-depth','practice-idiom-radical','practice-word-relations'];
+  return Promise.all(upperFormats.map(name=>import(new URL(name+'.mjs',local)))).then(modules=>{
+    const other=modules.flatMap(m=>Object.values(m).filter(Array.isArray)).flat();
+    const old=[...baseline,...coverage,...other];
+    for(const q of old)for(const part of q.items||q.pair||[q]){
+      if(part.type==='handwriting' && part.boxes===1 && !part.kanaTail && !part.givenKanji && !part.cue && added.includes(part.answer) &&
+        !['relations','antonym','four-kanji','proverbs','common'].includes(q.sectionId)) tested.add(part.answer);
+    }
+    assert.deepEqual([...tested].sort(),[...added].sort());
+    const papers=[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper].flatMap(p=>p.questions);
+    const seen=exposureIndex(papers.map(q=>[q.id,questionFingerprints(q)]));
+    const strictWrites=[...grade3SingleWriting].filter(q=>q.id.includes('new-direct'));
+    const newReadIds=new Set(grade3SingleReading.map(q=>q.id));
+    assert.equal(newReadIds.size,grade3SingleReading.length);
+    for(const q of grade3SingleReading){
+      assert(added.includes(q.target) && scope.has(q.target) && q.requireHiragana && q.practiceOnly,q.id);
+      assert(kanji(q.before+q.after).every(char=>scope.has(char)),q.id);
+      assert(!seen.has(q.id,questionFingerprints(q)),q.id);
+      assert(strictWrites.some(w=>w.answer===q.target && w.reading===q.answer && sentence(w)!==sentence(q)),q.id);
+    }
+  });
 });

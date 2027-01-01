@@ -1,3 +1,14 @@
+import {directCharacterPractice} from '../kanken-pre2/practice-direct-items.mjs';
+import {newCharacterPrompts} from './practice-literacy-new.mjs';
+
+const newPractice = directCharacterPractice(newCharacterPrompts,(sectionId,key,set,fields)=>{
+  const {target,...writing}=fields;
+  return {...(sectionId === 'reading' ? fields : writing),
+    id:'k3-'+sectionId+'-'+key,gradeId:'3',sectionId,set,practiceOnly:true};
+},30,'new-direct');
+
+export const grade3SingleReading = newPractice.filter(q=>q.sectionId === 'reading');
+
 // One blank per contextual writing question. Each target belongs to the grade-three allocation.
 const prompts = `
 了|りょう|予定より早く作業が終|した。
@@ -128,10 +139,12 @@ const prompts = `
 賊|ぞく|むかしの航海では、海|に出会う危険もあった。
 `;
 
-export const grade3SingleWriting = prompts.trim().split('\n').map((row,index)=>{
+const firstWriting = prompts.trim().split('\n').map((row,index)=>{
   const [answer,reading,before,after] = row.split('|');
   return {
     id:'k3-single-writing-'+answer.codePointAt(0).toString(16),gradeId:'3',sectionId:'sentence-writing',
     set:22+Math.floor(index/16),practiceOnly:true,type:'handwriting',boxes:1,answer,reading,before,after,
   };
 });
+
+export const grade3SingleWriting = [...firstWriting,...newPractice.filter(q=>q.sectionId === 'sentence-writing')];
