@@ -1,7 +1,7 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-2';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=coverage-round-1';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
 import {grade2,mockSections,practiceSections} from './format.mjs';
-import {practiceItems} from './practice.mjs?v=lexical-depth-1';
+import {practiceItems} from './practice.mjs?v=coverage-round-1';
 import {papers} from './papers.mjs';
 
 const $ = id => document.getElementById(id);
@@ -23,11 +23,12 @@ function layoutKanaBank(root) {
 
 try {
   const mock = document.body.hasAttribute('data-grade2-mock');
-  const [markup,curriculum,upper,grade3,pre2,allocation,references,pre2Paths] = await Promise.all([
+  const [markup,curriculum,upper,grade3,pre2,allocation,references,pre2Paths,reviewPaths] = await Promise.all([
     load('../kanken/grade-page.html','text'),load('../data/curriculum.json'),
     load('../kanken/data/upper-allocation.json'),load('../kanken3/data/allocation.json'),
     load('../kanken-pre2/data/allocation.json'),load('./data/allocation.json'),load('./data/paths.json'),
     load('../kanken-pre2/data/paths.json'),
+    mock ? {} : load('../kanken-pre2/data/coverage-round-paths.json'),
   ]);
   const added = [...allocation];
   const shell = new DOMParser().parseFromString(markup,'text/html');
@@ -74,6 +75,9 @@ try {
     $('section').labels[0].firstChild.data = '分野';
     document.querySelector('.practice-card h2').textContent = '分野別の練習';
     $('start-practice').textContent = '練習を始める';
+    const guide = document.createElement('p');
+    guide.textContent = '読み・書き取りのセット46〜49で既習字を一字ずつ練習できます。四字熟語のセット2は二字補充10問と意味選択5問です。';
+    $('start-practice').before(guide);
   }
 
   const {timeLimitMinutes,maxScore,passPercent} = grade2.paper;
@@ -83,7 +87,7 @@ try {
     sections:mock ? mockSections : practiceSections,
     defaultKanaMode:'keyboard',timeLimitMinutes,maxScore,passScore:maxScore*passPercent/100,
   },curriculum,{prototype:{
-    grade:grade2,paths:char=>curriculum.glyphs[char]?.paths || references[char] || pre2Paths[char] || [],
+    grade:grade2,paths:char=>curriculum.glyphs[char]?.paths || references[char] || pre2Paths[char] || reviewPaths[char] || [],
     newCharacters:added,newCharacterLabel:'2級の新出漢字（準2級との差）',
     priorCharacterLabel:'準2級までに習った漢字',priorCharacterGroups:[
       {grade:'pre2',label:'準2級の新出漢字',characters:[...pre2]},

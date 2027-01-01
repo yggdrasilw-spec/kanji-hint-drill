@@ -5888,3 +5888,80 @@ test('Pre-1 final practice adds complete sets for five underrepresented formats'
 
   }
 });
+
+test('2級・準2級の既習字を直接問う練習と本番形式の組を追加する',async()=>{
+  const [{practiceItems:pre2},{papers:pre2Mock},{papers:twoMock},{kanjiPracticePool}]=await Promise.all([
+    import('../kanken-pre2/practice.mjs'),import('../kanken-pre2/papers.mjs'),
+    import('../kanken2/papers.mjs'),import('../kanken/shared/kanji-review.mjs'),
+  ]);
+  const school=Object.keys(glyphs);
+  const four=[...read('../kanken/data/upper-allocation.json')['4']];
+  const three=[...read('../kanken3/data/allocation.json')];
+  const pre2Chars=[...read('../kanken-pre2/data/allocation.json')];
+  const twoChars=[...read('../kanken2/data/allocation.json')];
+  const labels=new Set(Object.values(read('../assets/labels.json')));
+  const extraPaths=read('../kanken-pre2/data/coverage-round-paths.json');
+  const pre2Paths=read('../kanken-pre2/data/paths.json');
+  const twoPaths=read('../kanken2/data/paths.json');
+  const isDirect=q=>q.id.includes('-direct-review-');
+  const isFormat=q=>q.id.includes('-coverage-round-');
+  const fingerprints=q=>questionFingerprints(q.type==='handwriting' ? {...q,target:undefined} : q);
+  const allExisting=[...gradeTwoPractice,...pre2].filter(q=>!isDirect(q)&&!isFormat(q))
+    .concat([...twoMock,...pre2Mock].flatMap(paper=>paper.questions));
+  const existingIds=new Set(allExisting.map(q=>q.id));
+  const exposures=exposureIndex(allExisting.map(q=>[q.id,fingerprints(q)]));
+  const configurations=[
+    {items:gradeTwoPractice,prior:[...school,...four,...three,...pre2Chars],own:twoChars,refs:{...pre2Paths,...twoPaths},width:2,n:95},
+    {items:pre2,prior:[...school,...four,...three],own:pre2Chars,refs:pre2Paths,width:1,n:105},
+  ];
+  for(const {items,prior,own,refs,width,n} of configurations){
+    const direct=items.filter(isDirect), additions=items.filter(q=>isDirect(q)||isFormat(q));
+    const bank={questions:items};
+    const scope=new Set([...prior,...own]);
+    assert.equal(additions.length,n);
+    const characters=Map.groupBy(direct,q=>q.targetChar);
+    assert.equal(characters.size,40);
+    for(const [char,rows] of characters){
+      assert.ok(prior.includes(char));
+      assert.deepEqual(rows.map(q=>q.sectionId),['reading','sentence-writing']);
+      assert.equal(rows[0].target,char);
+      assert.ok(rows[0].requireHiragana);
+      assert.equal(rows[1].answer,char);
+      assert.equal(rows[1].boxes,1);
+      assert.ok(kanjiPracticePool(bank,char,'reading',new Set()).includes(rows[0]));
+      assert.ok(kanjiPracticePool(bank,char,'writing',new Set()).includes(rows[1]));
+    }
+    for(const section of ['reading','sentence-writing']){
+      assert.deepEqual([...Map.groupBy(direct.filter(q=>q.sectionId===section),q=>q.set).values()].map(set=>set.length),[10,10,10,10]);
+    }
+    assert.ok(additions.filter(isFormat).every(q=>q.practiceInOrder));
+    const idioms=additions.filter(q=>q.sectionId==='four-kanji');
+    const [fill,meaning]=['completion','meaning'].map(kind=>idioms.filter(q=>q.subtype===kind));
+    assert.equal(fill.length,10);
+    assert.equal(meaning.length,5);
+    assert.equal(new Set(fill[0].kanaBank).size,10);
+    assert.ok(fill.every(q=>q.boxes===width&&q.explanation));
+    assert.ok(meaning.every(q=>q.choices.length===10&&q.choices.filter(choice=>choice===q.answer).length===1));
+    const relations=additions.filter(q=>q.sectionId==='relations');
+    assert.equal(relations.length,width===1?10:0);
+    if(relations.length){
+      assert.equal(relations.filter(q=>q.sampleGroup==='対義語').length,5);
+      assert.equal(relations.filter(q=>q.sampleGroup==='類義語').length,5);
+      assert.ok(relations.every(q=>new Set(q.kanaBank).size===10&&q.boxes===2));
+    }
+    for(const q of additions){
+      assert.ok(q.practiceOnly&&!existingIds.has(q.id),q.id);
+      existingIds.add(q.id);
+      const fp=fingerprints(q);
+      assert.ok(fp.length&&!exposures.has(q.id,fp),q.id);
+      exposures.add(q.id,fp);
+      const text=[q.target,q.answer,q.before,q.after,q.word,q.idiomWord,...q.choices||[]].filter(Boolean).join('');
+      assert.ok(han(text).every(char=>scope.has(char)),q.id+' 配当外');
+      if(q.type==='handwriting'){
+        assert.ok(!(q.before+q.after).includes(q.answer),q.id);
+        assert.ok([...q.answer].every(char=>labels.has(char)&&
+          (glyphs[char]?.paths?.length||refs[char]?.length||extraPaths[char]?.length)),q.id+' 筆順見本');
+      }
+    }
+  }
+});

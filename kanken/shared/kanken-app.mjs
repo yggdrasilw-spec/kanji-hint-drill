@@ -1204,7 +1204,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     const {count,size,current,review,questions,requested,unitId} = practiceSelection();
     if (!count) return;
     if (prototype) {
-      begin(shuffle(questions));
+      begin(questions.every(q=>q.practiceInOrder) ? questions : shuffle(questions));
       return;
     }
     const draw = (pool,limit) => practiceQuestions(pool,limit,bank,curriculum,unitId);

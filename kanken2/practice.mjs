@@ -1,3 +1,5 @@
+import {directCharacterPractice} from '../kanken-pre2/practice-direct-items.mjs';
+import {direct,idioms} from './practice-coverage-round.mjs';
 import {correction,okurigana,onkun,radical,reading,relations,structure,writing} from '../kanken-pre2/items.mjs';
 import {firstContextsA} from './practice-first-a.mjs';
 import {firstContextsB} from './practice-first-b.mjs';
@@ -68,4 +70,6 @@ export const practiceItems = [
   ...[lexicalDepth.opposites,lexicalDepth.synonyms].flatMap((rows,set)=>relations(rows).map((q,index)=>
     practice('relations','lexical-'+(set+1)+'-'+(index+1),set+2,{...q,kanaBank:q.sharedKanaBank}))),
   ...formatDepthRows.flatMap(([section,items])=>items.map((fields,index)=>practice(section,'format-depth-'+(index+1),2,fields))),
+  ...directCharacterPractice(direct,practice,46),
+  ...fourKanji(idioms,'practice-coverage-idioms').map((row,index)=>practice('four-kanji','coverage-round-'+(index+1),2,{...row,practiceInOrder:true})),
 ];

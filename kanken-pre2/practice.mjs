@@ -1,3 +1,5 @@
+import {directCharacterPractice} from './practice-direct-items.mjs';
+import {direct,idioms,relationRows} from './practice-coverage-round.mjs';
 import {coreA} from './practice-core-a.mjs';
 import {coreB} from './practice-core-b.mjs';
 import {secondContexts} from './practice-second-context.mjs';
@@ -50,4 +52,8 @@ export const practiceItems = [
     practice('okurigana','spelling-'+(index+1),2+Math.floor(index/6),{...okurigana([answer,stem,tail,word]),explanation})),
   ...contextualQuestions(secondContexts,30,'context2'),
   ...contextualQuestions(moreContexts,32,'context3'),
+  ...directCharacterPractice(direct,practice,39),
+  ...fourKanji(idioms).slice(0,15).map((row,index)=>practice('four-kanji','coverage-round-'+(index+1),2,{...row,practiceInOrder:true})),
+  ...relations(relationRows).map((row,index)=>practice('relations','coverage-round-'+(index+1),2,
+    {...row,practiceInOrder:true,kanaBank:row.sharedKanaBank,explanation:relationRows[index][4]})),
 ];
