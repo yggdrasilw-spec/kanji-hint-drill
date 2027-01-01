@@ -16,7 +16,8 @@ import {assessmentSections,assessmentText} from './kanken-assessment.mjs';
 import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs';
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
-import {collectKanjiReview, distinctPracticeQuestions, kanjiPracticePool, readingReviewPractice, matchesReadingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=elementary-reading-links';
+import {collectKanjiReview, distinctPracticeQuestions, kanjiPracticePool, readingReviewPractice, matchesReadingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=whole-word-reading';
+import {wordReadingFor} from './grade7-word-reading.mjs';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=elementary-reading-links';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
 import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=all-grade-ink-1';
@@ -1067,6 +1068,29 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       prototype ? {label:prototype.newCharacterLabel || prototype.grade.label+'の新出漢字（5級との差）',
         priorLabel:prototype.priorCharacterLabel,wrongOnly:Boolean(mockLink)} :
         {focusSkills:[...(focusReading ? ['reading'] : []),...(membershipPractice.length ? ['radical'] : [])]}));
+    if (model.wordMistakes.length) {
+      const block = element('section','','kanji-review');
+      block.append(element('h2','まちがえた ことばの読みを練習'));
+      block.append(element('p','ことば全体の読みを練習できます。'));
+      const list = element('ul','','kanji-review-list');
+      for (const {word,reading,id} of model.wordMistakes) {
+        const item = element('li','','kanji-review-item');
+        item.append(element('strong',word));
+        const pool = [...bank.questions,...reviewPractice].filter(q=>
+          ['reading-choice','reading'].includes(q.type) && !q.items && !q.pair && !q.examOnly &&
+          !q.retired && !q.examLegacy && !q.cue && !q.radical && q.target === word && q.answer === reading);
+        const practice = distinctPracticeQuestions(pool,reviewExclusions);
+        if (practice.length) {
+          const action = button('別の文で練習',()=>begin(practice,false,undefined,origin));
+          action.setAttribute('aria-label',word+'を別の文で練習');
+          item.append(action);
+        }
+        item.append(button('元の問題を見る',()=>openQuestion(id)));
+        list.append(item);
+      }
+      block.append(list);
+      kanjiPanel.prepend(block);
+    }
     if (slotPractice.size) {
       const mistakes = radicalSlotMistakes(origin,byId);
       if (mistakes.length) {
@@ -1157,6 +1181,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         };
         renderVerdict();
         review.append(verdict);
+        const term = wordReadingFor(q,index);
+        if (term) review.append(element('p','「'+term.word+'」は、ことば全体で「'+term.reading+'」と読みます。'));
         if (mark.text) review.append(element('p',mark.text));
         if (part.explanation && q.items) review.append(element('p',part.explanation));
         if (!written) continue;

@@ -8,6 +8,7 @@ import {pathToFileURL} from 'node:url';
 import test from 'node:test';
 import {inventory} from '../kanken3/practice-coverage-inventory.mjs';
 import {grade3PracticeCoverage as coverage,grade3ReviewReading} from '../kanken3/practice-coverage.mjs';
+import {grade3SingleWriting} from '../kanken3/practice-single-writing.mjs';
 import {normalizeReading} from '../reading.mjs';
 
 const root = new URL('../',import.meta.url);
@@ -287,5 +288,24 @@ test('3級は本番と重ならない30問の読みを2セットと、同じ字�
     assert.deepEqual(kanji(q.before+q.target+q.after).filter(char=>!scope.has(char)),[],q.id);
     assert.ok(!known.has(q.id,questionFingerprints(q)),q.id);
     assert.ok(firstGrade3Paper.questions.some(p=>reading(p)&&p.target===q.target),q.id);
+  }
+});
+
+test('3級の新出字を一字だけ書く練習は模試と重ならず、手書き採点の対象になる',()=>{
+  const ids=new Set();
+  const mockRows=[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper].flatMap(flat);
+  const seen=exposureIndex(mockRows.map(q=>[q.id,questionFingerprints(q)]));
+  const exactMockSentences=new Set(mockRows.map(sentence));
+  const oldSets=new Set([...baseline,...coverage].filter(q=>q.sectionId==='sentence-writing').map(q=>q.set));
+  for(const q of grade3SingleWriting){
+    assert(q.practiceOnly && q.type==='handwriting' && q.boxes===1 && !oldSets.has(q.set),q.id);
+    assert(!ids.has(q.id) && added.includes(q.answer),q.id);
+    ids.add(q.id);
+    assert(/^[ぁ-ゖー]+$/u.test(q.reading),q.id);
+    assert(kanji(q.before+q.answer+q.after).every(char=>scope.has(char)),q.id);
+    assert((curriculum[q.answer]?.paths || refs[q.answer])?.length && labels.has(q.answer),q.id);
+    const signatures=questionFingerprints(q);
+    assert(!seen.has(q.id,signatures) && !exactMockSentences.has(sentence(q)),q.id);
+    seen.add(q.id,signatures);
   }
 });

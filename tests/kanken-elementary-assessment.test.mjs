@@ -15,6 +15,7 @@ import {mockQuestions} from '../kanken/shared/kanken-runner.mjs';
 import {questionsThrough,unitsFor} from '../kanken/shared/unit-filter.mjs';
 import {elementaryRadicalReview} from '../kanken/shared/elementary-radical-review.mjs';
 import {elementaryReadingDetail} from '../kanken/shared/elementary-reading-detail.mjs';
+import {grade7WordReadingReview,wordReadingFor} from '../kanken/shared/grade7-word-reading.mjs';
 import {grade6ReadingReview} from '../kanken/shared/grade6-reading-review.mjs';
 import {readingSourceReferences} from '../kanken/shared/elementary-reading-sources.mjs';
 import {grade5ReadingReview} from '../kanken/shared/grade5-reading-review.mjs';
@@ -530,5 +531,60 @@ test('算定した新出字の読みごとに別の復習問題を持ち、模�
       assert.deepEqual(mockQuestions(augmented,random(seed)),mockQuestions(bank,random(seed)));
       assert.deepEqual(drawUnseen(augmented,'current',[],random(seed)),drawUnseen(bank,'current',[],random(seed)));
     }
+  }
+});
+
+test('果物・昨日の部分問題を単字の弱点から外し、同語の別文を復習に使う',()=>{
+  const bank=bankFor(7);
+  const byId=new Map(bank.questions.map(q=>[q.id,q]));
+  const picked=['k7-reading-631','k7-reading-632','k7-reading-715','k7-reading-716','k7-reading-pair-51'];
+  const rows=picked.map(id=>{
+    const q=byId.get(id);
+    const indexes=parts(q).map((_,i)=>i);
+    const answer=indexes.map(i=>wordReadingFor(q,i)?'あ':'');
+    return {id,sectionId:q.sectionId,answer:q.items?answer:answer[0],
+      marks:indexes.map(i=>({status:wordReadingFor(q,i)?'wrong':'blank'})),kanjiKanaInk:indexes.map(()=>false)};
+  });
+  const result={id:'word-review',date:2,kanjiReviewVersion,mock:true,rows};
+  const model=collectKanjiReview(result,byId,curriculum,[],null);
+  assert.deepEqual(model.errors,[]);
+  assert.deepEqual(model.wordMistakes.map(({word,reading})=>[word,reading]),[['果物','くだもの'],['昨日','きのう']]);
+  for (const entry of model.groups.flatMap(g=>g.asked)) for (const skill of entry.skills.values()) {
+    assert(skill.refs.every(ref=>!wordReadingFor(byId.get(ref.id),ref.index)));
+  }
+  for (const {word,reading} of model.wordMistakes) {
+    const candidates=[...bank.questions,...grade7WordReadingReview].filter(q=>!q.retired&&!q.examLegacy&&!q.examOnly &&
+      q.target===word && q.answer===reading);
+    const exclusions=rows.map(row=>[row.id,reviewQuestionFingerprints(byId.get(row.id))]);
+    const practice=distinctPracticeQuestions(candidates,exclusions);
+    assert(practice.length>=2);
+    assert(!practice.some(q=>['k7-reading-633','k7-reading-717'].includes(q.id)));
+  }
+  const full=byId.get('k7-reading-633');
+  assert.equal(markReading(full,'くだもの').status,'correct');
+  assert.equal(markReading(byId.get('k7-reading-631'),'くだ').status,'correct');
+  assert.equal(markReading(byId.get('k7-reading-716'),'う').status,'correct');
+  const oral={...rows[0],kanjiKanaInk:[true]};
+  const assisted={...rows[0],assisted:true};
+  const correct={...rows[0],answer:'くだ',marks:[{status:'correct'}]};
+  for (const row of [oral,assisted,correct]) {
+    const review=collectKanjiReview({...result,rows:[row]},byId,curriculum,[],null);
+    assert.deepEqual(review.wordMistakes,[]);
+    assert.deepEqual(review.errors,[]);
+  }
+  assert(!kanjiPracticePool(bank,'果','reading',new Set()).some(q=>q.id==='k7-reading-631'));
+  const standalone={id:'fruit-character',sectionId:'reading',type:'reading-choice',target:'果',answer:'か',before:'結',after:'を伝えた。'};
+  byId.set(standalone.id,standalone);
+  const old={id:'old',date:1,kanjiReviewVersion,kanjiErrors:[
+    {char:'果',skill:'reading',id:'k7-reading-631',context:'果/くだ//やさいと/物をまいにちたべます/'},
+  ]};
+  const singleRow={id:standalone.id,sectionId:'reading',answer:'あ',marks:[{status:'wrong'}],kanjiKanaInk:[false]};
+  const single=collectKanjiReview({...result,rows:[singleRow]},byId,curriculum,[old],null);
+  assert.equal(single.errors.length,1);
+  assert(!single.groups.flatMap(g=>g.asked).find(item=>item.char==='果').skills.get('reading').repeat);
+  for(const seed of [17,69]) {
+    const candidate={...bank,questions:[...bank.questions,...grade7WordReadingReview]};
+    assert.deepEqual(mockQuestions(candidate,random(seed)),mockQuestions(bank,random(seed)));
+    assert.deepEqual(drawUnseen(candidate,'current',[],random(seed)),drawUnseen(bank,'current',[],random(seed)));
   }
 });

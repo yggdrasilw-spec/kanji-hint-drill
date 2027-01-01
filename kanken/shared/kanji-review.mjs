@@ -1,5 +1,6 @@
 import {gradeCharacters} from '../../core.mjs';
 import {exposureIndex,questionFingerprints} from './kanken-unseen.mjs';
+import {wordReadingFor} from './grade7-word-reading.mjs';
 
 export const kanjiReviewVersion = 1;
 const han = text => typeof text === 'string' ? text.match(/\p{Unified_Ideograph}/gu) || [] : [];
@@ -72,12 +73,17 @@ export function collectKanjiReview(result, byId, curriculum, history, newGroup) 
   const entries = new Map();
   const followups = new Map();
   const errors = [];
+  const wordMistakes = new Map();
   const previous = new Map();
   for (const record of history) {
     if (record.id === result.id || !Number.isFinite(record.date) || !(record.date < result.date) ||
       record.kanjiReviewVersion !== kanjiReviewVersion || !Array.isArray(record.kanjiErrors)) continue;
     for (const failure of record.kanjiErrors) {
       if (typeof failure?.context !== 'string') continue;
+      const source = byId.get(failure.id);
+      if (failure.skill === 'reading' && source && partsOf(source).some((part,index)=>
+        wordReadingFor(source,index) && part.target === failure.char &&
+        contextKey(targetOf(source,part),part) === failure.context)) continue;
       const key = failure.char + '/' + failure.skill;
       if (!previous.has(key)) previous.set(key,[]);
       previous.get(key).push({...failure,date:record.date});
@@ -87,6 +93,16 @@ export function collectKanjiReview(result, byId, curriculum, history, newGroup) 
     const q = byId.get(row.id);
     if (!q) continue;
     for (const [index,part] of partsOf(q).entries()) {
+      const term = wordReadingFor(q,index);
+      if (term) {
+        const status = outcome(q,part,{skill:'reading',text:term.word,direct:false},row,index,result);
+        const value = q.items || q.pair ? row.answer?.[index] : row.answer;
+        if (status === 'word' && row.marks[index].status === 'wrong' &&
+          row.kanjiKanaInk?.[index] === false && smallKana(value)) {
+          if (!wordMistakes.has(term.word)) wordMistakes.set(term.word,{...term,id:q.id});
+        }
+        continue;
+      }
       const detail = targetOf(q,part);
       const chars = [...new Set(han(detail.text).filter(char=>(curriculum.glyphs[char]?.grade || newCharacters.has(char) || priorGrade.has(char))))];
       const status = outcome(q,part,detail,row,index,result);
@@ -124,7 +140,7 @@ export function collectKanjiReview(result, byId, curriculum, history, newGroup) 
       const unknown = asked.filter(entry=>[...entry.skills.values()].every(skill=>!skill.wrong && !skill.correct)).length;
       return {...(label ? {label} : {}),grade,total:total.length,asked,unknown,unasked:total.filter(char=>!entries.has(char))};
     }),
-    followups, errors
+    followups, errors, wordMistakes:[...wordMistakes.values()]
   };
 }
 
@@ -165,7 +181,7 @@ export function kanjiPracticePool(bank, char, skill, excluded) {
     if (excluded.has(q.id) || q.retired || q.examOnly || q.examLegacy || q.radical) return false;
     if (skill === 'radical') return q.sectionId === 'radical-pair' && (q.target || q.targetChar) === char &&
       partsOf(q).every(part=>part.type === 'choice-generic');
-    if (q.items || q.pair) return false;
+    if (q.items || q.pair || (skill === 'reading' && wordReadingFor(q,0))) return false;
     const detail = targetOf(q,q);
     return detail.skill === skill && detail.direct && detail.text === char && !q.cue;
   });
