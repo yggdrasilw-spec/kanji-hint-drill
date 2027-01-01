@@ -44,7 +44,7 @@ try {
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));
   document.querySelector('footer').prepend(shell.getElementById('grade-credits').content.cloneNode(true));
   document.body.append(shell.getElementById('grade-dialogs').content.cloneNode(true));
-  const [coverageReferences,coverageItems,formatItems,extraItems,examDepthItems,idiomRadicalItems,wordRelationItems,reviewRadicals,singleWriting] = mockPage ? [{},[],[],[],[],[],[],[],[]] : await Promise.all([
+  const [coverageReferences,coverageItems,formatItems,extraItems,examDepthItems,idiomRadicalItems,wordRelationItems,reviewRadicals,singleLiteracy,directReading] = mockPage ? [{},[],[],[],[],[],[],[],[],[]] : await Promise.all([
     fetchFromHere('./data/kanjivg-practice-coverage-paths.json'),
     import('./practice-coverage.mjs?v=linked-review').then(({grade3PracticeCoverage,grade3ReviewReading})=>[...grade3PracticeCoverage,...grade3ReviewReading]),
     import('./practice-formats.mjs').then(module=>module.grade3PracticeFormats),
@@ -54,8 +54,9 @@ try {
     import('./practice-word-relations.mjs').then(module=>module.grade3PracticeWordRelations),
     import('../kanken/shared/linked-radical-practice.mjs').then(module=>module.radicalReviewPractice('3')),
     import('./practice-single-writing.mjs').then(({grade3SingleWriting,grade3SingleReading})=>[...grade3SingleWriting,...grade3SingleReading]),
+    import('./practice-direct-reading.mjs').then(module=>module.grade3DirectReading),
   ]);
-  const practiceItems = [...practiceBank,...coverageItems,...formatItems,...extraItems,...examDepthItems,...idiomRadicalItems,...wordRelationItems,...reviewRadicals,...singleWriting];
+  const practiceItems = [...practiceBank,...coverageItems,...formatItems,...extraItems,...examDepthItems,...idiomRadicalItems,...wordRelationItems,...reviewRadicals,...singleLiteracy,...directReading];
   $('grade-title').textContent = mockPage ? '漢検3級 模擬テスト' : '漢検3級 練習';
   $('grade-scope').textContent = mockPage ? '2026年度の出題形式で解く、このアプリの独自問題です。' :
     `中学校卒業程度。3級の新出漢字を中心にした独自問題 ${practiceItems.reduce((n,q)=>n+(q.items?.length || 1),0)}小問。`;

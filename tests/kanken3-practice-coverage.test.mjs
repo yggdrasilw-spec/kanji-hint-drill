@@ -8,6 +8,8 @@ import {pathToFileURL} from 'node:url';
 import test from 'node:test';
 import {inventory} from '../kanken3/practice-coverage-inventory.mjs';
 import {grade3PracticeCoverage as coverage,grade3ReviewReading} from '../kanken3/practice-coverage.mjs';
+import {grade3DirectReading} from '../kanken3/practice-direct-reading.mjs';
+import {reviewQuestionFingerprints} from '../kanken/shared/kanji-review.mjs';
 import {grade3SingleWriting,grade3SingleReading} from '../kanken3/practice-single-writing.mjs';
 import {normalizeReading} from '../reading.mjs';
 
@@ -334,4 +336,41 @@ test('3級の全新出字に一字書きがあり、補完した字は一字読�
       assert(strictWrites.some(w=>w.answer===q.target && w.reading===q.answer && sentence(w)!==sentence(q)),q.id);
     }
   });
+});
+
+test('3級の新出字は全て、既存の書き取りと模試とは別の文で一字読みを練習できる',async()=>{
+  const modules=await Promise.all(['practice-formats','practice-extra','practice-exam-depth',
+    'practice-idiom-radical','practice-word-relations'].map(name=>import(new URL(name+'.mjs',local))));
+  const other=modules.flatMap(m=>Object.values(m).filter(Array.isArray)).flat();
+  const practice=[...baseline,...coverage,...other,...grade3ReviewReading,...grade3SingleWriting,...grade3SingleReading];
+  const tested=new Set(practice.flatMap(q=>(q.items||q.pair||[q]).filter(
+    part=>['reading','reading-choice'].includes(part.type||q.type) && !q.retired && !q.examOnly && !q.examLegacy && !part.cue).map(part=>part.target)));
+  const previousSets=new Set(practice.filter(q=>q.sectionId==='reading').map(q=>q.set));
+  const papers=[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper].flatMap(paper=>paper.questions);
+  const all=[...practice,...papers];
+  const ids=new Set(all.map(q=>q.id));
+  const seen=exposureIndex(all.map(q=>[q.id,reviewQuestionFingerprints(q)]));
+  const contexts=new Map();
+  for(const q of all)for(const part of q.items||q.pair||[q]){
+    const target=part.type==='handwriting'||part.type==='correction' ? part.answer : part.target;
+    if(!target || part.before==null) continue;
+    const text=clean(part.before+target+(part.kanaTail||'')+(part.after||''));
+    for (const char of new Set(kanji(target))) {
+      if(!contexts.has(char)) contexts.set(char,[]);
+      contexts.get(char).push(text);
+    }
+  }
+  assert.deepEqual(grade3DirectReading.map(q=>q.target).sort(),[...added].filter(char=>!tested.has(char)).sort());
+  for(const q of grade3DirectReading){
+    assert(q.type==='reading-choice' && q.practiceOnly && q.requireHiragana,q.id);
+    assert(/^[ぁ-ゖー]+$/u.test(q.answer) && kanji(q.before+q.target+q.after).every(char=>scope.has(char)),q.id);
+    assert(!ids.has(q.id) && !previousSets.has(q.set),q.id);
+    assert(!seen.has(q.id,reviewQuestionFingerprints(q)),q.id);
+    const text=sentence(q);
+    assert(!(contexts.get(q.target)||[]).some(old=>near(old,text)),q.id);
+    ids.add(q.id);
+    seen.add(q.id,reviewQuestionFingerprints(q));
+    tested.add(q.target);
+  }
+  assert([...added].every(char=>tested.has(char)));
 });
