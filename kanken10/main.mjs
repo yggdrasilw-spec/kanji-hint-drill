@@ -1,5 +1,5 @@
 import {startKanken} from '../kanken/shared/kanken-app.mjs?v=elementary-repeat-review';
-import {assignedElementaryPractice} from '../kanken/shared/elementary-shared-review.mjs?v=elementary-repeat-review';
+import {assignedElementaryPractice} from '../kanken/shared/elementary-shared-review.mjs?v=elementary-repeat-contexts-3';
 
 async function readJSON(url) {
   const response = await fetch(url);

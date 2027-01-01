@@ -660,7 +660,8 @@ test('配当級に一度だけ置いた設問を、上の級で同じID・技能
     assert(matchesReadingReference(q,reference,curriculum,11-Number(grade)),id);
     assert(!wordReadingFor(q,0) && !ids.has(id),id);
     const refKey=grade+'/r/'+target+'/'+kana;
-    assert(!sharedSet.has(refKey),refKey);
+    const authored=sharedSet.get(refKey);
+    if(authored) assert.equal(distinctPracticeQuestions([authored,q],[]).length,2,refKey);
     sharedSet.set(refKey,q);
     assert(!exposures.get(Number(grade)).has(q.id,reviewQuestionFingerprints(q)),q.id);
   }
