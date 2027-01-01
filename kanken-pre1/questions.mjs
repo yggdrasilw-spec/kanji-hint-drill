@@ -43,6 +43,7 @@ import * as reachPractice from './practice-reach.mjs';
 import * as depthThreePractice from './practice-depth3.mjs';
 import * as nuancePractice from './practice-nuance.mjs';
 import * as applicationPractice from './practice-application.mjs';
+import * as pairedTwoPractice from './practice-paired2.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -672,7 +673,7 @@ const throughNuance=[
 ];
 
 const makeApplicationPractice=practiceBatch(throughNuance,'application');
-export const practiceItems=[
+const throughApplication=[
   ...throughNuance,
   ...characterPractice(throughNuance,applicationPractice,'application'),
   ...commonPractice(makeApplicationPractice,[applicationPractice.common]),
@@ -684,6 +685,21 @@ export const practiceItems=[
   ...proverbPractice(makeApplicationPractice,applicationPractice.proverbs,7),
   ...onkunPractice(makeApplicationPractice,applicationPractice.onkun ?? [],6),
   ...makeApplicationPractice('jukujikun',(applicationPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makePairedTwoPractice=practiceBatch(throughApplication,'paired2');
+export const practiceItems=[
+  ...throughApplication,
+  ...characterPractice(throughApplication,pairedTwoPractice,'paired2'),
+  ...commonPractice(makePairedTwoPractice,[pairedTwoPractice.common]),
+  ...relationPractice(makePairedTwoPractice,[
+    pairedTwoPractice.relations.filter(row=>row[4]==='対義語'),
+    pairedTwoPractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makePairedTwoPractice,[pairedTwoPractice.idioms]),
+  ...proverbPractice(makePairedTwoPractice,pairedTwoPractice.proverbs,7),
+  ...onkunPractice(makePairedTwoPractice,pairedTwoPractice.onkun ?? [],6),
+  ...makePairedTwoPractice('jukujikun',(pairedTwoPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
