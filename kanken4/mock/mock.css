@@ -37,10 +37,18 @@
   }
 }
 
-[data-grade4-mock][data-vertical="true"] #question:is([data-section="correction"], [data-section="sentence-writing"]) .writing-problem {
+[data-grade4-mock][data-vertical="true"] #question .writing-problem {
   flex-direction: column;
   align-items: center;
 }
-[data-grade4-mock][data-vertical="true"] #question:is([data-section="correction"], [data-section="sentence-writing"]) .writing-board {
+[data-grade4-mock][data-vertical="true"] #question .writing-board {
   order: 0;
+}
+
+[data-grade4-mock][data-vertical="true"] #question[data-section="homophone"] .answer-part {
+  flex-direction: column;
+  align-items: center;
+}
+[data-grade4-mock][data-vertical="true"] #question[data-section="homophone"] .options {
+  justify-content: center;
 }
