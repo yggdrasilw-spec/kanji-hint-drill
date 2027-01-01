@@ -392,6 +392,7 @@ test('6・7級の追加熟語は序盤単元から練習でき、模試の出題
     6:{relations:{full:53,early:27,added:12}},
     7:{antonym:{full:69,early:28,added:8},'three-kanji':{full:49,early:30,added:12}},
   };
+  const priorRelations=new Set('現実 複数 絶対 長期 個人 夢想 実物 真相 全員 明細 複写 相談'.split(' '));
   const newTriples=new Set('楽器店 倉庫番 感覚器 失業者 例文集 案内板 変声期 変化球 伝言板 地下鉄 分度器 花時計'.split(' '));
   const newAntonyms=new Set('続行 内面 南下 後方 入国 出力 高温 入庫'.split(' '));
   const complete=q=>q.before+q.answer+q.after;
@@ -404,16 +405,104 @@ test('6・7級の追加熟語は序盤単元から練習でき、模試の出題
     for(const [section,{full,early,added:count}] of Object.entries(expected[grade])){
       const candidates=bank.questions.filter(q=>q.sectionId===section&&!q.retired&&!q.examLegacy);
       const pool=dedicatedPracticePool(candidates.filter(q=>!q.examOnly));
-      const additions=pool.filter(q=>section==='relations'?q.id.startsWith('k6-early-relations-'):
+      const additions=pool.filter(q=>section==='relations'?priorRelations.has(complete(q)):
         section==='antonym'?newAntonyms.has(complete(q)):newTriples.has(complete(q)));
       const examWords=new Set(candidates.filter(q=>!q.practiceOnly).map(complete));
-      assert.equal(pool.length,full);
-      assert.equal(questionsThrough(pool,curriculum,bank.schoolGrade,unitsFor(curriculum,bank.schoolGrade)[0].id).length,early);
+      assert.ok(pool.length>=full);
+      assert.ok(questionsThrough(pool,curriculum,bank.schoolGrade,unitsFor(curriculum,bank.schoolGrade)[0].id).length>=early);
       assert.equal(additions.length,count);
       for(const q of additions){
         assert.ok(q.practiceOnly&&q.type==='handwriting'&&q.boxes===1,q.id);
         assert.ok(q.targetChars.every(c=>curriculum.glyphs[c]?.grade<=raw.schoolGrade),q.id);
         assert.ok(!examWords.has(complete(q))&&!(q.cue||'').includes(q.answer),q.id);
+      }
+    }
+  }
+});
+
+test('3級の熟語構成と対義語・類義語は本番と同じ10小問の練習を各3セット用意する',async()=>{
+  const [{grade3PracticeWordRelations:fresh},{grade3PracticeFormats},{grade3PracticeExtra},
+    {secondGrade3Paper},{thirdGrade3Paper},{structureOptions},{exposureIndex,questionFingerprints}]=await Promise.all([
+    import('../kanken3/practice-word-relations.mjs'),import('../kanken3/practice-formats.mjs'),
+    import('../kanken3/practice-extra.mjs'),import('../kanken3/paper2.mjs'),import('../kanken3/paper3.mjs'),
+    import('../kanken3/questions.mjs'),import('../kanken/shared/kanken-unseen.mjs'),
+  ]);
+  const older=[...grade3PracticeFormats,...grade3PracticeExtra,
+    ...[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper].flatMap(p=>p.questions)];
+  const known=exposureIndex(older.map(q=>[q.id,questionFingerprints(q)]));
+  const oldStructures=new Set(older.filter(q=>q.sectionId==='structure').map(q=>q.word));
+  const oldRelations=new Set(older.filter(q=>q.sectionId==='relations')
+    .flatMap(q=>[q.word,(q.before+q.answer+q.after).split(' ― ').at(-1)]));
+  assert.equal(fresh.length,60);
+  for(const [section,sections] of Map.groupBy(fresh,q=>q.sectionId)){
+    const sets=Map.groupBy(sections,q=>q.set);
+    assert.equal(sets.size,3);
+    for(const [set,questions] of sets){
+      assert.equal(questions.length,mockSections.find(s=>s.id===section).mockCount);
+      assert.ok(!older.some(q=>q.practiceOnly&&q.sectionId===section&&q.set===set));
+      if(section==='structure'){
+        assert.deepEqual(structureOptions.map(opt=>questions.filter(q=>q.answer===opt).length),[2,2,2,2,2]);
+        for(const q of questions){
+          assert.deepEqual(q.choices,structureOptions);
+          assert.ok(!oldStructures.has(q.word),q.word);
+          oldStructures.add(q.word);
+        }
+      }else{
+        assert.equal(section,'relations');
+        assert.deepEqual(questions.map(q=>q.sampleGroup),[
+          ...Array(5).fill('対義語'),...Array(5).fill('類義語'),
+        ]);
+        const readings=new Set(questions.map(q=>q.reading));
+        assert.equal(readings.size,10);
+        for(const q of questions){
+          assert.deepEqual(new Set(q.kanaBank),readings);
+          assert.equal(q.kanaBank.length,10);
+          assert.ok(q.blankWithoutReading&&q.boxes===1&&q.type==='handwriting');
+          assert.equal(q.relatedWord,(q.before+q.answer+q.after).split(' ― ').at(-1));
+          assert.ok(!(q.before+q.after).includes(q.answer)&&q.wordReading.includes(q.reading));
+          assert.ok(!oldRelations.has(q.word)&&!oldRelations.has(q.relatedWord),q.word+' / '+q.relatedWord);
+          oldRelations.add(q.word);
+          oldRelations.add(q.relatedWord);
+          assert.ok(labels.has(q.answer)&&(curriculum.glyphs[q.answer]?.paths?.length||references[q.answer]?.length));
+        }
+      }
+    }
+  }
+  for(const q of fresh){
+    const fp=questionFingerprints(q);
+    assert.ok(q.practiceOnly&&q.practiceInOrder&&!q.examOnly&&fp.length&&!known.has(q.id,fp),q.id);
+    known.add(q.id,fp);
+    assert.ok(han([q.word,q.relatedWord,q.before,q.after].filter(Boolean).join(''))
+      .every(c=>characters.has(c)),q.id+' 配当');
+  }
+});
+
+test('6・7級の追加熟語は序盤の実練習候補を増やし模試と重複しない',async()=>{
+  const [{dedicatedPracticePool},{questionsThrough,unitsFor}]=await Promise.all([
+    import('../kanken/shared/kanken-mock-content.mjs'),import('../kanken/shared/unit-filter.mjs'),
+  ]);
+  const expected={
+    6:{relations:[61,32,'未定 共同 減益 不要 現在 多数 想像 表情']},
+    7:{antonym:[75,30,'借りる 冬服 部分 長文 低地 出口'],
+      'three-kanji':[61,34,'借用書 求心力 録音室 努力家 天然水 分類表 文法書 料金表 受話器 集音器 教科書 読書会']},
+  };
+  const word=q=>q.before+q.answer+q.after;
+  for(const grade of [6,7]){
+    const raw=json('kanken'+grade+'/data/questions.json');
+    const whole=grade===7?json('kanken7/data/whole-practice.json'):[];
+    const unit=json('kanken'+grade+'/data/unit-practice.json');
+    let bank=addPracticeContent({...raw,questions:[...raw.questions,...whole,...unit]},curriculum);
+    for(const expand of [expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections])bank=expand(bank,curriculum);
+    for(const [section,[full,early,words]] of Object.entries(expected[grade])){
+      const candidates=bank.questions.filter(q=>q.sectionId===section&&!q.retired&&!q.examLegacy);
+      const pool=dedicatedPracticePool(candidates.filter(q=>!q.examOnly));
+      assert.equal(pool.length,full);
+      assert.equal(questionsThrough(pool,curriculum,bank.schoolGrade,unitsFor(curriculum,bank.schoolGrade)[0].id).length,early);
+      for(const expectedWord of words.split(' ')){
+        const [q,...duplicates]=pool.filter(item=>word(item)===expectedWord);
+        assert.ok(q&&q.practiceOnly&&q.boxes===1&&q.type==='handwriting'&&!duplicates.length,expectedWord);
+        assert.ok(q.targetChars.every(c=>curriculum.glyphs[c]?.grade<=bank.schoolGrade),q.id+' 配当');
+        assert.ok(!(q.cue||'').includes(q.answer)&&!candidates.some(item=>!item.practiceOnly&&word(item)===expectedWord),q.id);
       }
     }
   }
