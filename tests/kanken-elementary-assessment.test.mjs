@@ -13,8 +13,9 @@ import {expandFinalQuestions} from '../kanken/shared/kanken-final-questions.mjs'
 import {expandDedicatedSections} from '../kanken/shared/kanken-dedicated-sections.mjs';
 import {mockQuestions} from '../kanken/shared/kanken-runner.mjs';
 import {questionsThrough,unitsFor} from '../kanken/shared/unit-filter.mjs';
+import {elementaryRadicalReview} from '../kanken/shared/elementary-radical-review.mjs';
 import {grade5RadicalReview} from '../kanken/shared/grade5-radical-review.mjs';
-import {collectKanjiReview,distinctPracticeQuestions,kanjiPracticePool,kanjiReviewVersion,reviewQuestionFingerprints} from '../kanken/shared/kanji-review.mjs';
+import {collectKanjiReview,distinctPracticeQuestions,kanjiPracticePool,kanjiReviewVersion,radicalSlotMistakes,radicalSlotReviewSource,reviewQuestionFingerprints} from '../kanken/shared/kanji-review.mjs';
 import {markReading} from '../kanken/shared/modules/reading-choice.mjs';
 
 const load = file=>JSON.parse(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'));
@@ -343,4 +344,46 @@ test('5級の全部首候補から、別形式の部首復習を選べる',()=>{
   const retry=distinctPracticeQuestions(kanjiPracticePool(pool,'潮','radical',new Set([asked.id])),exclusions);
   assert.equal(retry.length,1);
   assert.equal(retry[0].subtype,'radical-membership');
+});
+
+
+test('6〜8級の全部首候補に、元の欄と同じ技能の復習が一つずつある',()=>{
+  for (const [grade,count,section] of [[6,40,'radical-pair'],[7,28,'radical-writing'],[8,28,'radical-writing']]) {
+    const bank=bankFor(grade);
+    const groups=bank.questions.filter(q=>q.sectionId===section&&!q.retired&&!q.examLegacy&&!q.practiceOnly);
+    const keys=new Set(groups.flatMap(q=>q.items.map(p=>radicalSlotReviewSource(q,p)?.key)));
+    const practice=elementaryRadicalReview(grade);
+    assert.equal(keys.size,count);
+    assert.equal(practice.length,count);
+    assert.deepEqual(new Set(practice.map(q=>q.slotReviewKey)),keys);
+    assert.equal(distinctPracticeQuestions(practice,groups.map(q=>[q.id,reviewQuestionFingerprints(q)]),count).length,count);
+    for (const q of practice) {
+      assert.equal(q.practiceOnly,true);
+      assert.equal(q.sectionId,section);
+      assert.ok(!bank.questions.some(x=>x.id===q.id));
+      const prompt=q.word || q.before+q.answer+q.after;
+      assert.deepEqual(prompt.match(/\p{Unified_Ideograph}/gu).filter(c=>!(curriculum.glyphs[c]?.grade<=bank.schoolGrade)),[],q.id);
+      if (q.type==='exam-ink') assert.ok(q.indices.every(i=>curriculum.glyphs[q.char].paths[i-1]),q.id);
+    }
+  }
+});
+
+test('対象欄の誤答だけを連結し、要確認の部首書字や単字の弱点と混同しない',()=>{
+  for(const grade of [6,7,8]){
+    const bank=bankFor(grade);
+    const q=bank.questions.find(q=>q.sectionId===(grade===6?'radical-pair':'radical-writing')&&!q.examLegacy&&!q.retired);
+    const ink=[[{x:0,y:0},{x:1,y:1}]];
+    const row={id:q.id,sectionId:q.sectionId,answer:q.items.map((part,i)=>grade===6?(i===0?'別の部首名':ink):[ink]),
+      marks:q.items.map((part,i)=>({status:grade===6&&i===0?'wrong':'review'})),
+      kanjiKanaInk:q.items.map(()=>false)};
+    const result={id:'result',date:1,rows:[row],reviewedBank:true,reviewRevision:4,kanjiReviewVersion,mock:true};
+    const byId=new Map([[q.id,q]]);
+    const linked=()=>radicalSlotMistakes(result,byId).map(item=>item.key);
+    assert.deepEqual(linked(),grade===6?[radicalSlotReviewSource(q,q.items[0]).key]:[]);
+    row.marks[1].manual=false;
+    assert.deepEqual(linked(),grade===6?q.items.map(part=>radicalSlotReviewSource(q,part).key):[radicalSlotReviewSource(q,q.items[1]).key]);
+    assert.equal(collectKanjiReview(result,byId,curriculum,[]).errors.length,0);
+    row.assisted=true;
+    assert.deepEqual(linked(),[]);
+  }
 });

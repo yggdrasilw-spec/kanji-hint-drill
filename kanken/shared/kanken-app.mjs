@@ -16,7 +16,7 @@ import {assessmentSections,assessmentText} from './kanken-assessment.mjs';
 import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs';
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
-import {collectKanjiReview, distinctPracticeQuestions, kanjiPracticePool, kanjiReviewVersion, reviewQuestionFingerprints} from './kanji-review.mjs?v=radical-name-review';
+import {collectKanjiReview, distinctPracticeQuestions, kanjiPracticePool, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=elementary-radical-review';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=grade5-radical-review';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
 import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=all-grade-ink-1';
@@ -107,6 +107,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
   const supplementBank = elementaryAssessment ? elementaryOnlineSupplement(String(bank.kankenGrade),bank) : {questions:[],sections:[]};
   // Review-only exercises are addressable for scoring and history without joining the mock bank.
   const byId = new Map([...bank.questions,...supplementBank.questions,...reviewPractice].map(q => [q.id,q]));
+  const membershipPractice = reviewPractice.filter(q=>q.subtype === 'radical-membership');
+  const slotPractice = new Map(reviewPractice.filter(q=>q.slotReviewKey).map(q=>[q.slotReviewKey,q]));
   const sections = new Map([...bank.sections,...supplementBank.sections].map(section => [section.id,section]));
   const practiceSections = [...sections.values()];
   const sectionFor = (q,format) => (format ? examSections(bank,format).find(section => section.id === q.sectionId) : null) || sections.get(q.sectionId);
@@ -985,8 +987,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       if (mockLink) return () => launchLinkedPractice(char,skill);
       const key = char + '/' + skill;
       if (!practiceButtons.has(key)) {
-        const useDedicated = skill === 'radical' && reviewPractice.length;
-        const pool = kanjiPracticePool(useDedicated ? {questions:reviewPractice} : bank,char,skill,excluded);
+        const useDedicated = skill === 'radical' && membershipPractice.length;
+        const pool = kanjiPracticePool(useDedicated ? {questions:membershipPractice} : bank,char,skill,excluded);
         const practice = useDedicated ? distinctPracticeQuestions(shuffle(pool),origin.rows.map(row=>{
           const q = byId.get(row.id);
           return [row.id,q ? reviewQuestionFingerprints(q) : []];
@@ -1005,7 +1007,33 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     kanjiPanel.append(renderKanjiReview(model,result,newGroup?.grade ?? bank.schoolGrade,practiceFor,openQuestion,
       prototype ? {label:prototype.newCharacterLabel || prototype.grade.label+'の新出漢字（5級との差）',
         priorLabel:prototype.priorCharacterLabel,wrongOnly:Boolean(mockLink)} :
-        {focusSkill:reviewPractice.length ? 'radical' : undefined}));
+        {focusSkill:membershipPractice.length ? 'radical' : undefined}));
+    if (slotPractice.size) {
+      const mistakes = radicalSlotMistakes(origin,byId);
+      if (mistakes.length) {
+        const block = element('section','','kanji-review');
+        block.append(element('h2','まちがえた部首の問題を練習'));
+        const list = element('ul','','kanji-review-list');
+        const seen = origin.rows.map(row=>{
+          const q = byId.get(row.id);
+          return [row.id,q ? reviewQuestionFingerprints(q) : []];
+        });
+        for (const {key,label} of mistakes) {
+          const item = element('li','','kanji-review-item');
+          item.append(element('span',label));
+          const candidate = slotPractice.get(key);
+          const practice = candidate ? distinctPracticeQuestions([candidate],seen) : [];
+          if (practice.length) {
+            const action = button('別の問題で練習',()=>begin(practice,false,undefined,origin));
+            action.setAttribute('aria-label',label+'：別の問題で練習');
+            item.append(action);
+          } else item.append(element('p','別の問題はありません。'));
+          list.append(item);
+        }
+        block.append(list);
+        kanjiPanel.prepend(block);
+      }
+    }
     if (mockLink) {
       const status = element('p');
       status.id = 'review-link-status';

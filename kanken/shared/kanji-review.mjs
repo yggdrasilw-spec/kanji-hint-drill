@@ -128,6 +128,38 @@ export function collectKanjiReview(result, byId, curriculum, history, newGroup) 
   };
 }
 
+// A shared radical or a supplied radical clue is evidence about that task alone.
+export function radicalSlotReviewSource(q,part) {
+  if (q.sectionId === 'radical-pair' && q.items?.[1]?.inkKind === 'radical') {
+    const type = part.type === 'choice-generic' ? 'name' : 'shape';
+    const label = type === 'name' ? '共通の部首名' : '共通の部首の形';
+    return {key:type+'/'+q.items[0].answer,label:[...q.target].join('・')+'の'+label};
+  }
+  if (q.sectionId === 'radical-writing' && q.radical && part.type === 'handwriting') {
+    return {key:'write/'+q.radical+'/'+part.answer,label:q.radicalName+'を手がかりに「'+part.answer+'」を書く'};
+  }
+  return null;
+}
+
+export function radicalSlotMistakes(result,byId) {
+  if (!result.mock || result.kanjiReviewVersion !== kanjiReviewVersion) return [];
+  const mistakes = new Map();
+  for (const row of result.rows) {
+    const q = byId.get(row.id);
+    if (!q || row.sectionId !== q.sectionId || row.assisted || q.retired ||
+      (q.revised && !result.reviewedBank) || q.reviewRevision > (result.reviewRevision || 0)) continue;
+    for (const [index,part] of partsOf(q).entries()) {
+      const mark = row.marks?.[index];
+      const value = q.items || q.pair ? row.answer?.[index] : row.answer;
+      if (!mark || !value?.length || mark.status === 'blank' ||
+        !(mark.manual === false || (mark.manual === undefined && mark.status === 'wrong'))) continue;
+      const source = radicalSlotReviewSource(q,part);
+      if (source && !mistakes.has(source.key)) mistakes.set(source.key,source);
+    }
+  }
+  return [...mistakes.values()];
+}
+
 export function kanjiPracticePool(bank, char, skill, excluded) {
   return bank.questions.filter(q=>{
     if (excluded.has(q.id) || q.retired || q.examOnly || q.examLegacy || q.radical) return false;

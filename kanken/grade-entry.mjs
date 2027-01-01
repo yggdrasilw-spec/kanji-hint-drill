@@ -1,4 +1,4 @@
-import {startKanken} from './shared/kanken-app.mjs?v=grade5-radical-review';
+import {startKanken} from './shared/kanken-app.mjs?v=elementary-radical-review';
 
 async function download(path) {
   const response = await fetch(new URL(path,import.meta.url));
@@ -18,7 +18,8 @@ try {
       download('../kanken' + grade + '/data/whole-practice.json?v=' + (grade === 9 ? 'elementary-early-repeat' : grade === 7 ? 'elementary-early-vocabulary' : 'elementary-format-depth-1')).then(response => response.json()) : [],
     unitDedicated ?
       download('../kanken' + grade + '/data/unit-practice.json?v=' + unitVersion).then(response => response.json()) : [],
-    grade === 5 ? import('./shared/grade5-radical-review.mjs').then(module => module.grade5RadicalReview) : []
+    grade === 5 ? import('./shared/grade5-radical-review.mjs').then(module => module.grade5RadicalReview) :
+      grade >= 6 && grade <= 8 ? import('./shared/elementary-radical-review.mjs').then(module => module.elementaryRadicalReview(grade)) : []
   ]);
   const shell = new DOMParser().parseFromString(markup,'text/html');
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));
