@@ -1,4 +1,4 @@
-import {startKanken} from './shared/kanken-app.mjs?v=elementary-early-vocabulary';
+import {startKanken} from './shared/kanken-app.mjs?v=grade5-radical-review';
 
 async function download(path) {
   const response = await fetch(new URL(path,import.meta.url));
@@ -10,14 +10,15 @@ const grade = Number(document.body.dataset.kankenGrade);
 const unitDedicated = grade >= 5 && grade <= 9;
 const unitVersion = ({5:'early-unit-formats-1',6:'elementary-structure-negation'})[grade] || 'elementary-62';
 try {
-  const [markup,bank,curriculum,practice,unitPractice] = await Promise.all([
+  const [markup,bank,curriculum,practice,unitPractice,reviewPractice] = await Promise.all([
     download('grade-page.html?v=20261218-2').then(response => response.text()),
     download('../kanken' + grade + '/data/questions.json?v=20261219-' + (grade === 6 ? '6' : grade === 5 ? 'early-repeat' : '3')).then(response => response.json()),
     download('../data/curriculum.json').then(response => response.json()),
     [7,8,9].includes(grade) ?
       download('../kanken' + grade + '/data/whole-practice.json?v=' + (grade === 9 ? 'elementary-early-repeat' : grade === 7 ? 'elementary-early-vocabulary' : 'elementary-format-depth-1')).then(response => response.json()) : [],
     unitDedicated ?
-      download('../kanken' + grade + '/data/unit-practice.json?v=' + unitVersion).then(response => response.json()) : []
+      download('../kanken' + grade + '/data/unit-practice.json?v=' + unitVersion).then(response => response.json()) : [],
+    grade === 5 ? import('./shared/grade5-radical-review.mjs').then(module => module.grade5RadicalReview) : []
   ]);
   const shell = new DOMParser().parseFromString(markup,'text/html');
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));
@@ -25,7 +26,7 @@ try {
   document.body.append(shell.getElementById('grade-dialogs').content.cloneNode(true));
   document.getElementById('grade-title').textContent = bank.title;
   document.getElementById('grade-scope').textContent = '小学1〜' + bank.schoolGrade + '年生の配当漢字 ' + bank.targetCount + '字';
-  startKanken({...bank,questions:[...bank.questions,...practice,...unitPractice]},curriculum,{unitDedicated});
+  startKanken({...bank,questions:[...bank.questions,...practice,...unitPractice]},curriculum,{unitDedicated,reviewPractice});
 } catch (error) {
   document.getElementById('boot').textContent = '問題を読み込めませんでした。ページを開き直してください。';
   console.error(error);

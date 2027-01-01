@@ -17,7 +17,7 @@ import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.m
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
 import {collectKanjiReview, distinctPracticeQuestions, kanjiPracticePool, kanjiReviewVersion, reviewQuestionFingerprints} from './kanji-review.mjs?v=radical-name-review';
-import {renderKanjiReview} from './kanji-review-view.mjs?v=review-practice';
+import {renderKanjiReview} from './kanji-review-view.mjs?v=grade5-radical-review';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
 import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=all-grade-ink-1';
 import {markReading, promptFor} from './modules/reading-choice.mjs?v=all-grade-ink-1';
@@ -86,7 +86,7 @@ const read = async path => {
   return response.json();
 };
 
-export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = {}) {
+export function startKanken(bank,curriculum,{unitDedicated = false,prototype,reviewPractice = []} = {}) {
   loadInkLayout();
   if (!prototype) {
     bank = expandWritingPools(expandGradePools(expandMockBank(addPracticeContent(bank,curriculum),curriculum),curriculum),curriculum);
@@ -105,7 +105,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
   const sound = createPracticeSound(settings.sound,{kanken:true});
   const elementaryAssessment = !prototype && Number.isInteger(bank.kankenGrade) && bank.kankenGrade>=5 && bank.kankenGrade<=10;
   const supplementBank = elementaryAssessment ? elementaryOnlineSupplement(String(bank.kankenGrade),bank) : {questions:[],sections:[]};
-  const byId = new Map([...bank.questions,...supplementBank.questions].map(q => [q.id,q]));
+  // Review-only exercises are addressable for scoring and history without joining the mock bank.
+  const byId = new Map([...bank.questions,...supplementBank.questions,...reviewPractice].map(q => [q.id,q]));
   const sections = new Map([...bank.sections,...supplementBank.sections].map(section => [section.id,section]));
   const practiceSections = [...sections.values()];
   const sectionFor = (q,format) => (format ? examSections(bank,format).find(section => section.id === q.sectionId) : null) || sections.get(q.sectionId);
@@ -984,8 +985,13 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       if (mockLink) return () => launchLinkedPractice(char,skill);
       const key = char + '/' + skill;
       if (!practiceButtons.has(key)) {
-        const pool = kanjiPracticePool(bank,char,skill,excluded);
-        practiceButtons.set(key,pool.length ? () => begin(shuffle(pool).slice(0,3),false,undefined,origin) : null);
+        const useDedicated = skill === 'radical' && reviewPractice.length;
+        const pool = kanjiPracticePool(useDedicated ? {questions:reviewPractice} : bank,char,skill,excluded);
+        const practice = useDedicated ? distinctPracticeQuestions(shuffle(pool),origin.rows.map(row=>{
+          const q = byId.get(row.id);
+          return [row.id,q ? reviewQuestionFingerprints(q) : []];
+        })) : shuffle(pool).slice(0,3);
+        practiceButtons.set(key,practice.length ? () => begin(practice,false,undefined,origin) : null);
       }
       return practiceButtons.get(key);
     };
@@ -998,7 +1004,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     };
     kanjiPanel.append(renderKanjiReview(model,result,newGroup?.grade ?? bank.schoolGrade,practiceFor,openQuestion,
       prototype ? {label:prototype.newCharacterLabel || prototype.grade.label+'の新出漢字（5級との差）',
-        priorLabel:prototype.priorCharacterLabel,wrongOnly:Boolean(mockLink)} : undefined));
+        priorLabel:prototype.priorCharacterLabel,wrongOnly:Boolean(mockLink)} :
+        {focusSkill:reviewPractice.length ? 'radical' : undefined}));
     if (mockLink) {
       const status = element('p');
       status.id = 'review-link-status';

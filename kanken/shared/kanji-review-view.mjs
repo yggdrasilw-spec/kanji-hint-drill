@@ -25,7 +25,7 @@ function fold(title) {
   return details;
 }
 
-export function renderKanjiReview(model, result, grade, practiceFor, openQuestion, {label,priorLabel,wrongOnly = false} = {}) {
+export function renderKanjiReview(model, result, grade, practiceFor, openQuestion, {label,priorLabel,wrongOnly = false,focusSkill} = {}) {
   const block = el('section',null,'kanji-review');
   const title = el('h2','漢字ごとの ふりかえり');
   title.id = 'kanji-review-title';
@@ -35,11 +35,11 @@ export function renderKanjiReview(model, result, grade, practiceFor, openQuestio
   if (!model.recorded) block.append(el('p','前の記録には、字ごとの正誤をたしかめる情報がありません。'));
   const group = model.groups.find(row=>row.grade === grade);
   if (!group) return block;
-  if (wrongOnly) {
+  if (wrongOnly || focusSkill) {
     const mistakes = model.groups.flatMap(row=>row.asked).filter(entry=>
-      [...entry.skills.values()].some(skill=>skill.wrong));
+      focusSkill ? entry.skills.get(focusSkill)?.wrong : [...entry.skills.values()].some(skill=>skill.wrong));
     if (mistakes.length) {
-      block.append(el('h3','誤答した字を練習'),entryList(mistakes,true,true));
+      block.append(el('h3',focusSkill ? 'まちがえた部首を練習' : '誤答した字を練習'),entryList(mistakes,true,true,focusSkill));
     }
   }
   block.append(el('h3',label || '小学'+grade+'年の漢字'));
@@ -89,7 +89,7 @@ export function renderKanjiReview(model, result, grade, practiceFor, openQuestio
   }
   return block;
 
-  function entryList(entries,compact,onlyMistakes = false) {
+  function entryList(entries,compact,onlyMistakes = false,onlySkill) {
     const list = el('ul',null,'kanji-review-list');
     for (const entry of entries) {
       const item = el('li',null,'kanji-review-item');
@@ -99,7 +99,7 @@ export function renderKanjiReview(model, result, grade, practiceFor, openQuestio
       const linked = [];
       const ordered = [...entry.skills.values()].sort((a,b)=>Number(Boolean(b.wrong))-Number(Boolean(a.wrong)));
       for (const skill of ordered) {
-        if (onlyMistakes && !skill.wrong) continue;
+        if ((onlyMistakes && !skill.wrong) || (onlySkill && skill.kind !== onlySkill)) continue;
         const line = skills[skill.kind]+'　'+status(skill);
         const evidence = [
           skill.wrong ? '誤答 '+skill.wrong+'欄' : '',
