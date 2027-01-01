@@ -116,3 +116,69 @@ test('early units gain distinct grade five and ten practice without changing uns
     }
   }
 });
+
+test('elementary mock review separates the same word, the same skill and a single-kanji weakness', async ()=>{
+  const {elementaryFormatCandidates,elementaryFormatErrors,elementaryFormatPractice,elementaryHomophoneNote}=await import('../kanken/shared/elementary-format-review.mjs');
+  const {elementaryHomophoneContexts}=await import('../kanken/shared/elementary-homophone-contexts.mjs');
+  const {collectKanjiReview,kanjiReviewVersion}=await import('../kanken/shared/kanji-review.mjs');
+  const make=grade=>{
+    const raw=read('kanken'+grade+'/data/questions.json');
+    const source={...raw,questions:[...raw.questions,...read('kanken'+grade+'/data/unit-practice.json')]};
+    return [addPracticeContent,expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections]
+      .reduce((bank,fn)=>fn(bank,curriculum),source);
+  };
+  for (const grade of [5,6,7,8]) {
+    const bank=make(grade);
+    const mock=bank.questions.filter(q=>!q.practiceOnly && !q.retired && !q.examLegacy);
+    const newItems=elementaryHomophoneContexts(curriculum,bank.schoolGrade);
+    const candidates=elementaryFormatCandidates([...bank.questions,...newItems],mock);
+    assert.ok(newItems.length>=12,grade);
+    for (const q of newItems) {
+      assert.ok(q.targetChars.every(c=>curriculum.glyphs[c]?.grade<=bank.schoolGrade),q.id);
+      const [before,after]=q.reviewWord.split(q.answer);
+      assert.ok(q.before.endsWith(before) && q.after.startsWith(after),q.id);
+      assert.ok(!q.before.includes(q.answer) && !q.after.includes(q.answer),q.id);
+    }
+    const seen=new Map();
+    for (const seed of [11,19,23,37,71,93]) {
+      const original=mockQuestions(bank,rng(seed));
+      assert.deepEqual(mockQuestions({...bank,questions:[...bank.questions,...newItems]},rng(seed)),original);
+      for (const q of original) seen.set(q.id,q);
+    }
+    const result={mock:true,kanjiReviewVersion,rows:[...seen.values()].map(q=>({
+      id:q.id,sectionId:q.sectionId,
+      answer:parts(q).map(()=>[[{x:1,y:2},{x:5,y:7}]]),
+      marks:parts(q).map(()=>({status:'wrong',manual:false})),
+    }))};
+    const errors=elementaryFormatErrors(result,seen);
+    assert.ok(errors.some(e=>e.target.section==='homophone'),grade);
+    for (const {id,target} of errors) {
+      const other=elementaryFormatPractice(candidates,target,'other',2);
+      assert.equal(other.length,2,id);
+      assert.ok(other.every(q=>!seen.has(q.id)),id);
+    }
+    const homophones=result.rows.filter(q=>q.sectionId==='homophone');
+    assert.equal(collectKanjiReview({...result,rows:homophones},seen,curriculum,[]).errors.length,0);
+    const pending={...result,rows:homophones.map(row=>({
+      ...row,marks:row.marks.map(()=>({status:'review'}))
+    }))};
+    assert.equal(elementaryFormatErrors(pending,seen).length,0);
+    const assisted={...result,rows:homophones.map(row=>({...row,assisted:true}))};
+    assert.equal(elementaryFormatErrors(assisted,seen).length,0);
+  }
+  const bank=make(8);
+  const q=bank.questions.find(q=>q.id==='k8-final-homophone-意医');
+  const corpus=bank.questions.filter(q=>!q.practiceOnly);
+  const imitation={...q,id:'imitation',examOnly:false,practiceOnly:true};
+  const candidates=elementaryFormatCandidates([imitation,...elementaryHomophoneContexts(curriculum,3)],corpus);
+  assert.ok(!candidates.some(({q})=>q.id===imitation.id));
+  const byId=new Map([[q.id,q]]);
+  const [slot]=elementaryFormatErrors({mock:true,kanjiReviewVersion,
+    rows:[{id:q.id,sectionId:'homophone',marks:[{status:'blank'},{status:'wrong'}]}]},byId);
+  assert.equal(slot.index,1);
+  assert.equal(elementaryFormatPractice(candidates,slot.target,'same',1)[0]?.reviewWord,'医者');
+  const short=make(7).questions.find(q=>q.id==='k7-homophone-14');
+  const faulty=short.items.find(p=>p.answer==='短');
+  assert.match(elementaryHomophoneNote(short,faulty),/みじか/);
+  assert.deepEqual(elementaryFormatCandidates([{...short,practiceOnly:true}],[]),[]);
+});

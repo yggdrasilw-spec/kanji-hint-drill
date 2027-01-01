@@ -16,8 +16,9 @@ import {assessmentMark,assessmentSections,assessmentText} from './kanken-assessm
 import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs';
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
-import {collectKanjiReview, distinctPracticeQuestions, fixedKanjiReviewPractice, kanjiPracticePool, readingReviewPractice, matchesReadingReference, matchesWritingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=fixed-context-finish';
+import {collectKanjiReview, distinctPracticeQuestions, fixedKanjiReviewPractice, kanjiPracticePool, readingReviewPractice, matchesReadingReference, matchesWritingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=elementary-format-review';
 import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewLabels,phraseReviewPractice,phraseReviewTarget} from './phrase-review.mjs?v=remaining-review';
+import {elementaryFormatCandidates,elementaryFormatErrors,elementaryFormatPractice,elementaryHomophoneNote} from './elementary-format-review.mjs';
 import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review-2';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=fixed-context-finish';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
@@ -351,6 +352,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
 
   function home() {
     reviewOrigin = null;
+    elementaryReviewSlot = null;
     linkedReview = false;
     show('home');
     refreshPool();
@@ -404,6 +406,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
   }
 
   let reviewOrigin = null;
+  let elementaryReviewSlot = null;
   const meaningPanel = elementaryAssessment ? element('div') : null;
   if (meaningPanel) $('feedback').before(meaningPanel);
   let meaningViewedFor;
@@ -1198,6 +1201,48 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         kanjiPanel.prepend(block);
       }
     }
+    const formatMistakes = focusReading ? elementaryFormatErrors(origin,byId) : [];
+    if (formatMistakes.length) {
+      const block=element('section','','kanji-review');
+      const title=element('h2','まちがえた ことばの問題を練習');
+      title.id='elementary-format-review-title';
+      block.setAttribute('aria-labelledby',title.id);
+      block.append(title);
+      const list=element('ul','','kanji-review-list');
+      const sections=new Set(formatMistakes.map(({target})=>target.section));
+      const candidates=elementaryFormatCandidates(
+        [...bank.questions,...reviewPractice].filter(q=>sections.has(q.sectionId)),
+        bank.questions.filter(q=>!q.practiceOnly && sections.has(q.sectionId)),
+        origin.rows.map(row=>byId.get(row.id)).filter(Boolean)
+      );
+      for (const {id,index,rowIndex,label,target} of formatMistakes) {
+        const item=element('li','','kanji-review-item');
+        const markNumber=partCount(byId.get(id))>1 ? 'の'+(index+1) : '';
+        const name='問題'+(rowIndex+1)+markNumber+'　'+label;
+        item.append(element('strong',name));
+        const addPractice = (mode,text,limit) => {
+          const practice=elementaryFormatPractice(candidates,target,mode,limit);
+          if (!practice.length) return false;
+          const slot=id+'/'+index+'/'+mode;
+          const action=button(text,()=>{
+            elementaryReviewSlot=slot;
+            begin(practice,false,undefined,origin);
+          });
+          action.setAttribute('aria-label',name+'：'+text);
+          action.dataset.elementaryReviewSlot=slot;
+          item.append(action);
+          return true;
+        };
+        item.append(button('元の問題で確かめる',()=>openQuestion(id)));
+        addPractice('same','同じことばを別の文で練習',1);
+        if (!addPractice('other','別のことばで練習',3)) {
+          item.append(element('p','この種類の別の練習問題はありません。'));
+        }
+        list.append(item);
+      }
+      block.append(list);
+      kanjiPanel.prepend(block);
+    }
     if (mockLink) {
       const status = element('p');
       status.id = 'review-link-status';
@@ -1213,7 +1258,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       $('result-title').textContent = paper ? paper.label+'の振り返り' : 'ふりかえり';
     }
     updateScore();
-    resultHome.textContent = linkedReview ? '模試の結果へ戻る' : reviewOrigin ? (prototype && !reviewOrigin.mock ? '練習の振り返りへ' : 'もぎテストの ふりかえりへ') : resultHomeLabel;
+    resultHome.textContent = linkedReview || elementaryReviewSlot ? '模試の結果へ戻る' : reviewOrigin ? (prototype && !reviewOrigin.mock ? '練習の振り返りへ' : 'もぎテストの ふりかえりへ') : resultHomeLabel;
     $('review').replaceChildren();
     reviewQuestions.clear();
     teacherFocus(null);
@@ -1265,6 +1310,11 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         review.append(verdict);
         const term = wordReadingFor(q,index);
         if (term) review.append(element('p',term.note || '「'+term.word+'」は、ことば全体で「'+term.reading+'」と読みます。'));
+        if (elementaryAssessment && q.sectionId==='sound-pair' && part.referenceReading && !part.word?.includes('（')) {
+          review.append(element('p','ことばの読み　'+part.referenceReading));
+        }
+        const soundNote=elementaryAssessment && elementaryHomophoneNote(q,part);
+        if (soundNote) review.append(element('p',soundNote));
         if (mark.text) review.append(element('p',mark.text));
         if (part.explanation && q.items) review.append(element('p',part.explanation));
         if (!written) continue;
@@ -1573,6 +1623,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       persistTest();
       home();
     } else if (linkedReview) confirm('練習を終えますか？','模試の結果へ戻る',returnToMockReview);
+    else if (elementaryReviewSlot && reviewOrigin) confirm('練習を終えますか？','模試の結果へ戻る',returnToReviewOrigin);
     else confirm('れんしゅうを おえる？','ホームへ',home);
   };
   $('submit').onclick = () => confirm('もぎテストを おえる？','こたえあわせ',finish);
@@ -1585,12 +1636,20 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
   $('reveal').onclick = () => checkPractice(true);
   $('previous').onclick = () => next(-1);
   $('next').onclick = () => next(1);
-  resultHome.onclick = () => {
-    if (linkedReview) return returnToMockReview();
-    if (!reviewOrigin) return home();
+  function returnToReviewOrigin() {
+    const slot=elementaryReviewSlot;
+    elementaryReviewSlot=null;
     result = reviewOrigin;
     reviewOrigin = null;
     renderResult();
+    if (slot) kanjiPanel.querySelectorAll('[data-elementary-review-slot]').forEach(action=>{
+      if (action.dataset.elementaryReviewSlot===slot) action.focus();
+    });
+  }
+  resultHome.onclick = () => {
+    if (linkedReview) return returnToMockReview();
+    if (!reviewOrigin) return home();
+    returnToReviewOrigin();
   };
   $('last-result').onclick = () => { reviewOrigin = null; result = state[resultSlot]; renderResult(); };
   $('export-records').onclick = storage.exportRecords;

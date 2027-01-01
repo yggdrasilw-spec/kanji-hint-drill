@@ -20,7 +20,7 @@ export const fixedReviewException = (id,index) => fixedReviewExceptions.get(id+'
 
 const han = text => typeof text === 'string' ? text.match(/\p{Unified_Ideograph}/gu) || [] : [];
 const single = text => typeof text === 'string' && /^\p{Unified_Ideograph}$/u.test(text);
-const lexicalWriting = new Set(['relations','antonym','four-kanji','proverbs','common']);
+const lexicalWriting = new Set(['relations','antonym','four-kanji','three-kanji','homophone','proverbs','common']);
 const reading = type => type === 'reading-choice' || type === 'reading';
 const smallKana = text => typeof text === 'string' && /^[ぁ-ゖァ-ヶー\s]+$/u.test(text);
 const partsOf = q => q.items || q.pair || [q];
@@ -97,6 +97,7 @@ export function collectKanjiReview(result, byId, curriculum, history, newGroup) 
     for (const failure of record.kanjiErrors) {
       if (typeof failure?.context !== 'string') continue;
       const source = byId.get(failure.id);
+      if (failure.skill==='writing' && lexicalWriting.has(source?.sectionId)) continue;
       if (failure.skill === 'reading' && source && partsOf(source).some((part,index)=>
         wordReadingFor(source,index) && part.target === failure.char &&
         contextKey(targetOf(source,part),part) === failure.context)) continue;

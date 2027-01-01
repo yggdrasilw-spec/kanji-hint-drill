@@ -1,0 +1,105 @@
+import {normalizeReading} from '../../reading.mjs';
+import {assessmentMark} from './kanken-assessment.mjs';
+import {kanjiReviewVersion} from './kanji-review.mjs';
+import {exposureIndex,questionFingerprints} from './kanken-unseen.mjs';
+
+const labels = {
+  homophone:'同じ読みの漢字',
+  structure:'熟語の組み立て',
+  'sound-pair':'熟語の音と訓',
+};
+const parts = q=>q.items || q.pair || [q];
+const wordOf = p=>p.word?.split(/[（(]/u)[0].trim();
+const context = p=>(p.before || '')+'□'+(p.after || '');
+const structureKind=new Map([
+  ['反対・対になる','contrast'],['反対のいみやひと組','contrast'],
+  ['似た意味','similar'],['にたいみ','similar'],
+  ['上の字が下の字を説明','modifier'],['前の字が後ろの字をくわしくする','modifier'],
+  ['下から上へ読むと意味が分かる','verb-complement'],
+  ['後ろの字に「を・に」をつけて前の字につなげる','verb-complement'],
+  ['前の字が後の字のいみをうちけす','negation'],
+]);
+
+export function elementaryHomophoneNote(q,p) {
+  if (q.sectionId==='homophone' && p.answer==='短' &&
+      normalizeReading(p.reading || '')==='たん' && p.after?.startsWith('い時間')) {
+    return '出題の読みを確認。「短い時間」の「短」は「みじか」と読みます。';
+  }
+  return null;
+}
+
+function reviewPart(q,p) {
+  const section=q.sectionId;
+  if (section==='homophone' && (p.type || q.type)==='handwriting' && p.boxes===1 && p.reading) {
+    return {section,answer:p.answer,reading:normalizeReading(p.reading),
+      context:context(p),word:p.reviewWord};
+  }
+  if (section!=='structure' && section!=='sound-pair') return null;
+  const word=wordOf(p);
+  if (!word || !(p.choices || []).includes(p.answer)) return null;
+  const reading=p.referenceReading || p.word.match(/[（(]([^）)]+)[）)]/u)?.[1];
+  const kind=section==='structure' ? structureKind.get(p.answer) : p.answer;
+  return kind ? {section,word,answer:p.answer,reading,kind} : null;
+}
+
+export function elementaryFormatErrors(result,byId) {
+  if (!result?.mock || result.kanjiReviewVersion!==kanjiReviewVersion) return [];
+  return result.rows.flatMap((row,rowIndex)=>{
+    const q=byId.get(row.id);
+    if (!q || !labels[q.sectionId] || q.sectionId!==row.sectionId || q.retired || q.examLegacy ||
+        (q.revised && !result.reviewedBank) || q.reviewRevision>(result.reviewRevision || 0)) return [];
+    return parts(q).flatMap((p,index)=>{
+      const mark=row.marks?.[index];
+      if (!mark || mark.status==='blank' || assessmentMark(row,mark)!=='wrong') return [];
+      const target=reviewPart(q,p);
+      return target ? [{id:q.id,index,rowIndex,label:labels[target.section],target}] : [];
+    });
+  });
+}
+
+function hasWord(target,next) {
+  if (!next.word || target.answer!==next.answer || target.reading!==next.reading) return false;
+  const word=next.word.split(next.answer);
+  if (word.length!==2) return false;
+  const [left,right]=word;
+  const [before,after]=target.context.split('□');
+  return before.endsWith(left) && after.startsWith(right);
+}
+
+function otherWord(target,next) {
+  return target.section==='homophone' ? target.answer!==next.answer :
+    target.kind===next.kind && target.word!==next.word;
+}
+
+export function elementaryFormatCandidates(practice,mockQuestions,originals=[]) {
+  const exams=exposureIndex([...mockQuestions,...originals].map(q=>[q.id,questionFingerprints(q)]));
+  return practice.flatMap(q=>{
+    if (!q.practiceOnly || q.examOnly || q.examLegacy || q.retired || !labels[q.sectionId]) return [];
+    if (parts(q).some(p=>elementaryHomophoneNote(q,p))) return [];
+    const signatures=questionFingerprints(q);
+    if (exams.has(q.id,signatures) || (q.sourceId && exams.has(q.sourceId,signatures))) return [];
+    const targets=parts(q).map(p=>reviewPart(q,p));
+    return targets.every(Boolean) ? [{q,targets}] : [];
+  });
+}
+
+export function elementaryFormatPractice(candidates,target,mode,limit=3) {
+  const seen=exposureIndex();
+  const words=new Set();
+  const results=[];
+  for (const {q,targets} of candidates) {
+    if (q.sectionId!==target.section) continue;
+    if (mode==='same' ? target.section!=='homophone' ||
+        !targets.some(next=>hasWord(target,next) && next.context!==target.context) :
+        !targets.every(next=>otherWord(target,next))) continue;
+    const keys=targets.map(next=>next.word || next.answer);
+    if (keys.some(word=>words.has(word))) continue;
+    const signatures=questionFingerprints(q);
+    if (seen.has(q.id,signatures)) continue;
+    seen.add(q.id,signatures);
+    keys.forEach(word=>words.add(word));
+    results.push(q);
+    if (results.length===limit) break;
+  }
+  return results;
+}
