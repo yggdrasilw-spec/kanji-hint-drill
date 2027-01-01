@@ -1,6 +1,6 @@
 import {gradeCharacters} from '../../core.mjs';
 import {exposureIndex,questionFingerprints} from './kanken-unseen.mjs';
-import {wordReadingFor} from './grade7-word-reading.mjs';
+import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review';
 
 export const kanjiReviewVersion = 1;
 const han = text => typeof text === 'string' ? text.match(/\p{Unified_Ideograph}/gu) || [] : [];
@@ -97,7 +97,7 @@ export function collectKanjiReview(result, byId, curriculum, history, newGroup) 
       if (term) {
         const status = outcome(q,part,{skill:'reading',text:term.word,direct:false},row,index,result);
         const value = q.items || q.pair ? row.answer?.[index] : row.answer;
-        if (status === 'word' && row.marks[index].status === 'wrong' &&
+        if (term.reading && status === 'word' && row.marks[index].status === 'wrong' &&
           row.kanjiKanaInk?.[index] === false && smallKana(value)) {
           if (!wordMistakes.has(term.word)) wordMistakes.set(term.word,{...term,id:q.id});
         }

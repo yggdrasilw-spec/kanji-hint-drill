@@ -15,7 +15,7 @@ import {mockQuestions} from '../kanken/shared/kanken-runner.mjs';
 import {questionsThrough,unitsFor} from '../kanken/shared/unit-filter.mjs';
 import {elementaryRadicalReview} from '../kanken/shared/elementary-radical-review.mjs';
 import {elementaryReadingDetail} from '../kanken/shared/elementary-reading-detail.mjs';
-import {grade7WordReadingReview,wordReadingFor} from '../kanken/shared/grade7-word-reading.mjs';
+import {elementaryWordReadingReview,grade7WordReadingReview,wordReadingFor} from '../kanken/shared/grade7-word-reading.mjs';
 import {grade6ReadingReview} from '../kanken/shared/grade6-reading-review.mjs';
 import {assignedElementaryPractice,elementarySharedReview,sharedElementaryReviewFor} from '../kanken/shared/elementary-shared-review.mjs';
 import {sharedWritingSourceReferences} from '../kanken/shared/elementary-writing-sources.mjs';
@@ -588,6 +588,36 @@ test('果物・昨日の部分問題を単字の弱点から外し、同語の�
     const candidate={...bank,questions:[...bank.questions,...grade7WordReadingReview]};
     assert.deepEqual(mockQuestions(candidate,random(seed)),mockQuestions(bank,random(seed)));
     assert.deepEqual(drawUnseen(candidate,'current',[],random(seed)),drawUnseen(bank,'current',[],random(seed)));
+  }
+});
+
+test('地名と熟字訓は級をまたいで語全体の復習に進み、旧版の採点は保持する',()=>{
+  for (const [grade,id,expectedWord,expectedReading,legacyAnswer] of [
+    [5,'k5-reading-557','茨城県','いばらきけん','き'],
+    [6,'k6-reading-568','岐阜県','ぎふけん','ぎ'],
+    [8,'k8-reading-149','時計','とけい','と'],
+    [9,'k9-reading-304','栃木県','とちぎけん','ぎ'],
+    [9,'k9-reading-315','昨日','きのう','う'],
+    [5,'k5-reading-895',null,null,'やす'],
+  ]) {
+    const bank=bankFor(grade);
+    const byId=new Map(bank.questions.map(q=>[q.id,q]));
+    const q=byId.get(id);
+    const result={id:'regional-review',date:2,kanjiReviewVersion,mock:true,reviewedBank:true,reviewRevision:999,rows:[
+      {id,sectionId:q.sectionId,answer:'あ',marks:[{status:'wrong'}],kanjiKanaInk:[false]},
+    ]};
+    assert.equal(markReading(q,legacyAnswer).status,'correct',id);
+    const model=collectKanjiReview(result,byId,curriculum,[],null);
+    assert.deepEqual(model.errors,[],id);
+    if (expectedWord) {
+      assert.deepEqual(model.wordMistakes.map(({word,reading})=>[word,reading]),[[expectedWord,expectedReading]],id);
+      const candidates=elementaryWordReadingReview(grade).filter(p=>p.target===expectedWord);
+      const independent=distinctPracticeQuestions(candidates,[[id,reviewQuestionFingerprints(q)]]);
+      assert(independent.some(p=>p.practiceOnly&&p.answer===expectedReading),id);
+    } else {
+      assert.equal(model.wordMistakes.length,0,id);
+      assert.match(wordReadingFor(q,0).note,/送り仮名/u,id);
+    }
   }
 });
 

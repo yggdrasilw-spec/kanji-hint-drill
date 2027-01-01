@@ -1,4 +1,4 @@
-import {startKanken} from './shared/kanken-app.mjs?v=shared-writing-review';
+import {startKanken} from './shared/kanken-app.mjs?v=elementary-word-review';
 
 async function download(path) {
   const response = await fetch(new URL(path,import.meta.url));
@@ -30,8 +30,8 @@ try {
     grade >= 5 && grade <= 8 ? import('./shared/elementary-reading-sources.mjs?v=shared-reading-review-3').then(module => [...module.readingSourceReferences,...module.sharedReadingSourceReferences]).catch(()=>[]) : [],
     grade >= 5 && grade <= 8 ? import('./shared/elementary-writing-sources.mjs').then(module => module.sharedWritingSourceReferences).catch(()=>[]) : [],
     grade >= 5 && grade <= 8 ? import('./shared/elementary-reading-detail.mjs').then(module => module.elementaryReadingDetail(grade)).catch(()=>[]) : [],
-    grade === 7 ? import('./shared/grade7-word-reading.mjs').then(module => module.grade7WordReadingReview) : [],
-    import('./shared/elementary-shared-review.mjs?v=shared-reading-review-3')
+    grade >= 5 && grade <= 9 ? import('./shared/grade7-word-reading.mjs?v=elementary-word-review').then(module => module.elementaryWordReadingReview(grade)) : [],
+    import('./shared/elementary-shared-review.mjs?v=elementary-word-review')
   ]);
   const shell = new DOMParser().parseFromString(markup,'text/html');
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));

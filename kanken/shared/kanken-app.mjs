@@ -16,8 +16,8 @@ import {assessmentSections,assessmentText} from './kanken-assessment.mjs';
 import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs';
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
-import {collectKanjiReview, distinctPracticeQuestions, kanjiPracticePool, readingReviewPractice, matchesReadingReference, matchesWritingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=shared-writing-review';
-import {wordReadingFor} from './grade7-word-reading.mjs';
+import {collectKanjiReview, distinctPracticeQuestions, kanjiPracticePool, readingReviewPractice, matchesReadingReference, matchesWritingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=elementary-word-review';
+import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=shared-elementary-review';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
 import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=all-grade-ink-1';
@@ -998,7 +998,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     const model = collectKanjiReview(result,byId,curriculum,state.history,newGroup);
     const mockLink = fixedPapers && result.mock && state.lastMockResult?.id === result.id;
     const practiceButtons = new Map();
-    const focusReading = elementaryAssessment && bank.kankenGrade <= 8 && result.mock;
+    const focusReading = elementaryAssessment && bank.kankenGrade <= 9 && result.mock;
+    const focusWriting = focusReading && bank.kankenGrade <= 8;
     const readingMistakes = new Map();
     if (focusReading) for (const group of model.groups) for (const entry of group.asked) {
       const wrong = entry.skills.get('reading')?.refs.filter(ref=>ref.status === 'wrong') || [];
@@ -1052,7 +1053,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         const useDedicated = skill === 'radical' && membershipPractice.length;
         if (focusReading && skill === 'reading' && readingMistakes.has(char)) {
           practiceButtons.set(key,startRelatedReading(char,readingMistakes.get(char)));
-        } else if (focusReading && skill === 'writing') {
+        } else if (focusWriting && skill === 'writing') {
           const regular = distinctPracticeQuestions(shuffle(kanjiPracticePool(bank,char,skill,excluded)),reviewExclusions);
           const shared = {questions:reviewPractice.filter(q=>q.ownerGrade)};
           const practice = regular.length ? regular :
@@ -1078,7 +1079,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     kanjiPanel.append(renderKanjiReview(model,result,newGroup?.grade ?? bank.schoolGrade,practiceFor,openQuestion,
       prototype ? {label:prototype.newCharacterLabel || prototype.grade.label+'の新出漢字（5級との差）',
         priorLabel:prototype.priorCharacterLabel,wrongOnly:Boolean(mockLink)} :
-        {focusSkills:[...(focusReading ? ['reading','writing'] : []),...(membershipPractice.length ? ['radical'] : [])]}));
+        {focusSkills:[...(focusReading ? ['reading'] : []),...(focusWriting ? ['writing'] : []),...(membershipPractice.length ? ['radical'] : [])]}));
     if (model.wordMistakes.length) {
       const block = element('section','','kanji-review');
       block.append(element('h2','まちがえた ことばの読みを練習'));
@@ -1193,7 +1194,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         renderVerdict();
         review.append(verdict);
         const term = wordReadingFor(q,index);
-        if (term) review.append(element('p','「'+term.word+'」は、ことば全体で「'+term.reading+'」と読みます。'));
+        if (term) review.append(element('p',term.note || '「'+term.word+'」は、ことば全体で「'+term.reading+'」と読みます。'));
         if (mark.text) review.append(element('p',mark.text));
         if (part.explanation && q.items) review.append(element('p',part.explanation));
         if (!written) continue;
