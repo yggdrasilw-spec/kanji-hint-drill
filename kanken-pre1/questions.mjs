@@ -70,6 +70,7 @@ import * as variedThreePractice from './practice-varied3.mjs';
 import * as repairPractice from './practice-repair.mjs';
 import * as balanceThreePractice from './practice-balance3.mjs';
 import * as pairedThreePractice from './practice-paired3.mjs';
+import * as coverageFourPractice from './practice-coverage4.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -1128,7 +1129,7 @@ const throughBalanceThree=[
 ];
 
 const makePairedThreePractice=practiceBatch(throughBalanceThree,'paired3');
-export const practiceItems=[
+const throughPairedThree=[
   ...throughBalanceThree,
   ...characterPractice(throughBalanceThree,pairedThreePractice,'paired3'),
   ...commonPractice(makePairedThreePractice,[pairedThreePractice.common]),
@@ -1142,6 +1143,23 @@ export const practiceItems=[
   ...proverbPractice(makePairedThreePractice,pairedThreePractice.proverbs,7),
   ...onkunPractice(makePairedThreePractice,pairedThreePractice.onkun ?? [],6),
   ...makePairedThreePractice('jukujikun',(pairedThreePractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeCoverageFourPractice=practiceBatch(throughPairedThree,'coverage4');
+export const practiceItems=[
+  ...throughPairedThree,
+  ...characterPractice(throughPairedThree,coverageFourPractice,'coverage4'),
+  ...commonPractice(makeCoverageFourPractice,[coverageFourPractice.common]),
+  ...relationPractice(makeCoverageFourPractice,[
+    coverageFourPractice.relations.filter(row=>row[4]==='対義語'),
+    coverageFourPractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeCoverageFourPractice,[
+    coverageFourPractice.idioms,
+  ]),
+  ...proverbPractice(makeCoverageFourPractice,coverageFourPractice.proverbs,7),
+  ...onkunPractice(makeCoverageFourPractice,coverageFourPractice.onkun ?? [],6),
+  ...makeCoverageFourPractice('jukujikun',(coverageFourPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
