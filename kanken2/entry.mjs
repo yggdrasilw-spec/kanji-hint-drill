@@ -1,8 +1,8 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=editing-review';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=remaining-review';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
 import {grade2,mockSections,practiceSections} from './format.mjs';
 import {practiceItems as regularPractice} from './practice.mjs?v=direct-finish';
-import {papers} from './papers.mjs';
+import {grade2Previous,papers} from './papers.mjs?v=fixed-spelling-2';
 
 const $ = id => document.getElementById(id);
 async function load(path,kind = 'json') {
@@ -24,7 +24,7 @@ function layoutKanaBank(root) {
 try {
   const mock = document.body.hasAttribute('data-grade2-mock');
   const linkedPractice = mock ? [] : (await import('../kanken/shared/linked-literacy-practice.mjs')).grade2LinkedPractice;
-  const repeat = mock ? [] : await import('../kanken/shared/fixed-review-practice.mjs?v=editing-review').then(module=>module.fixedReviewWithPhrases('2'));
+  const repeat = mock ? [] : await import('../kanken/shared/fixed-review-practice.mjs?v=remaining-review').then(module=>module.fixedReviewWithPhrases('2'));
   const practiceItems = mock ? [] : [...regularPractice,...linkedPractice,...repeat];
   const [markup,curriculum,upper,grade3,pre2,allocation,references,pre2Paths,reviewPaths] = await Promise.all([
     load('../kanken/grade-page.html','text'),load('../data/curriculum.json'),
@@ -86,7 +86,7 @@ try {
   const {timeLimitMinutes,maxScore,passPercent} = grade2.paper;
   startKanken({
     kankenGrade:grade2.id,title:$('grade-title').textContent,
-    questions:mock ? papers.flatMap(paper=>paper.questions) : practiceItems,
+    questions:mock ? [...papers.flatMap(paper=>paper.questions),...grade2Previous] : practiceItems,
     sections:mock ? mockSections : practiceSections,
     defaultKanaMode:'keyboard',timeLimitMinutes,maxScore,passScore:maxScore*passPercent/100,
   },curriculum,{prototype:{

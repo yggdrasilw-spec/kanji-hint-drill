@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=editing-review';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=remaining-review';
 import {studiedCharacters} from './studied-characters.mjs';
 import {confirmWriting} from './writing-policy.mjs';
 const $ = id => document.getElementById(id);
@@ -20,14 +20,14 @@ function formatPrompt(root) {
 }
 try {
   const [bank,guideLoader,markup,curriculum,extra,pre2,grade2,reviewBank]=await Promise.all([
-    mock ? import('./mock-questions.mjs') : import('./questions.mjs?v=radical-name-review'),
+    mock ? import('./mock-questions.mjs?v=fixed-spelling-2') : import('./questions.mjs?v=radical-name-review'),
     mock ? null : import('./practice-guide-loader.mjs'),
     load('../kanken/grade-page.html','text'),load('../data/curriculum.json'),load('./data/paths.json'),
     load('../kanken-pre2/data/paths.json'),load('../kanken2/data/paths.json'),
     mock ? null : import('./practice-linked-review.mjs?v=linked-literacy'),
   ]);
   const {mockPapers,mockSections,practiceSections}=bank;
-  const repeat = mock ? [] : await import('../kanken/shared/fixed-review-practice.mjs?v=editing-review').then(module=>module.fixedReviewWithPhrases('pre1'));
+  const repeat = mock ? [] : await import('../kanken/shared/fixed-review-practice.mjs?v=remaining-review').then(module=>module.fixedReviewWithPhrases('pre1'));
   const practiceItems = mock ? [] : [...bank.practiceItems,...reviewBank.linkedReviewPractice,...repeat];
   const mockItems=mockPapers.flatMap(paper=>paper.questions);
   const outlineSections = [...mockSections.slice(0,9).map(section=>({...section,count:section.mockCount,points:section.pointsPerQuestion})),
@@ -141,7 +141,7 @@ try {
   }
   startKanken({
     kankenGrade:'pre1',title:$('grade-title').textContent,
-    questions:mock?mockItems:practiceItems,sections:mock?mockSections:practiceSections,
+    questions:mock?[...mockItems,...bank.pre1Previous]:practiceItems,sections:mock?mockSections:practiceSections,
     timeLimitMinutes:60,maxScore:200,passScore:160,defaultKanaMode:'keyboard',
   },curriculum,{prototype:{
     grade:{id:'pre1',label:'準1級',paper:{timeLimitMinutes:60,maxScore:200,sections:outlineSections}},

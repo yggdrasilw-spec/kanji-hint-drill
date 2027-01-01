@@ -78,10 +78,6 @@ export const reusedEndingReviews = new Map([
     "k2-okurigana-r3-exam-5"
   ],
   [
-    "k2-okurigana-m3-02",
-    "k2-okurigana-r4-exam-5"
-  ],
-  [
     "k2-okurigana-m3-04",
     "k2-okurigana-r4-exam-1"
   ],

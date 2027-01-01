@@ -2,7 +2,9 @@ import {correction,okurigana,onkun,reading,relations,structure,writing} from '..
 import {fourKanji,question} from './items.mjs';
 import {paper1} from './paper-1.mjs';
 import {paper2} from './paper-2.mjs';
-import {paper3} from './paper-3.mjs';
+import {paper3} from './paper-3.mjs?v=fixed-spelling-2';
+
+export const grade2Previous = [];
 
 export function buildPaper(number,source) {
   const key='m'+number;
@@ -28,4 +30,14 @@ export function buildPaper(number,source) {
   };
 }
 export const paperSources = [paper1,paper2,paper3];
-export const papers = paperSources.map((source,index)=>buildPaper(index+1,source));
+export const papers = paperSources.map((source,index)=>{
+  const paper = buildPaper(index+1,source);
+  return {...paper,questions:paper.questions.map(q=>{
+    if (q.id !== 'k2-okurigana-m3-02') return q;
+    const revisedId = q.id+'-r2';
+    grade2Previous.push({...q,reading:'たずさえる',kanaTail:'える',target:'タズサエル',
+      examLegacy:true,supersededBy:revisedId,
+      archiveNote:'受験時の問題と採点です。訂正版では「記者は録音機を携えて取材に向かった。」と、送り仮名を「えて」にします。'});
+    return {...q,id:revisedId};
+  })};
+});

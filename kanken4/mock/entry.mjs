@@ -1,4 +1,4 @@
-import {startKanken} from '../../kanken/shared/kanken-app.mjs?v=editing-review';
+import {startKanken} from '../../kanken/shared/kanken-app.mjs?v=remaining-review';
 import {upperGradeFormats,upperGradeScope} from '../../kanken/upper-grade-formats.mjs';
 import {grade4Questions} from '../grade4-questions.mjs';
 import {grade4MockQuestions,firstGrade4Previous} from '../grade4-mock-questions.mjs?v=paper-revision-1';

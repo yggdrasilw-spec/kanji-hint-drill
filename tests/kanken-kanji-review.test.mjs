@@ -656,7 +656,7 @@ test('誤字訂正75欄・送り仮名60欄に同じ語と別語の練習があ�
       assert.notEqual(linked.context,target.context,q.id);
       if(target.skill==='correction'){
         assert.equal(linked.correct,target.correct,q.id);
-        assert.equal(linked.answer,q.id==='kp1-m3-correction-01'?'新針':target.answer,q.id);
+        assert.equal(linked.answer,target.answer,q.id);
       }else{
         assert.equal(linked.answer,target.answer,q.id);
         assert.equal(linked.reading,target.reading,q.id);
@@ -671,5 +671,5 @@ test('誤字訂正75欄・送り仮名60欄に同じ語と別語の練習があ�
     }
   }
   assert.deepEqual(counts,{correction:75,okurigana:60});
-  assert.equal(reused,4);
+  assert.equal(reused,3);
 });

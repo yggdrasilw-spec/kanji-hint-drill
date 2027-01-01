@@ -1,7 +1,7 @@
 import {normalizeReading} from '../reading.mjs';
 import {writing, ink, relations, katakana} from '../kanken-pre2/items.mjs';
 import {buildQuestions, comment, poolsFor, readRow, rows, writeRow} from './question-builders.mjs';
-import {kana, mockSections, section} from './mock-questions.mjs';
+import {kana, mockSections, section} from './mock-questions.mjs?v=fixed-spelling-2';
 import * as practice from './practice-data.mjs';
 import * as extra from './practice-extra.mjs';
 import * as next from './practice-next.mjs';
@@ -1327,7 +1327,7 @@ export const practiceItems=[
   ...articlePractice(makeFormatFinal,formatFinal.articles,'article-read','R'),
 ];
 
-export {mockItems, mockPaper, mockPapers, mockSections} from './mock-questions.mjs';
+export {mockItems, mockPaper, mockPapers, mockSections} from './mock-questions.mjs?v=fixed-spelling-2';
 
 const practiceSectionIds=['reading','outside','jukujikun','onkun','common','sentence-writing','correction','four-kanji','relations','proverbs','article-write','article-read'];
 export const practiceSections=practiceSectionIds.map((id,index)=>({

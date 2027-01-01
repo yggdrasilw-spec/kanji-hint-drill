@@ -5755,11 +5755,20 @@ test('Pre-1 fixed mock and B4 supplements load without the practice bank',()=>{
       }
       return next(url,context);
     }});
-    const {mockPapers,mockSections}=await import('./kanken-pre1/mock-questions.mjs');
+    const {mockPapers,mockSections,pre1Previous}=await import('./kanken-pre1/mock-questions.mjs');
     const {supplementaryMock}=await import('./kanken/mock-print-scope.mjs');
     const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
     assert.equal(mockPapers.length,3);
-    assert.equal(hash(mockPapers),'ae1c2d47d343637b973e40618c2b619a39415089758f7c1adaca6d47c465d728');
+    const [{examLegacy,supersededBy,archiveNote,...previous}]=pre1Previous;
+    const current=mockPapers[2].questions.find(q=>q.id===supersededBy);
+    assert.equal(previous.id,'kp1-m3-correction-01');
+    assert.ok(examLegacy && archiveNote);
+    assert.match(previous.word,/方陳/);
+    assert.equal(previous.answer,'陳針');
+    assert.match(current.word,/方新/);
+    assert.equal(current.answer,'新針');
+    const historical=mockPapers.map(p=>({...p,questions:p.questions.map(q=>q.id===supersededBy?previous:q)}));
+    assert.equal(hash(historical),'ae1c2d47d343637b973e40618c2b619a39415089758f7c1adaca6d47c465d728');
     for(const paper of mockPapers){
       const parts=section=>paper.questions.filter(q=>q.sectionId===section.id)
         .reduce((total,q)=>total+(q.items?.length??1),0);
@@ -6161,3 +6170,19 @@ for (const [folder,practice,linked,papers] of [
     }
   });
 }
+
+test('Grade 2 fixed mock revises the linking ending and retains the historical key', async ()=>{
+  const {papers,grade2Previous}=await import('../kanken2/papers.mjs');
+  assert.equal(papers.length,3);
+  assert.equal(grade2Previous.length,1);
+  const [old]=grade2Previous;
+  assert.equal(old.id,'k2-okurigana-m3-02');
+  assert.equal(old.kanaTail,'える');
+  assert.equal(old.reading,'たずさえる');
+  assert.ok(old.examLegacy && old.archiveNote);
+  const current=papers[2].questions.find(q=>q.id===old.supersededBy);
+  assert.equal(current.before+current.answer+current.kanaTail+current.after,'記者は録音機を携えて取材に向かった。');
+  assert.equal(current.reading,'たずさえて');
+  assert.ok(current.requireHiragana && current.requireWholeAnswer);
+  assert.ok(papers.every(p=>p.questions.every(q=>q.id!==old.id)));
+});

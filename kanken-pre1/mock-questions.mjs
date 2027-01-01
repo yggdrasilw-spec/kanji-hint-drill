@@ -1,11 +1,21 @@
 import {buildQuestions, poolsFor} from './question-builders.mjs';
 import * as paper1 from './paper-1.mjs';
 import * as paper2 from './paper-2.mjs';
-import * as paper3 from './paper-3.mjs';
+import * as paper3 from './paper-3.mjs?v=fixed-spelling-2';
+
+export const pre1Previous = [];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
   const number=index+1;
-  return {id:'kp1-mock-'+number,label:'第'+number+'回・独自模試',questions:buildQuestions(poolsFor(source),'m'+number)};
+  const questions = buildQuestions(poolsFor(source),'m'+number).map(q=>{
+    if (q.id !== 'kp1-m3-correction-01') return q;
+    const revisedId = q.id+'-r2';
+    pre1Previous.push({...q,word:'風が強く、河原の運動会は延期の方陳が示された。',answer:'陳針',
+      explanation:q.explanation.replace('新 → 針','陳 → 針'),examLegacy:true,supersededBy:revisedId,
+      archiveNote:'受験時の問題と採点です。訂正版は「方新」の「新（シン）」を「針（シン）」に直します。'});
+    return {...q,id:revisedId};
+  });
+  return {id:'kp1-mock-'+number,label:'第'+number+'回・独自模試',questions};
 });
 export const mockItems=mockPapers[0].questions;
 export const mockPaper=mockPapers[0];

@@ -4,7 +4,7 @@ import {exposureIndex} from './kanken-unseen.mjs';
 import {relationReviewSources} from './relation-review-sources.mjs';
 import {kunReviewSources,soundReviewSources,structureReviewSources} from './structure-homophone-sources.mjs';
 import {normalizeReading} from '../../reading.mjs';
-import {correctionReviewSources,reusedEndingReviews} from './editing-review-sources.mjs';
+import {correctionReviewSources,reusedEndingReviews} from './editing-review-sources.mjs?v=fixed-spelling-2';
 
 const parts = q=>q.items || q.pair || [q];
 const normal = value=>String(value ?? '').normalize('NFKC').replace(/[□\p{P}\p{Z}\s]/gu,'');
@@ -76,8 +76,6 @@ function soundTarget(q,p,type,index) {
     word:p.focusWord || p.answer,term:p.answer+'/'+reading,reading,
     context:normal((p.before || '')+'□'+(p.after || '')),answer:p.answer,boxes:p.boxes || 0,withBank:false};
 }
-
-const correctionVariantSource = 'kp1-m3-correction-01';
 
 function editingTarget(q,p,type) {
   if (!upperGrades.has(q.gradeId) || type !== 'handwriting' || !p.answer) return null;
@@ -211,9 +209,7 @@ export function phraseReviewPractice(questions,target,mode,exclusions,limit=3) {
     }
     const overlappingProverb = target.section === 'proverbs' &&
       (next.term.includes(target.term) || target.term.includes(next.term));
-    const correctedTypo = target.section === 'correction' && target.examId === correctionVariantSource &&
-      q.editingSource === correctionVariantSource && next.correct === target.correct;
-    if (mode === 'same' ? !correctedTypo && (next.term !== target.term || next.answer !== target.answer) ||
+    if (mode === 'same' ? next.term !== target.term || next.answer !== target.answer ||
         !next.context || next.context === target.context :
         next.term === target.term || overlappingProverb || terms.has(next.term)) continue;
     const fingerprints = phraseReviewFingerprints(q);
