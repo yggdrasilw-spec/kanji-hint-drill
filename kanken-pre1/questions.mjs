@@ -48,6 +48,7 @@ import * as depthFourPractice from './practice-depth4.mjs';
 import * as formatsTwoPractice from './practice-formats2.mjs';
 import * as contextThreePractice from './practice-context3.mjs';
 import * as formsThreePractice from './practice-forms3.mjs';
+import * as usageTwoPractice from './practice-usage2.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -752,7 +753,7 @@ const throughContextThree=[
 ];
 
 const makeFormsThreePractice=practiceBatch(throughContextThree,'forms3');
-export const practiceItems=[
+const throughFormsThree=[
   ...throughContextThree,
   ...characterPractice(throughContextThree,formsThreePractice,'forms3'),
   ...commonPractice(makeFormsThreePractice,[formsThreePractice.common]),
@@ -764,6 +765,21 @@ export const practiceItems=[
   ...proverbPractice(makeFormsThreePractice,formsThreePractice.proverbs,7),
   ...onkunPractice(makeFormsThreePractice,formsThreePractice.onkun ?? [],6),
   ...makeFormsThreePractice('jukujikun',(formsThreePractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeUsageTwoPractice=practiceBatch(throughFormsThree,'usage2');
+export const practiceItems=[
+  ...throughFormsThree,
+  ...characterPractice(throughFormsThree,usageTwoPractice,'usage2'),
+  ...commonPractice(makeUsageTwoPractice,[usageTwoPractice.common]),
+  ...relationPractice(makeUsageTwoPractice,[
+    usageTwoPractice.relations.filter(row=>row[4]==='対義語'),
+    usageTwoPractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeUsageTwoPractice,[usageTwoPractice.idioms]),
+  ...proverbPractice(makeUsageTwoPractice,usageTwoPractice.proverbs,7),
+  ...onkunPractice(makeUsageTwoPractice,usageTwoPractice.onkun ?? [],6),
+  ...makeUsageTwoPractice('jukujikun',(usageTwoPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
