@@ -40,6 +40,7 @@ import * as contextualTwoPractice from './practice-context2.mjs';
 import * as transferPractice from './practice-transfer.mjs';
 import * as horizonPractice from './practice-horizon.mjs';
 import * as reachPractice from './practice-reach.mjs';
+import * as depthThreePractice from './practice-depth3.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -624,7 +625,7 @@ const throughHorizon=[
 ];
 
 const makeReachPractice=practiceBatch(throughHorizon,'reach');
-export const practiceItems=[
+const throughReach=[
   ...throughHorizon,
   ...characterPractice(throughHorizon,reachPractice,'reach'),
   ...commonPractice(makeReachPractice,[reachPractice.common.slice(0,4),reachPractice.common.slice(4)]),
@@ -636,6 +637,21 @@ export const practiceItems=[
   ...proverbPractice(makeReachPractice,reachPractice.proverbs,7),
   ...onkunPractice(makeReachPractice,reachPractice.onkun ?? [],6),
   ...makeReachPractice('jukujikun',(reachPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeDepthThreePractice=practiceBatch(throughReach,'depth3');
+export const practiceItems=[
+  ...throughReach,
+  ...characterPractice(throughReach,depthThreePractice,'depth3'),
+  ...commonPractice(makeDepthThreePractice,[depthThreePractice.common.slice(0,4),depthThreePractice.common.slice(4)]),
+  ...relationPractice(makeDepthThreePractice,[
+    depthThreePractice.relations.filter(row=>row[4]==='対義語'),
+    depthThreePractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeDepthThreePractice,[depthThreePractice.idioms.slice(0,4),depthThreePractice.idioms.slice(4)]),
+  ...proverbPractice(makeDepthThreePractice,depthThreePractice.proverbs,7),
+  ...onkunPractice(makeDepthThreePractice,depthThreePractice.onkun ?? [],6),
+  ...makeDepthThreePractice('jukujikun',(depthThreePractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
