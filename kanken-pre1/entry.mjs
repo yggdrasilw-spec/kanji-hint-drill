@@ -1,6 +1,6 @@
 import {startKanken} from '../kanken/shared/kanken-app.mjs?v=pre1-guide-1';
 import {createPracticeGuideLoader} from './practice-guide-loader.mjs';
-import {practiceItems,mockPapers,practiceSections,mockSections} from './questions.mjs?v=precision2-practice-1';
+import {practiceItems,mockPapers,practiceSections,mockSections} from './questions.mjs?v=consolidation-practice-1';
 import {confirmWriting} from './writing-policy.mjs';
 const $ = id => document.getElementById(id);
 const mock = document.body.hasAttribute('data-pre1-mock');
@@ -77,6 +77,7 @@ try {
     './data/lexical4-paths.json',
     './data/context4-paths.json',
     './data/precision2-paths.json',
+    './data/consolidation-paths.json',
   ],path=>load(path,'json',{signal:AbortSignal.timeout(3500)}),
   path=>load(path,'json',{cache:'reload',signal:AbortSignal.timeout(3500)}));
   const shell=new DOMParser().parseFromString(markup,'text/html');

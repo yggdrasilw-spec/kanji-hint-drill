@@ -61,6 +61,7 @@ import * as extensionPractice from './practice-extension.mjs';
 import * as lexicalFourPractice from './practice-lexical4.mjs';
 import * as contextFourPractice from './practice-context4.mjs';
 import * as precisionTwoPractice from './practice-precision2.mjs';
+import * as consolidationPractice from './practice-consolidation.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -963,7 +964,7 @@ const throughContextFour=[
 ];
 
 const makePrecisionTwoPractice=practiceBatch(throughContextFour,'precision2');
-export const practiceItems=[
+const throughPrecisionTwo=[
   ...throughContextFour,
   ...characterPractice(throughContextFour,precisionTwoPractice,'precision2'),
   ...commonPractice(makePrecisionTwoPractice,[precisionTwoPractice.common]),
@@ -978,6 +979,24 @@ export const practiceItems=[
   ...proverbPractice(makePrecisionTwoPractice,precisionTwoPractice.proverbs,7),
   ...onkunPractice(makePrecisionTwoPractice,precisionTwoPractice.onkun ?? [],6),
   ...makePrecisionTwoPractice('jukujikun',(precisionTwoPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeConsolidationPractice=practiceBatch(throughPrecisionTwo,'consolidation');
+export const practiceItems=[
+  ...throughPrecisionTwo,
+  ...characterPractice(throughPrecisionTwo,consolidationPractice,'consolidation'),
+  ...commonPractice(makeConsolidationPractice,[consolidationPractice.common]),
+  ...relationPractice(makeConsolidationPractice,[
+    consolidationPractice.relations.filter(row=>row[4]==='対義語'),
+    consolidationPractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeConsolidationPractice,[
+    consolidationPractice.idioms.slice(0,5),
+    consolidationPractice.idioms.slice(5),
+  ]),
+  ...proverbPractice(makeConsolidationPractice,consolidationPractice.proverbs,7),
+  ...onkunPractice(makeConsolidationPractice,consolidationPractice.onkun ?? [],6),
+  ...makeConsolidationPractice('jukujikun',(consolidationPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
