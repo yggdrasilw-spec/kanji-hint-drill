@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-2';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=practice-exam-depth';
 import {upperGradeFormats,upperGradeScope} from '../kanken/upper-grade-formats.mjs';
 import {grade4Questions} from './grade4-questions.mjs';
 import {practiceSets4To6} from './grade4-practice-sets-4-6.mjs';
@@ -14,6 +14,7 @@ import {judgeGrade4Writing} from './grade4-writing.mjs';
 import {grade4PracticeFormats} from './grade4-practice-formats.mjs';
 import {grade4PracticeExtra} from './grade4-practice-extra.mjs';
 import {grade4PracticeFull} from './grade4-practice-full.mjs';
+import {grade4PracticeExamDepth,grade4PracticeBatches} from './grade4-practice-exam-depth.mjs';
 import {validateGrade4Questions} from './grade4-validation.mjs';
 
 const $ = id => document.getElementById(id);
@@ -56,7 +57,7 @@ try {
   const grade = upperGradeFormats[document.body.dataset.kankenGrade];
   const {added,characters} = upperGradeScope(grade.id,allocation,new Set(Object.keys(curriculum.glyphs)));
   const paths = char => curriculum.glyphs[char]?.paths || references[char] || expansionPaths[char] || batch2Paths[char] || batch3Paths[char] || coveragePaths[char] || [];
-  const questions = [...grade4Questions,...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35,...practiceSets36To43,...finishingPracticeSets,...grade4SelectionPractice,...grade4PracticeFormats,...grade4PracticeExtra,...grade4PracticeFull];
+  const questions = [...grade4Questions,...practiceSets4To6,...practiceSets7To10,...practiceSets11To17,...practiceSets18To24,...practiceSets25To30,...practiceSets31To35,...practiceSets36To43,...finishingPracticeSets,...grade4SelectionPractice,...grade4PracticeFormats,...grade4PracticeExtra,...grade4PracticeFull,...grade4PracticeExamDepth];
   validateGrade4Questions(questions,characters,paths);
 
   const shell = new DOMParser().parseFromString(markup,'text/html');
@@ -96,7 +97,7 @@ try {
     defaultKanaMode:'keyboard', timeLimitMinutes:grade.paper.timeLimitMinutes, maxScore:grade.paper.maxScore,
   };
   startKanken(bank,curriculum,{prototype:{
-    grade, paths, newCharacters:added, judgeWriting:judgeGrade4Writing, acceptedForms:{}, formatPrompt,
+    grade, paths, newCharacters:added, judgeWriting:judgeGrade4Writing, acceptedForms:{}, formatPrompt,countPracticeParts:true,practiceBatches:grade4PracticeBatches,
   }});
 } catch (error) {
   $('boot').textContent = '問題を読み込めませんでした。ページを開き直してください。';

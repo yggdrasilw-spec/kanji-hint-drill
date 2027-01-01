@@ -3,6 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {upperGradeFormats,upperGradeScope} from '../kanken/upper-grade-formats.mjs';
 import {grade4Questions} from '../kanken4/grade4-questions.mjs';
+import {grade4PracticeExamDepth,grade4PracticeBatches} from '../kanken4/grade4-practice-exam-depth.mjs';
+import {practiceSets4To6} from '../kanken4/grade4-practice-sets-4-6.mjs';
+import {practiceSets7To10} from '../kanken4/grade4-practice-sets-7-10.mjs';
+import {grade4MockQuestions} from '../kanken4/grade4-mock-questions.mjs';
+import {secondGrade4Paper} from '../kanken4/grade4-mock-paper2.mjs';
+import {thirdGrade4Paper} from '../kanken4/grade4-mock-paper3.mjs';
+import {questionFingerprints,exposureIndex} from '../kanken/shared/kanken-unseen.mjs';
 import {han,normalized,validateGrade4Questions} from '../kanken4/grade4-validation.mjs';
 import {assessGrade4Writing} from '../kanken4/grade4-writing.mjs';
 import {addPracticeContent} from '../kanken/shared/kanken-practice-content.mjs';
@@ -176,6 +183,78 @@ test('4級の熟語構成・部首・対義語と類義語は10小問の本番�
     for(const term of [q.word,q.relatedWord].filter(Boolean)){
       assert.ok(!seen.has(term),term);
       seen.add(term);
+    }
+  }
+});
+
+
+test('4級の同音・同訓異字、四字熟語、送り仮名を本番量で3セットずつ練習できる', () => {
+  const fresh = grade4PracticeExamDepth;
+  validateGrade4Questions(fresh,grade4.characters,char=>curriculum.glyphs[char]?.paths || references[char] || []);
+  const mock = [...grade4MockQuestions,...secondGrade4Paper.questions,...thirdGrade4Paper.questions];
+  const known = exposureIndex(mock.map(q=>[q.id,questionFingerprints(q)]));
+  const terms = new Set();
+  for (const q of fresh) {
+    const fingerprints = questionFingerprints(q);
+    assert.equal(known.has(q.id,fingerprints),false,q.id);
+    known.add(q.id,fingerprints);
+    assert.equal(q.practiceOnly,true);
+    for (const p of q.items || [q]) {
+      const term = p.word || p.idiomWord || p.answer+p.kanaTail;
+      assert.equal(terms.has(term),false,term);
+      terms.add(term);
+      assert.deepEqual(han(p.before+p.after+term).filter(c=>!grade4.characters.has(c)),[]);
+      if (q.sectionId==='homophone') {
+        assert.equal(p.choices.length,5);
+        assert.equal(new Set(p.choices).size,5);
+        assert.ok(p.choices.includes(p.answer));
+        assert.equal(p.word.includes(p.answer),true);
+        assert.equal(p.wordReading.includes(p.reading),true);
+      } else {
+        assert.equal(p.boxes,1);
+        if (q.sectionId==='four-kanji') {
+          assert.equal(term.length,4);
+          assert.equal(term[p.slotIndices[0]],p.answer);
+        } else {
+          assert.equal(p.requireWholeAnswer,true);
+          assert.equal(p.requireHiragana,true);
+          assert.ok(p.reading.endsWith(p.kanaTail));
+        }
+      }
+    }
+  }
+  assert.equal(terms.size,90);
+  for (const sectionId of ['homophone','four-kanji','okurigana']) {
+    const rows = fresh.filter(q=>q.sectionId===sectionId);
+    const sets = [...new Set(rows.map(q=>q.set))];
+    const format = upperGradeFormats['4'].paper.sections.find(row=>row.id===sectionId);
+    assert.equal(sets.length,3);
+    for (const set of sets) {
+      const questions = rows.filter(q=>q.set===set);
+      assert.equal(questions.reduce((n,q)=>n+(q.items?.length || 1),0),format.count);
+      if (sectionId==='homophone') for (const group of questions) {
+        assert.equal(group.sameChoices,true);
+        assert.equal(group.items.length,3);
+        assert.equal(new Set(group.items.map(p=>p.answer)).size,3);
+        assert.ok(group.items.every(p=>p.choices===group.items[0].choices));
+      }
+    }
+  }
+});
+
+test('4級の読みと書き取りの本番量セットは既存の問題IDを再利用する', () => {
+  const rows = [...practiceSets4To6,...practiceSets7To10];
+  for (const [sectionId,batches] of Object.entries(grade4PracticeBatches)) {
+    const format = upperGradeFormats['4'].paper.sections.find(row=>row.id===sectionId);
+    assert.equal(batches.length,2);
+    const seen = new Set();
+    for (const sets of batches) {
+      const questions = rows.filter(q=>q.sectionId===sectionId && sets.includes(q.set));
+      assert.equal(questions.length,format.count);
+      for (const q of questions) {
+        assert.equal(seen.has(q.id),false,q.id);
+        seen.add(q.id);
+      }
     }
   }
 });

@@ -7,11 +7,14 @@ const kana = text => typeof text === 'string' && /^[ぁ-ゖー]+$/u.test(normali
 export function validateGrade4Questions(questions,scope,paths) {
   const issues = [];
   const ids = new Set(), contexts = new Set();
-  for (const q of questions) {
-    const context = [q.before,q.target || q.idiomWord,q.after,q.word].filter(Boolean).join('');
-    const key = normalized(context);
+  const parts = questions.flatMap(q=>q.items ? q.items.map((part,i)=>({
+    ...part,id:q.id+'-'+(i+1),gradeId:q.gradeId,explanation:q.explanation,
+  })) : [q]);
+  for (const q of parts) {
+    const prompt = [q.before,q.target || q.idiomWord,q.after,q.word].filter(Boolean).join('');
+    const key = normalized(prompt);
     const radicalShapes = q.sectionId === 'radical-pair' && q.radicalAnswerForm === 'shape';
-    const fields = radicalShapes ? [context] : [context,q.answer,...(q.choices || [])];
+    const fields = radicalShapes ? [prompt] : [prompt,q.answer,...(q.choices || [])];
     const outside = [...new Set(fields.flatMap(han).filter(char => !scope.has(char)))];
     if (outside.length) issues.push(q.id+' 配当外 '+outside.join(''));
     if (!q.explanation || !key || ids.has(q.id) || contexts.has(key) || q.gradeId !== '4') {

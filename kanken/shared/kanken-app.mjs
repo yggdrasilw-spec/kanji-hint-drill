@@ -208,7 +208,9 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
     const requested = $('count').value === 'all' ? Infinity : Number($('count').value);
     const pool = bank.questions.filter(q => q.sectionId === section && !q.retired && !q.examLegacy && !q.examOnly);
     if (prototype) {
-      const questions = pool.filter(q => q.set === Number(unitId));
+      const batch = unitId.startsWith('batch-') ?
+        prototype.practiceBatches?.[section]?.[Number(unitId.slice(6))-1] : undefined;
+      const questions = pool.filter(q => batch ? batch.includes(q.set) : q.set === Number(unitId));
       const count = prototype.countPracticeParts ? questions.reduce((sum,q)=>sum+partCount(q),0) : questions.length;
       return {questions,count};
     }
@@ -229,9 +231,11 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype} = 
       const select = $('unit');
       const previous = select.value;
       const sets = [...new Set(bank.questions.filter(q => q.sectionId === $('section').value).map(q => q.set))];
-      select.replaceChildren(...sets.map(set => new Option('セット '+set,set)));
-      if (sets.includes(Number(previous))) select.value = previous;
-      select.closest('label').hidden = sets.length < 2;
+      const batches = prototype.practiceBatches?.[$('section').value] || [];
+      select.replaceChildren(...sets.map(set => new Option('セット '+set,set)),
+        ...batches.map((_,i)=>new Option('本番量セット '+(i+1),'batch-'+(i+1))));
+      if ([...select.options].some(option=>option.value===previous)) select.value = previous;
+      select.closest('label').hidden = select.options.length < 2;
       const {count} = practiceSelection();
       startPractice.disabled = count === 0;
       $('available').textContent = count+(prototype.countPracticeParts?'小問':'問');
