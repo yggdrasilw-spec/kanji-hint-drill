@@ -25,7 +25,7 @@ function fold(title) {
   return details;
 }
 
-export function renderKanjiReview(model, result, grade, practiceFor, openQuestion, {label,priorLabel,wrongOnly = false,focusSkill} = {}) {
+export function renderKanjiReview(model, result, grade, practiceFor, openQuestion, {label,priorLabel,wrongOnly = false,focusSkills = []} = {}) {
   const block = el('section',null,'kanji-review');
   const title = el('h2','漢字ごとの ふりかえり');
   title.id = 'kanji-review-title';
@@ -35,11 +35,12 @@ export function renderKanjiReview(model, result, grade, practiceFor, openQuestio
   if (!model.recorded) block.append(el('p','前の記録には、字ごとの正誤をたしかめる情報がありません。'));
   const group = model.groups.find(row=>row.grade === grade);
   if (!group) return block;
-  if (wrongOnly || focusSkill) {
+  for (const focusSkill of wrongOnly ? [undefined] : focusSkills) {
     const mistakes = model.groups.flatMap(row=>row.asked).filter(entry=>
       focusSkill ? entry.skills.get(focusSkill)?.wrong : [...entry.skills.values()].some(skill=>skill.wrong));
     if (mistakes.length) {
-      block.append(el('h3',focusSkill ? 'まちがえた部首を練習' : '誤答した字を練習'),entryList(mistakes,true,true,focusSkill));
+      const heading = {radical:'まちがえた部首を練習',reading:'まちがえた読みを練習'}[focusSkill] || '誤答した字を練習';
+      block.append(el('h3',heading),entryList(mistakes,true,true,focusSkill));
     }
   }
   block.append(el('h3',label || '小学'+grade+'年の漢字'));

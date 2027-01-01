@@ -195,3 +195,11 @@ export function distinctPracticeQuestions(candidates,exclusions,limit=3) {
   }
   return items;
 }
+
+export function readingReviewPractice(bank, reviewPractice, char, exclusions, shuffle) {
+  const ids = new Set(exclusions.map(([id])=>id));
+  const existing = distinctPracticeQuestions(shuffle(kanjiPracticePool(bank,char,'reading',ids)),exclusions);
+  if (existing.length) return existing;
+  const dedicated = kanjiPracticePool({questions:reviewPractice},char,'reading',ids);
+  return distinctPracticeQuestions(dedicated,exclusions);
+}

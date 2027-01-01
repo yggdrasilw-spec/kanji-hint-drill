@@ -14,8 +14,9 @@ import {expandDedicatedSections} from '../kanken/shared/kanken-dedicated-section
 import {mockQuestions} from '../kanken/shared/kanken-runner.mjs';
 import {questionsThrough,unitsFor} from '../kanken/shared/unit-filter.mjs';
 import {elementaryRadicalReview} from '../kanken/shared/elementary-radical-review.mjs';
+import {grade5ReadingReview} from '../kanken/shared/grade5-reading-review.mjs';
 import {grade5RadicalReview} from '../kanken/shared/grade5-radical-review.mjs';
-import {collectKanjiReview,distinctPracticeQuestions,kanjiPracticePool,kanjiReviewVersion,radicalSlotMistakes,radicalSlotReviewSource,reviewQuestionFingerprints} from '../kanken/shared/kanji-review.mjs';
+import {collectKanjiReview,distinctPracticeQuestions,kanjiPracticePool,kanjiReviewVersion,readingReviewPractice,radicalSlotMistakes,radicalSlotReviewSource,reviewQuestionFingerprints} from '../kanken/shared/kanji-review.mjs';
 import {markReading} from '../kanken/shared/modules/reading-choice.mjs';
 
 const load = file=>JSON.parse(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'));
@@ -386,4 +387,52 @@ test('対象欄の誤答だけを連結し、要確認の部首書字や単字�
     row.assisted=true;
     assert.deepEqual(linked(),[]);
   }
+});
+
+test('grade five one-kanji reading reviews reuse independent practice and fill gaps outside the mock bank',()=>{
+  const bank=bankFor(5);
+  const existingIds=new Set(bank.questions.map(q=>q.id));
+  const sources=Map.groupBy(bank.questions.filter(q=>
+    q.sectionId==='reading' && !q.practiceOnly && !q.examLegacy && !q.retired &&
+    ['reading-choice','reading'].includes(q.type) && /^\p{Unified_Ideograph}$/u.test(q.target)),q=>q.target);
+  const byChar=new Map(grade5ReadingReview.map(q=>[q.target,q]));
+  assert.equal(byChar.size,grade5ReadingReview.length);
+  const bankWithPractice={...bank,questions:[...bank.questions,...grade5ReadingReview]};
+  for (const seed of [1,17,69,126]) {
+    assert.deepEqual(mockQuestions(bankWithPractice,random(seed)),mockQuestions(bank,random(seed)));
+    assert.deepEqual(drawUnseen(bankWithPractice,'current',[],random(seed)),drawUnseen(bank,'current',[],random(seed)));
+  }
+  const prompts=exposureIndex(bank.questions.filter(q=>q.sectionId==='reading')
+    .map(q=>[q.id,reviewQuestionFingerprints(q)]));
+  const untouched=ids=>ids;
+  const review=(q,replacements)=>readingReviewPractice(bank,replacements,q.target,
+    [[q.id,reviewQuestionFingerprints(q)]],untouched);
+  for (const q of grade5ReadingReview) {
+    assert(q.practiceOnly && !existingIds.has(q.id),q.id);
+    const fingerprints=reviewQuestionFingerprints(q);
+    assert(!prompts.has(q.id,fingerprints),q.id);
+    prompts.add(q.id,fingerprints);
+    assert(sources.has(q.target) && curriculum.glyphs[q.target]?.grade<=6,q.id);
+    assert.equal(markReading(q,q.answer).status,'correct');
+    assert.equal(markReading(q,'まちがい').status,'wrong');
+    const orig=sources.get(q.target);
+    assert(orig.some(source=>review(source,[]).length===0),q.id);
+    for (const source of orig) {
+      const regular=review(source,[]);
+      const actual=review(source,grade5ReadingReview);
+      assert.deepEqual(actual,regular.length ? regular : [q],source.id);
+    }
+  }
+  const known=[...sources].find(([char,list])=>!byChar.has(char) && review(list[0],[]).length)[1][0];
+  const [existing]=review(known,[]);
+  const lookalike={...known,id:'renamed',before:' '+known.before};
+  const compound={...known,id:'compound',target:known.target+'字'};
+  const candidates={questions:[known,lookalike,compound,existing]};
+  assert.deepEqual(readingReviewPractice(candidates,[],known.target,
+    [[known.id,reviewQuestionFingerprints(known)]],untouched),[existing]);
+  const mockRow={id:compound.id,sectionId:compound.sectionId,answer:'あ',marks:[{status:'wrong'}],kanjiKanaInk:[false]};
+  const result={mock:true,date:2,kanjiReviewVersion,rows:[mockRow]};
+  const model=collectKanjiReview(result,new Map([[compound.id,compound]]),curriculum,[],null);
+  assert.deepEqual(model.errors,[]);
+  assert(model.followups.get('word').has(compound.id));
 });
