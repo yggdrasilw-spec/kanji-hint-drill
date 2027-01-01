@@ -16,8 +16,8 @@ import {assessmentSections,assessmentText} from './kanken-assessment.mjs';
 import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs';
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
-import {collectKanjiReview, distinctPracticeQuestions, kanjiPracticePool, readingReviewPractice, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=grade5-reading-review';
-import {renderKanjiReview} from './kanji-review-view.mjs?v=grade5-reading-review';
+import {collectKanjiReview, distinctPracticeQuestions, kanjiPracticePool, readingReviewPractice, matchesReadingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=elementary-reading-links';
+import {renderKanjiReview} from './kanji-review-view.mjs?v=elementary-reading-links';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
 import {handwriting, inkCanvas} from './modules/handwriting.mjs?v=all-grade-ink-1';
 import {markReading, promptFor} from './modules/reading-choice.mjs?v=all-grade-ink-1';
@@ -86,7 +86,7 @@ const read = async path => {
   return response.json();
 };
 
-export function startKanken(bank,curriculum,{unitDedicated = false,prototype,reviewPractice = []} = {}) {
+export function startKanken(bank,curriculum,{unitDedicated = false,prototype,reviewPractice = [],readingSources = []} = {}) {
   loadInkLayout();
   if (!prototype) {
     bank = expandWritingPools(expandGradePools(expandMockBank(addPracticeContent(bank,curriculum),curriculum),curriculum),curriculum);
@@ -107,6 +107,21 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
   const supplementBank = elementaryAssessment ? elementaryOnlineSupplement(String(bank.kankenGrade),bank) : {questions:[],sections:[]};
   // Review-only exercises are addressable for scoring and history without joining the mock bank.
   const byId = new Map([...bank.questions,...supplementBank.questions,...reviewPractice].map(q => [q.id,q]));
+  const startupQuestionIds = new Set(byId.keys());
+  const readingBanks = new Map();
+  function loadReadingBank(path) {
+    if (!readingBanks.has(path)) {
+      const pending = fetch(new URL('../../'+path,import.meta.url)).then(response=>{
+        if (!response.ok) throw Error('復習問題を読み込めませんでした。');
+        return response.json();
+      }).then(questions=>new Map(questions.map(q=>[q.id,q]))).catch(error=>{
+        readingBanks.delete(path);
+        throw error;
+      });
+      readingBanks.set(path,pending);
+    }
+    return readingBanks.get(path);
+  }
   const membershipPractice = reviewPractice.filter(q=>q.subtype === 'radical-membership');
   const slotPractice = new Map(reviewPractice.filter(q=>q.slotReviewKey).map(q=>[q.slotReviewKey,q]));
   const sections = new Map([...bank.sections,...supplementBank.sections].map(section => [section.id,section]));
@@ -982,25 +997,62 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     const model = collectKanjiReview(result,byId,curriculum,state.history,newGroup);
     const mockLink = fixedPapers && result.mock && state.lastMockResult?.id === result.id;
     const practiceButtons = new Map();
-    const grade5Reading = elementaryAssessment && bank.kankenGrade === 5 && result.mock;
-    const reviewExclusions = () => origin.rows.map(row=>{
+    const focusReading = elementaryAssessment && bank.kankenGrade <= 8 && result.mock;
+    const readingMistakes = new Map();
+    if (focusReading) for (const group of model.groups) for (const entry of group.asked) {
+      const wrong = entry.skills.get('reading')?.refs.filter(ref=>ref.status === 'wrong') || [];
+      if (wrong.length) readingMistakes.set(entry.char,new Set(wrong.map(({id,index})=>{
+        const q = byId.get(id);
+        return (q.items || q.pair || [q])[index].answer;
+      })));
+    }
+    const reviewExclusions = (focusReading || membershipPractice.length) ? origin.rows.map(row=>{
       const q = byId.get(row.id);
       return [row.id,q ? reviewQuestionFingerprints(q) : []];
-    });
+    }) : [];
+    const startRelatedReading = (char,expected) => {
+      const existing = readingReviewPractice(bank,reviewPractice,char,reviewExclusions,shuffle,expected);
+      if (existing.length) return () => begin(existing,false,undefined,origin);
+      const sources = readingSources.filter(([grade,target,reading])=>
+        Number(grade) === bank.kankenGrade && target === char && expected.has(reading));
+      if (!sources.length) return null;
+      return async (action,announce) => {
+        action.disabled = true;
+        announce('復習問題を読み込んでいます。');
+        try {
+          const rows = await Promise.all(sources.map(async source=>{
+            const [,,,path,id] = source;
+            const q = (await loadReadingBank(path)).get(id);
+            if (startupQuestionIds.has(id) || !matchesReadingReference(q,source,curriculum,bank.schoolGrade)) return null;
+            return {...q,practiceOnly:true};
+          }));
+          if (!action.isConnected || action.closest('[hidden]') || result !== origin) return;
+          const candidates = distinctPracticeQuestions(rows.filter(Boolean),reviewExclusions);
+          if (candidates.length) {
+            for (const q of candidates) byId.set(q.id,q);
+            announce('');
+            begin(candidates,false,undefined,origin);
+          } else announce('同じ字・同じ読みの別問題はありません。');
+        } catch {
+          announce('復習問題を読み込めませんでした。もう一度お試しください。');
+        } finally {
+          action.disabled = false;
+        }
+      };
+    };
     const practiceFor = (char,skill) => {
       if (skill === 'other') return null;
       if (mockLink) return () => launchLinkedPractice(char,skill);
       const key = char + '/' + skill;
       if (!practiceButtons.has(key)) {
         const useDedicated = skill === 'radical' && membershipPractice.length;
-        let practice;
-        if (grade5Reading && skill === 'reading') {
-          practice = readingReviewPractice(bank,reviewPractice,char,reviewExclusions(),shuffle);
+        if (focusReading && skill === 'reading' && readingMistakes.has(char)) {
+          practiceButtons.set(key,startRelatedReading(char,readingMistakes.get(char)));
         } else {
           const pool = shuffle(kanjiPracticePool(useDedicated ? {questions:membershipPractice} : bank,char,skill,excluded));
-          practice = useDedicated ? distinctPracticeQuestions(pool,reviewExclusions()) : pool.slice(0,3);
+          const practice = useDedicated ? distinctPracticeQuestions(pool,reviewExclusions) : pool.slice(0,3);
+          practiceButtons.set(key,practice.length ? () => begin(practice,false,undefined,origin) : null);
         }
-        practiceButtons.set(key,practice.length ? () => begin(practice,false,undefined,origin) : null);
       }
       return practiceButtons.get(key);
     };
@@ -1014,7 +1066,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     kanjiPanel.append(renderKanjiReview(model,result,newGroup?.grade ?? bank.schoolGrade,practiceFor,openQuestion,
       prototype ? {label:prototype.newCharacterLabel || prototype.grade.label+'の新出漢字（5級との差）',
         priorLabel:prototype.priorCharacterLabel,wrongOnly:Boolean(mockLink)} :
-        {focusSkills:[...(grade5Reading ? ['reading'] : []),...(membershipPractice.length ? ['radical'] : [])]}));
+        {focusSkills:[...(focusReading ? ['reading'] : []),...(membershipPractice.length ? ['radical'] : [])]}));
     if (slotPractice.size) {
       const mistakes = radicalSlotMistakes(origin,byId);
       if (mistakes.length) {

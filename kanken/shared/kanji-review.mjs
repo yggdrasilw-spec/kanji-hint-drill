@@ -196,10 +196,19 @@ export function distinctPracticeQuestions(candidates,exclusions,limit=3) {
   return items;
 }
 
-export function readingReviewPractice(bank, reviewPractice, char, exclusions, shuffle) {
+export function readingReviewPractice(bank, reviewPractice, char, exclusions, shuffle, expectedReadings) {
   const ids = new Set(exclusions.map(([id])=>id));
-  const existing = distinctPracticeQuestions(shuffle(kanjiPracticePool(bank,char,'reading',ids)),exclusions);
+  const matching = source => kanjiPracticePool(source,char,'reading',ids)
+    .filter(q=>!expectedReadings || expectedReadings.has(q.answer));
+  const existing = distinctPracticeQuestions(shuffle(matching(bank)),exclusions);
   if (existing.length) return existing;
-  const dedicated = kanjiPracticePool({questions:reviewPractice},char,'reading',ids);
-  return distinctPracticeQuestions(dedicated,exclusions);
+  return distinctPracticeQuestions(matching({questions:reviewPractice}),exclusions);
+}
+
+export function matchesReadingReference(q, reference, curriculum, schoolGrade) {
+  const [,char,answer,,id] = reference;
+  return q?.id === id && q.sectionId === 'reading' && reading(q.type) && q.target === char &&
+    q.answer === answer && !q.items && !q.pair && !q.cue && !q.radical && !q.examOnly &&
+    !q.retired && !q.examLegacy && typeof q.before === 'string' && typeof q.after === 'string' &&
+    han(q.before+char+q.after).every(c=>curriculum.glyphs[c]?.grade<=schoolGrade);
 }

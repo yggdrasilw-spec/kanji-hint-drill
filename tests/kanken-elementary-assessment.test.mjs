@@ -14,9 +14,11 @@ import {expandDedicatedSections} from '../kanken/shared/kanken-dedicated-section
 import {mockQuestions} from '../kanken/shared/kanken-runner.mjs';
 import {questionsThrough,unitsFor} from '../kanken/shared/unit-filter.mjs';
 import {elementaryRadicalReview} from '../kanken/shared/elementary-radical-review.mjs';
+import {grade6ReadingReview} from '../kanken/shared/grade6-reading-review.mjs';
+import {readingSourceReferences} from '../kanken/shared/elementary-reading-sources.mjs';
 import {grade5ReadingReview} from '../kanken/shared/grade5-reading-review.mjs';
 import {grade5RadicalReview} from '../kanken/shared/grade5-radical-review.mjs';
-import {collectKanjiReview,distinctPracticeQuestions,kanjiPracticePool,kanjiReviewVersion,readingReviewPractice,radicalSlotMistakes,radicalSlotReviewSource,reviewQuestionFingerprints} from '../kanken/shared/kanji-review.mjs';
+import {collectKanjiReview,distinctPracticeQuestions,kanjiPracticePool,kanjiReviewVersion,matchesReadingReference,readingReviewPractice,radicalSlotMistakes,radicalSlotReviewSource,reviewQuestionFingerprints} from '../kanken/shared/kanji-review.mjs';
 import {markReading} from '../kanken/shared/modules/reading-choice.mjs';
 
 const load = file=>JSON.parse(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'));
@@ -435,4 +437,60 @@ test('grade five one-kanji reading reviews reuse independent practice and fill g
   const model=collectKanjiReview(result,new Map([[compound.id,compound]]),curriculum,[],null);
   assert.deepEqual(model.errors,[]);
   assert(model.followups.get('word').has(compound.id));
+});
+
+test('5–8級の読み復習は配当内の同じ読みを参照し、模試に同文・近似文を持ち込まない',()=>{
+  const banks=new Map([5,6,7,8].map(g=>[g,bankFor(g)]));
+  const readingPapers=new Map([...banks].map(([g,bank])=>[g,exposureIndex(bank.questions
+    .filter(q=>q.sectionId.includes('reading') && !q.practiceOnly && !q.retired && !q.examLegacy)
+    .map(q=>[q.id,reviewQuestionFingerprints(q)]))]));
+  const refs=new Set();
+  const files=new Map();
+  const sample=readingSourceReferences[0];
+  for (const reference of readingSourceReferences) {
+    const [grade,char,reading,file,id]=reference;
+    const g=Number(grade);
+    assert.match(file,new RegExp('^kanken(?:'+(g+1)+'|'+(g+2)+')/'));
+    assert.match(file,/\/data\/(unit-practice|whole-practice)\.json$/u);
+    if (!files.has(file)) files.set(file,new Map(load(file).map(q=>[q.id,q])));
+    const q=files.get(file).get(id);
+    const bank=banks.get(g);
+    assert(matchesReadingReference(q,reference,curriculum,bank.schoolGrade),id);
+    assert(!matchesReadingReference({...q,answer:'べつ'},reference,curriculum,bank.schoolGrade),id);
+    assert(!matchesReadingReference({...q,after:q.after+'鬱'},reference,curriculum,bank.schoolGrade),id);
+    assert(!bank.questions.some(q=>q.id===id),id);
+    const key=grade+'/'+char+'/'+reading;
+    assert(!refs.has(key),key);
+    refs.add(key);
+    assert(!readingPapers.get(g).has(id,reviewQuestionFingerprints(q)),id);
+  }
+  const known=files.get(sample[3]).get(sample[4]);
+  const alternate={...known,id:'other-reading',answer:'あ'};
+  const near={...known,id:'different-id',before:'  '+known.before};
+  const [grade,char,answer]=sample;
+  const expected=new Set([answer]);
+  const identity=items=>items;
+  assert.deepEqual(readingReviewPractice({questions:[alternate]},[known],char,[],identity,expected),[known]);
+  assert.deepEqual(readingReviewPractice({questions:[alternate]},[near],char,
+    [[known.id,reviewQuestionFingerprints(known)]],identity,expected),[]);
+  const bank=banks.get(6);
+  const newByChar=new Map(grade6ReadingReview.map(q=>[q.target,q]));
+  assert.equal(newByChar.size,grade6ReadingReview.length);
+  for (const q of grade6ReadingReview) {
+    const sources=bank.questions.filter(source=>source.sectionId==='reading' && !source.practiceOnly &&
+      !source.retired && !source.examLegacy && source.target===q.target && source.answer===q.answer);
+    assert(sources.length,q.id);
+    assert.equal(curriculum.glyphs[q.target].grade,5);
+    assert(matchesReadingReference(q,['6',q.target,q.answer,'',q.id],curriculum,bank.schoolGrade),q.id);
+    assert(q.practiceOnly && !readingPapers.get(6).has(q.id,reviewQuestionFingerprints(q)),q.id);
+    for (const source of sources) {
+      assert(readingReviewPractice(bank,grade6ReadingReview,q.target,
+        [[source.id,reviewQuestionFingerprints(source)]],identity,new Set([source.answer])).length,source.id);
+    }
+  }
+  const extended={...bank,questions:[...bank.questions,...grade6ReadingReview]};
+  for (const seed of [1,17,69,126]) {
+    assert.deepEqual(mockQuestions(extended,random(seed)),mockQuestions(bank,random(seed)));
+    assert.deepEqual(drawUnseen(extended,'current',[],random(seed)),drawUnseen(bank,'current',[],random(seed)));
+  }
 });

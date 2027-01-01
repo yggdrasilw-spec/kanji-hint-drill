@@ -124,9 +124,16 @@ export function renderKanjiReview(model, result, grade, practiceFor, openQuestio
       }
       item.append(info);
       for (const {practice,kind} of compact && !onlyMistakes ? linked.slice(0,1) : linked) {
-        const action = button('この字を練習（'+skills[kind]+'）',practice);
+        const message = el('p');
+        message.hidden = true;
+        message.setAttribute('role','status');
+        const action = button('この字を練習（'+skills[kind]+'）',()=>practice(action,text=>{
+          message.hidden = !text;
+          message.textContent = text;
+        }));
         action.setAttribute('aria-label',entry.char+'を練習（'+skills[kind]+'）');
         item.append(action);
+        info.append(message);
       }
       list.append(item);
     }
