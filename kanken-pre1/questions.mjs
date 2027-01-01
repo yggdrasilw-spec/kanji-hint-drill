@@ -54,6 +54,7 @@ import * as practiceFour from './practice-practice4.mjs';
 import * as masteryPractice from './practice-mastery.mjs';
 import * as breadthThreePractice from './practice-breadth3.mjs';
 import * as precisionPractice from './practice-precision.mjs';
+import * as literacyTwoPractice from './practice-literacy2.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -848,7 +849,7 @@ const throughBreadthThree=[
 ];
 
 const makePrecisionPractice=practiceBatch(throughBreadthThree,'precision');
-export const practiceItems=[
+const throughPrecision=[
   ...throughBreadthThree,
   ...characterPractice(throughBreadthThree,precisionPractice,'precision'),
   ...commonPractice(makePrecisionPractice,[precisionPractice.common]),
@@ -860,6 +861,21 @@ export const practiceItems=[
   ...proverbPractice(makePrecisionPractice,precisionPractice.proverbs,7),
   ...onkunPractice(makePrecisionPractice,precisionPractice.onkun ?? [],6),
   ...makePrecisionPractice('jukujikun',(precisionPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeLiteracyTwoPractice=practiceBatch(throughPrecision,'literacy2');
+export const practiceItems=[
+  ...throughPrecision,
+  ...characterPractice(throughPrecision,literacyTwoPractice,'literacy2'),
+  ...commonPractice(makeLiteracyTwoPractice,[literacyTwoPractice.common]),
+  ...relationPractice(makeLiteracyTwoPractice,[
+    literacyTwoPractice.relations.filter(row=>row[4]==='対義語'),
+    literacyTwoPractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeLiteracyTwoPractice,[literacyTwoPractice.idioms]),
+  ...proverbPractice(makeLiteracyTwoPractice,literacyTwoPractice.proverbs,7),
+  ...onkunPractice(makeLiteracyTwoPractice,literacyTwoPractice.onkun ?? [],6),
+  ...makeLiteracyTwoPractice('jukujikun',(literacyTwoPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
