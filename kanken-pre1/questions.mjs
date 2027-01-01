@@ -21,6 +21,7 @@ import * as meaningDepth from './practice-meaning-depth.mjs';
 import * as contextualGaps from './practice-contextual-gaps.mjs';
 import * as registerCoverage from './practice-register-coverage.mjs';
 import * as reinforcement from './practice-reinforcement.mjs';
+import * as appliedVocabulary from './practice-applied-vocabulary.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -392,8 +393,7 @@ priorPractice.push(
 );
 
 const makeReinforcement=practiceBatch(priorPractice,'reinforcement');
-export const practiceItems=[
-  ...priorPractice,
+priorPractice.push(
   ...characterPractice(priorPractice,reinforcement,'reinforcement'),
   ...relationPractice(makeReinforcement,[
     reinforcement.relations.filter(row=>row[4]==='対義語'),
@@ -402,6 +402,19 @@ export const practiceItems=[
   ...proverbPractice(makeReinforcement,reinforcement.proverbs,6),
   ...idiomPractice(makeReinforcement,[reinforcement.idioms.slice(0,3),reinforcement.idioms.slice(3)]),
   ...makeReinforcement('jukujikun',reinforcement.jukujikun.map(row=>({group:0,...readRow(row)}))),
+);
+
+const makeAppliedPractice=practiceBatch(priorPractice,'applied');
+export const practiceItems=[
+  ...priorPractice,
+  ...characterPractice(priorPractice,appliedVocabulary,'applied'),
+  ...relationPractice(makeAppliedPractice,[
+    appliedVocabulary.relations.filter(row=>row[4]==='対義語'),
+    appliedVocabulary.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...proverbPractice(makeAppliedPractice,appliedVocabulary.proverbs,6),
+  ...idiomPractice(makeAppliedPractice,[appliedVocabulary.idioms.slice(0,4),appliedVocabulary.idioms.slice(4)]),
+  ...makeAppliedPractice('jukujikun',appliedVocabulary.jukujikun.map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
