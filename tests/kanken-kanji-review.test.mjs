@@ -17,6 +17,8 @@ import {grade4PracticeExamDepth} from '../kanken4/grade4-practice-exam-depth.mjs
 import {grade4PracticeFull} from '../kanken4/grade4-practice-full.mjs';
 import {grade3PracticeIdiomRadical} from '../kanken3/practice-idiom-radical.mjs';
 import {grade3PracticeWordRelations} from '../kanken3/practice-word-relations.mjs';
+import {editingContextPractice} from '../kanken/shared/editing-context-practice.mjs';
+import {grade4PracticeExtra} from '../kanken4/grade4-practice-extra.mjs';
 import {homophoneContextPractice,structureContextPractice} from '../kanken/shared/structure-homophone-practice.mjs';
 import {grade3PracticeExamDepth} from '../kanken3/practice-exam-depth.mjs';
 import {grade3PracticeFormats} from '../kanken3/practice-formats.mjs';
@@ -406,7 +408,7 @@ test('4級の語句別文脈は練習バンクの配当と表示契約を満た�
   const school = load('../data/curriculum.json');
   const allocation = load('../kanken/data/upper-allocation.json');
   const scope = new Set([...Object.keys(school.glyphs),...allocation['4']]);
-  validateGrade4Questions([...phraseContextPractice('4'),...compoundReadingPractice('4'),...compoundWritingPractice('4'),...relationPractice('4'),...homophoneContextPractice('4'),...structureContextPractice('4')],scope,()=>[1]);
+  validateGrade4Questions([...phraseContextPractice('4'),...compoundReadingPractice('4'),...compoundWritingPractice('4'),...relationPractice('4'),...homophoneContextPractice('4'),...structureContextPractice('4'),...editingContextPractice('4')],scope,()=>[1]);
 });
 
 
@@ -619,4 +621,55 @@ test('熟語構成120欄と同音・同訓114欄は固定模試の基準を保�
   }
   assert.deepEqual(counts,{structure:120,'homophone-on':108,'homophone-kun':6});
   assert.equal(reused,1);
+});
+
+
+test('誤字訂正75欄・送り仮名60欄に同じ語と別語の練習があり、出題単位を保つ',()=>{
+  const grades=[
+    ['4',[{questions:grade4MockQuestions},secondGrade4Paper,thirdGrade4Paper],grade4PracticeExtra],
+    ['3',[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper],[...grade3PracticeFormats,...grade3PracticeExamDepth]],
+    ['pre2',pre2Papers,pre2Practice],['2',grade2Papers,grade2Practice],['pre1',pre1Papers,pre1Practice],
+  ];
+  const counts={correction:0,okurigana:0};
+  let reused=0;
+  for(const [grade,fixed,existing] of grades){
+    const originals=fixed.flatMap(p=>p.questions);
+    const exclusions=originals.map(q=>[q.id,phraseReviewFingerprints(q)]);
+    const authored=editingContextPractice(grade);
+    const practice=[...existing,...authored];
+    for(const q of authored){
+      assert(q.practiceOnly,q.id);
+      if(q.sectionId==='correction'){
+        const [wrong,correct]=[...q.answer];
+        assert.equal(q.word.split(wrong).length,2,q.id);
+        assert(!q.word.includes(correct),q.id);
+      }
+    }
+    for(const q of originals){
+      const target=phraseReviewTarget(q);
+      if(!target||!Object.hasOwn(counts,target.skill))continue;
+      counts[target.skill]++;
+      const same=phraseReviewPractice(practice,target,'same',exclusions);
+      assert.equal(same.length,1,q.id);
+      if(!authored.includes(same[0]))reused++;
+      const linked=phraseReviewTarget(same[0]);
+      assert.notEqual(linked.context,target.context,q.id);
+      if(target.skill==='correction'){
+        assert.equal(linked.correct,target.correct,q.id);
+        assert.equal(linked.answer,q.id==='kp1-m3-correction-01'?'新針':target.answer,q.id);
+      }else{
+        assert.equal(linked.answer,target.answer,q.id);
+        assert.equal(linked.reading,target.reading,q.id);
+        assert.equal(linked.tail,target.tail,q.id);
+        assert.equal(linked.needsWhole,target.needsWhole,q.id);
+        assert.equal(linked.hiragana,target.hiragana,q.id);
+        assert.equal(linked.alternates,target.alternates,q.id);
+      }
+      const others=phraseReviewPractice(practice,target,'other',exclusions);
+      assert(others.length>=2,q.id);
+      assert(others.every(item=>item.sectionId===q.sectionId && item.boxes===q.boxes && item.answer!==q.answer),q.id);
+    }
+  }
+  assert.deepEqual(counts,{correction:75,okurigana:60});
+  assert.equal(reused,4);
 });

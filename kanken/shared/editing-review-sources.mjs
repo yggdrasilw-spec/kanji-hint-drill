@@ -1,0 +1,92 @@
+// Same-form spelling exercises validated for this linked review.
+export const correctionReviewSources = new Set(`
+k2-correction-format-1
+k2-correction-format-2
+k2-correction-format-3
+k2-correction-format-depth-1
+k2-correction-format-depth-2
+k2-correction-format-depth-3
+k2-correction-format-depth-4
+k2-correction-format-depth-5
+k2-correction-format-depth-6
+k2-correction-format-depth-7
+k2-correction-format-depth-8
+k2-correction-r3-exam-1
+k2-correction-r3-exam-2
+k2-correction-r3-exam-3
+k2-correction-r3-exam-4
+k2-correction-r3-exam-5
+k3-practice-formats-correction-2
+k3-practice-formats-correction-3
+k3-practice-formats-correction-4
+k3-practice-formats-correction-5
+k3-practice-formats-correction-6
+k3-practice-formats-correction-7
+k3-practice-formats-correction-8
+k3-practice-formats-correction-9
+k3-practice-formats-correction-10
+k3-practice-exam-depth-correction-1
+k3-practice-exam-depth-correction-2
+k3-practice-exam-depth-correction-3
+k3-practice-exam-depth-correction-4
+k3-practice-exam-depth-correction-5
+k3-practice-exam-depth-correction-6
+k4-practice-extra-correction-2
+k4-practice-extra-correction-4
+k4-practice-extra-correction-5
+k4-practice-extra-correction-7
+k4-practice-extra-correction-8
+k4-practice-extra-correction-9
+k4-practice-extra-correction-11
+k4-practice-extra-correction-12
+kp2-correction-extension-1
+kp2-correction-extension-2
+kp2-correction-extension-3
+kp2-correction-extension-4
+kp2-correction-extension-6
+kp2-correction-spelling-1
+kp2-correction-spelling-2
+kp2-correction-spelling-3
+kp2-correction-spelling-4
+kp2-correction-spelling-5
+kp2-correction-spelling-6
+kp2-correction-spelling-7
+kp2-correction-spelling-8
+kp2-correction-spelling-9
+kp2-correction-spelling-10
+kp1-practice-extra-correction-01
+kp1-practice-extra-correction-02
+kp1-practice-extra-correction-03
+kp1-practice-extra-correction-04
+kp1-practice-extra-correction-05
+kp1-practice-next-correction-01
+kp1-practice-next-correction-02
+kp1-practice-next-correction-03
+kp1-practice-next-correction-04
+kp1-practice-next-correction-05
+kp1-practice-next-correction-06
+kp1-practice-next-correction-07
+kp1-practice-next-correction-08
+kp1-breadth-correction-01
+kp1-breadth-correction-02
+kp1-breadth-correction-03
+`.trim().split('\n'));
+
+export const reusedEndingReviews = new Map([
+  [
+    "k2-okurigana-m2-04",
+    "k2-okurigana-r3-exam-5"
+  ],
+  [
+    "k2-okurigana-m3-02",
+    "k2-okurigana-r4-exam-5"
+  ],
+  [
+    "k2-okurigana-m3-04",
+    "k2-okurigana-r4-exam-1"
+  ],
+  [
+    "k2-okurigana-m3-05",
+    "k2-okurigana-r4-exam-2"
+  ]
+]);

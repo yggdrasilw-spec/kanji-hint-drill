@@ -4,6 +4,7 @@ import {exposureIndex} from './kanken-unseen.mjs';
 import {relationReviewSources} from './relation-review-sources.mjs';
 import {kunReviewSources,soundReviewSources,structureReviewSources} from './structure-homophone-sources.mjs';
 import {normalizeReading} from '../../reading.mjs';
+import {correctionReviewSources,reusedEndingReviews} from './editing-review-sources.mjs';
 
 const parts = q=>q.items || q.pair || [q];
 const normal = value=>String(value ?? '').normalize('NFKC').replace(/[□\p{P}\p{Z}\s]/gu,'');
@@ -76,12 +77,32 @@ function soundTarget(q,p,type,index) {
     context:normal((p.before || '')+'□'+(p.after || '')),answer:p.answer,boxes:p.boxes || 0,withBank:false};
 }
 
+const correctionVariantSource = 'kp1-m3-correction-01';
+
+function editingTarget(q,p,type) {
+  if (!upperGrades.has(q.gradeId) || type !== 'handwriting' || !p.answer) return null;
+  if (q.sectionId === 'okurigana' && p.boxes === 1 && p.reading && p.kanaTail && (p.before || p.after)) {
+    return {section:q.sectionId,skill:'okurigana',type,grade:q.gradeId,examId:q.id,
+      term:p.answer+p.kanaTail,reading:normalizeReading(p.reading),answer:p.answer,
+      tail:p.kanaTail,alternates:[...new Set(p.acceptedKanaTails || [])].sort().join('/'),
+      needsWhole:Boolean(p.requireWholeAnswer),hiragana:Boolean(p.requireHiragana),
+      context:normal((p.before || '')+'□'+(p.after || '')),boxes:1,withBank:false};
+  }
+  if (q.sectionId === 'correction' && p.boxes === 2 && p.boxLabels?.length === 2 && p.word) {
+    const [wrong,correct] = [...p.answer];
+    if (!wrong || !correct || wrong===correct || p.word.split(wrong).length!==2) return null;
+    return {section:q.sectionId,skill:'correction',type,grade:q.gradeId,examId:q.id,
+      term:p.answer,answer:p.answer,correct,context:normal(p.word),boxes:2,withBank:false};
+  }
+  return null;
+}
+
 export function phraseReviewTarget(q,index=0) {
   const p = parts(q)[index];
   if (!p || q.retired || q.examLegacy || q.radical || p.cue || p.givenKanji) return null;
   const type = p.type || q.type;
   const wordQuestion = compoundTarget(q,p,type) || writingTarget(q,p,type) ||
-    structureTarget(q,p,type) || soundTarget(q,p,type,index);
+    structureTarget(q,p,type) || soundTarget(q,p,type,index) || editingTarget(q,p,type);
   if (wordQuestion) return wordQuestion;
   const relation = relationTarget(q,p,type);
   if (relation) return relation;
@@ -171,6 +192,16 @@ export function phraseReviewPractice(questions,target,mode,exclusions,limit=3) {
       } else if (!soundReviewSources.has(q.id) ||
           parts(q).some((p,i)=>p.answer===target.answer || phraseReviewTarget(q,i)?.skill!==target.skill)) continue;
     }
+    if (target.section === 'okurigana') {
+      if (next.needsWhole !== target.needsWhole || next.hiragana !== target.hiragana) continue;
+      if (mode==='same' ? next.reading !== target.reading || next.alternates !== target.alternates ||
+          (q.editingSource !== target.examId && q.id !== reusedEndingReviews.get(target.examId)) :
+          (next.answer === target.answer || (!q.editingSource && !q.practiceOnly))) continue;
+    }
+    if (target.section === 'correction') {
+      if (mode==='same' ? q.editingSource !== target.examId || next.correct !== target.correct :
+          (!correctionReviewSources.has(q.id) || next.correct === target.correct)) continue;
+    }
     const isRelation = target.section === 'relations';
     if (isRelation) {
       if (mode === 'same' && (q.relationSource !== target.examId ||
@@ -180,7 +211,10 @@ export function phraseReviewPractice(questions,target,mode,exclusions,limit=3) {
     }
     const overlappingProverb = target.section === 'proverbs' &&
       (next.term.includes(target.term) || target.term.includes(next.term));
-    if (mode === 'same' ? next.term !== target.term || next.answer !== target.answer || !next.context || next.context === target.context :
+    const correctedTypo = target.section === 'correction' && target.examId === correctionVariantSource &&
+      q.editingSource === correctionVariantSource && next.correct === target.correct;
+    if (mode === 'same' ? !correctedTypo && (next.term !== target.term || next.answer !== target.answer) ||
+        !next.context || next.context === target.context :
         next.term === target.term || overlappingProverb || terms.has(next.term)) continue;
     const fingerprints = phraseReviewFingerprints(q);
     const signatures = isRelation && mode === 'same' ? fingerprints.filter(([key])=>!key.startsWith(relationKey)) : fingerprints;
@@ -195,6 +229,12 @@ export function phraseReviewPractice(questions,target,mode,exclusions,limit=3) {
 }
 
 export function phraseReviewLabels(target) {
+  if (target.section === 'correction') {
+    return {family:'誤字訂正',skill:'誤字と正字',same:'同じ語の誤字を別の文で直す',other:'別の語で誤字訂正を練習'};
+  }
+  if (target.section === 'okurigana') {
+    return {family:'送り仮名',skill:'書き取り',same:'同じ語の送り仮名を別の文で確認',other:'別の語で送り仮名を練習'};
+  }
   if (target.section === 'structure') {
     return {family:'熟語構成',skill:'成り立ち',same:'同じ熟語の成り立ちを確認',other:'別の熟語で同じ成り立ちを練習'};
   }
@@ -258,4 +298,4 @@ kp1-m3-proverbs-08/0
 kp1-m3-proverbs-09/0
 `.trim().split('\n'));
 
-export const hasSamePhraseReview = (id,index,target)=>target?.skill === 'reading' || target?.skill === 'writing' || ['relations','structure','homophone'].includes(target?.section) || sameTermSlots.has(id+'/'+index);
+export const hasSamePhraseReview = (id,index,target)=>target?.skill === 'reading' || target?.skill === 'writing' || ['relations','structure','homophone','okurigana','correction'].includes(target?.section) || sameTermSlots.has(id+'/'+index);
