@@ -44,6 +44,15 @@ test('追加対象の模試は形式ごとに設問を再使用せず3回作れ�
     const byId = new Map(bank.questions.map(q=>[q.id,q]));
     assert.equal(byId.size,bank.questions.length);
     for (const old of prior.questions) {
+      const archived=byId.get(old.id);
+      if (archived.supersededBy) {
+        const {archiveNote,supersededBy,practiceOnly,examLegacy,...snapshot}=archived;
+        const {practiceOnly:oldPractice,examLegacy:oldLegacy,...original}=old;
+        assert.deepEqual(snapshot,original,old.id);
+        assert.ok(archiveNote && practiceOnly && examLegacy,old.id);
+        assert.equal(byId.get(supersededBy).supersedes,old.id);
+        continue;
+      }
       const {practiceOnly,...copy} = byId.get(old.id);
       const {practiceOnly:original,...originalQuestion} = old;
       assert.deepEqual(copy,originalQuestion,old.id);
@@ -181,4 +190,73 @@ test('elementary mock review separates the same word, the same skill and a singl
   const faulty=short.items.find(p=>p.answer==='短');
   assert.match(elementaryHomophoneNote(short,faulty),/みじか/);
   assert.deepEqual(elementaryFormatCandidates([{...short,practiceOnly:true}],[]),[]);
+});
+
+test('stroke review deduplicates grouping and separates the target stroke from total count', async ()=>{
+  const {elementaryStrokeErrors,strokeReviewTarget,strokePracticeGlyphs,strokePracticeQuestion}=await import('../kanken/shared/elementary-stroke-review.mjs');
+  const glyphs=strokePracticeGlyphs(curriculum,2);
+  const char='右';
+  const count=curriculum.glyphs[char].paths.length;
+  const one={type:'stroke-order',char,totalStrokes:count,highlightStroke:1,answer:1,subtype:'which-stroke'};
+  const two={...one,highlightStroke:2,answer:2};
+  const total={type:'stroke-order',char,totalStrokes:count,answer:count,subtype:'total-strokes'};
+  assert.notEqual(strokeReviewTarget(one).key,strokeReviewTarget(two).key);
+  assert.notEqual(strokeReviewTarget(one).key,strokeReviewTarget(total).key);
+  const qs=[{id:'group-a',sectionId:'stroke-pair',items:[one,total]},{id:'group-b',sectionId:'stroke-pair',items:[one,two]}];
+  const wrong={status:'wrong'};
+  const rows=qs.map((q,index)=>({id:q.id,sectionId:q.sectionId,marks:[wrong,index===0?wrong:{status:'blank'}]}));
+  const errors=elementaryStrokeErrors({mock:true,kanjiReviewVersion:1,rows},new Map(qs.map(q=>[q.id,q])));
+  assert.deepEqual(errors.map(e=>[e.target.key,e.refs.length]),[['右/order/1',2],['右/count',1]]);
+  for (const {target} of errors) {
+    const same=strokePracticeQuestion(target,glyphs,'same');
+    const other=strokePracticeQuestion(target,glyphs,'other');
+    assert.equal(same.char,char);
+    assert.notEqual(other.char,char);
+    assert.equal(same.kind,other.kind);
+    assert.ok(same.options.includes(same.answer)&&other.options.includes(other.answer));
+  }
+  const first=strokeReviewTarget({...one,char:'一',totalStrokes:1});
+  assert.equal(strokePracticeQuestion(first,glyphs,'same'),null);
+  assert.ok(strokePracticeQuestion(first,glyphs,'other'));
+  const extended=strokePracticeQuestion({char:'一',kind:'order',count:9,stroke:9},
+    [{char:'一',grade:1,count:9},{char:'二',grade:1,count:2}],'other');
+  assert.equal(extended.answer,2);
+});
+
+test('elementary homophone revision keeps exam history and resumes only the corrected blank', async ()=>{
+  const {migrateElementaryHomophones}=await import('../kanken/shared/elementary-homophone-revision.mjs');
+  const {legacyExposures}=await import('../kanken/shared/kanken-unseen.mjs');
+  for (const [grade,ids] of [[5,['k5-homophone-19']],[6,['k6-homophone-34','k6-homophone-pair-単短']],[7,['k7-homophone-14']]]) {
+    const raw=read('kanken'+grade+'/data/questions.json');
+    const bank=[addPracticeContent,expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections]
+      .reduce((current,fn)=>fn(current,curriculum),raw);
+    const byId=new Map(bank.questions.map(q=>[q.id,q]));
+    for (const id of ids) {
+      const old=byId.get(id), current=byId.get(old?.supersededBy);
+      assert.ok(old.examLegacy&&current,id);
+      assert.match(parts(old)[current.revisedPart].after,/^い時間/);
+      assert.match(parts(current)[current.revisedPart].after,/^時間/);
+      assert.equal(parts(current)[current.revisedPart].answer,'短');
+      const present=parts(old).map((_,i)=>'work-'+i);
+      const session={ids:[id],assessmentMode:'unseen',deadline:12345,index:0,choices:{[id]:[null,null]},
+        answers:{[id]:present},kanaInk:{[id]:present},rows:{}};
+      assert.ok(migrateElementaryHomophones(session,byId));
+      assert.deepEqual(session.ids,[current.id]);
+      assert.equal(session.assessmentMode,'retry');
+      assert.equal(session.deadline,12345);
+      assert.equal(session.index,0);
+      const expected=present.map((value,index)=>index===current.revisedPart?null:value);
+      assert.deepEqual(session.answers,current.items ? {[current.id]:expected} : {});
+      assert.deepEqual(session.kanaInk,current.items ? {[current.id]:expected} : {});
+      assert.equal(legacyExposures({lastResult:{rows:[{id}]}},byId)[0],old);
+      if (grade===7) {
+        const tiny={...bank,questions:[old,current],sections:[{id:'homophone',mockCount:1,parts:2}]};
+        assert.equal(drawUnseen(tiny,'current',[],rng(91))?.[0].id,current.id);
+        assert.equal(drawUnseen(tiny,'current',[[id,[]]],rng(91)),null);
+      }
+    }
+    for (const seed of [8,17,93]) {
+      assert.ok(mockQuestions(bank,rng(seed)).every(q=>!ids.includes(q.id)));
+    }
+  }
 });

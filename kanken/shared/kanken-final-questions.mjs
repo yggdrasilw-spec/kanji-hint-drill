@@ -1,5 +1,6 @@
 // Grade-owned authored supplement. Stable IDs carry the item kind and term.
 import {expandGradeSixMockQuestions} from './kanken6-mock-questions.mjs';
+import {revisedElementaryHomophones} from './elementary-homophone-revision.mjs';
 
 const sound = [
   ["沿道","えん・どう","音・音"],
@@ -272,5 +273,6 @@ export function expandFinalQuestions(bank,curriculum) {
   }
   if (homophones.length>=15) retireFromDraw.add('homophone');
   const questions = bank.questions.map(q=>retireFromDraw.has(q.sectionId) ? {...q,practiceOnly:true} : q);
-  return expandGradeSixMockQuestions({...bank,questions:[...questions,...additions]},curriculum);
+  return revisedElementaryHomophones(
+    expandGradeSixMockQuestions({...bank,questions:[...questions,...additions]},curriculum),curriculum);
 }

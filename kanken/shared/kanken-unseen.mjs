@@ -105,7 +105,8 @@ export function legacyExposures(state, byId) {
 export function drawUnseen(bank, format, entries, random=Math.random, attempts=36) {
   const prior = exposureIndex(entries);
   const signatures = new Map(bank.questions.map(q=>[q.id,questionFingerprints(q)]));
-  const questions = bank.questions.filter(q=>!prior.has(q.id,signatures.get(q.id)));
+  const questions = bank.questions.filter(q=>!prior.has(q.id,signatures.get(q.id)) &&
+    !(q.supersedes && prior.has(q.supersedes,[])));
   const required = examSections(bank,format);
   const rows = pool => Map.groupBy(pool.filter(q=>!q.practiceOnly&&!q.retired&&!q.examLegacy),q=>q.sectionId);
   const original = rows(bank.questions);

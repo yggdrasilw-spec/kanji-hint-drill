@@ -1,4 +1,4 @@
-import {startKanken} from './shared/kanken-app.mjs?v=elementary-format-review';
+import {startKanken} from './shared/kanken-app.mjs?v=elementary-stroke-review';
 
 async function download(path) {
   const response = await fetch(new URL(path,import.meta.url));

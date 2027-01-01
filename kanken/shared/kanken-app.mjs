@@ -13,12 +13,14 @@ import {examInkComparison,examInkMark} from './modules/exam-ink.mjs?v=all-grade-
 import {vocabularyHint} from './kanken-vocabulary-hints.mjs?v=school-words-1';
 import {kankenReviewReference,kankenTeacherContext} from './kanken-teacher-review.mjs';
 import {assessmentMark,assessmentSections,assessmentText} from './kanken-assessment.mjs';
-import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs';
+import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.mjs?v=elementary-stroke-review';
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
 import {collectKanjiReview, distinctPracticeQuestions, fixedKanjiReviewPractice, kanjiPracticePool, readingReviewPractice, matchesReadingReference, matchesWritingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=elementary-format-review';
 import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewLabels,phraseReviewPractice,phraseReviewTarget} from './phrase-review.mjs?v=remaining-review';
 import {elementaryFormatCandidates,elementaryFormatErrors,elementaryFormatPractice,elementaryHomophoneNote} from './elementary-format-review.mjs';
+import {migrateElementaryHomophones} from './elementary-homophone-revision.mjs';
+import {renderElementaryStrokeReview} from './elementary-stroke-review-view.mjs';
 import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review-2';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=fixed-context-finish';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
@@ -29,7 +31,7 @@ import {addPracticeContent} from './kanken-practice-content.mjs?v=elementary-ear
 import {dedicatedPracticePool,expandMockBank} from './kanken-mock-content.mjs?v=20261220-4';
 import {expandGradePools,wholeGradeReadingPool} from './kanken-grade-pools.mjs';
 import {expandWritingPools,wholeGradeWritingPool} from './kanken-writing-pools.mjs';
-import {expandFinalQuestions} from './kanken-final-questions.mjs?v=20261220-7';
+import {expandFinalQuestions} from './kanken-final-questions.mjs?v=elementary-stroke-review';
 
 function loadInkLayout() {
   if (document.getElementById('kanken-ink-layout')) return;
@@ -509,7 +511,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     checked = null;
     busy = false;
     session.kanaInk ??= {};
-    let revisedAnswer = false;
+    const previousAssessmentMode=session.assessmentMode;
+    let revisedAnswer = session.mock && elementaryAssessment && migrateElementaryHomophones(session,byId);
     if (session.mock && fixedPapers) {
       const currentIds = new Set(fixedPapers.get(session.format)?.questions.map(q=>q.id));
       session.ids = session.ids.map(id=>{
@@ -574,7 +577,11 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     show('play');
     persistTest();
     renderQuestion();
-    if (revisedAnswer) $('play-status').textContent = '問題を修正したため、一部の問題はもう一度答えてください。';
+    if (revisedAnswer) {
+      const movedToRetry=previousAssessmentMode==='unseen' && session.assessmentMode==='retry';
+      $('play-status').textContent='問題を修正したため、一部の問題はもう一度答えてください。'+
+        (movedToRetry?'この模試は再挑戦として続けます。':'');
+    }
     tick();
   }
 
@@ -1202,6 +1209,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       }
     }
     const formatMistakes = focusReading ? elementaryFormatErrors(origin,byId) : [];
+    if (focusReading) {
+      const strokeReview=renderElementaryStrokeReview(origin,byId,curriculum,bank.schoolGrade,openQuestion);
+      if (strokeReview) kanjiPanel.prepend(strokeReview);
+    }
     if (formatMistakes.length) {
       const block=element('section','','kanji-review');
       const title=element('h2','まちがえた ことばの問題を練習');
@@ -1313,7 +1324,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         if (elementaryAssessment && q.sectionId==='sound-pair' && part.referenceReading && !part.word?.includes('（')) {
           review.append(element('p','ことばの読み　'+part.referenceReading));
         }
-        const soundNote=elementaryAssessment && elementaryHomophoneNote(q,part);
+        const soundNote=elementaryAssessment && !q.supersededBy && elementaryHomophoneNote(q,part);
         if (soundNote) review.append(element('p',soundNote));
         if (mark.text) review.append(element('p',mark.text));
         if (part.explanation && q.items) review.append(element('p',part.explanation));
