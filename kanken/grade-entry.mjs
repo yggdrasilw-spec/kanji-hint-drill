@@ -31,7 +31,7 @@ try {
     grade >= 5 && grade <= 8 ? import('./shared/elementary-writing-sources.mjs').then(module => module.sharedWritingSourceReferences).catch(()=>[]) : [],
     grade >= 5 && grade <= 8 ? import('./shared/elementary-reading-detail.mjs').then(module => module.elementaryReadingDetail(grade)).catch(()=>[]) : [],
     grade >= 5 && grade <= 9 ? import('./shared/grade7-word-reading.mjs?v=elementary-word-review').then(module => module.elementaryWordReadingReview(grade)) : [],
-    import('./shared/elementary-shared-review.mjs?v=elementary-repeat-contexts-4')
+    import('./shared/elementary-shared-review.mjs?v=elementary-repeat-contexts-5')
   ]);
   const shell = new DOMParser().parseFromString(markup,'text/html');
   document.querySelector('main').replaceChildren(shell.getElementById('grade-main').content.cloneNode(true));
