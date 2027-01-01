@@ -204,6 +204,23 @@ export const sharedWritingSourceReferences = `
 67|言|こと|kanken9/data/whole-practice.json|k9-whole-practice-write-一言
 67|客|きゃく|kanken8/data/whole-practice.json|k8-whole-practice-411
 6|未|み|kanken7/data/unit-practice.json|k7-unit-zero-g4-12-w
+567|宮|みや|kanken8/data/unit-practice.json|k8-unit-coverage4-w-5bae
+567|死|し|kanken8/data/unit-practice.json|k8-unit-coverage3-w-6b7b
+567|炭|たん|kanken8/data/unit-practice.json|k8-unit-coverage6-w-70ad
+567|都|と|kanken8/data/unit-practice.json|k8-unit-coverage2-w-90fd
+567|等|ひと|kanken8/data/unit-practice.json|k8-unit-coverage7-w-7b49
+567|美|うつく|kanken8/data/unit-practice.json|k8-unit-coverage4-w-7f8e
+567|表|ひょう|kanken8/data/whole-practice.json|k8-whole-practice-450
+567|平|たい|kanken8/data/unit-practice.json|k8-unit-coverage4-w-5e73
+567|洋|よう|kanken8/data/unit-practice.json|k8-unit-coverage3-w-6d0b
+56|位|くらい|kanken7/data/unit-practice.json|k7-unit-coverage2-w-4f4d
+56|加|くわ|kanken7/data/whole-practice.json|k7-whole-practice-204
+56|治|なお|kanken7/data/unit-practice.json|k7-unit-coverage2-w-6cbb
+56|城|しろ|kanken7/data/unit-practice.json|k7-unit-coverage4-w-57ce
+56|清|せい|kanken7/data/unit-practice.json|k7-unit-coverage5-w-6e05
+56|置|お|kanken7/data/unit-practice.json|k7-unit-coverage6-w-7f6e
+56|良|よ|kanken7/data/unit-practice.json|k7-unit-coverage4-w-826f
+56|量|はか|kanken7/data/unit-practice.json|k7-unit-coverage2-w-91cf-pattern
 `.trim().split('\n').flatMap(row=>{
   const [grades,...reference] = row.split('|');
   return [...grades].map(grade=>[grade,...reference]);

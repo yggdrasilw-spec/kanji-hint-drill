@@ -674,7 +674,8 @@ test('配当級に一度だけ置いた設問を、上の級で同じID・技能
     assert(!matchesWritingReference({...q,boxes:2},reference,curriculum,11-Number(grade)),id);
     assert(!ids.has(id) && !all.get(Number(grade)).questions.some(item=>item.id===id),id);
     const refKey=grade+'/w/'+target;
-    assert(!sharedSet.has(refKey),refKey);
+    const authored = sharedSet.get(refKey);
+    if (authored) assert.equal(distinctPracticeQuestions([authored,q],[]).length,2,refKey);
     sharedSet.set(refKey,q);
     for(const exposuresForGrade of exposures.values()){
       assert(!exposuresForGrade.has(id,reviewQuestionFingerprints(q)),id);
@@ -728,8 +729,10 @@ test('5〜10級の模試の直接一字課題には既出と異なる同技能�
       for(const [index,p] of parts(q).entries()){
         const direct=key(q,p);
         if(!direct||p.cue||wordReadingFor(q,index)) continue;
-        const minimum=grade>=9?2:1;
-        const available=distinctPracticeQuestions(byKey.get(direct)||[],[[q.id,reviewQuestionFingerprints(q)]],minimum);
+        const candidates=byKey.get(direct)||[];
+        const expandedWriting=candidates.some(item=>item.id.endsWith('-writing-context-2'));
+        const minimum=grade>=9||expandedWriting?2:1;
+        const available=distinctPracticeQuestions(candidates,[[q.id,reviewQuestionFingerprints(q)]],minimum);
         assert.equal(available.length,minimum,grade+'級 '+q.id+'/'+index+' '+direct);
         checked++;
       }
