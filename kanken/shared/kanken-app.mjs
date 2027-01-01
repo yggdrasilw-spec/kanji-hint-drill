@@ -17,7 +17,7 @@ import {legacyExposures,rememberQuestions,reserveUnseen} from './kanken-unseen.m
 import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1';
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
 import {collectKanjiReview, distinctPracticeQuestions, fixedKanjiReviewPractice, kanjiPracticePool, readingReviewPractice, matchesReadingReference, matchesWritingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=fixed-context-finish';
-import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewLabels,phraseReviewPractice} from './phrase-review.mjs?v=compound-writing-review';
+import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewLabels,phraseReviewPractice,phraseReviewTarget,relationReviewNotation} from './phrase-review.mjs?v=relation-review';
 import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review-2';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=fixed-context-finish';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
@@ -601,6 +601,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     const instruction = (!session.mock || session.examRevision < 2) && ['antonym','relations'].includes(q.sectionId) ?
       '示された読みに合う漢字を一字書きましょう。' : section.instruction;
     $('instruction').textContent = (prototype && q.instruction) || q.groupInstruction || (q.subtype === 'total-strokes' ? 'ぜんぶで なんかく あるかな？' : instruction);
+    if (linkedReview && q.sectionId === 'relations' && !q.relationSource) {
+      const relation = phraseReviewLabels(phraseReviewTarget(q)).family;
+      $('instruction').textContent = relation+'になるように、読みを手がかりに漢字を書きましょう。';
+    }
     if (prototype && !session.mock && (q.items || [q]).some(part => part.kanaTail)) {
       $('instruction').textContent = '読みを漢字と送り仮名に直しましょう。';
     }
@@ -1113,6 +1117,9 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         const number = origin.rows.findIndex(row=>row.id===id)+1;
         const label = '問題'+number+'　'+labels.family+'・'+labels.skill;
         item.append(element('strong',label));
+        if (id === relationReviewNotation) {
+          item.append(element('p','模試欄は「事□」と表示されます。復習では標準の表記で漢字の位置を確かめます。'));
+        }
         const start = (mode,text) => {
           const action = button(text,()=>launchLinkedPractice({phrase:{id,index,target,mode}}));
           action.setAttribute('aria-label',label+'：'+text);
@@ -1634,8 +1641,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       ticket = null;
     }
     if (candidates.length) {
-      begin(candidates);
       linkedReview = true;
+      begin(candidates);
       $('leave-play').textContent = '模試の結果へ戻る';
     } else {
       const notice = element('section','','home-card');

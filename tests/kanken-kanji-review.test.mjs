@@ -14,7 +14,10 @@ import {thirdGrade3Paper} from '../kanken3/paper3.mjs';
 import {grade4Questions} from '../kanken4/grade4-questions.mjs';
 import {validateGrade4Questions} from '../kanken4/grade4-validation.mjs';
 import {grade4PracticeExamDepth} from '../kanken4/grade4-practice-exam-depth.mjs';
+import {grade4PracticeFull} from '../kanken4/grade4-practice-full.mjs';
 import {grade3PracticeIdiomRadical} from '../kanken3/practice-idiom-radical.mjs';
+import {grade3PracticeWordRelations} from '../kanken3/practice-word-relations.mjs';
+import {relationPractice} from '../kanken/shared/relation-context-practice.mjs';
 import {compoundWritingPractice} from '../kanken/shared/compound-writing-practice.mjs';
 import {compoundReadingPractice} from '../kanken/shared/compound-reading-practice.mjs';
 import {phraseContextPractice} from '../kanken/shared/phrase-context-practice.mjs';
@@ -399,7 +402,7 @@ test('4級の語句別文脈は練習バンクの配当と表示契約を満た�
   const school = load('../data/curriculum.json');
   const allocation = load('../kanken/data/upper-allocation.json');
   const scope = new Set([...Object.keys(school.glyphs),...allocation['4']]);
-  validateGrade4Questions([...phraseContextPractice('4'),...compoundReadingPractice('4'),...compoundWritingPractice('4')],scope,()=>[1]);
+  validateGrade4Questions([...phraseContextPractice('4'),...compoundReadingPractice('4'),...compoundWritingPractice('4'),...relationPractice('4')],scope,()=>[1]);
 });
 
 
@@ -504,4 +507,62 @@ test('固定模試229欄の語句書き取りは、同語別文脈と同じ字�
   const futon=compoundWritingPractice('pre1').find(q=>q.answer==='蒲団');
   assert.equal(futon.practiceWritingVariant,'布団');
   assert.match(futon.explanation,/布団/u);
+});
+
+
+test('固定模試の対義語75欄・類義語75欄は別々の技能として文脈復習に進める',()=>{
+  const grades=[
+    ['4',[{questions:grade4MockQuestions},secondGrade4Paper,thirdGrade4Paper],[...grade4PracticeExamDepth,...grade4PracticeFull]],
+    ['3',[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper],[...grade3PracticeIdiomRadical,...grade3PracticeWordRelations]],
+    ['pre2',pre2Papers,pre2Practice],['2',grade2Papers,grade2Practice],['pre1',pre1Papers,pre1Practice],
+  ];
+  for(const [grade,papers,existing] of grades){
+    const originals=papers.flatMap(p=>p.questions);
+    const byId=new Map(originals.map(q=>[q.id,q]));
+    const authored=relationPractice(grade);
+    const practice=[...existing,...authored];
+    const exclusions=originals.map(q=>[q.id,phraseReviewFingerprints(q)]);
+    const sources=originals.filter(q=>q.sectionId==='relations' && phraseReviewTarget(q));
+    assert.equal(sources.filter(q=>phraseReviewTarget(q).skill==='antonym').length,15,grade);
+    assert.equal(sources.filter(q=>phraseReviewTarget(q).skill==='synonym').length,15,grade);
+    assert.equal(authored.length,30,grade);
+    assert.equal(new Set(authored.map(q=>q.id)).size,30,grade);
+    assert(authored.every(q=>q.practiceOnly&&!byId.has(q.id)));
+    for(const q of sources){
+      const row={id:q.id,sectionId:q.sectionId,answer:confirmInk,marks:[{status:'unavailable',manual:false}]};
+      const result={mock:true,reviewedBank:true,reviewRevision:999,kanjiReviewVersion,rows:[row]};
+      const [error]=phraseReviewErrors(result,byId);
+      assert(error,q.id);
+      const same=phraseReviewPractice(practice,error.target,'same',exclusions);
+      assert.equal(same.length,1,q.id);
+      assert(same[0].practiceOnly,q.id);
+      const target=phraseReviewTarget(same[0]);
+      assert.notEqual(target.context,error.target.context,q.id);
+      assert.equal(target.word,error.target.word,q.id);
+      assert.equal(target.skill,error.target.skill,q.id);
+      assert.equal(target.answer,error.target.answer,q.id);
+      if(q.id==='k4-m2-relations-09'){
+        assert.equal(error.target.partner,'事仕');
+        assert.equal(target.partner,'仕事');
+        assert.equal(target.reading,'し');
+      }else{
+        assert.equal(target.partner,error.target.partner,q.id);
+        assert.equal(target.reading,error.target.reading,q.id);
+      }
+      const alternatives=phraseReviewPractice(practice,error.target,'other',exclusions);
+      assert(alternatives.length>=3,q.id);
+      for(const other of alternatives){
+        assert(!other.relationSource,q.id);
+        assert(!byId.has(other.id),q.id);
+        const next=phraseReviewTarget(other);
+        assert.equal(next.skill,target.skill,q.id);
+        assert.equal(next.boxes,target.boxes,q.id);
+        assert(![next.word,next.partner].some(word=>word===target.word||word===target.partner),q.id);
+        assert(!sources.some(source=>{
+          const fixed=phraseReviewTarget(source);
+          return fixed.skill===next.skill && [fixed.word,fixed.partner].sort().join('/')===[next.word,next.partner].sort().join('/');
+        }),q.id);
+      }
+    }
+  }
 });

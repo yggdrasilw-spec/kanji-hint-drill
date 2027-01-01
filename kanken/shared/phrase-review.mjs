@@ -1,6 +1,7 @@
 import {assessmentMark} from './kanken-assessment.mjs';
 import {kanjiReviewVersion,reviewQuestionFingerprints} from './kanji-review.mjs';
 import {exposureIndex} from './kanken-unseen.mjs';
+import {relationReviewSources} from './relation-review-sources.mjs';
 
 const parts = q=>q.items || q.pair || [q];
 const normal = value=>String(value ?? '').normalize('NFKC').replace(/[□\p{P}\p{Z}\s]/gu,'');
@@ -34,12 +35,31 @@ function writingTarget(q,p,type) {
     boxes:p.boxes,withBank:false};
 }
 
+const relationKind = value=>value==='対義語' ? 'antonym' : value==='類義語' ? 'synonym' : null;
+export const relationReviewNotation = 'k4-m2-relations-09';
+const relationKey = 'relation/pair/';
+const relationPair = target=>[relationKey+target.skill,[target.word,target.partner].sort().join('/')];
+
+function relationTarget(q,p,type) {
+  if (!upperGrades.has(q.gradeId) || q.sectionId !== 'relations' || type !== 'handwriting' ||
+      !p.word || !p.answer || !p.reading || ![1,2].includes(p.boxes)) return null;
+  const skill = relationKind(p.sampleGroup || p.groupInstruction?.match(/対義語|類義語/u)?.[0]);
+  if (!skill) return null;
+  const partner = p.relationPartner || (p.before || '').split('―').at(-1).trim()+p.answer+(p.after || '');
+  if (!partner || partner === p.word) return null;
+  return {section:q.sectionId,skill,type,grade:q.gradeId,examId:q.id,
+    word:p.word,partner,term:p.word+'/'+partner,context:normal((p.before || '')+'□'+(p.after || '')),
+    answer:p.answer,reading:p.reading,boxes:p.boxes,withBank:false};
+}
+
 export function phraseReviewTarget(q,index=0) {
   const p = parts(q)[index];
   if (!p || q.retired || q.examLegacy || q.radical || p.cue || p.givenKanji) return null;
   const type = p.type || q.type;
   const wordQuestion = compoundTarget(q,p,type) || writingTarget(q,p,type);
   if (wordQuestion) return wordQuestion;
+  const relation = relationTarget(q,p,type);
+  if (relation) return relation;
   const isIdiom = q.sectionId === 'four-kanji';
   const isProverb = q.sectionId === 'proverbs';
   if (!isIdiom && !isProverb) return null;
@@ -63,7 +83,9 @@ export function phraseReviewTarget(q,index=0) {
 export function phraseReviewFingerprints(q) {
   return [...reviewQuestionFingerprints(q),...parts(q).flatMap((_,index)=>{
     const target = phraseReviewTarget(q,index);
-    return target ? [['slot/phrase/'+target.section+'/'+target.skill+'/'+target.term,target.context]] : [];
+    if (!target) return [];
+    const signature = ['slot/phrase/'+target.section+'/'+target.skill+'/'+target.term,target.context];
+    return target.section === 'relations' ? [signature,relationPair(target)] : [signature];
   })];
 }
 
@@ -103,11 +125,22 @@ export function phraseReviewPractice(questions,target,mode,exclusions,limit=3) {
           (q.id !== 'compound-writing-'+target.examId && q.id !== reusedWriting.get(target.examId)))) continue;
       if (mode === 'other' && next.reading === target.reading) continue;
     }
+    const isRelation = target.section === 'relations';
+    if (isRelation) {
+      if (mode === 'same' && (q.relationSource !== target.examId ||
+          (target.examId !== relationReviewNotation &&
+          (next.partner !== target.partner || next.reading !== target.reading)))) continue;
+      if (mode === 'other' && (!relationReviewSources.has(q.id) ||
+          [next.word,next.partner].some(word=>word===target.word || word===target.partner))) continue;
+    }
     const overlappingProverb = target.section === 'proverbs' &&
       (next.term.includes(target.term) || target.term.includes(next.term));
-    if (mode === 'same' ? next.term !== target.term || next.answer !== target.answer || !next.context || next.context === target.context :
+    const differentTerm = isRelation && target.examId === relationReviewNotation ? next.word !== target.word :
+      next.term !== target.term;
+    if (mode === 'same' ? differentTerm || next.answer !== target.answer || !next.context || next.context === target.context :
         next.term === target.term || overlappingProverb || terms.has(next.term)) continue;
-    const signatures = phraseReviewFingerprints(q);
+    const fingerprints = phraseReviewFingerprints(q);
+    const signatures = isRelation && mode === 'same' ? fingerprints.filter(([key])=>!key.startsWith(relationKey)) : fingerprints;
     if (seen.has(q.id,signatures) || (q.sourceId && seen.has(q.sourceId,signatures))) continue;
     seen.add(q.id,signatures);
     if (q.sourceId) seen.add(q.sourceId,signatures);
@@ -119,6 +152,10 @@ export function phraseReviewPractice(questions,target,mode,exclusions,limit=3) {
 }
 
 export function phraseReviewLabels(target) {
+  if (target.section === 'relations') {
+    const family = target.skill === 'antonym' ? '対義語' : '類義語';
+    return {family,skill:'漢字',same:'同じ語の'+family+'を別の文脈で確認',other:'別の語で'+family+'を練習'};
+  }
   if (target.skill === 'reading') {
     return {family:'熟語',skill:'読み',same:'同じ熟語の読みを別の文脈で確認',other:'別の熟語の読みを練習'};
   }
@@ -171,4 +208,4 @@ kp1-m3-proverbs-08/0
 kp1-m3-proverbs-09/0
 `.trim().split('\n'));
 
-export const hasSamePhraseReview = (id,index,target)=>target?.skill === 'reading' || target?.skill === 'writing' || sameTermSlots.has(id+'/'+index);
+export const hasSamePhraseReview = (id,index,target)=>target?.skill === 'reading' || target?.skill === 'writing' || target?.section === 'relations' || sameTermSlots.has(id+'/'+index);
