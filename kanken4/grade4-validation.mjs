@@ -10,7 +10,8 @@ export function validateGrade4Questions(questions,scope,paths) {
   for (const q of questions) {
     const context = [q.before,q.target || q.idiomWord,q.after,q.word].filter(Boolean).join('');
     const key = normalized(context);
-    const fields = [context,q.answer,...(q.choices || [])];
+    const radicalShapes = q.sectionId === 'radical-pair' && q.radicalAnswerForm === 'shape';
+    const fields = radicalShapes ? [context] : [context,q.answer,...(q.choices || [])];
     const outside = [...new Set(fields.flatMap(han).filter(char => !scope.has(char)))];
     if (outside.length) issues.push(q.id+' 配当外 '+outside.join(''));
     if (!q.explanation || !key || ids.has(q.id) || contexts.has(key) || q.gradeId !== '4') {
@@ -34,6 +35,7 @@ export function validateGrade4Questions(questions,scope,paths) {
       }
     } else if (q.type === 'choice-generic') {
       const choices = q.choices.map(normalized);
+      if (radicalShapes && q.choices.some(choice=>Array.from(choice).length!==1)) issues.push(q.id+' 部首の形を確認');
       if (new Set(choices).size !== choices.length || choices.filter(value => value === normalized(q.answer)).length !== 1) {
         issues.push(q.id+' 選択肢の正答を確認');
       }

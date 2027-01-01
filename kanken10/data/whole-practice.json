@@ -126,5 +126,243 @@
   {"id":"k10-practice-early-kana-06","sectionId":"sec4-kana","grade":1,"type":"reading-choice","subtype":"kana-spelling-2choice","word":"三ほん","answer":"さんぼん","choices":["さんぼん","さんほん"],"explanation":"えんぴつを 三ほん かぞえるときは「さんぼん」です。","targetChars":["三"],"practiceOnly":true},
   {"id":"k10-practice-early-kana-07","sectionId":"sec4-kana","grade":1,"type":"reading-choice","subtype":"kana-spelling-2choice","word":"八まい","answer":"はちまい","choices":["はちまい","はっまい"],"explanation":"かみを 八まい かぞえるときは「はちまい」です。","targetChars":["八"],"practiceOnly":true},
   {"id":"k10-practice-early-kana-08","sectionId":"sec4-kana","grade":1,"type":"reading-choice","subtype":"kana-spelling-2choice","word":"五さい","answer":"ごさい","choices":["ごさい","ござい"],"explanation":"「五さいの たんじょうび」のように つかいます。","targetChars":["五"],"practiceOnly":true},
-  {"id":"k10-practice-early-kana-09","sectionId":"sec4-kana","grade":1,"type":"reading-choice","subtype":"kana-spelling-2choice","word":"一かい","answer":"いっかい","choices":["いっかい","いかい"],"explanation":"「もう 一かい やってみる」のように つかいます。","targetChars":["一"],"practiceOnly":true}
+  {"id":"k10-practice-early-kana-09","sectionId":"sec4-kana","grade":1,"type":"reading-choice","subtype":"kana-spelling-2choice","word":"一かい","answer":"いっかい","choices":["いっかい","いかい"],"explanation":"「もう 一かい やってみる」のように つかいます。","targetChars":["一"],"practiceOnly":true},
+  {
+    "id": "k10-early-number-word-1",
+    "sectionId": "sec6-word-write",
+    "grade": 1,
+    "type": "handwriting",
+    "subtype": "word-write",
+    "before": "",
+    "after": "つ",
+    "answer": "一",
+    "reading": "ひと",
+    "boxes": 1,
+    "cue": "みんなに おやつを くばる",
+    "targetChars": [
+      "一"
+    ],
+    "practiceOnly": true
+  },
+  {
+    "id": "k10-early-number-word-2",
+    "sectionId": "sec6-word-write",
+    "grade": 1,
+    "type": "handwriting",
+    "subtype": "word-write",
+    "before": "",
+    "after": "つ",
+    "answer": "二",
+    "reading": "ふた",
+    "boxes": 1,
+    "cue": "ボールを かぞえる",
+    "targetChars": [
+      "二"
+    ],
+    "practiceOnly": true
+  },
+  {
+    "id": "k10-early-number-word-3",
+    "sectionId": "sec6-word-write",
+    "grade": 1,
+    "type": "handwriting",
+    "subtype": "word-write",
+    "before": "",
+    "after": "つ",
+    "answer": "三",
+    "reading": "みっ",
+    "boxes": 1,
+    "cue": "つみきを かぞえる",
+    "targetChars": [
+      "三"
+    ],
+    "practiceOnly": true
+  },
+  {
+    "id": "k10-early-number-word-4",
+    "sectionId": "sec6-word-write",
+    "grade": 1,
+    "type": "handwriting",
+    "subtype": "word-write",
+    "before": "",
+    "after": "つ",
+    "answer": "四",
+    "reading": "よっ",
+    "boxes": 1,
+    "cue": "どんぐりを かぞえる",
+    "targetChars": [
+      "四"
+    ],
+    "practiceOnly": true
+  },
+  {
+    "id": "k10-early-number-word-5",
+    "sectionId": "sec6-word-write",
+    "grade": 1,
+    "type": "handwriting",
+    "subtype": "word-write",
+    "before": "",
+    "after": "つ",
+    "answer": "五",
+    "reading": "いつ",
+    "boxes": 1,
+    "cue": "いろえんぴつを かぞえる",
+    "targetChars": [
+      "五"
+    ],
+    "practiceOnly": true
+  },
+  {
+    "id": "k10-early-number-word-6",
+    "sectionId": "sec6-word-write",
+    "grade": 1,
+    "type": "handwriting",
+    "subtype": "word-write",
+    "before": "",
+    "after": "つ",
+    "answer": "六",
+    "reading": "むっ",
+    "boxes": 1,
+    "cue": "りんごを かぞえる",
+    "targetChars": [
+      "六"
+    ],
+    "practiceOnly": true
+  },
+  {
+    "id": "k10-early-number-word-7",
+    "sectionId": "sec6-word-write",
+    "grade": 1,
+    "type": "handwriting",
+    "subtype": "word-write",
+    "before": "",
+    "after": "つ",
+    "answer": "七",
+    "reading": "なな",
+    "boxes": 1,
+    "cue": "かいがらを かぞえる",
+    "targetChars": [
+      "七"
+    ],
+    "practiceOnly": true
+  },
+  {
+    "id": "k10-early-number-word-8",
+    "sectionId": "sec6-word-write",
+    "grade": 1,
+    "type": "handwriting",
+    "subtype": "word-write",
+    "before": "",
+    "after": "つ",
+    "answer": "八",
+    "reading": "やっ",
+    "boxes": 1,
+    "cue": "おはじきを かぞえる",
+    "targetChars": [
+      "八"
+    ],
+    "practiceOnly": true
+  },
+  {
+    "id": "k10-early-number-word-9",
+    "sectionId": "sec6-word-write",
+    "grade": 1,
+    "type": "handwriting",
+    "subtype": "word-write",
+    "before": "",
+    "after": "つ",
+    "answer": "九",
+    "reading": "ここの",
+    "boxes": 1,
+    "cue": "あめを かぞえる",
+    "targetChars": [
+      "九"
+    ],
+    "practiceOnly": true
+  },
+  {
+    "id": "k10-early-number-word-10",
+    "sectionId": "sec6-word-write",
+    "grade": 1,
+    "type": "handwriting",
+    "subtype": "word-write",
+    "before": "",
+    "after": "にん",
+    "answer": "十",
+    "reading": "じゅう",
+    "boxes": 1,
+    "cue": "クラスで ならぶ ひとの かず",
+    "targetChars": [
+      "十"
+    ],
+    "practiceOnly": true
+  },
+  {
+    "id": "k10-early-number-word-11",
+    "sectionId": "sec6-word-write",
+    "grade": 1,
+    "type": "handwriting",
+    "subtype": "word-write",
+    "before": "",
+    "after": "さい",
+    "answer": "八",
+    "reading": "はっ",
+    "boxes": 1,
+    "cue": "たんじょうびの とし",
+    "targetChars": [
+      "八"
+    ],
+    "practiceOnly": true
+  },
+  {
+    "id": "k10-early-number-word-12",
+    "sectionId": "sec6-word-write",
+    "grade": 1,
+    "type": "handwriting",
+    "subtype": "word-write",
+    "before": "",
+    "after": "じ",
+    "answer": "九",
+    "reading": "く",
+    "boxes": 1,
+    "cue": "とけいが しめす じこく",
+    "targetChars": [
+      "九"
+    ],
+    "practiceOnly": true
+  },
+  {
+    "id": "k10-early-number-word-13",
+    "sectionId": "sec6-word-write",
+    "grade": 1,
+    "type": "handwriting",
+    "subtype": "word-write",
+    "before": "",
+    "after": "まい",
+    "answer": "八",
+    "reading": "はち",
+    "boxes": 1,
+    "cue": "いろがみの まいすう",
+    "targetChars": [
+      "八"
+    ],
+    "practiceOnly": true
+  },
+  {
+    "id": "k10-early-number-word-14",
+    "sectionId": "sec6-word-write",
+    "grade": 1,
+    "type": "handwriting",
+    "subtype": "word-write",
+    "before": "",
+    "after": "にん",
+    "answer": "九",
+    "reading": "きゅう",
+    "boxes": 1,
+    "cue": "あそぶ ともだちの にんずう",
+    "targetChars": [
+      "九"
+    ],
+    "practiceOnly": true
+  }
 ]

@@ -179,5 +179,322 @@
   {"id":"k9-format-kana-fill-27","sectionId":"kana-fill","type":"reading-choice","word":"電気","targetChars":["電","気"],"readingBefore":"で","readingAfter":"き","answer":"ん","choices":["ん","っ","に","き"],"practiceOnly":true},
   {"id":"k9-format-kana-fill-28","sectionId":"kana-fill","type":"reading-choice","word":"新聞","targetChars":["新","聞"],"readingBefore":"しん","readingAfter":"ん","answer":"ぶ","choices":["ぶ","ふ","ぷ","ぼ"],"practiceOnly":true},
   {"id":"k9-format-kana-fill-29","sectionId":"kana-fill","type":"reading-choice","word":"音楽","targetChars":["音","楽"],"readingBefore":"お","readingAfter":"がく","answer":"ん","choices":["ん","に","っ","な"],"practiceOnly":true},
-  {"id":"k9-format-kana-fill-30","sectionId":"kana-fill","type":"reading-choice","word":"昼休み","targetChars":["昼","休"],"readingBefore":"ひる","readingAfter":"すみ","answer":"や","choices":["や","ゃ","ゆ","よ"],"practiceOnly":true}
+  {"id":"k9-format-kana-fill-30","sectionId":"kana-fill","type":"reading-choice","word":"昼休み","targetChars":["昼","休"],"readingBefore":"ひる","readingAfter":"すみ","answer":"や","choices":["や","ゃ","ゆ","よ"],"practiceOnly":true},
+  {
+    "id": "k9-early-family-1",
+    "sectionId": "radical-writing",
+    "type": "group",
+    "radical": "木",
+    "radicalName": "きへん",
+    "items": [
+      {
+        "type": "handwriting",
+        "answer": "村",
+        "reading": "むら",
+        "before": "",
+        "after": "には やさいばたけが あります。",
+        "boxes": 1
+      },
+      {
+        "type": "handwriting",
+        "answer": "校",
+        "reading": "こう",
+        "before": "あさの しきで ",
+        "after": "かを うたいます。",
+        "boxes": 1
+      }
+    ],
+    "targetChars": [
+      "村",
+      "校"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true
+  },
+  {
+    "id": "k9-early-family-2",
+    "sectionId": "radical-writing",
+    "type": "group",
+    "radical": "木",
+    "radicalName": "きへん",
+    "items": [
+      {
+        "type": "handwriting",
+        "answer": "林",
+        "reading": "りん",
+        "before": "きが しげる ",
+        "after": "どうを あるきます。",
+        "boxes": 1
+      },
+      {
+        "type": "handwriting",
+        "answer": "校",
+        "reading": "こう",
+        "before": "やすみじかんに ",
+        "after": "ていで おにごっこを します。",
+        "boxes": 1
+      }
+    ],
+    "targetChars": [
+      "林",
+      "校"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true
+  },
+  {
+    "id": "k9-early-family-3",
+    "sectionId": "radical-writing",
+    "type": "group",
+    "radical": "木",
+    "radicalName": "きへん",
+    "items": [
+      {
+        "type": "handwriting",
+        "answer": "村",
+        "reading": "むら",
+        "before": "",
+        "after": "まつりで たいこを たたきます。",
+        "boxes": 1
+      },
+      {
+        "type": "handwriting",
+        "answer": "林",
+        "reading": "はやし",
+        "before": "はるの ",
+        "after": "では とりの こえが します。",
+        "boxes": 1
+      }
+    ],
+    "targetChars": [
+      "村",
+      "林"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true
+  },
+  {
+    "id": "k9-early-family-4",
+    "sectionId": "radical-writing",
+    "type": "group",
+    "radical": "口",
+    "radicalName": "くち",
+    "items": [
+      {
+        "type": "handwriting",
+        "answer": "名",
+        "reading": "な",
+        "before": "おかあさんの ",
+        "after": "まえを おしえて ください。",
+        "boxes": 1
+      },
+      {
+        "type": "handwriting",
+        "answer": "右",
+        "reading": "みぎ",
+        "before": "左手と ",
+        "after": "手を あわせます。",
+        "boxes": 1
+      }
+    ],
+    "targetChars": [
+      "名",
+      "左",
+      "手",
+      "右"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true
+  },
+  {
+    "id": "k9-early-family-5",
+    "sectionId": "radical-writing",
+    "type": "group",
+    "radical": "口",
+    "radicalName": "くち",
+    "items": [
+      {
+        "type": "handwriting",
+        "answer": "名",
+        "reading": "な",
+        "before": "むねに ",
+        "after": "ふだを つけます。",
+        "boxes": 1
+      },
+      {
+        "type": "handwriting",
+        "answer": "右",
+        "reading": "みぎ",
+        "before": "",
+        "after": "足で ボールを けります。",
+        "boxes": 1
+      }
+    ],
+    "targetChars": [
+      "名",
+      "右",
+      "足"
+    ],
+    "focusGrade": 1,
+    "practiceOnly": true
+  },
+  {
+    "id": "k9-early-family-6",
+    "sectionId": "radical-writing",
+    "type": "group",
+    "radical": "言",
+    "radicalName": "ごんべん",
+    "items": [
+      {
+        "type": "handwriting",
+        "answer": "読",
+        "reading": "よ",
+        "before": "すきな えほんを もう一ど ",
+        "after": "みかえします。",
+        "boxes": 1
+      },
+      {
+        "type": "handwriting",
+        "answer": "話",
+        "reading": "はな",
+        "before": "あそびの きまりを みんなで ",
+        "after": "しあいます。",
+        "boxes": 1
+      }
+    ],
+    "targetChars": [
+      "一",
+      "読",
+      "話"
+    ],
+    "focusGrade": 2,
+    "practiceOnly": true
+  },
+  {
+    "id": "k9-early-family-7",
+    "sectionId": "radical-writing",
+    "type": "group",
+    "radical": "言",
+    "radicalName": "ごんべん",
+    "items": [
+      {
+        "type": "handwriting",
+        "answer": "読",
+        "reading": "よ",
+        "before": "てがみを さいごまで ",
+        "after": "みおえました。",
+        "boxes": 1
+      },
+      {
+        "type": "handwriting",
+        "answer": "話",
+        "reading": "はな",
+        "before": "きのう 見た ものを ",
+        "after": "します。",
+        "boxes": 1
+      }
+    ],
+    "targetChars": [
+      "読",
+      "見",
+      "話"
+    ],
+    "focusGrade": 2,
+    "practiceOnly": true
+  },
+  {
+    "id": "k9-early-family-8",
+    "sectionId": "radical-writing",
+    "type": "group",
+    "radical": "儿",
+    "radicalName": "ひとあし",
+    "items": [
+      {
+        "type": "handwriting",
+        "answer": "元",
+        "reading": "げん",
+        "before": "きょうも ",
+        "after": "気に あそびます。",
+        "boxes": 1
+      },
+      {
+        "type": "handwriting",
+        "answer": "光",
+        "reading": "ひか",
+        "before": "スイッチを おすと おもちゃが ",
+        "after": "ります。",
+        "boxes": 1
+      }
+    ],
+    "targetChars": [
+      "元",
+      "気",
+      "光"
+    ],
+    "focusGrade": 2,
+    "practiceOnly": true
+  },
+  {
+    "id": "k9-early-family-9",
+    "sectionId": "radical-writing",
+    "type": "group",
+    "radical": "言",
+    "radicalName": "ごんべん",
+    "items": [
+      {
+        "type": "handwriting",
+        "answer": "記",
+        "reading": "き",
+        "before": "入がく ",
+        "after": "ねんの しゃしんを とります。",
+        "boxes": 1
+      },
+      {
+        "type": "handwriting",
+        "answer": "読",
+        "reading": "よ",
+        "before": "せんせいが かいた わけを ",
+        "after": "みます。",
+        "boxes": 1
+      }
+    ],
+    "targetChars": [
+      "入",
+      "記",
+      "読"
+    ],
+    "focusGrade": 2,
+    "practiceOnly": true
+  },
+  {
+    "id": "k9-early-family-10",
+    "sectionId": "radical-writing",
+    "type": "group",
+    "radical": "言",
+    "radicalName": "ごんべん",
+    "items": [
+      {
+        "type": "handwriting",
+        "answer": "記",
+        "reading": "き",
+        "before": "てんきの ",
+        "after": "ごうを ノートに かきます。",
+        "boxes": 1
+      },
+      {
+        "type": "handwriting",
+        "answer": "話",
+        "reading": "はな",
+        "before": "あさの かいで すきな あそびの ことを ",
+        "after": "します。",
+        "boxes": 1
+      }
+    ],
+    "targetChars": [
+      "記",
+      "話"
+    ],
+    "focusGrade": 2,
+    "practiceOnly": true
+  }
 ]

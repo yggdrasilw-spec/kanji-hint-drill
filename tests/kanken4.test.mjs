@@ -120,3 +120,62 @@ test('筆跡の判定を自動正解・誤答・要確認に分け、旧字体�
   assert.equal(assessGrade4Writing('闘',model('鬪',.99),good).status,'review');
   assert.equal(assessGrade4Writing('二',model('ニ',.99),good).status,'review');
 });
+
+test('4級の熟語構成・部首・対義語と類義語は10小問の本番量セットを各2回分追加する',async()=>{
+  const [{grade4PracticeFull:fresh},{grade4PracticeFormats},{grade4PracticeExtra},{structureOptions},
+    {grade4MockQuestions},{secondGrade4Paper},{thirdGrade4Paper},{exposureIndex,questionFingerprints}]=await Promise.all([
+    import('../kanken4/grade4-practice-full.mjs'),import('../kanken4/grade4-practice-formats.mjs'),
+    import('../kanken4/grade4-practice-extra.mjs'),import('../kanken4/grade4-mock-build.mjs'),
+    import('../kanken4/grade4-mock-questions.mjs'),import('../kanken4/grade4-mock-paper2.mjs'),
+    import('../kanken4/grade4-mock-paper3.mjs'),import('../kanken/shared/kanken-unseen.mjs'),
+  ]);
+  const previous=[...grade4PracticeFormats,...grade4PracticeExtra,...grade4MockQuestions,
+    ...secondGrade4Paper.questions,...thirdGrade4Paper.questions];
+  const known=exposureIndex(previous.map(q=>[q.id,questionFingerprints(q)]));
+  const words=new Map(['structure','radical-pair','relations'].map(section=>[
+    section,new Set(previous.filter(q=>q.sectionId===section).flatMap(q=>section==='relations'?
+      [q.word,(q.before+q.answer+q.after).split(' ― ').at(-1)]:[q.word])),
+  ]));
+  const paths=char=>curriculum.glyphs[char]?.paths||references[char]||[];
+  validateGrade4Questions([...grade4PracticeFormats,...grade4PracticeExtra,...fresh],grade4.characters,paths);
+  assert.equal(fresh.length,60);
+  for(const [section,items] of Map.groupBy(fresh,q=>q.sectionId)){
+    const sets=Map.groupBy(items,q=>q.set);
+    assert.equal(sets.size,2);
+    for(const [set,qs] of sets){
+      assert.equal(qs.length,upperGradeFormats['4'].paper.sections.find(s=>s.id===section).count);
+      assert.ok(!previous.some(q=>q.practiceOnly&&q.sectionId===section&&q.set===set));
+      if(section==='structure'){
+        assert.deepEqual(structureOptions.map(c=>qs.filter(q=>q.answer===c).length),[2,2,2,2,2]);
+      }else if(section==='radical-pair'){
+        for(const q of qs){
+          assert.equal(q.radicalAnswerForm,'shape');
+          assert.equal(new Set(q.choices).size,4);
+          assert.ok(q.choices.every(c=>Array.from(c).length===1)&&q.choices.includes(q.answer));
+          assert.ok(q.radicalNumber>=1&&q.radicalNumber<=214);
+        }
+      }else{
+        const readingBank=new Set(qs.map(q=>q.reading));
+        assert.equal(readingBank.size,10);
+        assert.deepEqual(qs.map(q=>q.sampleGroup),[...Array(5).fill('対義語'),...Array(5).fill('類義語')]);
+        for(const q of qs){
+          assert.deepEqual(new Set(q.kanaBank),readingBank);
+          assert.equal(q.kanaBank.length,10);
+          assert.ok(q.blankWithoutReading&&q.boxes===1&&q.wordReading.includes(q.reading));
+          assert.ok(!(q.before+q.after).includes(q.answer));
+          assert.equal(q.relatedWord,(q.before+q.answer+q.after).split(' ― ').at(-1));
+        }
+      }
+    }
+  }
+  for(const q of fresh){
+    const fp=questionFingerprints(q);
+    assert.ok(q.practiceOnly&&!q.examOnly&&q.practiceInOrder&&fp.length&&!known.has(q.id,fp),q.id);
+    known.add(q.id,fp);
+    const seen=words.get(q.sectionId);
+    for(const term of [q.word,q.relatedWord].filter(Boolean)){
+      assert.ok(!seen.has(term),term);
+      seen.add(term);
+    }
+  }
+});

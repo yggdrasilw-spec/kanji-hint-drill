@@ -262,3 +262,50 @@ test('grade nine kana fill adds distinct one-character answers to the first unit
     }
   }
 });
+
+test('5・9・10級の序盤単元に本番2回分以上の候補を残し、追加練習を模試から分ける',async()=>{
+  const [{dedicatedPracticePool},{isUnitPracticeQuestion},{wholeGradeReadingPool},{wholeGradeWritingPool}]=await Promise.all([
+    import('../kanken/shared/kanken-mock-content.mjs'),import('../kanken/shared/unit-filter.mjs'),
+    import('../kanken/shared/kanken-grade-pools.mjs'),import('../kanken/shared/kanken-writing-pools.mjs'),
+  ]);
+  const configs=[
+    [5,'sound-pair','k5-early-sound-',[['g6-01',24]],16],
+    [9,'radical-writing','k9-early-family-',[['g2-01',24],['g2-02',24],['g2-03',28]],20],
+    [10,'sec6-word-write','k10-early-number-word-',[['g1-01',22]],14],
+  ];
+  for(const [grade,section,prefix,units,added] of configs){
+    const bank=bankFor(grade);
+    const candidates=bank.questions.filter(q=>q.sectionId===section&&!q.examLegacy&&!q.retired);
+    const pool=dedicatedPracticePool(candidates.filter(q=>!q.examOnly&&!isUnitPracticeQuestion(q)));
+    const fresh=pool.filter(q=>q.id.startsWith(prefix));
+    assert.equal(fresh.flatMap(parts).length,added);
+    for(const [unit,expected] of units){
+      const active=questionsThrough(wholeGradeWritingPool(wholeGradeReadingPool(pool,unit),unit),curriculum,bank.schoolGrade,unit);
+      assert.equal(active.flatMap(parts).length,expected,grade+' '+unit);
+      assert.ok(active.flatMap(parts).length>=20,grade+' '+unit);
+    }
+    const radicals={木:'木村林校',口:'名右',言:'読話記',儿:'元光先'};
+    const existing=exposureIndex(candidates.filter(q=>!q.id.startsWith(prefix)).map(q=>[q.id,questionFingerprints(q)]));
+    let classified={};
+    for(const q of fresh){
+      assert.ok(q.practiceOnly&&!q.examOnly&&!q.mockDedicated,q.id);
+      assert.ok(q.targetChars.every(c=>curriculum.glyphs[c]?.grade<=bank.schoolGrade),q.id);
+      const fp=questionFingerprints(q);
+      assert.ok(fp.length&&!existing.has(q.id,fp),q.id);
+      existing.add(q.id,fp);
+      if(grade===5){
+        assert.equal(new Set(q.choices).size,4);
+        assert.ok(q.choices.includes(q.answer)&&q.referenceReading.split('・').length===2&&q.explanation);
+        classified[q.answer]=(classified[q.answer]||0)+1;
+      }else if(grade===9){
+        assert.equal(q.items.length,2);
+        assert.equal(new Set(q.items.map(p=>p.answer)).size,2);
+        assert.ok(q.radicalName&&q.items.every(p=>p.boxes===1&&radicals[q.radical]?.includes(p.answer)));
+      }else{
+        assert.equal(q.boxes,1);
+        assert.ok('一二三四五六七八九十'.includes(q.answer)&&q.cue);
+      }
+    }
+    if(grade===5)assert.deepEqual(classified,{'音・音':6,'音・訓':4,'訓・音':3,'訓・訓':3});
+  }
+});
