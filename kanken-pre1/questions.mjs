@@ -28,6 +28,7 @@ import * as balancedCoverage from './practice-balanced-coverage.mjs';
 import * as usagePractice from './practice-usage.mjs';
 import * as practicalPractice from './practice-practical.mjs';
 import * as variedPractice from './practice-varied.mjs';
+import * as extendedPractice from './practice-breadth2.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -463,12 +464,20 @@ priorPractice.push(
 );
 
 const makeVariedPractice=practiceBatch(priorPractice,'varied');
-export const practiceItems=[
-  ...priorPractice,
+priorPractice.push(
   ...characterPractice(priorPractice,variedPractice,'varied'),
   ...commonPractice(makeVariedPractice,[variedPractice.common.slice(0,4),variedPractice.common.slice(4)]),
   ...idiomPractice(makeVariedPractice,[variedPractice.idioms.slice(0,5),variedPractice.idioms.slice(5)]),
   ...makeVariedPractice('jukujikun',variedPractice.jukujikun.map(row=>({group:0,...readRow(row)}))),
+);
+
+const makeExtendedPractice=practiceBatch(priorPractice,'breadth2');
+export const practiceItems=[
+  ...priorPractice,
+  ...characterPractice(priorPractice,extendedPractice,'breadth2'),
+  ...commonPractice(makeExtendedPractice,[extendedPractice.common]),
+  ...idiomPractice(makeExtendedPractice,[extendedPractice.idioms]),
+  ...makeExtendedPractice('jukujikun',extendedPractice.jukujikun.map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
