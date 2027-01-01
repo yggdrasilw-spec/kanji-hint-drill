@@ -2677,7 +2677,8 @@ test('pre-one depth-three practice keeps distinct options, contextual readings a
       for(const part of q.items||[q]) assert.equal(markReading(part,part.answer).status,'correct',q.id);
     }
   }
-  assert.deepEqual([...used].sort(),Object.keys(guides).sort());
+  const retiredCorrectionGuides=new Set(['悩','穐']);
+  assert.deepEqual([...used].sort(),Object.keys(guides).filter(char=>!retiredCorrectionGuides.has(char)).sort());
   for(const [char,strokes] of Object.entries(guides)){
     assert.ok(!curriculum[char]?.paths?.length&&!oldGuides[char],char);
     assert.ok(strokes.every(path=>typeof path==='string'&&/^[Mm]/u.test(path)),char);
@@ -3323,7 +3324,8 @@ test('pre-one lexical and documentary practice keeps distinct options, contextua
       for(const part of q.items||[q]) assert.equal(markReading(part,part.answer).status,'correct',q.id);
     }
   }
-  assert.deepEqual([...used].sort(),Object.keys(guides).sort());
+  const retiredCorrectionGuides=new Set(['互']);
+  assert.deepEqual([...used].sort(),Object.keys(guides).filter(char=>!retiredCorrectionGuides.has(char)).sort());
   for(const [char,strokes] of Object.entries(guides)){
     assert.ok(!curriculum[char]?.paths?.length&&!oldGuides[char],char);
     assert.ok(strokes.every(path=>typeof path==='string'&&/^[Mm]/u.test(path)),char);
@@ -3547,7 +3549,8 @@ test('pre-one balanced practice with contextual variants keeps distinct options,
       for(const part of q.items||[q]) assert.equal(markReading(part,part.answer).status,'correct',q.id);
     }
   }
-  assert.deepEqual([...used].sort(),Object.keys(guides).sort());
+  const retiredCorrectionGuides=new Set(['替']);
+  assert.deepEqual([...used].sort(),Object.keys(guides).filter(char=>!retiredCorrectionGuides.has(char)).sort());
   for(const [char,strokes] of Object.entries(guides)){
     assert.ok(!curriculum[char]?.paths?.length&&!oldGuides[char],char);
     assert.ok(strokes.every(path=>typeof path==='string'&&/^[Mm]/u.test(path)),char);
@@ -3868,7 +3871,8 @@ test('pre-one field and craft practice keeps distinct options, contextual readin
       for(const part of q.items||[q]) assert.equal(markReading(part,part.answer).status,'correct',q.id);
     }
   }
-  assert.deepEqual([...used].sort(),Object.keys(guides).sort());
+  const retiredCorrectionGuides=new Set(['窒']);
+  assert.deepEqual([...used].sort(),Object.keys(guides).filter(char=>!retiredCorrectionGuides.has(char)).sort());
   for(const [char,strokes] of Object.entries(guides)){
     assert.ok(!curriculum[char]?.paths?.length&&!oldGuides[char],char);
     assert.ok(strokes.every(path=>typeof path==='string'&&/^[Mm]/u.test(path)),char);
@@ -4384,4 +4388,25 @@ test('pre-one character coverage and field vocabulary practice keeps distinct op
   assert.ok(!Object.hasOwn(guides,'菟'));
   assert.ok(!added.some(q=>q.type==='handwriting'&&q.answer.includes('菟')));
   assert.equal(new Set(practiceItems.map(q=>q.id)).size,practiceItems.length);
+});
+
+test('pre-one correction keeps the original question IDs and uses context-specific homophones',async()=>{
+  const {practiceItems}=await import('../kanken-pre1/questions.mjs');
+  const examples=[
+    ['kp1-consolidation-correction-02','判囲','判範','範囲','はんい'],
+    ['kp1-precision2-correction-05','阻成','阻組','組成','そせい'],
+    ['kp1-context4-correction-02','琉子','琉粒','粒子','りゅうし'],
+    ['kp1-lexical4-correction-03','接嫡','嫡着','接着','せっちゃく'],
+  ];
+  for(const [id,misspelling,answer,word,reading] of examples){
+    const item=practiceItems.find(q=>q.id===id);
+    assert.equal(item.sectionId,'correction');
+    assert.equal(item.answer,answer);
+    assert.equal(item.word.split(misspelling).length,2);
+    assert.ok(item.explanation.includes(word+'（'+reading+'）'));
+    assert.equal(item.boxes,2);
+  }
+  const coating=practiceItems.find(q=>q.sectionId==='correction'&&q.word.includes('皮漠'));
+  assert.equal(coating.answer,'漠膜');
+  assert.ok(coating.explanation.includes('皮膜（ひまく）'));
 });
