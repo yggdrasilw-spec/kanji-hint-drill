@@ -125,6 +125,7 @@ const writing = `
 杖|つえ|坂道で休むとき、祖母は□をベンチの脇に立てかけた。|歩くときに体を支える棒。
 笠|かさ|山道を行く旅人が、竹を編んだ□を頭にかぶっている。|雨や日差しを防ぐため頭にかぶるもの。
 鵬|ほう|中国の古典『荘子』で、北の海にいた巨大な魚が姿を変えた鳥を□と呼ぶ。|『荘子』に登場する大きな鳥。
+碓|うす|石の受け皿に米を入れ、長い棒の端を足で踏むと反対側の杵が持ち上がる。この足踏み式の道具を□と呼ぶ。|足や水の力を使って穀物をつく道具。
 `;
 
 const rows = source => source.trim().split('\n').map(line=>line.split('|'));
@@ -139,7 +140,8 @@ function drills(source,sectionId,firstSet,writingForm) {
     return {
       id:'kp1-linked-'+sectionId+'-'+(index+1),gradeId:'pre1',sectionId,
       set:firstSet+Math.floor(index/10),practiceOnly:true,practiceInOrder:true,
-      before,after,explanation:char+'（'+[kana,alternates].filter(Boolean).join('・')+'）。'+meaning,...fields,
+      before,after,...(char==='碓' ? {instruction:'足踏み式の道具を指す専用の漢字を一字書きましょう。'} : {}),
+      explanation:char+'（'+[kana,alternates].filter(Boolean).join('・')+'）。'+meaning,...fields,
     };
   });
 }

@@ -15,6 +15,13 @@ import {secondGrade4Paper} from '../kanken4/grade4-mock-paper2.mjs';
 import {thirdGrade4Paper} from '../kanken4/grade4-mock-paper3.mjs';
 import {radicalReviewPractice} from '../kanken/shared/linked-radical-practice.mjs';
 
+import {readFileSync} from 'node:fs';
+import {pre2LinkedPractice,grade2LinkedPractice} from '../kanken/shared/linked-literacy-practice.mjs';
+import {practiceItems as pre2Practice} from '../kanken-pre2/practice.mjs';
+import {practiceItems as grade2Practice} from '../kanken2/practice.mjs';
+import {papers as pre2Papers} from '../kanken-pre2/papers.mjs';
+import {papers as grade2Papers} from '../kanken2/papers.mjs';
+
 const curriculum = {
   grades:[{grade:1},{grade:5},{grade:6}],
   glyphs:{一:{grade:1},姿:{grade:6},認:{grade:6},筋:{grade:6},改:{grade:4},整:{grade:3},健:{grade:4},
@@ -219,5 +226,42 @@ test('準1級の別文脈の練習は模試の一字課題に対応し、模試�
       assert.equal(q.boxes,1);
       assert.equal((q.before+q.after).includes(q.answer),false,q.id);
     } else assert.equal(q.requireHiragana,true);
+  }
+});
+
+
+test('準2・2級の追加復習は同じ字と技能に対応し、固定模試と既存練習の重複を避ける',()=>{
+  const load = path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
+  const glyphs = load('data/curriculum.json').glyphs;
+  const pre2Scope = new Set([...Object.keys(glyphs),...load('kanken/data/upper-allocation.json')['4'],
+    ...load('kanken3/data/allocation.json'),...load('kanken-pre2/data/allocation.json')]);
+  const grade2Scope = new Set([...pre2Scope,...load('kanken2/data/allocation.json')]);
+  const guides = {...load('kanken-pre2/data/paths.json'),...load('kanken2/data/paths.json'),
+    ...load('kanken-pre2/data/coverage-round-paths.json')};
+  for (const [items,counts,scope,practice,papers] of [
+    [pre2LinkedPractice,[35,15],pre2Scope,pre2Practice,pre2Papers],
+    [grade2LinkedPractice,[29,12],grade2Scope,grade2Practice,grade2Papers],
+  ]) {
+    assert.deepEqual([...Map.groupBy(items,q=>q.sectionId).values()].map(rows=>rows.length),counts);
+    const fixed = papers.flatMap(paper=>paper.questions);
+    const signatures = [...fixed,...practice].map(q=>[q.id,reviewQuestionFingerprints(q)]);
+    assert.equal(distinctPracticeQuestions(items,signatures,items.length).length,items.length);
+    for (const q of items) {
+      const read = q.type==='reading-choice';
+      const target = read ? q.target : q.answer;
+      const skill = read ? 'reading' : 'writing';
+      assert.ok(q.practiceOnly && q.before && q.after,q.id);
+      assert.equal([...target].length,1,q.id);
+      assert.deepEqual((q.before+target+q.after).match(/\p{Unified_Ideograph}/gu).filter(c=>!scope.has(c)),[],q.id);
+      assert.ok(fixed.some(p=>(p.items || [p]).some(part=>
+        read ? part.type==='reading-choice' && part.target===target : part.type==='handwriting' && part.answer===target)),q.id);
+      assert.deepEqual(kanjiPracticePool({questions:practice},target,skill,new Set(fixed.map(item=>item.id))),[],q.id);
+      assert.deepEqual(kanjiPracticePool({questions:items},target,skill,new Set()),[q]);
+      if (!read) {
+        assert.equal(q.boxes,1,q.id);
+        assert.ok((glyphs[target]?.paths || guides[target])?.length,q.id);
+        assert.equal((q.before+q.after).includes(target),false,q.id);
+      }
+    }
   }
 });

@@ -24,7 +24,7 @@ try {
     mock ? null : import('./practice-guide-loader.mjs'),
     load('../kanken/grade-page.html','text'),load('../data/curriculum.json'),load('./data/paths.json'),
     load('../kanken-pre2/data/paths.json'),load('../kanken2/data/paths.json'),
-    mock ? null : import('./practice-linked-review.mjs'),
+    mock ? null : import('./practice-linked-review.mjs?v=linked-literacy'),
   ]);
   const {mockPapers,mockSections,practiceSections}=bank;
   const practiceItems = mock ? [] : [...bank.practiceItems,...reviewBank.linkedReviewPractice];

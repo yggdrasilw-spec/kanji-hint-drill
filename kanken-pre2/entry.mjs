@@ -1,7 +1,7 @@
 import {startKanken} from '../kanken/shared/kanken-app.mjs?v=linked-review';
 import {judgeGrade4Writing as judgeWriting} from '../kanken4/grade4-writing.mjs';
 import {gradePre2,gradePre2Scope,mockSections,practiceSections} from './format.mjs';
-import {practiceItems} from './practice.mjs?v=coverage-round-5';
+import {practiceItems as regularPractice} from './practice.mjs?v=coverage-round-5';
 import {papers} from './papers.mjs';
 
 const $ = id => document.getElementById(id);
@@ -23,6 +23,8 @@ function layoutKanaBank(root) {
 
 try {
   const mock = document.body.hasAttribute('data-pre2-mock');
+  const linkedPractice = mock ? [] : (await import('../kanken/shared/linked-literacy-practice.mjs')).pre2LinkedPractice;
+  const practiceItems = mock ? [] : [...regularPractice,...linkedPractice];
   const [markup,curriculum,upper,grade3,allocation,references,reviewPaths] = await Promise.all([
     load('../kanken/grade-page.html','text'),load('../data/curriculum.json'),
     load('../kanken/data/upper-allocation.json'),load('../kanken3/data/allocation.json'),
