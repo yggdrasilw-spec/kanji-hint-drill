@@ -6,6 +6,7 @@ import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review
 
 const readingSections=new Set(['reading','reading-pair','sec1-reading']);
 const kanaSections=new Set(['kana-fill','sec5-fill']);
+const writingSections=new Set(['sentence-writing','sec7-sentence-write','okurigana']);
 const parts=q=>q.items||q.pair||[q];
 const plainWord=word=>word.normalize('NFKC').replace(/\s/gu,'');
 const normalize=value=>normalizeReading(value ?? '');
@@ -80,9 +81,29 @@ function kanaTarget(q,p,index) {
     context:q.reviewSentence||''};
 }
 
+function writingTarget(q,p) {
+  if (!writingSections.has(q.sectionId) || (p.type||q.type)!=='handwriting' ||
+      q.radical || !p.answer || [...p.answer].length!==p.boxes) return null;
+  const reading=normalize(p.reading);
+  if (!kanaText.test(reading)) return null;
+  if (q.sectionId==='okurigana') {
+    const tail=normalize(p.kanaTail);
+    if (!kanaText.test(tail) || !reading.endsWith(tail) || tail.length>=reading.length) return null;
+    const word=p.answer+tail;
+    const kind=p.givenKanji ? 'shown' : 'recall';
+    return {family:'okurigana',kind,key:'okurigana/'+word+'/'+reading+'/'+kind,word,reading,
+      kanji:p.answer,tail,stem:reading.slice(0,-tail.length),givenKanji:p.givenKanji,boxes:p.boxes,
+      requireWholeAnswer:p.requireWholeAnswer,requireHiragana:p.requireHiragana,
+      acceptedKanaTails:p.acceptedKanaTails};
+  }
+  if (p.kanaTail || p.givenKanji || p.boxes<2 || !/^\p{Unified_Ideograph}+$/u.test(p.answer)) return null;
+  const word=p.answer;
+  return {family:'writing',kind:String(p.boxes),key:'writing/'+word+'/'+reading,word,reading,boxes:p.boxes};
+}
+
 export function elementaryLanguageTarget(q,index=0) {
   const p=parts(q)[index];
-  return p ? readingTarget(q,p,index)||kanaTarget(q,p,index) : null;
+  return p ? readingTarget(q,p,index)||kanaTarget(q,p,index)||writingTarget(q,p) : null;
 }
 
 export function elementaryLanguageErrors(result,byId) {
@@ -108,7 +129,7 @@ export function elementaryLanguageCandidates(practice,mocks) {
   const exam=exposureIndex();
   const kanaKeys=new Set();
   for (const q of mocks) {
-    if (!readingSections.has(q.sectionId) && !kanaSections.has(q.sectionId)) continue;
+    if (!readingSections.has(q.sectionId) && !kanaSections.has(q.sectionId) && !writingSections.has(q.sectionId)) continue;
     exam.add(q.id,questionFingerprints(q));
     if (kanaSections.has(q.sectionId)) {
       parts(q).forEach((_,index)=>{
@@ -120,7 +141,7 @@ export function elementaryLanguageCandidates(practice,mocks) {
   return practice.flatMap(q=>{
     if (!q.practiceOnly || q.items || q.pair || q.examOnly || q.examLegacy || q.retired || q.cue) return [];
     const target=elementaryLanguageTarget(q);
-    if (!target || (target.family==='reading' && !(q.before || q.after))) return [];
+    if (!target || (target.family!=='kana' && !(q.before || q.after))) return [];
     const signatures=questionFingerprints(q);
     // An authored sentence can reuse a blank position because it adds a new cue.
     // A bare kana blank with the same word and position is still the mock prompt.
@@ -136,8 +157,7 @@ export function elementaryLanguagePractice(candidates,target,mode,limit=3) {
   const results=[];
   for (const {q,target:next} of candidates) {
     if (next.family!==target.family || next.kind!==target.kind) continue;
-    if (mode==='same' ? next.word!==target.word ||
-        (target.family==='reading' ? next.reading!==target.reading : next.key!==target.key) :
+    if (mode==='same' ? next.key!==target.key :
         next.word===target.word || words.has(next.word)) continue;
     const signatures=questionFingerprints(q);
     if (seen.has(q.id,signatures)) continue;

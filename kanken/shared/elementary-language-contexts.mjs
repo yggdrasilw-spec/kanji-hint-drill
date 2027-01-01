@@ -1,4 +1,5 @@
-import {elementaryLanguageTarget} from './elementary-language-review.mjs';
+import {elementaryLanguageTarget} from './elementary-language-review.mjs?v=elementary-writing-review';
+import {elementaryWritingContexts} from './elementary-writing-contexts.mjs';
 
 const wordRows=`
 二人|ふたり|うちでは、□で ひとつの 本を よんだ。
@@ -281,7 +282,7 @@ export function elementaryLanguageContexts(bank,curriculum,existing) {
     return [{id:'elementary-word-context-'+grade+'-'+(index+1),sectionId:readingSection,
       type:'reading-choice',target:word,answer:reading,before,after,practiceOnly:true}];
   });
-  if (grade!==9 && grade!==10) return words;
+  if (grade!==9 && grade!==10) return [...words,...elementaryWritingContexts(bank,curriculum,existing,wordRows)];
   const used=new Set();
   const kana=[];
   for (const q of bank.questions) {

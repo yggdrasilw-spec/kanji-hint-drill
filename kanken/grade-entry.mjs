@@ -1,5 +1,5 @@
-import {startKanken} from './shared/kanken-app.mjs?v=elementary-language-review';
-import {elementaryLanguageContexts} from './shared/elementary-language-contexts.mjs';
+import {startKanken} from './shared/kanken-app.mjs?v=elementary-writing-review';
+import {elementaryLanguageContexts} from './shared/elementary-language-contexts.mjs?v=elementary-writing-review';
 
 async function download(path) {
   const response = await fetch(new URL(path,import.meta.url));

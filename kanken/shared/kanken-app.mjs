@@ -21,8 +21,8 @@ import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseRe
 import {elementaryFormatCandidates,elementaryFormatErrors,elementaryFormatPractice,elementaryHomophoneNote} from './elementary-format-review.mjs';
 import {migrateElementaryHomophones} from './elementary-homophone-revision.mjs';
 import {renderElementaryStrokeReview} from './elementary-stroke-review-view.mjs';
-import {elementaryLanguageCandidates} from './elementary-language-review.mjs';
-import {renderElementaryLanguageReview} from './elementary-language-review-view.mjs';
+import {elementaryLanguageCandidates} from './elementary-language-review.mjs?v=elementary-writing-review';
+import {renderElementaryLanguageReview} from './elementary-language-review-view.mjs?v=elementary-writing-review';
 import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review-2';
 import {renderKanjiReview} from './kanji-review-view.mjs?v=fixed-context-finish';
 import {dedicatedUnitPractice, isUnitPracticeQuestion, questionsThrough, unitsFor} from './unit-filter.mjs?v=20261220-12';
@@ -813,8 +813,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         marks.push({status:'unavailable',text:'読み取れませんでした。お手本と比べてください。'});
       }
     }
+    const acceptedTails=prototype || (!session.mock && elementaryReviewSlot?.startsWith('language/')) ?
+      part.acceptedKanaTails || [] : [];
     if (part.kanaTail && ((part.requireHiragana && !isHiragana(tail)) ||
-        ![part.kanaTail,...(prototype ? part.acceptedKanaTails || [] : [])].includes(normalizeReading(tail)))) {
+        ![part.kanaTail,...acceptedTails].includes(normalizeReading(tail)))) {
       return {status:'wrong',text:'送り仮名は「' + part.kanaTail + '」です。'};
     }
     if (part.kanaTail && part.requireWholeAnswer && marks[0]?.status === 'blank') {

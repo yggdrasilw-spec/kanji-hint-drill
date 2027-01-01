@@ -1,5 +1,5 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=elementary-language-review';
-import {elementaryLanguageContexts} from '../kanken/shared/elementary-language-contexts.mjs';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=elementary-writing-review';
+import {elementaryLanguageContexts} from '../kanken/shared/elementary-language-contexts.mjs?v=elementary-writing-review';
 import {assignedElementaryPractice} from '../kanken/shared/elementary-shared-review.mjs?v=elementary-repeat-contexts-6';
 
 async function readJSON(url) {

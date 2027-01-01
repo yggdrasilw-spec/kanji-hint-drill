@@ -318,3 +318,66 @@ test('elementary language review keeps whole words and individual kana blanks di
   assert.equal(markReading(exercise,'よ').status,'wrong');
   assert.equal(markReading(exercise,'ょ').status,'correct');
 });
+
+
+test('elementary word writing and okurigana keep the exact assessed answer and practice skill', async ()=>{
+  const {elementaryLanguageTarget,elementaryLanguageErrors,elementaryLanguageCandidates,elementaryLanguagePractice}=await import('../kanken/shared/elementary-language-review.mjs');
+  const {elementaryLanguageContexts}=await import('../kanken/shared/elementary-language-contexts.mjs');
+  const {collectKanjiReview,kanjiReviewVersion}=await import('../kanken/shared/kanji-review.mjs');
+  const word={id:'word',sectionId:'sentence-writing',type:'handwriting',answer:'正答',reading:'せいとう',boxes:2,
+    before:'二つの',after:'を確かめる。'};
+  const same={...word,id:'same',before:'解説と',after:'を読みくらべた。',practiceOnly:true};
+  const homophone={...same,id:'other',answer:'政党',before:'新しい',after:'をつくった。'};
+  const shown={id:'shown',sectionId:'okurigana',type:'handwriting',answer:'大',reading:'おおきい',boxes:1,
+    givenKanji:'大',kanaTail:'きい',before:'今年は',after:'実がなった。'};
+  const recall={...shown,id:'recall',givenKanji:undefined,before:'池に',after:'魚がいた。',practiceOnly:true};
+  const shownPractice={...shown,id:'shown-practice',before:'とびらの横に',after:'かがみがある。',practiceOnly:true};
+  const candidates=elementaryLanguageCandidates([same,homophone,recall,shownPractice,
+    {...word,id:'copy',practiceOnly:true}], [word,shown]);
+  const target=elementaryLanguageTarget(word);
+  assert.equal(target.key,'writing/正答/せいとう');
+  assert.deepEqual(elementaryLanguagePractice(candidates,target,'same'),[same]);
+  assert.deepEqual(elementaryLanguagePractice(candidates,target,'other'),[homophone]);
+  assert.equal(elementaryLanguageTarget({...word,answer:'正',boxes:1}),null);
+  const suffixTarget=elementaryLanguageTarget(shown);
+  assert.deepEqual([suffixTarget.kanji,suffixTarget.stem,suffixTarget.tail],['大','おお','きい']);
+  assert.deepEqual(elementaryLanguagePractice(candidates,suffixTarget,'same'),[shownPractice]);
+  assert.deepEqual(elementaryLanguagePractice(candidates,elementaryLanguageTarget(recall),'same'),[recall]);
+
+  const byId=new Map([[word.id,word],[shown.id,shown]]);
+  const result={mock:true,kanjiReviewVersion,rows:[word,shown].map(q=>({
+    id:q.id,sectionId:q.sectionId,marks:[{status:'wrong'}],
+  }))};
+  assert.equal(collectKanjiReview(result,byId,curriculum,[]).errors.length,0);
+  assert.deepEqual(elementaryLanguageErrors(result,byId).map(e=>e.target.key),[target.key,suffixTarget.key]);
+  assert.deepEqual(elementaryLanguageErrors({...result,rows:[{...result.rows[0],assisted:true}]},byId),[]);
+
+  for (const grade of [5,6,7,8]) {
+    const dir='kanken'+grade+'/data/';
+    const raw=read(dir+'questions.json');
+    const bank=[addPracticeContent,expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections]
+      .reduce((bank,fn)=>fn(bank,curriculum),{...raw,questions:[...raw.questions,...(grade>=7?read(dir+'whole-practice.json'):[]),
+        ...read(dir+'unit-practice.json')]});
+    const mocks=bank.questions.filter(q=>!q.practiceOnly);
+    const existing=elementaryLanguageCandidates(bank.questions,mocks);
+    const added=elementaryLanguageContexts(bank,curriculum,existing);
+    assert.equal(new Set(added.map(q=>q.id)).size,added.length);
+    const practice=[...existing,...elementaryLanguageCandidates(added,mocks)];
+    for (const seed of [8,17,93,221]) {
+      const drawing=mockQuestions(bank,rng(seed));
+      assert.deepEqual(mockQuestions({...bank,questions:[...bank.questions,...added]},rng(seed)),drawing);
+      for (const q of drawing) for (const [index,part] of parts(q).entries()) {
+        if(q.sectionId!=='okurigana' && !(q.sectionId==='sentence-writing' && part.boxes>1)) continue;
+        const t=elementaryLanguageTarget(q,index);
+        assert.ok(t,q.id);
+        const sameQuestion=elementaryLanguagePractice(practice,t,'same',1)[0];
+        const otherQuestion=elementaryLanguagePractice(practice,t,'other',1)[0];
+        assert.ok(sameQuestion&&otherQuestion,q.id+' '+t.key);
+        assert.equal(elementaryLanguageTarget(sameQuestion).key,t.key,q.id);
+        assert.equal(sameQuestion.boxes,part.boxes,q.id);
+        assert.notEqual(elementaryLanguageTarget(otherQuestion).word,t.word,q.id);
+        assert.equal(elementaryLanguageTarget(otherQuestion).kind,t.kind,q.id);
+      }
+    }
+  }
+});

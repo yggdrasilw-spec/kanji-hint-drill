@@ -1,4 +1,4 @@
-import {elementaryLanguageErrors,elementaryLanguagePractice,kanaSkillLabels} from './elementary-language-review.mjs';
+import {elementaryLanguageErrors,elementaryLanguagePractice,kanaSkillLabels} from './elementary-language-review.mjs?v=elementary-writing-review';
 import {vocabularyDefinition} from './kanken-vocabulary-hints.mjs?v=elementary-language-review';
 
 function node(tag,text,className) {
@@ -40,9 +40,15 @@ export function renderElementaryLanguageReview(result,byId,getCandidates,openQue
   if (!errors.length) return null;
   const candidates=getCandidates();
   const panel=node('div');
+  const headings={
+    reading:'ことば全体の 読みをふくしゅう',
+    kana:'かなの あなうめをふくしゅう',
+    writing:'ことば全体の 書き取りをふくしゅう',
+    okurigana:'送り仮名をふくしゅう',
+  };
   for (const [family,entries] of Map.groupBy(errors,error=>error.target.family)) {
     const section=node('section','','kanji-review');
-    const title=node('h2',family==='reading' ? 'ことば全体の 読みをふくしゅう' : 'かなの あなうめをふくしゅう');
+    const title=node('h2',headings[family]);
     title.id='elementary-language-review-'+family;
     section.setAttribute('aria-labelledby',title.id);
     const list=node('ul','','kanji-review-list');
@@ -55,12 +61,19 @@ export function renderElementaryLanguageReview(result,byId,getCandidates,openQue
       item.append(node('p',refs.map(({rowIndex,index,group})=>'問題'+(rowIndex+1)+(group?'の'+(index+1):'')).join('・')));
       const details=node('details');
       const meaning=vocabularyDefinition(target.word,target.reading)||localDefinitions[target.word+'/'+target.reading];
-      details.append(node('summary',meaning?'読みと いみを確かめる':'ことばの 読みを確かめる'),
+      const writing=family==='writing'||family==='okurigana';
+      const summary=writing ? 'ことばの 書き方を確かめる' : meaning?'読みと いみを確かめる':'ことばの 読みを確かめる';
+      details.append(node('summary',summary),
         node('p',target.word+'（'+target.reading+'）'));
       if (family==='kana') {
         details.append(node('p',target.left+'□'+target.right+' の □には「'+target.letter+'」が 入ります。'));
         const reason=spellingNote(target);
         if (reason) details.append(node('p',reason));
+      } else if (family==='okurigana') {
+        details.append(node('p','「'+target.stem+'」は 漢字の「'+target.kanji+'」。そのあとに「'+target.tail+'」を書きます。'));
+        if (target.givenKanji) details.append(node('p','この形式では 最初に 漢字の手がかりが 出ます。'));
+      } else if (family==='writing') {
+        details.append(node('p','このことばは、漢字 '+target.boxes+'字で 書きます。'));
       } else if (target.aliases.length>1) {
         details.append(node('p','記録されている読み　'+target.aliases.join('・')));
       }
@@ -70,8 +83,10 @@ export function renderElementaryLanguageReview(result,byId,getCandidates,openQue
       item.append(details);
       for (const mode of ['same','other']) {
         const questions=elementaryLanguagePractice(candidates,target,mode,mode==='same'?1:3);
-        const text=mode==='same' ? '同じことばを別の文で練習' :
+        const text=mode==='same' ? (writing?'同じことばを別の文で書く':'同じことばを別の文で練習') :
           family==='kana' ? '別のことばで同じかなの練習' :
+            family==='okurigana' ? '別のことばの送り仮名を練習' :
+              family==='writing' ? '別のことばを書き取る' :
             target.kind==='place' ? '別の地名の読みを練習' : '別のことばの読みを練習';
         if (!questions.length) {
           if (mode==='same') item.append(node('p','同じことばは、上の「確かめる」から見直せます。'));
