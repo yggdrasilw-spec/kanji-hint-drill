@@ -82,6 +82,7 @@ import * as coverageThirteenPractice from './practice-coverage13.mjs';
 import * as coverageFourteenPractice from './practice-coverage14.mjs';
 import * as coverageFifteenPractice from './practice-coverage15.mjs';
 import * as scopeReview from './practice-scope-review.mjs';
+import * as formatRound from './practice-format-round.mjs';
 
 const practicePools = [
   ['reading',rows(practice.readDrills).map(readRow)],
@@ -151,9 +152,9 @@ function articlePractice(make,articles,sectionId,kind) {
   }));
 }
 
-function commonPractice(make,groups) {
+function commonPractice(make,groups,distractors=[]) {
   return make('common',groups.flatMap((rows,group)=>{
-    const kanaBank=rows.map(row=>row[1]).sort();
+    const kanaBank=[...rows.map(row=>row[1]),...(distractors[group]||[])].sort();
     return rows.map(([char,kana,first,second])=>({group,...ink(char,{
       before:first+'\n'+second+'\n解答欄　',after:'',blankWithoutReading:true,kanaBank,
       ...comment(char+'（'+kana+'）',first.replace('□',char)+' ／ '+second.replace('□',char)),
@@ -164,7 +165,7 @@ function relationPractice(make,groups) {
   return make('relations',groups.flatMap((list,group)=>relations(list.map(([word,,answer,kana,kind])=>[word,answer,kana,kind]))
     .map((q,index)=>({group,...q,kanaBank:q.sharedKanaBank,...comment(q.answer,list[index][5])}))));
 }
-function idiomPractice(make,groups) {
+function idiomPractice(make,groups,meaningGroups=groups) {
   const fill=groups.flatMap((list,group)=>
     list.map(([word,,offset,kana,note])=>{
       const start=Number(offset);
@@ -175,7 +176,7 @@ function idiomPractice(make,groups) {
         ...comment(word,note),
       })};
     }));
-  const meaning=groups.flatMap((list,group)=>
+  const meaning=meaningGroups.flatMap((list,group)=>
     list.map(([word,,offset,kana,note])=>({
       group:group+groups.length,type:'reading-choice',word:note,requireHiragana:true,answer:kana,
       kanaBank:list.map(([option,,start])=>option.slice(0,Number(start))+'〈'+
@@ -1296,9 +1297,22 @@ const throughCoverageFifteen=[
   ...makeCoverageFifteenPractice('jukujikun',(coverageFifteenPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
-export const practiceItems=[
+const throughScopeReview=[
   ...throughCoverageFifteen,
   ...characterPractice(throughCoverageFifteen,scopeReview,'scope-review'),
+];
+
+const makeFormatRound=practiceBatch(throughScopeReview,'format-round');
+export const practiceItems=[
+  ...throughScopeReview,
+  ...commonPractice(makeFormatRound,formatRound.common,formatRound.commonDistractors),
+  ...relationPractice(makeFormatRound,formatRound.relations),
+  ...idiomPractice(makeFormatRound,formatRound.idiomCompletion,formatRound.idiomMeaning),
+  ...proverbPractice(makeFormatRound,formatRound.proverbs,10),
+  ...onkunPractice(makeFormatRound,formatRound.onkun,5),
+  ...correctionPractice(makeFormatRound,formatRound.corrections),
+  ...articlePractice(makeFormatRound,formatRound.articles,'article-write','W'),
+  ...articlePractice(makeFormatRound,formatRound.articles,'article-read','R'),
 ];
 
 export {mockItems, mockPaper, mockPapers, mockSections} from './mock-questions.mjs';
