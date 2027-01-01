@@ -1,4 +1,4 @@
-import {kanjiReviewReasons} from './kanji-review.mjs?v=fixed-exact-review';
+import {kanjiReviewReasons} from './kanji-review.mjs?v=fixed-context-finish';
 
 const dateTime = value => new Date(value).toLocaleString('ja-JP',{dateStyle:'short',timeStyle:'short'});
 const skills = {reading:'読み',writing:'書き',radical:'部首',other:'その他の形式'};

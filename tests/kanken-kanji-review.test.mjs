@@ -309,3 +309,20 @@ test('上位の追加復習は全固定模試と重複せず、再利用は元�
     if(grade==='3')assert(practice.some(q=>q.id==='k4-x56-w-8352'));
   }
 });
+
+test('準1級の表外訓「将いる」は下線の「ひき」で採点し、二つの別文脈へ進める',async ()=>{
+  const original=pre1Papers.flatMap(p=>p.questions).find(q=>q.id==='kp1-m3-outside-07');
+  assert.equal(original.target,'将');
+  assert.match(original.after,/^いる/u);
+  assert.equal(original.answer,'ひき');
+  const practice=await fixedReviewPractice('pre1');
+  const exclusions=pre1Papers.flatMap(p=>p.questions.map(q=>[q.id,reviewQuestionFingerprints(q)]));
+  const candidates=fixedKanjiReviewPractice({questions:practice},'将','reading',exclusions,['ひき'],undefined,2);
+  assert.equal(candidates.length,2);
+  for(const q of candidates){
+    assert.equal(q.answer,'ひき');
+    assert.match(q.after,/^い[るて]/u,q.id);
+    assert(!q.before.includes('将'),q.id);
+    assert(q.practiceOnly,q.id);
+  }
+});

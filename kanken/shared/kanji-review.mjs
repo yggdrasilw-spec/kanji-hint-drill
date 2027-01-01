@@ -6,13 +6,13 @@ import {wordReadingFor} from './grade7-word-reading.mjs?v=elementary-word-review
 export const kanjiReviewVersion = 1;
 // Fixed papers keep their printed form and scoring. These slots are reviewed in context.
 const fixedReviewExceptions = new Map([
-  ['kp1-m3-outside-03/0','所謂（いわゆる）は語全体の表記を確かめる。'],
-  ['kp1-m2-outside-10/0','一に（ひとえに・いつに）は語の形と読みを確かめる。'],
-  ['kp1-m2-onkun-05/1','擢んでる（ぬきんでる）は送り仮名を含む表記を確かめる。'],
-  ['kp1-m1-sentence-writing-08/0','とりでには、砦・塞・寨の表記がある。'],
-  ['kp1-m2-sentence-writing-14/0','たこには、蛸・鮹の表記がある。'],
-  ['kp1-m2-sentence-writing-15/0','はえには、蝿・蠅の表記がある。'],
-  ['kp1-m2-article-write-04/0','燈は灯の旧字体。'],
+  ['kp1-m3-outside-03/0','「いわゆる」は「所謂」と語全体で読む熟字訓。'],
+  ['kp1-m2-outside-10/0','辞書の「一に」は「いつに」。「ひとえに」は同じ意味で使われる別の読みの語。'],
+  ['kp1-m2-onkun-05/1','辞書の表記は「擢んでる（ぬきんでる）」。「ぬき」が漢字部分で、「んでる」は送り仮名。'],
+  ['kp1-m1-sentence-writing-08/0','「とりで」には砦・塞・寨の表記がある。字形を見比べる。'],
+  ['kp1-m2-sentence-writing-14/0','ここで指す生き物の「たこ」には蛸・鮹の表記がある。'],
+  ['kp1-m2-sentence-writing-15/0','「はえ」は蠅とも書き、蝿はその異体字。'],
+  ['kp1-m2-article-write-04/0','燈は灯の旧字体。「ともしび」は火をともした明かりを指す。'],
 ]);
 
 export const fixedReviewException = (id,index) => fixedReviewExceptions.get(id+'/'+index);

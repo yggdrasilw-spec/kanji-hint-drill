@@ -243,6 +243,92 @@ pre1|w|紗|しゃ|薄く透ける□の反物を広げ、織り目を光に透�
 pre1|w|杖|つえ|濡れた石段で足を滑らせないよう、□をついて一段ずつ上がった。
 pre1|w|笠|かさ|日よけに編み□をかぶり、干した稲の向きを変えた。
 `.trim();
+const followup = `
+pre2|r|免|まぬか|先に代わりの部品を手配していたため、操業の中断を□れた。|まぬが
+pre2|w|削|けず|接合部の厚みを調べ、板の端を少しずつ□った。
+pre2|w|携|けい|遠方の学校と提□し、同じテーマを別々の地域で調査した。
+pre2|w|隔|へだ|二つの水槽を透明な板で□てて、水の動きを観察した。
+pre2|w|勘|かん|地図が手元になく、帰り道は記憶と□に頼った。
+pre2|w|籍|せき|この書□には、明治時代に作られた路線図が収められている。
+pre2|w|績|せき|改良した列車は、積雪地での運行実□を積んできた。
+pre2|w|怠|たい|理由なく仕事を休んだ日が重なり、勤□の記録を確認された。
+pre2|w|酔|よ|荒れた海で小舟が揺れ、乗っていた人が船に□った。
+pre2|w|繰|く|発表の順番が□り上がり、昼休みの直後になった。
+pre2|w|裂|さ|紙袋の底が□けて、中のリンゴが転がり出た。
+pre2|w|滑|なめ|二つの材料が□らかにつながるよう、継ぎ目を磨いた。
+pre2|w|排|はい|煙を外へ出すため、作業場に□気装置を取り付けた。
+pre2|w|昇|しょう|観測を始めると、正午に向かって気温が上□した。
+pre2|w|遭|そう|山で□難した登山者から、救助の要請があった。
+pre2|w|促|そく|商店会は、地元産の果物の販売を□進する催しを開いた。
+pre2|w|葬|そう|故人を見送る□儀には、遠方からも親しい人が集まった。
+2|r|霜|しも|融けかけた□が薄い氷になり、石畳が滑りやすくなっていた。
+2|w|頂|ちょう|管の□部に小さな穴を開け、上にたまった空気を逃がした。
+2|w|紛|ふん|説明の食い違いが小さな□争に発展し、第三者が仲介した。
+2|w|侮|ぶ|意見の相違があっても、相手を□辱する言葉は慎むべきだ。
+2|w|揺|よう|予期しない質問が続き、発表者の動□が声に表れた。
+2|r|憤|いきどお|投書には、公平でない制度に□る市民の声がつづられていた。
+2|r|粘|ねば|土が雨で□り、くつの底に大きな塊が付いた。
+2|r|施|ほどこ|窓枠に防水処理を□したので、雨が室内にしみこまなくなった。
+2|r|顧|かえり|自分の都合を□みず、先に隣人の避難を手伝った。
+2|w|研|と|職人は表面を水でぬらしながら刃を□いだ。
+2|w|煩|はん|申請に□雑な手続きが多く、窓口で必要書類を聞いた。
+2|w|憤|ふん|理不尽な決定に□りを覚えたが、意見書には事実だけを書いた。
+2|r|退|しりぞ|先頭の車が少し□くと、向かいのバスが曲がれた。
+2|r|襟|えり|制服の□に付いた印から、係の担当を見分けられる。
+2|w|宵|しょう|日が沈み、□闇が迫るころに門の明かりをともした。
+2|w|漬|つ|薄切りにした野菜を甘酢に□け、翌日に取り出した。
+2|w|陥|かん|設計の欠□を見つけ、製造前に部品の形を直した。
+pre1|r|寧|むし|外形を整えるより、□ろ骨組みの強さを優先すべきだ。
+pre1|r|固|もと|この集落では□より共同で水路を管理してきた。
+pre1|r|曽|かつ|沖の島には□て漁師の集落があり、石積みの跡だけが残っている。
+pre1|r|況|ま|静かな昼でも読みにくい文字だ。□して揺れる船内ではなおさらだ。
+pre1|r|襟|えり|外出の前に、鏡を見ながらシャツの□を整えた。
+pre1|r|識|しる|書簡の末尾に、返事を急ぐ理由を短く□した。
+pre1|r|率|おおむ|集計は□ね予定どおり進み、残っているのは遠方の二地区だけだ。
+pre1|r|私|ひそ|本人に知られないよう、家族は□かに祝賀会を準備した。
+pre1|r|進|たてまつ|使者が宮中に参じ、遠国の産物を□ったと日記にある。
+pre1|r|克|よ|石碑には、先人が□く職務を果たしたと刻まれていた。
+pre1|r|殊|こと|古い写真の中では、雪に埋もれた木橋の一枚が□に印象深かった。
+pre1|r|少|しばら|旅程を見直すため、茶屋の軒先で□く足を止めた。
+pre1|r|具|つぶさ|彼女は古地図を□に調べ、今は埋められた水路の跡を描き出した。
+pre1|r|幼|いとけな|大雪の日、□い弟の手を取って家路を急いだと祖母は語った。
+pre1|r|駿|すぐ|古い武芸の記録には、騎射に□れた者を選んだとある。
+pre1|r|酌|く|再会を祝う客たちは、囲炉裏のそばで酒を□み交わした。
+pre1|r|鴎|かもめ|船が防波堤を回ると、数羽の□が風に乗って舞い上がった。
+pre1|r|檀|まゆみ|冬が近づいた庭で、□の裂けた実から赤い種がのぞいていた。
+pre1|r|檜|ひのき|作業場に入ると、削りたての□の板から木の香りがした。
+pre1|r|簾|すだれ|夏の午後、竹の□越しに入る光が畳に細い筋を落とした。
+pre1|r|股|また|川の流れが二□に分かれる地点に、古い水門が残っている。
+pre1|r|虻|あぶ|日が高くなると、川辺の日なたに□が飛んできた。
+pre1|r|樫|かし|職人は丈夫な□の木を選び、道具の柄を作った。
+pre1|r|盃|さかずき|祖父は祝い事のときだけ、棚の奥にある銀の□を出した。
+pre1|r|鮫|さめ|海岸近くで□が目撃され、浜の遊泳が一時見合わせとなった。
+pre1|r|椋|むく|門のそばの□は春に小さな花を付け、秋には鳥が実を食べに来る。
+pre1|r|鉤|かぎ|天井の□にひもを渡し、籠を床から持ち上げた。
+pre1|r|旧|もと|資料館の建物は□、郵便局として使われていた。
+pre1|r|強|あなが|厳しい指摘も□ち的外れではなく、報告書を再確認することにした。
+pre1|r|容|い|理事会は住民の要望を□れ、遊歩道の照明を増やした。
+pre1|r|素|もと|叔父は□より手仕事が好きで、休日には家具を作っていた。
+pre1|r|詳|つまび|古文書の由来を□らかにするため、寄贈時の記録を調べた。
+pre1|r|将|ひき|記録には、一隊を□いて雪深い峠を越えた部隊長の名が残っている。
+pre1|r|将|ひき|沿岸の守備を命じられた指揮官が、兵を□いることになった。
+pre1|r|縁|よ|収穫が減ったのは、春の低温に□るところが大きい。
+pre1|r|措|お|作業の順序はひとまず□いて、まず人員を確保しよう。
+pre1|r|購|あがな|本を□う資金を集め、村に小さな文庫を開いたと記録されている。
+pre1|r|捲|まく|工房に入ると、職人は袖を□って作業台に向かった。
+pre1|r|禱|いの|航海の安全を□るため、人々は出港前に社へ参った。
+pre1|r|綜|す|役所では各地から届いた報告を□べ、一冊の年報にまとめた。
+pre1|r|坐|すわ|旅人は道端の石に□り、靴の中に入った小石を取り出した。
+pre1|r|歎|なげ|荒れた庭を見て、庭師は長い間手を入れられなかったことを□いた。
+pre1|r|艶|つや|使うたびに拭いた木の盆は、年月を経て深い□が出た。
+pre1|r|麻|あさ|荷物を包むため、丈夫な□の布を風呂敷代わりに使った。
+pre1|r|軒|のき|陽が傾くと、店の□からつるした風鈴がいっせいに鳴った。
+pre1|r|霞|かすみ|早春の□が晴れるにつれ、湖の向こうに山並みが現れた。
+pre1|r|葛|くず|河原の柵を覆った□に、紫色の花が咲いた。
+pre1|r|袖|そで|大きめの上着を選んだら、□が手の甲まで隠れた。
+pre1|r|翁|おきな|旅の話の終わりに、若者は村の□から古い地図を譲り受けた。
+`.trim();
+
 const references = `
 4|e|k7-shared-w-5305-writing-context-3
 4|u5|k5-elementary-wave3-g6-20-r-従-従-したが
@@ -308,14 +394,22 @@ pre2|x7|k4-x7-w-6f84
 const firstSet = {4:70,3:58,pre2:105,2:104,pre1:310};
 const rows = source => source.split('\n').map(line=>line.split('|'));
 
-export function authoredFixedReview(grade) {
-  return rows(text).filter(([g])=>g===grade).map(([,skill,char,kana,sentence,aliases],index)=>{
+function buildAuthored(source,grade,setStart,indexStart=0) {
+  return rows(source).filter(([g])=>g===grade).map(([,skill,char,kana,sentence,aliases],index)=>{
     const fields = skill==='r' ? reading([char,kana,sentence,aliases?.split('・')]) : writing([char,kana,sentence]);
-    return {...fields,id:'fixed-context-'+grade+'-'+skill+'-'+(index+1),gradeId:grade,
+    return {...fields,id:'fixed-context-'+grade+'-'+skill+'-'+(indexStart+index+1),gradeId:grade,
       sectionId:skill==='r'?'reading':'sentence-writing',practiceOnly:true,
-      set:firstSet[grade]+Math.floor(index/10),explanation:sentence.replace('□',char)+'（'+kana+'）。',
+      set:setStart+Math.floor(index/10),explanation:sentence.replace('□',char)+'（'+kana+'）。',
       ...(char==='碓'?{instruction:'足踏み式の道具を指す漢字を一字書きましょう。'}:{})};
   });
+}
+
+const previousLength = grade => rows(text).filter(([g])=>g===grade).length;
+const followupSet = grade => firstSet[grade]+Math.ceil(
+  (previousLength(grade)+rows(references).filter(([g])=>g===grade).length)/10);
+
+export function authoredFixedReview(grade) {
+  return [...buildAuthored(text,grade,firstSet[grade]),...buildAuthored(followup,grade,followupSet(grade),previousLength(grade))];
 }
 
 const fetchBank = async (path,fetchFile) => {
@@ -359,5 +453,5 @@ export async function fixedReviewPractice(grade,fetchFile=fetch) {
     });
   }));
   const reused = banks.flatMap(result=>result.status==='fulfilled'?result.value:[]);
-  return [...authored,...reused.map((q,index)=>({...q,set:firstSet[grade]+Math.floor((authored.length+index)/10)}))];
+  return [...authored,...reused.map((q,index)=>({...q,set:firstSet[grade]+Math.floor((previousLength(grade)+index)/10)}))];
 }
