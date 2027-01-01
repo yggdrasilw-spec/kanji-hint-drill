@@ -52,6 +52,7 @@ import * as usageTwoPractice from './practice-usage2.mjs';
 import * as lexicalThreePractice from './practice-lexical3.mjs';
 import * as practiceFour from './practice-practice4.mjs';
 import * as masteryPractice from './practice-mastery.mjs';
+import * as breadthThreePractice from './practice-breadth3.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -816,7 +817,7 @@ const throughPracticeFour=[
 ];
 
 const makeMasteryPractice=practiceBatch(throughPracticeFour,'mastery');
-export const practiceItems=[
+const throughMastery=[
   ...throughPracticeFour,
   ...characterPractice(throughPracticeFour,masteryPractice,'mastery'),
   ...commonPractice(makeMasteryPractice,[masteryPractice.common]),
@@ -828,6 +829,21 @@ export const practiceItems=[
   ...proverbPractice(makeMasteryPractice,masteryPractice.proverbs,7),
   ...onkunPractice(makeMasteryPractice,masteryPractice.onkun ?? [],6),
   ...makeMasteryPractice('jukujikun',(masteryPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeBreadthThreePractice=practiceBatch(throughMastery,'breadth3');
+export const practiceItems=[
+  ...throughMastery,
+  ...characterPractice(throughMastery,breadthThreePractice,'breadth3'),
+  ...commonPractice(makeBreadthThreePractice,[breadthThreePractice.common]),
+  ...relationPractice(makeBreadthThreePractice,[
+    breadthThreePractice.relations.filter(row=>row[4]==='対義語'),
+    breadthThreePractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeBreadthThreePractice,[breadthThreePractice.idioms]),
+  ...proverbPractice(makeBreadthThreePractice,breadthThreePractice.proverbs,7),
+  ...onkunPractice(makeBreadthThreePractice,breadthThreePractice.onkun ?? [],6),
+  ...makeBreadthThreePractice('jukujikun',(breadthThreePractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
