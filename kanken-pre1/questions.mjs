@@ -34,6 +34,7 @@ import * as diversePractice from './practice-diverse.mjs';
 import * as depthTwoPractice from './practice-depth2.mjs';
 import * as fluencyPractice from './practice-fluency.mjs';
 import * as appliedTwoPractice from './practice-applied2.mjs';
+import * as literacyPractice from './practice-literacy.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -530,7 +531,7 @@ priorPractice.push(
 );
 
 const makeAppliedTwoPractice=practiceBatch(priorPractice,'applied2');
-export const practiceItems=[
+const earlierPractice=[
   ...priorPractice,
   ...characterPractice(priorPractice,appliedTwoPractice,'applied2'),
   ...commonPractice(makeAppliedTwoPractice,[appliedTwoPractice.common]),
@@ -541,6 +542,20 @@ export const practiceItems=[
   ...idiomPractice(makeAppliedTwoPractice,[appliedTwoPractice.idioms.slice(0,5),appliedTwoPractice.idioms.slice(5)]),
   ...proverbPractice(makeAppliedTwoPractice,appliedTwoPractice.proverbs,7),
   ...makeAppliedTwoPractice('jukujikun',appliedTwoPractice.jukujikun.map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeLiteracyPractice=practiceBatch(earlierPractice,'literacy');
+export const practiceItems=[
+  ...earlierPractice,
+  ...characterPractice(earlierPractice,literacyPractice,'literacy'),
+  ...commonPractice(makeLiteracyPractice,[literacyPractice.common]),
+  ...relationPractice(makeLiteracyPractice,[
+    literacyPractice.relations.filter(row=>row[4]==='対義語'),
+    literacyPractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeLiteracyPractice,[literacyPractice.idioms.slice(0,5),literacyPractice.idioms.slice(5)]),
+  ...proverbPractice(makeLiteracyPractice,literacyPractice.proverbs,7),
+  ...makeLiteracyPractice('jukujikun',literacyPractice.jukujikun.map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{

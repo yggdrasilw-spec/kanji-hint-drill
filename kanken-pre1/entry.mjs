@@ -1,5 +1,5 @@
 import {startKanken} from '../kanken/shared/kanken-app.mjs?v=b4-full-2';
-import {practiceItems,mockPapers,practiceSections,mockSections} from './questions.mjs?v=applied2-practice-1';
+import {practiceItems,mockPapers,practiceSections,mockSections} from './questions.mjs?v=literacy-practice-1';
 import {confirmWriting} from './writing-policy.mjs';
 const $ = id => document.getElementById(id);
 const mock = document.body.hasAttribute('data-pre1-mock');
@@ -22,7 +22,7 @@ function formatPrompt(root) {
   }
 }
 try {
-  const [markup,curriculum,extra,pre2,grade2,rare,nonstandard,formatGuides,balancedGuides,crossGuides,meaningGuides,contextualGuides,registerGuides,reinforcementGuides,appliedGuides,readwriteGuides,literateGuides,coverageGuides,usageGuides,practicalGuides,variedGuides,extendedGuides,rangeGuides,diverseGuides,depthTwoGuides,fluencyGuides,appliedTwoGuides]=await Promise.all([
+  const [markup,curriculum,extra,pre2,grade2,rare,nonstandard,formatGuides,balancedGuides,crossGuides,meaningGuides,contextualGuides,registerGuides,reinforcementGuides,appliedGuides,readwriteGuides,literateGuides,coverageGuides,usageGuides,practicalGuides,variedGuides,extendedGuides,rangeGuides,diverseGuides,depthTwoGuides,fluencyGuides,appliedTwoGuides,literacyGuides]=await Promise.all([
     load('../kanken/grade-page.html','text'),load('../data/curriculum.json'),load('./data/paths.json'),
     load('../kanken-pre2/data/paths.json'),load('../kanken2/data/paths.json'),
     mock ? Promise.resolve({}) : load('./data/rare-paths.json'),
@@ -47,6 +47,7 @@ try {
     mock ? Promise.resolve({}) : load('./data/depth2-paths.json'),
     mock ? Promise.resolve({}) : load('./data/fluency-paths.json'),
     mock ? Promise.resolve({}) : load('./data/applied2-paths.json'),
+    mock ? Promise.resolve({}) : load('./data/literacy-paths.json'),
   ]);
   const shell=new DOMParser().parseFromString(markup,'text/html');
   const clone=id=>shell.getElementById(id).content.cloneNode(true);
@@ -93,7 +94,7 @@ try {
   },curriculum,{prototype:{
     grade:{id:'pre1',label:'準1級',paper:{timeLimitMinutes:60,maxScore:200,sections:outlineSections}},
     newCharacters:[...studied],newCharacterLabel:'この試作で扱う漢字',priorCharacterLabel:'その他の漢字',
-    paths:char=>curriculum.glyphs[char]?.paths||extra[char]||grade2[char]||pre2[char]||rare[char]||nonstandard[char]||formatGuides[char]||balancedGuides[char]||crossGuides[char]||meaningGuides[char]||contextualGuides[char]||registerGuides[char]||reinforcementGuides[char]||appliedGuides[char]||readwriteGuides[char]||literateGuides[char]||coverageGuides[char]||usageGuides[char]||practicalGuides[char]||variedGuides[char]||extendedGuides[char]||rangeGuides[char]||diverseGuides[char]||depthTwoGuides[char]||fluencyGuides[char]||appliedTwoGuides[char]||[],
+    paths:char=>curriculum.glyphs[char]?.paths||extra[char]||grade2[char]||pre2[char]||rare[char]||nonstandard[char]||formatGuides[char]||balancedGuides[char]||crossGuides[char]||meaningGuides[char]||contextualGuides[char]||registerGuides[char]||reinforcementGuides[char]||appliedGuides[char]||readwriteGuides[char]||literateGuides[char]||coverageGuides[char]||usageGuides[char]||practicalGuides[char]||variedGuides[char]||extendedGuides[char]||rangeGuides[char]||diverseGuides[char]||depthTwoGuides[char]||fluencyGuides[char]||appliedTwoGuides[char]||literacyGuides[char]||[],
     keepLastMockResult:true,trackReviewedProgress:true,judgeWriting:confirmWriting,loadWritingRecognizer:false,acceptedForms:{},
     papers:mock?new Map(mockPapers.map(paper=>[paper.id,paper])):undefined,formatPrompt,
   }});
