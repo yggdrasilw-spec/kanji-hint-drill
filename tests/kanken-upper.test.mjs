@@ -5966,7 +5966,7 @@ test('2級・準2級の既習字を直接問う練習と本番形式の組を追
   }
 });
 
-for(const round of [3,4]) test(`2級・準2級の片側不足と四つの本番形式を練習で補う（第${round}便）`,async()=>{
+for(const round of [3,4,5]) test(`2級・準2級の片側不足と追加練習の仕様を確認する（第${round}便）`,async()=>{
   const [{practiceItems:pre2},{papers:pre2Mock},{papers:twoMock}]=await Promise.all([
     import('../kanken-pre2/practice.mjs'),import('../kanken-pre2/papers.mjs'),import('../kanken2/papers.mjs'),
   ]);
@@ -5986,25 +5986,29 @@ for(const round of [3,4]) test(`2級・準2級の片側不足と四つの本番�
     .concat([...twoMock,...pre2Mock].flatMap(paper=>paper.questions));
   const index=exposureIndex(previous.map(q=>[q.id,signatures(q)]));
   const configurations=[
-    {rows:gradeTwoPractice,prior:[...school,...four,...three,...pre2Chars],own:twoChars,compoundPairs:4,singleSided:31},
-    {rows:pre2,prior:[...school,...four,...three],own:pre2Chars,compoundPairs:0,singleSided:56},
+    {rows:gradeTwoPractice,prior:[...school,...four,...three,...pre2Chars],own:twoChars,compoundPairs:4,singleSided:round===5?23:31,paired:round===5?51:40},
+    {rows:pre2,prior:[...school,...four,...three],own:pre2Chars,compoundPairs:0,singleSided:round===5?19:56,paired:round===5?50:40},
   ];
-  for(const {rows,prior,own,compoundPairs,singleSided} of configurations){
+  for(const {rows,prior,own,compoundPairs,singleSided,paired} of configurations){
     const added=rows.filter(isAdded), scope=new Set([...prior,...own]);
-    const directCount=round===3?100:80+singleSided;
-    assert.equal(added.flatMap(parts).length,directCount+30);
+    const directCount=round===3?100:2*paired+singleSided;
+    assert.equal(added.flatMap(parts).length,directCount+(round===5?0:30));
     const direct=added.filter(q=>q.id.includes(`-r${round}-direct-`));
     assert.equal(direct.length,directCount);
     const letters=Map.groupBy(direct,q=>q.targetChar);
-    assert.equal(letters.size,directCount-40);
-    assert.equal([...letters.values()].filter(qs=>qs.length===2).length,40);
-    if(round===4){
+    assert.equal(letters.size,directCount-paired);
+    assert.equal([...letters.values()].filter(qs=>qs.length===2).length,paired);
+    if(round>=4){
       const old=rows.filter(q=>!isAdded(q)).flatMap(parts);
       const reading=new Set(old.filter(q=>q.type==='reading-choice').flatMap(q=>Array.from(q.target||'')));
-      const writing=new Set(old.filter(q=>q.type==='handwriting').flatMap(q=>Array.from(q.answer)));
+      const writing=new Set(rows.filter(q=>!isAdded(q)).flatMap(q=>parts(q)
+        .filter(p=>p.type==='handwriting').flatMap(p=>Array.from(q.sectionId==='correction'?p.answer.slice(-1):p.answer))));
       let filled=0;
       for(const [char,questions] of letters){
-        if(questions.length!==1) continue;
+        if(questions.length!==1){
+          if(round===5) assert.ok(!reading.has(char)&&!writing.has(char),char+' 両側未出');
+          continue;
+        }
         const read=questions[0].type==='reading-choice';
         assert.equal(reading.has(char),!read,char+' 既存の読み');
         assert.equal(writing.has(char),read,char+' 既存の書き');
@@ -6020,22 +6024,22 @@ for(const round of [3,4]) test(`2級・準2級の片側不足と四つの本番�
     const formats=added.filter(q=>q.id.includes(`-r${round}-exam-`));
     const grouped=Map.groupBy(formats,q=>q.sectionId);
     assert.deepEqual([...grouped].map(([section,set])=>[section,set.flatMap(parts).length]),
-      [['onkun',10],['homophone',10],['correction',5],['okurigana',5]]);
+      round===5 ? [] : [['onkun',10],['homophone',10],['correction',5],['okurigana',5]]);
     for(const [section,set] of grouped){
       assert.ok(set.every(q=>q.practiceInOrder),section);
       const pool=rows.filter(q=>q.sectionId===section&&q.set===set[0].set);
       assert.deepEqual(pool,set);
     }
-    for(const q of grouped.get('onkun')){
+    for(const q of grouped.get('onkun')||[]){
       assert.ok(q.items.every(part=>part.requireHiragana&&part.target.includes(q.targetChar)&&part.after));
       assert.equal(q.items[1].target,q.targetChar);
     }
-    for(const [i,q] of grouped.get('homophone').entries()){
+    for(const [i,q] of (grouped.get('homophone')||[]).entries()){
       assert.equal(new Set(q.items.map(part=>part.reading)).size,1);
       assert.equal(new Set(q.items.map(part=>part.answer)).size,2);
       assert.ok(q.items.every(part=>part.boxes===(i<compoundPairs?2:1)));
     }
-    for(const q of grouped.get('correction')){
+    for(const q of grouped.get('correction')||[]){
       const [wrong,right]=q.answer;
       assert.notEqual(wrong,right);
       assert.equal(q.boxes,2);
@@ -6043,7 +6047,7 @@ for(const round of [3,4]) test(`2級・準2級の片側不足と四つの本番�
       assert.equal(q.correctionReading.split(q.correctionSound).length,2);
       assert.ok(q.explanation.includes(q.correctionWord+'（'+q.correctionReading+'）'));
     }
-    for(const q of grouped.get('okurigana')){
+    for(const q of grouped.get('okurigana')||[]){
       assert.ok(q.requireHiragana&&q.requireWholeAnswer&&q.reading.endsWith(q.kanaTail));
     }
     for(const q of added){

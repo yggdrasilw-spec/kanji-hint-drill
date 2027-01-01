@@ -1,3 +1,4 @@
+import * as roundFive from './practice-coverage-r5.mjs';
 import * as roundFour from './practice-coverage-r4.mjs';
 import {examPracticeSets} from '../kanken-pre2/practice-exam-items.mjs';
 import * as roundThree from './practice-coverage-r3.mjs';
@@ -79,4 +80,5 @@ export const practiceItems = [
   ...examPracticeSets(roundThree,practice,{onkun:2,homophone:3,okurigana:3,correction:3}),
   ...directCharacterPractice(roundFour.direct,practice,56,'r4-direct'),
   ...examPracticeSets(roundFour,practice,{onkun:3,homophone:4,okurigana:4,correction:4},'r4-exam'),
+  ...directCharacterPractice(roundFive.direct,practice,63,'r5-direct'),
 ];
