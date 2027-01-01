@@ -14,6 +14,7 @@ import {expandDedicatedSections} from '../kanken/shared/kanken-dedicated-section
 import {mockQuestions} from '../kanken/shared/kanken-runner.mjs';
 import {questionsThrough,unitsFor} from '../kanken/shared/unit-filter.mjs';
 import {elementaryRadicalReview} from '../kanken/shared/elementary-radical-review.mjs';
+import {elementaryReadingDetail} from '../kanken/shared/elementary-reading-detail.mjs';
 import {grade6ReadingReview} from '../kanken/shared/grade6-reading-review.mjs';
 import {readingSourceReferences} from '../kanken/shared/elementary-reading-sources.mjs';
 import {grade5ReadingReview} from '../kanken/shared/grade5-reading-review.mjs';
@@ -492,5 +493,42 @@ test('5–8級の読み復習は配当内の同じ読みを参照し、模試に
   for (const seed of [1,17,69,126]) {
     assert.deepEqual(mockQuestions(extended,random(seed)),mockQuestions(bank,random(seed)));
     assert.deepEqual(drawUnseen(extended,'current',[],random(seed)),drawUnseen(bank,'current',[],random(seed)));
+  }
+});
+
+test('算定した新出字の読みごとに別の復習問題を持ち、模試プールには混ぜない',()=>{
+  const banks=new Map([5,6,7,8].map(grade=>[grade,bankFor(grade)]));
+  const fingerprints=exposureIndex([...banks.values()].flatMap(bank=>bank.questions.filter(q=>
+    q.sectionId.includes('reading') && !q.retired).map(q=>[q.id,reviewQuestionFingerprints(q)])));
+  const identity=items=>items;
+  const authored=(grade,char)=>elementaryReadingDetail(grade).filter(q=>q.target===char);
+  assert.deepEqual(authored(6,'易').map(q=>q.answer),['やす','えき']);
+  assert.deepEqual(authored(6,'告').map(q=>q.answer),['つ','こく']);
+  assert.deepEqual(authored(7,'法').map(q=>q.answer),['ほう','ぽう']);
+  assert.deepEqual(authored(8,'去').map(q=>q.answer),['きょ','こ']);
+  for (const [grade,bank] of banks) {
+    const details=elementaryReadingDetail(grade);
+    const sources=bank.questions.filter(q=>q.sectionId.includes('reading') &&
+      !q.practiceOnly && !q.retired && !q.examLegacy);
+    for (const q of details) {
+      const signatures=reviewQuestionFingerprints(q);
+      assert(q.practiceOnly && !fingerprints.has(q.id,signatures),q.id);
+      fingerprints.add(q.id,signatures);
+      assert.equal(curriculum.glyphs[q.target]?.grade,bank.schoolGrade,q.id);
+      assert(matchesReadingReference(q,[grade,q.target,q.answer,'',q.id],curriculum,bank.schoolGrade),q.id);
+      const matching=sources.filter(source=>parts(source).some(p=>
+        ['reading','reading-choice'].includes(p.type || source.type) && p.target===q.target && p.answer===q.answer));
+      assert(matching.length,q.id);
+      for (const source of matching) {
+        const selected=readingReviewPractice(bank,details,q.target,
+          [[source.id,reviewQuestionFingerprints(source)]],identity,new Set([q.answer]));
+        assert(selected.length && selected.every(candidate=>candidate.answer===q.answer),source.id);
+      }
+    }
+    const augmented={...bank,questions:[...bank.questions,...details]};
+    for (const seed of [17,69]) {
+      assert.deepEqual(mockQuestions(augmented,random(seed)),mockQuestions(bank,random(seed)));
+      assert.deepEqual(drawUnseen(augmented,'current',[],random(seed)),drawUnseen(bank,'current',[],random(seed)));
+    }
   }
 });
