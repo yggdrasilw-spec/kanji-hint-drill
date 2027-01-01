@@ -81,6 +81,7 @@ import * as coverageElevenPractice from './practice-coverage11.mjs';
 import * as coverageTwelvePractice from './practice-coverage12.mjs';
 import * as coverageThirteenPractice from './practice-coverage13.mjs';
 import * as coverageFourteenPractice from './practice-coverage14.mjs';
+import * as coverageFifteenPractice from './practice-coverage15.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -1326,7 +1327,7 @@ const throughCoverageThirteen=[
 ];
 
 const makeCoverageFourteenPractice=practiceBatch(throughCoverageThirteen,'coverage14');
-export const practiceItems=[
+const throughCoverageFourteen=[
   ...throughCoverageThirteen,
   ...characterPractice(throughCoverageThirteen,coverageFourteenPractice,'coverage14'),
   ...commonPractice(makeCoverageFourteenPractice,[coverageFourteenPractice.common]),
@@ -1340,6 +1341,32 @@ export const practiceItems=[
   ...proverbPractice(makeCoverageFourteenPractice,coverageFourteenPractice.proverbs,7),
   ...onkunPractice(makeCoverageFourteenPractice,coverageFourteenPractice.onkun ?? [],6),
   ...makeCoverageFourteenPractice('jukujikun',(coverageFourteenPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
+];
+
+const makeCoverageFifteenPractice=practiceBatch(throughCoverageFourteen,'coverage15');
+export const practiceItems=[
+  ...throughCoverageFourteen,
+  ...makeCoverageFifteenPractice('sentence-writing',[
+    ...coverageFifteenPractice.writing.map((row,index)=>({
+      group:Math.floor(index/9),...practiceWriteRow(row),
+    })),
+    ...coverageFifteenPractice.partialWriting.map(([char,reading,before,after,note])=>({
+      group:Math.ceil(coverageFifteenPractice.writing.length/9),
+      ...ink(char,{reading:katakana(reading),before,after,...comment(note)}),
+    })),
+  ]),
+  ...characterPractice(throughCoverageFourteen,{...coverageFifteenPractice,writing:[]},'coverage15'),
+  ...commonPractice(makeCoverageFifteenPractice,[coverageFifteenPractice.common]),
+  ...relationPractice(makeCoverageFifteenPractice,[
+    coverageFifteenPractice.relations.filter(row=>row[4]==='対義語'),
+    coverageFifteenPractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeCoverageFifteenPractice,[
+    coverageFifteenPractice.idioms,
+  ]),
+  ...proverbPractice(makeCoverageFifteenPractice,coverageFifteenPractice.proverbs,7),
+  ...onkunPractice(makeCoverageFifteenPractice,coverageFifteenPractice.onkun ?? [],6),
+  ...makeCoverageFifteenPractice('jukujikun',(coverageFifteenPractice.jukujikun ?? []).map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
