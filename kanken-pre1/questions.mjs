@@ -30,6 +30,7 @@ import * as practicalPractice from './practice-practical.mjs';
 import * as variedPractice from './practice-varied.mjs';
 import * as extendedPractice from './practice-breadth2.mjs';
 import * as rangePractice from './practice-range.mjs';
+import * as diversePractice from './practice-diverse.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -481,12 +482,24 @@ priorPractice.push(
 );
 
 const makeRangePractice=practiceBatch(priorPractice,'range');
-export const practiceItems=[
-  ...priorPractice,
+priorPractice.push(
   ...characterPractice(priorPractice,rangePractice,'range'),
   ...commonPractice(makeRangePractice,[rangePractice.common]),
   ...idiomPractice(makeRangePractice,[rangePractice.idioms]),
   ...makeRangePractice('jukujikun',rangePractice.jukujikun.map(row=>({group:0,...readRow(row)}))),
+);
+
+const makeDiversePractice=practiceBatch(priorPractice,'diverse');
+export const practiceItems=[
+  ...priorPractice,
+  ...characterPractice(priorPractice,diversePractice,'diverse'),
+  ...commonPractice(makeDiversePractice,[diversePractice.common]),
+  ...relationPractice(makeDiversePractice,[
+    diversePractice.relations.filter(row=>row[4]==='対義語'),
+    diversePractice.relations.filter(row=>row[4]==='類義語'),
+  ]),
+  ...idiomPractice(makeDiversePractice,[diversePractice.idioms]),
+  ...makeDiversePractice('jukujikun',diversePractice.jukujikun.map(row=>({group:0,...readRow(row)}))),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
