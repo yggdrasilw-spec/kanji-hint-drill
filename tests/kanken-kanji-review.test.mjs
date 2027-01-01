@@ -673,3 +673,49 @@ test('誤字訂正75欄・送り仮名60欄に同じ語と別語の練習があ�
   assert.deepEqual(counts,{correction:75,okurigana:60});
   assert.equal(reused,3);
 });
+
+test('Remaining upper mock slots have distinct and correctly classified review practice', async ()=>{
+  const {remainingFormatSources}=await import('../kanken/shared/remaining-format-sources.mjs');
+  const {remainingFormatPractice}=await import('../kanken/shared/remaining-format-practice.mjs');
+  const {phraseReviewTarget,phraseReviewPractice,phraseReviewFingerprints,phraseReviewErrors}=await import('../kanken/shared/phrase-review.mjs');
+  const {grade4MockQuestions}=await import('../kanken4/grade4-mock-questions.mjs');
+  const {secondGrade4Paper}=await import('../kanken4/grade4-mock-paper2.mjs');
+  const {thirdGrade4Paper}=await import('../kanken4/grade4-mock-paper3.mjs');
+  const {firstGrade3Paper}=await import('../kanken3/questions.mjs');
+  const {secondGrade3Paper}=await import('../kanken3/paper2.mjs');
+  const {thirdGrade3Paper}=await import('../kanken3/paper3.mjs');
+  const grades=[
+    ['4',[grade4MockQuestions,secondGrade4Paper.questions,thirdGrade4Paper.questions].flat(),
+      (await import('../kanken4/grade4-practice-selection.mjs')).grade4SelectionPractice],
+    ['3',[firstGrade3Paper,secondGrade3Paper,thirdGrade3Paper].flatMap(p=>p.questions),
+      (await import('../kanken3/practice-extra.mjs')).grade3PracticeExtra],
+    ['pre2',(await import('../kanken-pre2/papers.mjs')).papers.flatMap(p=>p.questions),
+      (await import('../kanken-pre2/practice.mjs')).practiceItems],
+    ['2',(await import('../kanken2/papers.mjs')).papers.flatMap(p=>p.questions),
+      (await import('../kanken2/practice.mjs')).practiceItems],
+    ['pre1',(await import('../kanken-pre1/mock-questions.mjs')).mockPapers.flatMap(p=>p.questions),
+      (await import('../kanken-pre1/questions.mjs')).practiceItems],
+  ];
+  let checked=0;
+  for(const [grade,exams,practice] of grades){
+    const byId=new Map(exams.map(q=>[q.id,q]));
+    const exclusions=exams.map(q=>[q.id,phraseReviewFingerprints(q)]);
+    const pool=[...practice,...remainingFormatPractice(grade)];
+    for(const q of exams.filter(q=>remainingFormatSources.has(q.id))){
+      const target=phraseReviewTarget(q);
+      const marks=(q.items||[q]).map((_,i)=>({status:i?'blank':'wrong'}));
+      const result={mock:true,reviewedBank:true,reviewRevision:999,kanjiReviewVersion,
+        rows:[{id:q.id,sectionId:q.sectionId,marks}]};
+      assert.deepEqual(phraseReviewErrors(result,byId),[{id:q.id,index:0,target}],q.id);
+      const same=phraseReviewPractice(pool,target,'same',exclusions);
+      const other=phraseReviewPractice(pool,target,'other',exclusions);
+      assert.deepEqual(same.map(p=>p.id),[remainingFormatSources.get(q.id)],q.id);
+      assert.ok(other.length>=2,q.id);
+      assert.notEqual(phraseReviewTarget(same[0]).context,target.context,q.id);
+      assert.ok(other.every(p=>!byId.has(p.id) && phraseReviewTarget(p).term!==target.term),q.id);
+      checked++;
+    }
+  }
+  assert.equal(checked,108);
+  assert.equal(remainingFormatSources.size,108);
+});

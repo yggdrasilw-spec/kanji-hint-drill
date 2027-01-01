@@ -2,6 +2,7 @@ import {phraseContextPractice} from './phrase-context-practice.mjs';
 import {compoundReadingPractice} from './compound-reading-practice.mjs';
 import {compoundWritingPractice} from './compound-writing-practice.mjs';
 import {editingContextPractice} from './editing-context-practice.mjs?v=fixed-spelling-2';
+import {remainingFormatPractice} from './remaining-format-practice.mjs';
 import {relationPractice} from './relation-context-practice.mjs?v=work-key-r2';
 import {homophoneContextPractice,structureContextPractice} from './structure-homophone-practice.mjs';
 import {reading,writing} from '../../kanken-pre2/items.mjs';
@@ -463,5 +464,5 @@ export async function fixedReviewPractice(grade,fetchFile=fetch) {
 }
 
 export async function fixedReviewWithPhrases(grade) {
-  return [...await fixedReviewPractice(grade),...phraseContextPractice(grade),...compoundReadingPractice(grade),...compoundWritingPractice(grade),...relationPractice(grade),...structureContextPractice(grade),...homophoneContextPractice(grade),...editingContextPractice(grade)];
+  return [...await fixedReviewPractice(grade),...phraseContextPractice(grade),...compoundReadingPractice(grade),...compoundWritingPractice(grade),...relationPractice(grade),...structureContextPractice(grade),...homophoneContextPractice(grade),...editingContextPractice(grade),...remainingFormatPractice(grade)];
 }

@@ -5,6 +5,7 @@ import {relationReviewSources} from './relation-review-sources.mjs';
 import {kunReviewSources,soundReviewSources,structureReviewSources} from './structure-homophone-sources.mjs';
 import {normalizeReading} from '../../reading.mjs';
 import {correctionReviewSources,reusedEndingReviews} from './editing-review-sources.mjs?v=fixed-spelling-2';
+import {remainingFormatSources} from './remaining-format-sources.mjs';
 
 const parts = q=>q.items || q.pair || [q];
 const normal = value=>String(value ?? '').normalize('NFKC').replace(/[□\p{P}\p{Z}\s]/gu,'');
@@ -95,11 +96,45 @@ function editingTarget(q,p,type) {
   return null;
 }
 
+const remainingLabels = {
+  'kanji-identification':['漢字識別','共通する字','同じ字を別の熟語で見分ける','ほかの字を熟語で見分ける'],
+  onkun:['音訓','熟語の読み','同じ熟語の読みを別の文で確認','別の熟語の音読みを練習'],
+  common:['共通漢字','書き取り','同じ共通漢字を別の文で書く','ほかの共通漢字を書く'],
+  'article-read':['文章題','読み','同じ語の読みを別の文章で確認','別の文章で読みを練習'],
+  'article-write':['文章題','書き取り','同じ語を別の文章で書く','別の文章で書き取りを練習'],
+};
+
+function remainingTarget(q,p,type,index) {
+  const section=q.sectionId;
+  if (index!==0 || !upperGrades.has(q.gradeId) || !p.answer || !remainingLabels[section]) return null;
+  const base={section,skill:section,type,grade:q.gradeId,examId:q.id,answer:p.answer,
+    boxes:p.boxes || 0,withBank:Boolean(p.blankWithoutReading)};
+  if (section==='kanji-identification') {
+    if (type!=='choice-generic' || p.words?.length!==3 || !p.choices?.includes(p.answer)) return null;
+    return {...base,term:p.answer,context:normal(p.words.slice().sort().join('/'))};
+  }
+  const context=normal((p.before || '')+'□'+(p.after || ''));
+  if (section==='common') {
+    if (type!=='handwriting' || p.boxes!==1 || !p.blankWithoutReading ||
+        !p.kanaBank?.length || p.before?.split('□').length!==3) return null;
+    return {...base,term:p.answer,context};
+  }
+  if (section==='article-write') {
+    if (type!=='handwriting' || !p.reading || !compound(p.answer) || !(p.before || p.after)) return null;
+    return {...base,term:p.answer,reading:normalizeReading(p.reading),context};
+  }
+  if (!isReading(type) || !compound(p.target)) return null;
+  if (section==='article-read' && !(p.before || p.after)) return null;
+  return {...base,term:p.target,context,hiragana:Boolean(p.requireHiragana),
+    readings:[...new Set([p.answer,...(p.acceptedReadings || [])])]};
+}
+
 export function phraseReviewTarget(q,index=0) {
   const p = parts(q)[index];
   if (!p || q.retired || q.examLegacy || q.radical || p.cue || p.givenKanji) return null;
   const type = p.type || q.type;
-  const wordQuestion = compoundTarget(q,p,type) || writingTarget(q,p,type) ||
+  const wordQuestion = (q.id===alternateArticle ? compoundTarget(q,p,type) : remainingTarget(q,p,type,index)) ||
+    compoundTarget(q,p,type) || writingTarget(q,p,type) ||
     structureTarget(q,p,type) || soundTarget(q,p,type,index) || editingTarget(q,p,type);
   if (wordQuestion) return wordQuestion;
   const relation = relationTarget(q,p,type);
@@ -152,7 +187,8 @@ export function phraseReviewErrors(result,byId) {
       const mark = row.marks?.[index];
       if (!mark || mark.status==='blank' || assessmentMark(row,mark)!=='wrong') return [];
       const target = phraseReviewTarget(q,index);
-      return target ? [{id:q.id,index,target}] : [];
+      if (!target || (remainingLabels[target.section] && !remainingFormatSources.has(q.id))) return [];
+      return [{id:q.id,index,target}];
     });
   });
 }
@@ -163,10 +199,17 @@ export function phraseReviewPractice(questions,target,mode,exclusions,limit=3) {
   const terms = new Set();
   const candidates = [];
   for (const q of questions) {
-    if (q.examOnly || ((q.items || q.pair) && target.section !== 'homophone')) continue;
+    if (q.examOnly || ((q.items || q.pair) && !['homophone','onkun'].includes(target.section))) continue;
     const next = phraseReviewTarget(q);
     if (!next || next.section !== target.section || next.grade !== target.grade || next.skill !== target.skill || next.type !== target.type ||
         next.boxes !== target.boxes || next.withBank !== target.withBank) continue;
+    if (remainingLabels[target.section]) {
+      if (next.hiragana!==target.hiragana) continue;
+      if (mode==='same' && (q.id!==remainingFormatSources.get(target.examId) ||
+          target.readings?.some(reading=>!next.readings.includes(reading)) ||
+          next.reading!==target.reading)) continue;
+      if (mode==='other' && next.reading && next.reading===target.reading) continue;
+    }
     if (target.skill === 'reading') {
       if (next.hiragana !== target.hiragana) continue;
       if (mode === 'same' && (next.readings.join('/') !== target.readings.join('/') ||
@@ -225,6 +268,11 @@ export function phraseReviewPractice(questions,target,mode,exclusions,limit=3) {
 }
 
 export function phraseReviewLabels(target) {
+  const remaining=remainingLabels[target.section];
+  if (remaining) {
+    const [family,skill,same,other]=remaining;
+    return {family,skill,same,other};
+  }
   if (target.section === 'correction') {
     return {family:'誤字訂正',skill:'誤字と正字',same:'同じ語の誤字を別の文で直す',other:'別の語で誤字訂正を練習'};
   }
@@ -294,4 +342,4 @@ kp1-m3-proverbs-08/0
 kp1-m3-proverbs-09/0
 `.trim().split('\n'));
 
-export const hasSamePhraseReview = (id,index,target)=>target?.skill === 'reading' || target?.skill === 'writing' || ['relations','structure','homophone','okurigana','correction'].includes(target?.section) || sameTermSlots.has(id+'/'+index);
+export const hasSamePhraseReview = (id,index,target)=>target?.skill === 'reading' || target?.skill === 'writing' || ['relations','structure','homophone','okurigana','correction'].includes(target?.section) || (index===0 && remainingFormatSources.has(id)) || sameTermSlots.has(id+'/'+index);

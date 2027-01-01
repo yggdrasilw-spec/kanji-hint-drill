@@ -37,7 +37,7 @@ export const papers = paperSources.map((source,index)=>{
     const revisedId = q.id+'-r2';
     grade2Previous.push({...q,reading:'たずさえる',kanaTail:'える',target:'タズサエル',
       examLegacy:true,supersededBy:revisedId,
-      archiveNote:'受験時の問題と採点です。訂正版では「記者は録音機を携えて取材に向かった。」と、送り仮名を「えて」にします。'});
+      archiveNote:'訂正前の記録です。受験時の問題と採点を表示しています。訂正版では「記者は録音機を携えて取材に向かった。」と、送り仮名を「えて」にします。'});
     return {...q,id:revisedId};
   })};
 });

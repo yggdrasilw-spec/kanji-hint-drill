@@ -12,7 +12,7 @@ export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
     const revisedId = q.id+'-r2';
     pre1Previous.push({...q,word:'風が強く、河原の運動会は延期の方陳が示された。',answer:'陳針',
       explanation:q.explanation.replace('新 → 針','陳 → 針'),examLegacy:true,supersededBy:revisedId,
-      archiveNote:'受験時の問題と採点です。訂正版は「方新」の「新（シン）」を「針（シン）」に直します。'});
+      archiveNote:'訂正前の記録です。受験時の問題と採点を表示しています。訂正版は「方新」の「新（シン）」を「針（シン）」に直します。'});
     return {...q,id:revisedId};
   });
   return {id:'kp1-mock-'+number,label:'第'+number+'回・独自模試',questions};
