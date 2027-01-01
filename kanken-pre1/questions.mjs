@@ -19,6 +19,7 @@ import * as balancedLiteracy from './practice-balanced-literacy.mjs';
 import * as crossSkills from './practice-cross-skills.mjs';
 import * as meaningDepth from './practice-meaning-depth.mjs';
 import * as contextualGaps from './practice-contextual-gaps.mjs';
+import * as registerCoverage from './practice-register-coverage.mjs';
 
 const rows = source => source.trim().split('\n').map(line => line.split('|'));
 const comment = (answer,note) => ({explanation:note ? answer+'。'+note : answer});
@@ -375,12 +376,19 @@ const seedProverb=priorPractice.find(q=>q.id==='kp1-meaning-proverbs-01');
 seedProverb.explanation+=' 漢字ペディアには「播かぬ種は生えぬ」の表記もあります。';
 
 const makeContextualPractice=practiceBatch(priorPractice,'contextual');
-export const practiceItems=[
-  ...priorPractice,
+priorPractice.push(
   ...relationRepairs,
   ...idiomRepairs,
   ...characterPractice(priorPractice,contextualGaps,'contextual'),
   ...idiomPractice(makeContextualPractice,[contextualGaps.idioms.slice(3)]),
+);
+
+const makeRegisterPractice=practiceBatch(priorPractice,'register');
+export const practiceItems=[
+  ...priorPractice,
+  ...characterPractice(priorPractice,registerCoverage,'register'),
+  ...commonPractice(makeRegisterPractice,[registerCoverage.common]),
+  ...idiomPractice(makeRegisterPractice,[registerCoverage.idioms]),
 ];
 
 export const mockPapers=[paper1,paper2,paper3].map((source,index)=>{
