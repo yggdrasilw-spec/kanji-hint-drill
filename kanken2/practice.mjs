@@ -1,4 +1,5 @@
 import {newCharacterPrompts} from './practice-literacy-new.mjs';
+import {remainingCharacterPrompts} from './practice-direct-finish.mjs';
 import * as roundFive from './practice-coverage-r5.mjs';
 import * as roundFour from './practice-coverage-r4.mjs';
 import {examPracticeSets} from '../kanken-pre2/practice-exam-items.mjs';
@@ -83,4 +84,5 @@ export const practiceItems = [
   ...examPracticeSets(roundFour,practice,{onkun:3,homophone:4,okurigana:4,correction:4},'r4-exam'),
   ...directCharacterPractice(roundFive.direct,practice,63,'r5-direct'),
   ...directCharacterPractice(newCharacterPrompts,practice,74,'new-direct'),
+  ...directCharacterPractice(remainingCharacterPrompts,practice,76,'direct-finish'),
 ];
