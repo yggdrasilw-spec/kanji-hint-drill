@@ -514,7 +514,7 @@ test('elementary compound and kanji choice mistakes explain the tested word and 
       assert.ok(target.word.includes(target.answer),id+' '+target.word);
       const p=parts(byId.get(id))[index];
       assert.equal(target.answer,p.answer,id);
-      if(id==='k7-kanji-choice-58')assert.equal(target.explanation.reading,'みじかい');
+      if(id==='k7-kanji-choice-58-r2')assert.equal(target.explanation.reading,'みじかい');
       if(id==='k9-final-choice-赤字')assert.match(target.explanation.note,/赤い色/);
       for(const c of target.explanation.note.match(/\p{Unified_Ideograph}/gu)||[]){
         assert.ok(curriculum.glyphs[c]?.grade<=bank.schoolGrade,id+' '+c);
@@ -541,6 +541,80 @@ test('elementary compound and kanji choice mistakes explain the tested word and 
       const group={...result,rows:[{id:first.id,sectionId:first.sectionId,marks}]};
       assert.deepEqual(elementaryFormatErrors(group,byId).map(e=>e.index),[1]);
       assert.deepEqual(elementaryFormatErrors({...group,rows:group.rows.map(row=>({...row,assisted:true}))},byId),[]);
+    }
+    for(const seed of [8,17,93]){
+      assert.deepEqual(mockQuestions({...bank,questions:[...bank.questions,...extra]},rng(seed)),mockQuestions(bank,rng(seed)));
+    }
+  }
+});
+
+
+test('elementary reading-use and word-slot mistakes have independent direct practice for every target', async ()=>{
+  const {elementaryFormatCandidates,elementaryFormatErrors,elementaryFormatPractice}=await import('../kanken/shared/elementary-format-review.mjs');
+  const {assignedElementaryPractice}=await import('../kanken/shared/elementary-shared-review.mjs');
+  const {elementaryWordSlotPractice}=await import('../kanken/shared/elementary-context-reading-review.mjs');
+  const {migrateElementaryRevisions}=await import('../kanken/shared/elementary-homophone-revision.mjs');
+  for (const [grade,sections,expected] of [[7,['onkun'],[50]],[10,['sec6-word-write','sec3-onkun'],[64,36]]]){
+    const dir='kanken'+grade+'/data/';
+    const raw=read(dir+(grade===10?'kanken10-questions':'questions')+'.json');
+    raw.questions.push(...read(dir+'unit-practice.json'),...read(dir+'whole-practice.json'),...assignedElementaryPractice(grade));
+    const bank=[addPracticeContent,expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections]
+      .reduce((current,expand)=>expand(current,curriculum),raw);
+    const active=bank.questions.filter(q=>!q.practiceOnly&&!q.examLegacy&&!q.retired);
+    const inScope=q=>sections.includes(q.sectionId)||(grade===10&&q.sectionId==='sec7-sentence-write');
+    const exam=active.filter(q=>sections.includes(q.sectionId));
+    const byId=new Map(exam.map(q=>[q.id,q]));
+    const extra=elementaryWordSlotPractice(bank);
+    assert.equal(extra.length,grade===10?7:0);
+    const pool=elementaryFormatCandidates([...bank.questions,...extra].filter(inScope),active.filter(inScope));
+    const result={mock:true,kanjiReviewVersion:1,reviewedBank:true,reviewRevision:999,rows:exam.map(q=>({
+      id:q.id,sectionId:q.sectionId,marks:parts(q).map(()=>({status:'wrong'})),
+    }))};
+    const wrong=elementaryFormatErrors(result,byId);
+    assert.deepEqual(sections.map(section=>wrong.filter(e=>e.target.section===section).length),expected);
+    for(const {id,index,target} of wrong){
+      const exact=parts(byId.get(id))[index];
+      const writing=target.kind==='word-slot';
+      assert.equal(writing?target.answer:target.word,writing?exact.answer:grade===10?exact.target:exact.word[0],id);
+      if(grade===7)assert.ok(target.example?.reading,id);
+      else if(!writing)assert.equal(target.contexts[0],exact);
+      const together=elementaryFormatPractice(pool,target,'other',writing?2:3);
+      assert.equal(together.length,writing?2:3,id);
+      assert.equal(new Set(together.map(q=>q.id)).size,together.length,id);
+      const examples=together.map(q=>pool.find(entry=>entry.q.id===q.id));
+      for(const {q,targets} of examples){
+        assert.ok(q.practiceOnly&&!q.examLegacy&&!byId.has(q.id),q.id);
+        assert.ok(targets.every(t=>t.word!==target.word),q.id);
+        if(writing)assert.equal(q.answer,exact.answer,q.id);
+        const text=parts(q).flatMap(p=>[p.word,p.cue,p.before,p.after,p.target,p.answer,...(p.choices||[])]).join('');
+        for(const char of text.match(/\p{Unified_Ideograph}/gu)||[])assert.ok(curriculum.glyphs[char]?.grade<=bank.schoolGrade,q.id+' '+char);
+      }
+      if(grade===7)assert.deepEqual(new Set(together.map(q=>q.answer)),new Set(['音読み','訓読み']),id);
+      if(writing)assert.equal(examples[0].targets[0].reading,target.reading);
+    }
+    const oldId=grade===7?'k7-kanji-choice-58':'k10-unit-elementary2-g1-10-学-w';
+    const all=new Map(bank.questions.map(q=>[q.id,q]));
+    const old=all.get(oldId), revised=all.get(oldId+'-r2');
+    assert.ok(old.examLegacy&&old.archiveNote);
+    assert.equal(revised.answer,old.answer);
+    assert.equal(revised.supersedes,oldId);
+    if(grade===7){
+      assert.equal(old.target,'タン');
+      assert.equal(revised.target,'ミジカ');
+      const saved={ids:[oldId],answers:{[oldId]:'短'},assessmentMode:'unseen'};
+      assert.ok(migrateElementaryRevisions(saved,all));
+      assert.deepEqual(saved.ids,[revised.id]);
+      assert.deepEqual(saved.answers,{});
+      assert.deepEqual(saved.choices[revised.id],[revised.choices]);
+      const shuffled=[...old.choices].reverse();
+      const otherSaved={ids:[oldId],choices:{[oldId]:[shuffled]},answers:{[oldId]:'単'}};
+      assert.ok(migrateElementaryRevisions(otherSaved,all));
+      assert.deepEqual(otherSaved.choices[revised.id],[shuffled]);
+      assert.equal(saved.assessmentMode,'retry');
+    }else{
+      assert.ok(revised.practiceOnly);
+      assert.equal(old.reading,'がく');
+      assert.equal(revised.reading,'がっ');
     }
     for(const seed of [8,17,93]){
       assert.deepEqual(mockQuestions({...bank,questions:[...bank.questions,...extra]},rng(seed)),mockQuestions(bank,rng(seed)));

@@ -221,7 +221,7 @@ const choices9=new Map(`
 `.trim().split('\n').map(row=>{const [word,reading,note]=row.split('|');return [word,{word,reading,note}];}));
 
 export function choiceNote(q,p) {
-  const match=/^k7-kanji-choice-(\d+)$/u.exec(q.id);
+  const match=/^k7-kanji-choice-(\d+)(?:-r2)?$/u.exec(q.id);
   if (match) return choices7[Number(match[1])-1];
   const frame=p.choiceContext;
   return frame && choices9.get(frame.before+p.answer+frame.after);

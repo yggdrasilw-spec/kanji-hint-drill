@@ -39,19 +39,27 @@ export function migrateElementaryRevisions(session,byId) {
     const replacement=byId.get(byId.get(id)?.supersededBy);
     if (replacement?.supersedes!==id || !Number.isInteger(replacement.revisedPart)) return id;
     const index=replacement.revisedPart;
-    for (const field of ['choices','answers','kanaInk','rows']) {
+    const previousChoices=session.choices[id];
+    delete session.choices[id];
+    const parts=replacement.items || replacement.pair || [replacement];
+    session.choices[replacement.id]=parts.map((part,i)=>{
+      if (!part.choices) return null;
+      const saved=previousChoices?.[i];
+      return Array.isArray(saved) && saved.length===part.choices.length &&
+        part.choices.every(choice=>saved.includes(choice)) ? saved : [...part.choices];
+    });
+    for (const field of ['answers','kanaInk','rows']) {
       const table=session[field];
       if (!table || !Object.hasOwn(table,id)) continue;
       const previous=table[id];
       delete table[id];
       if (field==='rows') continue;
-      if (Array.isArray(previous) && replacement.items) {
+      if (Array.isArray(previous) && (replacement.items || replacement.pair)) {
         const next=previous.slice();
         next[index]=null;
         table[replacement.id]=next;
       }
     }
-    session.choices[replacement.id] ??= (replacement.items || [replacement]).map(()=>null);
     migrated=true;
     return replacement.id;
   });

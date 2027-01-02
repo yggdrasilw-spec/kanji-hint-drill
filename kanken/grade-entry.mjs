@@ -1,4 +1,4 @@
-import {startKanken} from './shared/kanken-app.mjs?v=elementary-formation';
+import {startKanken} from './shared/kanken-app.mjs?v=elementary-context-reading';
 import {elementaryLanguageContexts} from './shared/elementary-language-contexts.mjs?v=elementary-writing-review';
 
 async function download(path) {

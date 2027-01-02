@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=elementary-formation';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=elementary-context-reading';
 import {elementaryLanguageContexts} from '../kanken/shared/elementary-language-contexts.mjs?v=elementary-writing-review';
 import {assignedElementaryPractice} from '../kanken/shared/elementary-shared-review.mjs?v=elementary-repeat-contexts-6';
 

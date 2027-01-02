@@ -1,6 +1,7 @@
 import {normalizeReading} from '../../reading.mjs';
 import {approvedElementaryRelation,elementaryRelationTarget} from './elementary-relation-review.mjs';
 import {approvedElementaryFormation,elementaryFormationTarget} from './elementary-word-formation.mjs';
+import {elementaryReadingUseTarget,elementaryWordSlotTarget} from './elementary-context-reading-review.mjs';
 import {assessmentMark} from './kanken-assessment.mjs';
 import {kanjiReviewVersion} from './kanji-review.mjs';
 import {exposureIndex,questionFingerprints} from './kanken-unseen.mjs';
@@ -9,6 +10,9 @@ const labels = {
   homophone:'同じ読みの漢字',
   antonym:'反対のことば',
   relations:'ことばの関係',
+  onkun:'音読みと訓読み',
+  'sec3-onkun':'同じ字の読み分け',
+  'sec6-word-write':'ことばの中の書き取り',
   compound:'熟語作り',
   'kanji-choice':'文に合う漢字',
   structure:'熟語の組み立て',
@@ -44,6 +48,8 @@ function reviewPart(q,p) {
   if (relation) return relation;
   const formation=elementaryFormationTarget(q,p);
   if (formation) return formation;
+  const contextReading=elementaryReadingUseTarget(q,p)||elementaryWordSlotTarget(q,p);
+  if (contextReading) return contextReading;
   if (section!=='structure' && section!=='sound-pair') return null;
   const word=wordOf(p);
   if (!word || !(p.choices || []).includes(p.answer)) return null;
@@ -77,6 +83,8 @@ function hasWord(target,next) {
 }
 
 function otherWord(target,next) {
+  if (target.kind==='word-slot') return next.answer===target.answer && next.word!==target.word;
+  if (['reading-use','reading-contrast'].includes(target.kind)) return next.kind===target.kind && next.word!==target.word;
   if (target.left) return next.kind===target.kind && ![next.left,next.right].some(word=>[target.left,target.right].includes(word));
   if (target.formation) return next.kind===target.kind && next.word!==target.word &&
     (target.kind!=='choice' || next.answer!==target.answer);
@@ -87,7 +95,7 @@ function otherWord(target,next) {
 export function elementaryFormatCandidates(practice,mockQuestions,originals=[]) {
   const exams=exposureIndex([...mockQuestions,...originals].map(q=>[q.id,questionFingerprints(q)]));
   return practice.flatMap(q=>{
-    if (!q.practiceOnly || q.examOnly || q.examLegacy || q.retired || !labels[q.sectionId]) return [];
+    if (!q.practiceOnly || q.examOnly || q.examLegacy || q.retired || (!labels[q.sectionId] && q.sectionId!=='sec7-sentence-write')) return [];
     if (parts(q).some(p=>elementaryHomophoneNote(q,p))) return [];
     const signatures=questionFingerprints(q);
     if (exams.has(q.id,signatures) || (q.sourceId && exams.has(q.sourceId,signatures))) return [];
@@ -101,13 +109,18 @@ export function elementaryFormatPractice(candidates,target,mode,limit=3) {
   const seen=exposureIndex();
   const words=new Set();
   const results=[];
-  for (const {q,targets} of candidates) {
-    if (q.sectionId!==target.section) continue;
+  // When a matching reading exists, practice it before other uses of the same written character.
+  const pool=target.kind==='word-slot' ? candidates.toSorted((a,b)=>
+    Number(b.targets[0].reading===target.reading)-Number(a.targets[0].reading===target.reading)) : candidates;
+  for (const {q,targets} of pool) {
+    if (targets[0].section!==target.section) continue;
     if (mode==='same' ? target.section!=='homophone' ||
         !targets.some(next=>hasWord(target,next) && next.context!==target.context) :
         !targets.every(next=>otherWord(target,next))) continue;
     const keys=targets.map(next=>next.key || next.word || next.answer);
     if (keys.some(word=>words.has(word))) continue;
+    if (target.kind==='reading-use' && results.length===limit-1 && results.length>1 &&
+        results.every(item=>item.answer===q.answer)) continue;
     const signatures=questionFingerprints(q);
     if (seen.has(q.id,signatures)) continue;
     seen.add(q.id,signatures);
