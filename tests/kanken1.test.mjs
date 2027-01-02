@@ -15,6 +15,9 @@ import {pairedCharacters} from '../kanken1/paired-characters.mjs';
 import {round3Authored} from '../kanken1/specialist-round3-source.mjs';
 import {round4Authored} from '../kanken1/specialist-round4-source.mjs';
 import {round5Authored} from '../kanken1/specialist-round5-source.mjs';
+import {round6Authored} from '../kanken1/specialist-round6-source.mjs';
+import {round6Evidence} from '../kanken1/specialist-round6-evidence.mjs';
+import {specialistRound6Practice} from '../kanken1/specialist-round6-practice.mjs';
 import {round5Evidence} from '../kanken1/specialist-round5-evidence.mjs';
 import {specialistRound5Practice} from '../kanken1/specialist-round5-practice.mjs';
 import {round4Evidence} from '../kanken1/specialist-round4-evidence.mjs';
@@ -387,4 +390,44 @@ test('1級固有語彙の第5便は未出題の一字を優先して読みと書
   assert.equal(newSingles.size,72);
   assert.deepEqual(specialistRound5Practice.find(q=>q.target==='蟶').acceptedReadings,['まてがい']);
   assert.deepEqual(specialistRound5Practice.find(q=>q.target==='嚥下').acceptedReadings,['えんか']);
+});
+test('1級固有語彙の第6便は未出の配当字を直接問い、読みごとに復習をつなぐ',()=>{
+  const pairs=Map.groupBy(specialistRound6Practice,q=>q.lexicalPair);
+  const earlier=practice.filter(q=>!q.lexicalPair?.startsWith('r6-'));
+  const earlierTargets=new Set([...mock,...full,...second,...third,...earlier].flatMap(parts)
+    .map(q=>q.type==='handwriting' ? q.answer : q.target).filter(value=>typeof value==='string'));
+  assert.equal(pairs.size,89);
+  assert.equal(new Set(round6Authored.map(row=>row.id)).size,Object.keys(round6Evidence).length);
+  const newSingles=new Set();
+  const newReadings=new Set();
+  for(const row of round6Authored) {
+    const evidence=round6Evidence[row.id];
+    const pair=pairs.get('r6-'+row.id);
+    if(evidence.hold) {
+      assert.equal(pair,undefined,row.id);
+      continue;
+    }
+    const key=row.word+'/'+row.kana;
+    assert(!earlierTargets.has(row.word) && !newReadings.has(key),row.id);
+    newReadings.add(key);
+    if([...row.word].length===1) newSingles.add(row.word);
+    assert(evidence.grade.some(([char,url,jis])=>row.word.includes(char) &&
+      !earlierTargets.has(char) &&
+      url.startsWith('https://www.kanjipedia.jp/kanji/') && jis.startsWith(char+':1-')),row.id);
+    assert(evidence.jmdict || evidence.dictionary.startsWith('https://'),row.id);
+    assert.equal(pair.length,2,row.id);
+    const [read,write]=pair;
+    assert(read.set>=64 && read.set===write.set,row.id);
+    assert.equal(read.answer,write.reading,row.id);
+    assert.equal(read.target,write.answer,row.id);
+    assert(!questionContent(write).includes(write.answer),row.id);
+    assert.notEqual(normalized(read.before+read.after),normalized(write.before+write.after),row.id);
+    assert.equal(counterpartPractice(counterpartTarget(read),practice),write,row.id);
+    assert.equal(counterpartPractice(counterpartTarget(write),practice),read,row.id);
+  }
+  assert.equal(newSingles.size,54);
+  assert.deepEqual(specialistRound6Practice.filter(q=>q.target==='翳').map(q=>q.answer),['かげ','かざ']);
+  assert.equal(specialistRound6Practice.find(q=>q.target==='冑').answer,'かぶと');
+  assert.equal(specialistRound6Practice.find(q=>q.target==='胄').answer,'ちすじ');
+  assert.equal(specialistRound6Practice.find(q=>q.target==='蟾蜍').answer,'せんじょ');
 });

@@ -1,0 +1,210 @@
+候補ID	対象	読み	語義	照合見出し	見出しの読み	許容読み	判定	1級字の確認先とJIS区点	JMdict ID	読み・語義の確認先	下位級の同語同読元ID	出題ID	保留理由
+p001	魑魅	ちみ	山林にいると考えられたもののけ	魑魅	ちみ	—	採用	魑 魑:1-82-21 https://www.kanjipedia.jp/kanji/0004693700	1893380	—	—	k1-practice-specialist-r-r6-p001 / k1-practice-specialist-w-r6-p001	—
+p002	魍魎	もうりょう	山川などにいると考えられたもののけ	魍魎	もうりょう	—	採用	魍 魍:1-82-19 https://www.kanjipedia.jp/kanji/0006738000 / 魎 魎:1-82-20 https://www.kanjipedia.jp/kanji/0007191100	1574760	—	—	k1-practice-specialist-r-r6-p002 / k1-practice-specialist-w-r6-p002	—
+p003	魁	さきがけ	人より先に進むこと、また先頭に立つ人や物事	魁	さきがけ	—	保留	—	1593680	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p004	魃	ひでりがみ	日照りをもたらすとされた神や怪異	魃	ひでりがみ	—	保留	魃 魃:1-82-17 https://www.kanjipedia.jp/kanji/0005705000	—	—	—	—	「ひでりがみ」の読みの裏付けが不足。
+p005	魘	うな	悪い夢に苦しんで、寝ながらうめき声などを出す	魘される	うなされる	—	採用	魘 魘:1-82-22 https://www.kanjipedia.jp/kanji/0000497200	1574780	—	—	k1-practice-specialist-r-r6-p005 / k1-practice-specialist-w-r6-p005	—
+p006	魄	はく	古い中国の思想で、肉体に結びつく霊	魄	はく	—	採用	魄 魄:1-82-16 https://www.kanjipedia.jp/kanji/0005638800	2177290	https://www.kanjipedia.jp/kanji/0005638800	—	k1-practice-specialist-r-r6-p006 / k1-practice-specialist-w-r6-p006	—
+p007	魏	ぎ	中国の国名	魏	ぎ	—	採用	魏 魏:1-82-18 https://www.kanjipedia.jp/kanji/0001320900	2099990	—	—	k1-practice-specialist-r-r6-p007 / k1-practice-specialist-w-r6-p007	—
+p008	齷齪	あくせく	小さなことにもこだわり、落ち着かずせわしくすること	齷齪	あくせく	—	採用	齷 齷:1-83-89 https://www.kanjipedia.jp/kanji/0000051800 / 齪 齪:1-83-88 https://www.kanjipedia.jp/kanji/0002581500	1575590	—	—	k1-practice-specialist-r-r6-p008 / k1-practice-specialist-w-r6-p008	—
+p009	齟齬	そご	食い違い	齟齬	そご	—	保留	齟 齟:1-83-82 https://www.kanjipedia.jp/kanji/0004193800 / 齬 齬:1-83-87 https://www.kanjipedia.jp/kanji/0002116800	1575540	—	—	—	同語・同字の既存ID k1-practice-sogo を再利用。
+p010	齦	はぐき	歯の根元を取り囲む粘膜の部分	齦	はぐき	—	採用	齦 齦:1-83-85 https://www.kanjipedia.jp/kanji/0001651200	—	https://www.kanjipedia.jp/kotoba/0001651600	—	k1-practice-specialist-r-r6-p010 / k1-practice-specialist-w-r6-p010	—
+p011	齧	かじ	歯で少しずつ物をかみ取る	齧る	かじる	—	保留	—	1610640	—	—	—	同語・同字の既存ID k1-practice-pair-w-92 を再利用。
+p012	齲	むしば	むしばを表す字	齲	むしば	—	採用	齲 齲:1-83-90 https://www.kanjipedia.jp/kanji/0000326000	—	https://www.kanjipedia.jp/kotoba/0000326500	—	k1-practice-specialist-r-r6-p012 / k1-practice-specialist-w-r6-p012	—
+p013	齠	みそっぱ	子どもの乳歯を表す字	齠	みそっぱ	—	保留	齠 齠:1-83-83 https://www.kanjipedia.jp/kanji/0004844600	—	—	—	—	単字を「みそっぱ」と読む裏付けが不足。
+p014	龕	がん	仏像などを納める小さな厨子やくぼみ	龕	がん	—	採用	龕 龕:1-83-92 https://www.kanjipedia.jp/kanji/0001174700	1575620	—	—	k1-practice-specialist-r-r6-p014 / k1-practice-specialist-w-r6-p014	—
+p015	龜	かめ	「亀」の旧字体	龜	かめ	—	保留	—	1224260	—	—	—	現代に通用する同義語の旧字体を個別には追加しない。
+p016	龐大	ぼうだい	規模や数量がきわめて大きいこと	龐大	ぼうだい	—	保留	—	—	—	—	—	この字種の日本語見出しを確認できず。
+p017	瑜伽	ゆが	仏教などにおける心身の統一を目指す修行	瑜伽	ゆが	—	採用	瑜 瑜:1-64-81 https://www.kanjipedia.jp/kanji/0006834400	2455160	—	—	k1-practice-specialist-r-r6-p017 / k1-practice-specialist-w-r6-p017	—
+p018	縁	えにし	人や物を結びつける関係	縁	えにし	—	保留	—	1177490	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p019	伽	とぎ	そばに付き添って相手をすること	伽	とぎ	—	保留	—	1189430	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p020	祗	つつし	敬いつつしむ	祗む	つつしむ	—	採用	祗 祗:1-67-13 https://www.kanjipedia.jp/kanji/0002781700	—	https://www.kanjipedia.jp/kanji/0002781700	—	k1-practice-specialist-r-r6-p020 / k1-practice-specialist-w-r6-p020	—
+p021	祟	たた	神霊などが災いをもたらす	祟る	たたる	—	採用	祟 祟:1-67-14 https://www.kanjipedia.jp/kanji/0003746800	1570090	—	—	k1-practice-specialist-r-r6-p021 / k1-practice-specialist-w-r6-p021	—
+p022	祠	ほこら	神などをまつる小さなやしろ	祠	ほこら	—	採用	祠 祠:1-67-12 https://www.kanjipedia.jp/kanji/0002781000	1581260	—	—	k1-practice-specialist-r-r6-p022 / k1-practice-specialist-w-r6-p022	—
+p023	禰	ね	神職名「禰宜」に用いられる字	禰	ね	—	保留	—	—	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p024	禳	はら	祈って災いを取り除く	禳う	はらう	—	採用	禳 禳:1-67-26 https://www.kanjipedia.jp/kanji/0003533100	—	https://www.kanjipedia.jp/kotoba/0003533400	—	k1-practice-specialist-r-r6-p024 / k1-practice-specialist-w-r6-p024	—
+p025	禱	いの	神仏に願いをかける	禱る	いのる	—	保留	—	1222770	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p026	祺	さいわい	幸福	祺	さいわい	—	採用	祺 祺:1-67-18 https://www.kanjipedia.jp/kanji/0001264000	—	https://www.kanjipedia.jp/kanji/0001264000	—	k1-practice-specialist-r-r6-p026 / k1-practice-specialist-w-r6-p026	—
+p027	禊	みそぎ	身のけがれを水で清める行い	禊	みそぎ	—	保留	—	1570110	—	—	—	同語・同字の既存ID k1-practice-specialist-w-r5-n188 を再利用。
+p028	齋	いつき	祭祀のため心身を清めて神に仕えること	齋	いつき	—	保留	—	—	—	—	—	旧字体と「いつき」の表記根拠を要確認。
+p029	斎	いつ	神をまつる	斎く	いつく	—	保留	—	1295360	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p030	暦	こよみ	日付・季節・年の周期などを示すもの	暦	こよみ	—	保留	—	1557950	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p031	晦渋	かいじゅう	文章などが難しくて分かりにくい様子	晦渋	かいじゅう	—	保留	—	1615550	—	—	—	同語・同字の既存ID k1-full1-read15 を再利用。
+p032	晦	くら	姿や行方などを隠して分からなくする	晦ます	くらます	—	保留	—	1929350	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p033	晦	つごもり	陰暦の一か月の最終日	晦	つごもり	—	保留	—	1604510	—	—	—	以前の語彙との重複と、級配当を確認待ち。
+p034	晞	かわ	日差しなどで乾くこと	晞く	かわく	—	採用	晞 晞:1-58-75 https://www.kanjipedia.jp/kanji/0001240600	—	https://www.kanjipedia.jp/kotoba/0001240900	—	k1-practice-specialist-r-r6-p034 / k1-practice-specialist-w-r6-p034	—
+p035	杪	こずえ	樹木の枝や幹の先端	杪	こずえ	—	採用	杪 杪:1-59-34 https://www.kanjipedia.jp/kanji/0005954100	1349980	—	—	k1-practice-specialist-r-r6-p035 / k1-practice-specialist-w-r6-p035	—
+p036	梢	こずえ	木の枝や幹の先端	梢	こずえ	—	保留	—	1349980	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p037	曦	ひかり	太陽の光	曦	ひかり	—	採用	曦 曦:1-59-07 https://www.kanjipedia.jp/kanji/0001323500	—	https://kotobank.jp/word/%E6%9B%A6-2785687	—	k1-practice-specialist-r-r6-p037 / k1-practice-specialist-w-r6-p037	—
+p038	暈	かさ	太陽や月の周りにできる光の輪	暈	かさ	—	保留	—	1957130	—	—	—	同語・同字の既存ID k1-practice-specialist-w-r2-kasa を再利用。
+p039	暃	ひ	太陽	暃	ひ	—	保留	—	—	—	—	—	配当・読み・語義の直接資料を確認できず。
+p040	暢達	ちょうたつ	言葉や気持ちなどがのびやかで滞りがないこと	暢達	ちょうたつ	—	保留	—	1623220	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p041	晁	あさ	朝を表す字	晁	あさ	—	保留	晁 晁:1-58-74 https://www.kanjipedia.jp/kanji/0004794400	—	—	—	—	人名以外の用例と読みを確認待ち。
+p042	熹	あぶ	火であぶる	熹る	あぶる	—	採用	熹 熹:1-63-84 https://www.kanjipedia.jp/kanji/0001283900	—	https://www.kanjipedia.jp/kanji/0001283900	—	k1-practice-specialist-r-r6-p042 / k1-practice-specialist-w-r6-p042	—
+p043	昃	かたむ	太陽が西へ傾く	昃く	かたむく	—	採用	昃 昃:1-58-64 https://www.kanjipedia.jp/kanji/0003538500	—	https://www.kanjipedia.jp/kotoba/0003538800	—	k1-practice-specialist-r-r6-p043 / k1-practice-specialist-w-r6-p043	—
+p044	曬	さら	日光に当てて乾かす、または白くする	曬す	さらす	—	保留	—	—	—	—	—	日偏のこの字を用いた訓の直接資料を追加確認。
+p045	曳	ひ	引っぱって移動させる	曳く	ひく	—	保留	—	1169250	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p046	昵懇	じっこん	たいへん親しく付き合うこと	昵懇	じっこん	—	採用	昵 昵:1-58-67 https://www.kanjipedia.jp/kanji/0002952100	1567880	—	—	k1-practice-specialist-r-r6-p046 / k1-practice-specialist-w-r6-p046	—
+p047	暖簾	のれん	店先などに掛ける布	暖簾	のれん	—	保留	—	1419890	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p048	斂	おさ	収める	斂める	おさめる	—	保留	—	—	—	—	—	同語・同字の既存ID k1-practice-pair-w-56 を再利用。
+p049	殮	おさ	遺体を棺に入れる	殮める	おさめる	—	保留	—	—	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p050	斂葬	れんそう	遺体を棺に収めて葬ること	斂葬	れんそう	—	保留	—	2722490	—	—	—	1級の根拠字「斂」は既出の直接対象。
+p051	殞	お	亡くなる	殞ちる	おちる	—	保留	殞 殞:1-61-46 https://www.kanjipedia.jp/kanji/0000300200	—	—	—	—	命を落とす用例と、表記・送り仮名の確認待ち。
+p052	殃	わざわい	災い	殃	わざわい	—	採用	殃 殃:1-61-42 https://www.kanjipedia.jp/kanji/0000521600	1295080	—	—	k1-practice-specialist-r-r6-p052 / k1-practice-specialist-w-r6-p052	—
+p053	殍	うえじに	飢えて死ぬこと	殍	うえじに	—	採用	殍 殍:1-61-43 https://www.kanjipedia.jp/kanji/0005937900	—	https://www.kanjipedia.jp/kotoba/0005938200	—	k1-practice-specialist-r-r6-p053 / k1-practice-specialist-w-r6-p053	—
+p054	殤	しょう	年若くして死ぬこと	殤	しょう	—	保留	—	—	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p055	歿	ぼつ	死ぬこと	歿	ぼつ	—	採用	歿 歿:1-61-39 https://www.kanjipedia.jp/kanji/0006497600	1521960	—	—	k1-practice-specialist-r-r6-p055 / k1-practice-specialist-w-r6-p055	—
+p056	殲	ほろぼ	残らず滅ぼし尽くす	殲す	ほろぼす	—	保留	殲 殲:1-61-51 https://www.kanjipedia.jp/kanji/0004126000	—	—	—	—	訓読みの掲載形は「殲くす」。出題文の表記を要再検討。
+p057	歔欷	きょき	すすり泣くこと	歔欷	きょき	—	採用	歔 歔:1-61-33 https://www.kanjipedia.jp/kanji/0001447200 / 欷 欷:1-61-24 https://www.kanjipedia.jp/kanji/0001241000	1568460	—	—	k1-practice-specialist-r-r6-p057 / k1-practice-specialist-w-r6-p057	—
+p058	歎	なげ	深くなげく	歎く	なげく	—	保留	—	1418090	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p059	呶呶	どど	くどくどと話して騒がしいさま	呶呶	どど	—	採用	呶 呶:1-50-83 https://www.kanjipedia.jp/kanji/0005136700	—	https://www.kanjipedia.jp/kotoba/0005137100	—	k1-practice-specialist-r-r6-p059 / k1-practice-specialist-w-r6-p059	—
+p060	譫言	せんげん	高熱などのために無意識に発するうわごと	譫言	せんげん	—	採用	譫 譫:1-75-94 https://www.kanjipedia.jp/kanji/0004124100	2863240	—	—	k1-practice-specialist-r-r6-p060 / k1-practice-specialist-w-r6-p060	—
+p061	贅言	ぜいげん	不要な言葉	贅言	ぜいげん	—	採用	贅 贅:1-76-52 https://www.kanjipedia.jp/kanji/0003943700	1802760	—	—	k1-practice-specialist-r-r6-p061 / k1-practice-specialist-w-r6-p061	—
+p062	贅	ぜい	ぜいたく	贅	ぜい	—	保留	贅 贅:1-76-52 https://www.kanjipedia.jp/kanji/0003943700	2060080	—	—	—	同じ字の単字出題は別義の「いぼ」を採用し、「ぜい」は贅言で扱う。
+p063	贅	いぼ	皮膚などの小さな突起	贅	いぼ	—	採用	贅 贅:1-76-52 https://www.kanjipedia.jp/kanji/0003943700	—	https://www.kanjipedia.jp/kanji/0003943700	—	k1-practice-specialist-r-r6-p063 / k1-practice-specialist-w-r6-p063	—
+p064	諄諄	じゅんじゅん	よく分かるよう何度も丁寧に説くさま	諄諄	じゅんじゅん	—	採用	諄 諄:1-75-57 https://www.kanjipedia.jp/kanji/0003269500	2826690	—	—	k1-practice-specialist-r-r6-p064 / k1-practice-specialist-w-r6-p064	—
+p065	詼諧	かいかい	面白く言うこと	詼諧	かいかい	—	採用	詼 詼:1-75-43 https://www.kanjipedia.jp/kanji/0000819500	—	https://www.kanjipedia.jp/kotoba/0000819800	—	k1-practice-specialist-r-r6-p065 / k1-practice-specialist-w-r6-p065	—
+p066	譴責	けんせき	過ちをとがめ、厳しく責めること	譴責	けんせき	—	採用	譴 譴:1-76-04 https://www.kanjipedia.jp/kanji/0001980300	1572970	—	—	k1-practice-specialist-r-r6-p066 / k1-practice-specialist-w-r6-p066	—
+p067	譏	そし	人を非難する、悪く言う	譏る	そしる	—	採用	譏 譏:1-75-88 https://www.kanjipedia.jp/kanji/0001292800	1634550	—	—	k1-practice-specialist-r-r6-p067 / k1-practice-specialist-w-r6-p067	—
+p068	詰	なじ	相手の過失を責め問いただす	詰る	なじる	—	保留	—	1226560	—	—	—	同語・同字の既存ID k1-practice-pair-w-78 を再利用。
+p069	諤諤	がくがく	遠慮やおもねりなしに、率直な意見を述べる様子	諤諤	がくがく	—	採用	諤 諤:1-75-64 https://www.kanjipedia.jp/kanji/0000933800	1590990	—	—	k1-practice-specialist-r-r6-p069 / k1-practice-specialist-w-r6-p069	—
+p070	諄	くど	同じ内容が繰り返されて煩わしい	諄い	くどい	—	採用	諄 諄:1-75-57 https://www.kanjipedia.jp/kanji/0003269500	1572760	—	—	k1-practice-specialist-r-r6-p070 / k1-practice-specialist-w-r6-p070	—
+p071	訥弁	とつべん	話す言葉が滑らかでないこと、またその話し方	訥弁	とつべん	—	採用	訥 訥:1-75-36 https://www.kanjipedia.jp/kanji/0005336100	1572620	—	—	k1-practice-specialist-r-r6-p071 / k1-practice-specialist-w-r6-p071	—
+p072	怏怏	おうおう	物事が意に沿わず、心が晴れない様子	怏怏	おうおう	—	採用	怏 怏:1-55-73 https://www.kanjipedia.jp/kanji/0000515000	2562030	—	—	k1-practice-specialist-r-r6-p072 / k1-practice-specialist-w-r6-p072	—
+p073	惻隠	そくいん	他人の苦しみを気の毒に思い、いたわること	惻隠	そくいん	—	保留	惻 惻:1-56-28 https://www.kanjipedia.jp/kanji/0004349500	2509910	—	—	—	同語・同字の既存ID k1-full3-r09 を再利用。
+p074	慄然	りつぜん	恐ろしくて身が震えるさま	慄然	りつぜん	—	保留	—	1566910	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p075	慷慨	こうがい	世の不正などを憤り、嘆くこと	慷慨	こうがい	—	採用	慷 慷:1-56-45 https://www.kanjipedia.jp/kanji/0002298200	1639790	—	—	k1-practice-specialist-r-r6-p075 / k1-practice-specialist-w-r6-p075	—
+p076	慇懃	いんぎん	丁寧で礼儀正しいこと	慇懃	いんぎん	—	採用	慇 慇:1-56-32 https://www.kanjipedia.jp/kanji/0000299700 / 懃 懃:1-56-73 https://www.kanjipedia.jp/kanji/0001640000	1566890	—	—	k1-practice-specialist-r-r6-p076 / k1-practice-specialist-w-r6-p076	—
+p077	慮	おもんぱか	前もって、いろいろな事情をよく考える	慮る	おもんぱかる	—	保留	—	1553100	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p078	忖度	そんたく	言葉にされていない相手の考えを推し量ること	忖度	そんたく	—	保留	忖 忖:1-55-54 https://www.kanjipedia.jp/kanji/0004379900	1566740	—	—	—	同語・同字の既存ID k1-practice-son を再利用。
+p079	憫	あわ	気の毒に思いやる	憫れむ	あわれむ	—	採用	憫 憫:1-56-66 https://www.kanjipedia.jp/kanji/0005993900	1150140	—	—	k1-practice-specialist-r-r6-p079 / k1-practice-specialist-w-r6-p079	—
+p080	憂惧	ゆうぐ	起こりうる悪いことを心配し恐れる	憂惧	ゆうぐ	—	保留	—	—	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p081	悚然	しょうぜん	恐れで身がすくむさま	悚然	しょうぜん	—	採用	悚 悚:1-55-94 https://www.kanjipedia.jp/kanji/0003378100	2598550	—	—	k1-practice-specialist-r-r6-p081 / k1-practice-specialist-w-r6-p081	—
+p082	嫋	たお	しなやかでやさしい	嫋やか	たおやか	—	採用	嫋 嫋:1-53-30 https://www.kanjipedia.jp/kanji/0003518900	2008770	—	—	k1-practice-specialist-r-r6-p082 / k1-practice-specialist-w-r6-p082	—
+p083	婀娜	あだ	しなやかで美しく、色気があるさま	婀娜	あだ	—	採用	婀 婀:1-53-20 https://www.kanjipedia.jp/kanji/0000009100	1984850	—	—	k1-practice-specialist-r-r6-p083 / k1-practice-specialist-w-r6-p083	—
+p084	婉曲	えんきょく	言い方を和らげ、遠回しにすること	婉曲	えんきょく	—	保留	婉 婉:1-53-22 https://www.kanjipedia.jp/kanji/0000454900	1566060	—	—	—	同語・同字の既存ID k1-full3-r07 を再利用。
+p085	嫗	おうな	年をとった女性を指す古い語	嫗	おうな	—	採用	嫗 嫗:1-53-34 https://www.kanjipedia.jp/kanji/0000529600	2199790	—	—	k1-practice-specialist-r-r6-p085 / k1-practice-specialist-w-r6-p085	—
+p086	媼	おうな	年老いた女性	媼	おうな	—	保留	媼 媼:1-53-28 https://www.kanjipedia.jp/kanji/0000528200	2199790	—	—	—	同義・同読の「嫗」は今回の候補にあるため、同音同義の追加書き分けは保留。
+p087	嫉	そね	うらやみ、ねたむ	嫉む	そねむ	—	保留	—	2835348	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p088	妬	ねた	他人の幸せや才能をうらやましく思い、不快に感じる	妬む	ねたむ	—	保留	—	1444380	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p089	姦	かしま	声などが騒がしく、うるさい	姦しい	かしましい	—	保留	—	2827761	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p090	嬾	ものう	気が進まず、だるい	嬾い	ものうい	—	保留	嬾 嬾:1-53-47 https://www.kanjipedia.jp/kanji/0007060200	—	https://www.kanjipedia.jp/kotoba/0007061000	—	—	「懶い」との表記選択が一意になる文脈を再検討。
+p091	孱弱	せんじゃく	力が弱いさま	孱弱	せんじゃく	—	採用	孱 孱:1-54-03 https://www.kanjipedia.jp/kanji/0004078100	—	https://www.kanjipedia.jp/kotoba/0004078400	—	k1-practice-specialist-r-r6-p091 / k1-practice-specialist-w-r6-p091	—
+p092	孕	はら	身ごもる	孕む	はらむ	—	採用	孕 孕:1-53-52 https://www.kanjipedia.jp/kanji/0006925300	1611300	—	—	k1-practice-specialist-r-r6-p092 / k1-practice-specialist-w-r6-p092	—
+p093	罫	けい	文字などを整列させるための線	罫	けい	—	保留	—	2262240	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p094	罠	わな	獣などを捕らえる仕掛け	罠	わな	—	保留	—	1570620	—	—	—	同語・同字の既存ID k1-practice-specialist-w-r2-wana を再利用。
+p095	羂	わな	輪にして獲物を捕らえる仕掛け	羂	わな	—	採用	羂 羂:1-70-16 https://www.kanjipedia.jp/kanji/0001973400	1570620	—	—	k1-practice-specialist-r-r6-p095 / k1-practice-specialist-w-r6-p095	—
+p096	罩	こ	上から覆う、こめる	罩める	こめる	—	保留	罩 罩:1-70-13 https://www.kanjipedia.jp/kanji/0005218700	1288790	—	—	—	「罩める」の語義・自然な文脈の一致を追加確認。
+p097	罨法	あんぽう	患部に温布や冷布などを当てる処置	罨法	あんぽう	—	採用	罨 罨:1-70-12 https://www.kanjipedia.jp/kanji/0000113300	1790210	—	—	k1-practice-specialist-r-r6-p097 / k1-practice-specialist-w-r6-p097	—
+p098	罔	あみ	網	罔	あみ	—	保留	罔 罔:1-70-08 https://www.kanjipedia.jp/kanji/0006727800	—	https://www.kanjipedia.jp/kotoba/0006728200	—	—	固定第2回の設問 k1-full2-p07 に同じ字があるため、今回の未出字枠では保留。
+p099	羅網	らもう	鳥や獣を捕る網	羅網	らもう	—	保留	—	—	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p100	翳	かげ	光が遮られて暗くなった部分	翳	かげ	—	採用	翳 翳:1-70-42 https://www.kanjipedia.jp/kanji/0000406700	1590150	—	—	k1-practice-specialist-r-r6-p100 / k1-practice-specialist-w-r6-p100	—
+p101	翳	かざ	何かを目の前や頭の上にかかげる	翳す	かざす	—	採用	翳 翳:1-70-42 https://www.kanjipedia.jp/kanji/0000406700	1634190	—	—	k1-practice-specialist-r-r6-p101 / k1-practice-specialist-w-r6-p101	—
+p102	翕然	きゅうぜん	意見や動きがそろうさま	翕然	きゅうぜん	—	採用	翕 翕:1-70-37 https://www.kanjipedia.jp/kanji/0001406500	1570690	—	—	k1-practice-specialist-r-r6-p102 / k1-practice-specialist-w-r6-p102	—
+p103	翩翩	へんぺん	ひらひら舞うさま	翩翩	へんぺん	—	保留	—	1603250	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p104	翺翔	こうしょう	空を高く飛びめぐること	翺翔	こうしょう	—	保留	翔 翔:1-70-38 https://www.kanjipedia.jp/kanji/0003419200	—	https://kotobank.jp/word/%E7%BF%BA%E7%BF%94-495706	—	—	翺のJIS・級の表示と翔の別読みとの切り分けを確認待ち。
+p105	翔	かけ	空を飛ぶ	翔る	かける	—	採用	翔 翔:1-70-38 https://www.kanjipedia.jp/kanji/0003419200	1570710	—	—	k1-practice-specialist-r-r6-p105 / k1-practice-specialist-w-r6-p105	—
+p106	翹望	ぎょうぼう	強く待ち望むこと	翹望	ぎょうぼう	—	採用	翹 翹:1-70-43 https://www.kanjipedia.jp/kanji/0001570100	2455030	—	—	k1-practice-specialist-r-r6-p106 / k1-practice-specialist-w-r6-p106	—
+p107	翻	ひるがえ	一瞬で反対側に返す、または素早く向きを変える	翻す	ひるがえす	—	保留	—	1523340	—	—	—	漢字ペディアでは翻は3級。
+p108	颶風	ぐふう	激しい風	颶風	ぐふう	—	採用	颶 颶:1-81-07 https://www.kanjipedia.jp/kanji/0001679900	1574410	—	—	k1-practice-specialist-r-r6-p108 / k1-practice-specialist-w-r6-p108	—
+p109	颯	さっ	風が勢いよく吹く様子を表す字	颯	さっ	—	保留	颯 颯:1-81-05 https://www.kanjipedia.jp/kanji/0002601100	—	—	—	—	単字の「さっ」の用法を熟語と区別して確認待ち。
+p110	飆	つむじかぜ	急に渦を巻いて吹く風	飆	つむじかぜ	—	採用	飆 飆:1-81-10 https://www.kanjipedia.jp/kanji/0005952400	—	https://www.kanjipedia.jp/kotoba/0005952700	—	k1-practice-specialist-r-r6-p110 / k1-practice-specialist-w-r6-p110	—
+p111	颱風	たいふう	台風の古い表記	颱風	たいふう	—	保留	颱 颱:1-81-06 https://www.kanjipedia.jp/kanji/0004465900	1596780	—	—	—	台風の同義表記。1級の新出字は他の語義を優先。
+p112	淇	き	中国の川の名に用いる字	淇	き	—	保留	—	—	—	—	—	固有名詞を単字の文脈で問う根拠と級配当を確認待ち。
+p113	渫	さら	水底の泥などを取り除く	渫う	さらう	—	採用	渫 渫:1-62-56 https://www.kanjipedia.jp/kanji/0004005800	1593865	—	—	k1-practice-specialist-r-r6-p113 / k1-practice-specialist-w-r6-p113	—
+p114	澣	あら	あらう	澣う	あらう	—	保留	澣 澣:1-63-21 https://www.kanjipedia.jp/kanji/0001122000	—	—	—	—	表記と読みを同時に裏付ける見出しの確認待ち。
+p115	澣	かん	ひと月の内の十日間	澣	かん	—	採用	澣 澣:1-63-21 https://www.kanjipedia.jp/kanji/0001122000	—	https://www.kanjipedia.jp/kanji/0001122000	—	k1-practice-specialist-r-r6-p115 / k1-practice-specialist-w-r6-p115	—
+p116	濬	さら	水底の土砂を取り除いて深くする	濬う	さらう	—	採用	濬 濬:1-63-29 https://www.kanjipedia.jp/kanji/0003241900	—	https://www.kanjipedia.jp/kotoba/0003242200	—	k1-practice-specialist-r-r6-p116 / k1-practice-specialist-w-r6-p116	—
+p117	淪	しず	水に沈む	淪む	しずむ	—	保留	—	—	https://www.kanjipedia.jp/kotoba/0007204000	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p118	榻	とう	腰掛けや寝台など、人が身を置く台	榻	とう	—	保留	榻 榻:1-60-48 https://www.kanjipedia.jp/kanji/0005219100	—	https://www.kanjipedia.jp/kanji/0005219100	—	—	独立した語の辞書見出しは「しじ」など。音読みの採点条件を再検討。
+p119	檻	おり	動物などを閉じ込める囲い	檻	おり	—	採用	檻 檻:1-61-03 https://www.kanjipedia.jp/kanji/0001134000	1568410	—	—	k1-practice-specialist-r-r6-p119 / k1-practice-specialist-w-r6-p119	—
+p120	欄干	らんかん	橋や廊下などの縁に付ける手すり	欄干	らんかん	—	保留	—	1549370	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p121	欄	てすり	落ちないため、手などをかける横木	欄	てすり	—	保留	—	—	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p122	栩栩	くく	生き生きとしているさま	栩栩	くく	—	採用	栩 栩:1-59-59 https://www.kanjipedia.jp/kanji/0001665000	2838047	—	—	k1-practice-specialist-r-r6-p122 / k1-practice-specialist-w-r6-p122	—
+p123	柝	き	巡回や芝居などの合図に打ち鳴らす拍子木	柝	き	—	採用	柝 柝:1-59-49 https://www.kanjipedia.jp/kanji/0004530000	2139510	—	—	k1-practice-specialist-r-r6-p123 / k1-practice-specialist-w-r6-p123	—
+p124	柁	かじ	船を操るための舵の別表記	柁	かじ	—	保留	—	—	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p125	桁	けた	建物などを横に渡して支える部材	桁	けた	—	保留	—	1253800	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p126	枡	ます	液体や穀物の容量を測る容器	枡	ます	—	採用	枡 枡:1-59-38 https://www.kanjipedia.jp/kanji/0006552100	1346290	—	—	k1-practice-specialist-r-r6-p126 / k1-practice-specialist-w-r6-p126	—
+p127	樽	たる	木の板を組み合わせた容器	樽	たる	—	保留	—	1633680	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p128	杓子	しゃくし	汁や飯などをすくう柄付きの道具	杓子	しゃくし	—	保留	—	1324150	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p129	杓	しゃく	水などをすくう道具	杓	しゃく	—	保留	—	1881600	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p130	杵	きね	臼で穀物やもちなどをつく道具	杵	きね	—	保留	—	1956060	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p131	橦	つく	つく、突くこと	橦	つく	—	保留	橦 橦:1-60-85 https://www.kanjipedia.jp/kanji/0005229500	—	—	—	—	「つく」の用例が語として定着しているか再確認。
+p132	扉	とびら	出入り口を開閉する建具	扉	とびら	—	保留	—	1483380	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p133	扃	とざ	門戸を閉ざす	扃す	とざす	—	保留	—	—	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p134	扈従	こじゅう	君主や貴人などの供として付き従うこと	扈従	こじゅう	—	保留	—	2104700	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p135	扁額	へんがく	門や部屋などに掲げる横長の額	扁額	へんがく	—	保留	扁 扁:1-57-08 https://www.kanjipedia.jp/kanji/0006265900	1567130	—	—	—	既出の下位語彙との難度差と、出題に関わる1級字を再確認。
+p136	匾	へん	横長の額を指す字	匾	へん	—	保留	—	—	—	—	—	日本語の見出し・配当の確認待ち。
+p137	匏	ひさご	ひょうたんなどを表す字	匏	ひさご	—	採用	匏 匏:1-50-23 https://www.kanjipedia.jp/kanji/0006379400	2229450	—	—	k1-practice-specialist-r-r6-p137 / k1-practice-specialist-w-r6-p137	—
+p138	匣	はこ	ふたのある収納具	匣	はこ	—	保留	—	1585650	—	—	—	同語・同字の既存ID k1-practice-specialist-w-hako を再利用。
+p139	冑	かぶと	戦闘時に頭を守る防具	冑	かぶと	—	採用	冑 冑:1-49-41 https://www.kanjipedia.jp/kanji/0004742800	1209030	—	—	k1-practice-specialist-r-r6-p139 / k1-practice-specialist-w-r6-p139	—
+p140	胄	ちすじ	先祖から続く血筋、またその子孫	胄	ちすじ	—	採用	胄 胄:1-70-84 https://www.kanjipedia.jp/kanji/0004746300	—	https://www.kanjipedia.jp/kanji/0004746300	—	k1-practice-specialist-r-r6-p140 / k1-practice-specialist-w-r6-p140	—
+p141	衲	ころも	布を継ぎ合わせた僧衣	衲	ころも	—	採用	衲 衲:1-74-53 https://www.kanjipedia.jp/kanji/0005264500	—	https://www.kanjipedia.jp/kanji/0005264500	—	k1-practice-specialist-r-r6-p141 / k1-practice-specialist-w-r6-p141	—
+p142	絎	く	折り込んだ布を、縫い目が表に出にくいように縫う	絎ける	くける	—	採用	絎 絎:1-69-14 https://www.kanjipedia.jp/kanji/0002282800	2007840	—	—	k1-practice-specialist-r-r6-p142 / k1-practice-specialist-w-r6-p142	—
+p143	縢	かが	ひもでしばる	縢る	かがる	—	保留	—	1634420	https://kotobank.jp/word/%E7%B8%A2%E3%82%8B-459479	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p144	纉	つ	受けつぐ	纉ぐ	つぐ	—	保留	—	—	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p145	纃	かすり	かすり織の古い表記の一つ	纃	かすり	—	保留	纃 纃:1-69-77 https://www.kanjipedia.jp/kanji/0000953700	—	—	—	—	既出の「絣」との同義表記。
+p146	縒	よ	糸などをねじり合わせる	縒る	よる	—	採用	縒 縒:1-69-51 https://www.kanjipedia.jp/kanji/0002835800	2019410	—	—	k1-practice-specialist-r-r6-p146 / k1-practice-specialist-w-r6-p146	—
+p147	綰	わが	輪の形に曲げて結ぶ、わがねる	綰ねる	わがねる	—	採用	綰 綰:1-69-39 https://www.kanjipedia.jp/kanji/0007436500	2174920	—	—	k1-practice-specialist-r-r6-p147 / k1-practice-specialist-w-r6-p147	—
+p148	緤	きずな	動物をつなぎとめる綱	緤	きずな	—	保留	緤 緤:1-69-42 https://www.kanjipedia.jp/kanji/0007450100	—	https://www.kanjipedia.jp/kanji/0007450100	—	—	既出の「紲」と同訓・同義。
+p149	絆	きずな	人と人とを結ぶつながり	絆	きずな	—	保留	—	1570420	—	—	—	同語・同字の既存ID k1-practice-pair-w-71 を再利用。
+p150	綏	やす	安らかにする、安定させる	綏んずる	やすんずる	—	採用	綏 綏:1-69-23 https://www.kanjipedia.jp/kanji/0003759700	—	https://www.kanjipedia.jp/kanji/0003759700	—	k1-practice-specialist-r-r6-p150 / k1-practice-specialist-w-r6-p150	—
+p151	碇	いかり	船をその場所に留めるための道具	碇	いかり	—	保留	—	1609110	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p152	碩	おお	大きい、立派である	碩きい	おおきい	—	保留	—	—	—	—	—	「おおきい」は今回の1級対象外。
+p153	硯	すずり	墨をすって墨汁を作る器具	硯	すずり	—	保留	—	1956220	—	—	—	同語・同字の既存ID k1-full1-article-write-b3・k1-practice-pair-w-17 を再利用。
+p154	碓	うす	穀物をつく器具	碓	うす	—	保留	—	1172280	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p155	磔刑	たっけい	罪人を柱などにしばりつける旧時の刑	磔刑	たっけい	—	保留	—	1570050	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p156	碡	くろつち	土を表すとされる字	碡	くろつち	—	保留	—	—	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p157	甎	かわら	土を焼いた方形の瓦やれんが	甎	かわら	—	採用	甎 甎:1-65-15 https://www.kanjipedia.jp/kanji/0004111700	—	https://www.kanjipedia.jp/kotoba/0004112200	—	k1-practice-specialist-r-r6-p157 / k1-practice-specialist-w-r6-p157	—
+p158	甃	しゅう	石や瓦を敷き並べること	甃	しゅう	—	保留	—	—	—	—	—	同語・同字の既存ID k1-practice-specialist-w-r4-v040 を再利用。
+p159	礫岩	れきがん	礫が集積・固結してできた堆積岩	礫岩	れきがん	—	保留	—	1570070	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p160	磧	かわら	川の水際の石が積もった場所	磧	かわら	—	採用	磧 磧:1-67-01 https://www.kanjipedia.jp/kanji/0003976200	1590760	—	—	k1-practice-specialist-r-r6-p160 / k1-practice-specialist-w-r6-p160	—
+p161	砌	みぎり	ある時期を改まって表す語	砌	みぎり	—	採用	砌 砌:1-66-70 https://www.kanjipedia.jp/kanji/0003880000	2453210	—	—	k1-practice-specialist-r-r6-p161 / k1-practice-specialist-w-r6-p161	—
+p162	磽	やせち	石が多く、土がやせた土地	磽	やせち	—	保留	磽 磽:1-67-03 https://www.kanjipedia.jp/kanji/0002321000	—	https://www.kanjipedia.jp/kanji/0002321000	—	—	「やせち」と「そね」の用例の違いを確認待ち。
+p163	礎	いしずえ	柱を支える石	礎	いしずえ	—	保留	—	1396770	—	—	—	同語・同字の既存ID k1-full1-article-write-b1・k1-practice-pair-w-18 を再利用。
+p164	礙	さまた	物事を妨げる	礙げる	さまたげる	—	保留	礙 礙:1-67-08 https://www.kanjipedia.jp/kanji/0007440000	—	—	—	—	表記と読みを同時に裏付ける見出しの確認待ち。
+p165	硴	かき	カキを表す国字	硴	かき	—	保留	—	1182920	—	—	—	国字の級区分と単字表記の根拠を照合待ち。
+p166	砒素	ひそ	元素 As の漢字表記	砒素	ひそ	—	採用	砒 砒:1-66-71 https://www.kanjipedia.jp/kanji/0005816400	1570000	—	—	k1-practice-specialist-r-r6-p166 / k1-practice-specialist-w-r6-p166	—
+p167	爐	ろ	「炉」の旧字体	爐	ろ	—	保留	—	—	—	—	—	「炉」の旧字体。別字体の書き分けが必要な実用文脈を要確認。
+p168	炬燵	こたつ	布団を掛け、布団の中を暖める暖房具	炬燵	こたつ	—	保留	炬 炬:1-63-57 https://www.kanjipedia.jp/kanji/0001431600 / 燵 燵:1-63-93 https://www.kanjipedia.jp/kanji/0004560100	1194360	—	—	—	同語・同字の既存ID k1-practice-specialist-w-kotatsu を再利用。
+p169	焙	あぶ	火のそばで熱を加えて乾かしたり温めたりする	焙る	あぶる	—	採用	焙 焙:1-63-68 https://www.kanjipedia.jp/kanji/0006390300	1568910	—	—	k1-practice-specialist-r-r6-p169 / k1-practice-specialist-w-r6-p169	—
+p170	燔	や	火で焼く	燔く	やく	—	採用	燔 燔:1-63-88 https://www.kanjipedia.jp/kanji/0005766800	—	https://www.kanjipedia.jp/kotoba/0005767200	—	k1-practice-specialist-r-r6-p170 / k1-practice-specialist-w-r6-p170	—
+p171	燠	おき	炎がなく赤く燃えている炭や薪の状態	燠	おき	—	保留	—	1569140	—	—	—	同語・同字の既存ID k1-practice-specialist-w-oki を再利用。
+p172	燼	もえのこ	燃え残り	燼り	もえのこり	—	保留	燼 燼:1-63-94 https://www.kanjipedia.jp/kanji/0003714800	—	—	—	—	辞書見出しは「もえさし」等。送り仮名の根拠を確認待ち。
+p173	燐寸	まっち	摩擦で火をつける小さな棒	燐寸	まっち	—	保留	—	—	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p174	煤	すす	燃えた煙とともに出る黒い粉	煤	すす	—	保留	—	1473540	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p175	炷	しゅ	香などをたく数に使う字	炷	しゅ	—	保留	—	—	—	—	—	助数詞の「しゅ」について、熟語から独立した根拠を確認待ち。
+p176	炯炯	けいけい	光り輝くさま	炯炯	けいけい	—	採用	炯 炯:1-63-55 https://www.kanjipedia.jp/kanji/0001767400	1795130	—	—	k1-practice-specialist-r-r6-p176 / k1-practice-specialist-w-r6-p176	—
+p177	燦爛	さんらん	きらきらと輝くさま	燦爛	さんらん	—	採用	爛 爛:1-64-05 https://www.kanjipedia.jp/kanji/0007065500	1303700	—	—	k1-practice-specialist-r-r6-p177 / k1-practice-specialist-w-r6-p177	—
+p178	煌	きら	光がきらきら輝く	煌めく	きらめく	—	採用	煌 煌:1-63-74 https://www.kanjipedia.jp/kanji/0002290700	1591740	—	—	k1-practice-specialist-r-r6-p178 / k1-practice-specialist-w-r6-p178	—
+p179	熠熠	ゆうゆう	光が細かくきらめくさま	熠熠	ゆうゆう	—	保留	—	—	—	—	—	熟語の読みと1級範囲の根拠を確認待ち。
+p180	咫尺	しせき	ごく短い距離	咫尺	しせき	—	採用	咫 咫:1-51-01 https://www.kanjipedia.jp/kanji/0002762500	1565220	—	—	k1-practice-specialist-r-r6-p180 / k1-practice-specialist-w-r6-p180	—
+p181	咫	あた	手を開いたときの親指の先から中指の先までの長さを示す古い単位	咫	あた	—	保留	咫 咫:1-51-01 https://www.kanjipedia.jp/kanji/0002762500	2243700	—	—	—	手の長さを示す古い字の構成・用法を確認待ち。
+p182	虔敬	けんけい	うやうやしくつつしむこと	虔敬	けんけい	—	保留	虔 虔:1-73-42 https://www.kanjipedia.jp/kanji/0001922200	—	—	—	—	表記と読みを同時に裏付ける見出しの確認待ち。
+p183	虔	つつし	うやうやしくつつしむ	虔む	つつしむ	—	採用	虔 虔:1-73-42 https://www.kanjipedia.jp/kanji/0001922200	1598000	—	—	k1-practice-specialist-r-r6-p183 / k1-practice-specialist-w-r6-p183	—
+p184	虢	かく	古代中国の国名	虢	かく	—	保留	—	—	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p185	虻	あぶ	ハエに近い昆虫の総称	虻	あぶ	—	保留	—	1153510	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p186	蚋	ぶよ	ブユ類の別名	蚋	ぶよ	—	保留	—	1571880	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p187	蚤	のみ	跳躍力が強く、動物の体に寄生する昆虫	蚤	のみ	—	保留	—	1470860	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p188	蝨	しらみ	人などに寄生する小さな昆虫	蝨	しらみ	—	採用	蝨 蝨:1-73-92 https://www.kanjipedia.jp/kanji/0002940400	1571860	—	—	k1-practice-specialist-r-r6-p188 / k1-practice-specialist-w-r6-p188	—
+p189	虱	しらみ	シラミの漢字表記	虱	しらみ	—	保留	—	1571860	—	—	—	同義の「蝨」を今回採用。
+p190	蠖	しゃくとりむし	シャクガ類の幼虫	蠖	しゃくとりむし	—	保留	蠖 蠖:1-74-31 https://www.kanjipedia.jp/kanji/0000918800	—	—	—	—	表記と読みを同時に裏付ける見出しの確認待ち。
+p191	蝌蚪	おたまじゃくし	カエルの幼生	蝌蚪	おたまじゃくし	—	採用	蝌 蝌:1-73-88 https://www.kanjipedia.jp/kanji/0000722400 / 蚪 蚪:1-73-49 https://www.kanjipedia.jp/kanji/0005112800	1589210	—	—	k1-practice-specialist-r-r6-p191 / k1-practice-specialist-w-r6-p191	—
+p192	蟾蜍	せんじょ	月に棲むとされたヒキガエル	蟾蜍	せんじょ	—	採用	蟾 蟾:1-74-25 https://www.kanjipedia.jp/kanji/0004122500 / 蜍 蜍:1-73-75 https://www.kanjipedia.jp/kanji/0003330100	—	https://www.kanjipedia.jp/kotoba/0004122800	—	k1-practice-specialist-r-r6-p192 / k1-practice-specialist-w-r6-p192	—
+p193	弭	や	やむ、やめる	弭む	やむ	—	保留	弭 弭:1-55-25 https://www.kanjipedia.jp/kanji/0005865000	—	—	—	—	表記と読みを同時に裏付ける見出しの確認待ち。
+p194	弩	いしゆみ	台に取り付け、仕掛けで矢を放つ弓	弩	いしゆみ	—	採用	弩 弩:1-55-24 https://www.kanjipedia.jp/kanji/0005138100	1702970	—	—	k1-practice-specialist-r-r6-p194 / k1-practice-specialist-w-r6-p194	—
+p195	彎曲	わんきょく	弓なりに曲がること	彎曲	わんきょく	—	保留	彎 彎:1-55-30 https://www.kanjipedia.jp/kanji/0007437100	1562820	—	—	—	「湾曲」の同義表記。
+p196	弼	たす	そばにいて補佐する	弼ける	たすける	—	保留	—	—	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p197	彊	つよ	強い	彊い	つよい	—	保留	—	—	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p198	弛	たる	張りがなくなってゆるむ	弛む	たるむ	—	保留	—	1421580	—	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p199	彈	ひ	弦を鳴らす	彈く	ひく	—	保留	—	—	—	—	—	旧字体の書き分けが必要な文脈を確認待ち。
+p200	齎	もたら	持って来る	齎す	もたらす	—	保留	—	1573190	—	—	—	同語・同字の既存ID k1-practice-specialist-w-r3-t090 を再利用。
+p201	韞	つつ	包みしまう	韞む	つつむ	—	保留	—	—	https://www.kanjipedia.jp/kanji/0000378300	—	—	未出題の1級配当字とJIS区点を確認できず保留。
+p202	韋	なめしがわ	なめして柔らかくした革	韋	なめしがわ	—	保留	韋 韋:1-80-74 https://www.kanjipedia.jp/kanji/0000144000	—	https://www.kanjipedia.jp/kanji/0000144000	—	—	「なめしがわ」は部首名。単語としての読みに根拠を追加するまで保留。
+p203	羯鼓	かっこ	鼓面が二つある古い打楽器の一種	羯鼓	かっこ	—	採用	羯 羯:1-70-27 https://www.kanjipedia.jp/kanji/0000981600	2536250	https://www.kanjipedia.jp/kotoba/0000981900	—	k1-practice-specialist-r-r6-p203 / k1-practice-specialist-w-r6-p203	—
+p204	羸弱	るいじゃく	やせ衰えて弱いこと	羸弱	るいじゃく	—	採用	羸 羸:1-70-32 https://www.kanjipedia.jp/kanji/0007236600	1570670	—	—	k1-practice-specialist-r-r6-p204 / k1-practice-specialist-w-r6-p204	—
+p205	羸	や	やせる	羸せる	やせる	—	保留	羸 羸:1-70-32 https://www.kanjipedia.jp/kanji/0007236600	—	https://www.kanjipedia.jp/kanji/0007236600	—	—	羸は今回まず熟語「羸弱」で扱う。
+p206	袒	はだぬ	衣を脱いで肌をあらわにすること	袒ぐ	はだぬぐ	—	保留	袒 袒:1-74-56 https://www.kanjipedia.jp/kanji/0004599300	—	—	—	—	肌を出す個別の送り仮名を確認待ち。
+p207	袒裼	たんせき	衣の片側を脱いで肩や肌を出すこと	袒裼	たんせき	—	採用	袒 袒:1-74-56 https://www.kanjipedia.jp/kanji/0004599300 / 裼 裼:1-74-73 https://www.kanjipedia.jp/kanji/0003972000	—	https://kotobank.jp/word/%E8%A2%92%E8%A3%BC-564295	—	k1-practice-specialist-r-r6-p207 / k1-practice-specialist-w-r6-p207	—
+p208	裱	うらうち	書画などの裏側に紙や布を張ること	裱	うらうち	—	保留	—	—	—	—	—	級と語義が同時に確認できる資料を要確認。
+p209	裨	おぎな	助ける	裨う	おぎなう	—	採用	裨 裨:1-74-75 https://www.kanjipedia.jp/kanji/0005842000	—	https://www.kanjipedia.jp/kanji/0005842000	—	k1-practice-specialist-r-r6-p209 / k1-practice-specialist-w-r6-p209	—
