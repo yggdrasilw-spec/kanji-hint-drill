@@ -1,3 +1,4 @@
+import {specialistRound21Practice} from '../kanken1/specialist-round21-practice.mjs';
 import {specialistRound20Practice} from '../kanken1/specialist-round20-practice.mjs';
 import {specialistRound19Practice} from '../kanken1/specialist-round19-practice.mjs';
 import {specialistRound18Practice} from '../kanken1/specialist-round18-practice.mjs';
@@ -584,6 +585,7 @@ for (const [round,bank,firstSet,count,alternate,answers] of [
   [18,specialistRound18Practice,255,164,'齪',['せく']],
   [19,specialistRound19Practice,272,157,'檸',['どう']],
   [20,specialistRound20Practice,288,157,'髯',['ひげ']],
+  [21,specialistRound21Practice,304,171,'贏',undefined],
 ]) {
   test('1級第'+round+'便の区点順が固定され、未出題'+count+'字を別文脈で読み書きする',()=>{
     const earlier = new Set([...practice.filter(q=>q.set<firstSet),...mock,...full,...second,...third]
