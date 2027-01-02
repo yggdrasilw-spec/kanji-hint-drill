@@ -14,6 +14,9 @@ import {scopeEvidence,dictionaryEvidence,holdWords} from '../kanken1/specialist-
 import {pairedCharacters} from '../kanken1/paired-characters.mjs';
 import {round3Authored} from '../kanken1/specialist-round3-source.mjs';
 import {round4Authored} from '../kanken1/specialist-round4-source.mjs';
+import {round5Authored} from '../kanken1/specialist-round5-source.mjs';
+import {round5Evidence} from '../kanken1/specialist-round5-evidence.mjs';
+import {specialistRound5Practice} from '../kanken1/specialist-round5-practice.mjs';
 import {round4Evidence} from '../kanken1/specialist-round4-evidence.mjs';
 import {specialistRound4Practice} from '../kanken1/specialist-round4-practice.mjs';
 import {round3Evidence} from '../kanken1/specialist-round3-evidence.mjs';
@@ -349,4 +352,39 @@ test('1級固有語彙の第4便は既出語を再出題せず、根拠付きの
   assert.deepEqual(specialistRound4Practice.filter(q=>q.target==='靫').map(q=>q.answer),['うつぼ','ゆぎ']);
   assert.deepEqual(specialistRound4Practice.find(q=>q.target==='蚰蜒').acceptedReadings,['げじげじ']);
   for(const word of ['鎹','襷','裄','褄','鞐','軈','錺']) assert(specialistRound4Practice.some(q=>q.target===word),word);
+});
+test('1級固有語彙の第5便は未出題の一字を優先して読みと書きの復習を結ぶ',()=>{
+  const pairs=Map.groupBy(specialistRound5Practice,q=>q.lexicalPair);
+  const earlier=practice.filter(q=>!q.lexicalPair?.startsWith('r5-'));
+  const earlierTargets=new Set([...mock,...full,...second,...third,...earlier].flatMap(parts)
+    .map(q=>q.type==='handwriting' ? q.answer : q.target).filter(value=>typeof value==='string'));
+  assert.equal(pairs.size,95);
+  assert.equal(new Set(round5Authored.map(row=>row.id)).size,Object.keys(round5Evidence).length);
+  const newSingles=new Set();
+  for(const row of round5Authored) {
+    const evidence=round5Evidence[row.id];
+    const pair=pairs.get('r5-'+row.id);
+    if(evidence.hold) {
+      assert.equal(pair,undefined,row.id);
+      continue;
+    }
+    assert(!earlierTargets.has(row.word),row.id);
+    if([...row.word].length===1) newSingles.add(row.word);
+    assert(evidence.grade.some(([char,url,jis])=>row.word.includes(char) &&
+      !earlierTargets.has(char) &&
+      url.startsWith('https://www.kanjipedia.jp/kanji/') && jis.startsWith(char+':1-')),row.id);
+    assert(evidence.jmdict || evidence.dictionary.startsWith('https://'),row.id);
+    assert.equal(pair.length,2,row.id);
+    const [read,write]=pair;
+    assert(read.set>=54 && read.set===write.set,row.id);
+    assert.equal(read.answer,write.reading,row.id);
+    assert.equal(read.target,write.answer,row.id);
+    assert(!questionContent(write).includes(write.answer),row.id);
+    assert.notEqual(normalized(read.before+read.after),normalized(write.before+write.after),row.id);
+    assert.equal(counterpartPractice(counterpartTarget(read),practice),write,row.id);
+    assert.equal(counterpartPractice(counterpartTarget(write),practice),read,row.id);
+  }
+  assert.equal(newSingles.size,72);
+  assert.deepEqual(specialistRound5Practice.find(q=>q.target==='蟶').acceptedReadings,['まてがい']);
+  assert.deepEqual(specialistRound5Practice.find(q=>q.target==='嚥下').acceptedReadings,['えんか']);
 });

@@ -6,6 +6,7 @@ import {specialistPractice} from './specialist-practice.mjs';
 import {specialistRound2Practice} from './specialist-round2-practice.mjs';
 import {specialistRound3Practice} from './specialist-round3-practice.mjs';
 import {specialistRound4Practice} from './specialist-round4-practice.mjs';
+import {specialistRound5Practice} from './specialist-round5-practice.mjs';
 
 export const questions = [
   ...build('practice','reading',`
@@ -71,4 +72,5 @@ kokuji-shitsuke|躾|しつけ|国字一字で答える。食事の作法を教�
   ...specialistRound2Practice,
   ...specialistRound3Practice,
   ...specialistRound4Practice,
+  ...specialistRound5Practice,
 ];
