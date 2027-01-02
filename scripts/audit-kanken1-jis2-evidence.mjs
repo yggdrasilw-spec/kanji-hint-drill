@@ -77,18 +77,33 @@ function reportReference() {
     common:count(chars,char=>common.has(char)),
     pairedPractice:count(chars,char=>skills.get(char)?.size===2),
   });
+  const needsPractice = char => skills.get(char)?.size!==2;
+  const unpaired = chars => ({
+    common:count(chars,char=>common.has(char) && needsPractice(char)),
+    outsideCommon:count(chars,char=>!common.has(char) && needsPractice(char)),
+  });
   console.log(JSON.stringify({
     first:describe(first),
     second:{...describe(second),outsideEvidence:count(second,char=>!evidence.has(char)),
       outsideEvidenceCommon:count(second,char=>!evidence.has(char) && common.has(char)),
       outsideEvidencePaired:count(second,char=>!evidence.has(char) && skills.get(char)?.size===2)},
     common:describe(common),
+    unpairedByLevel:{first:unpaired(first),second:unpaired(second)},
     outsideJisPaired:count(skills.keys(),char=>skills.get(char).size===2 && !first.has(char) && !second.has(char)),
   }));
 }
 
 if (process.argv.includes('--reference')) {
   reportReference();
+} else if (process.argv.includes('--sources')) {
+  const counts = {};
+  for (const [,,status,source] of details) {
+    const host = new URL(source).hostname;
+    const group = counts[host] ??= {total:0,both:0,oneSkill:0,unstarted:0,held:0};
+    group.total++;
+    group[status]++;
+  }
+  console.log(JSON.stringify(counts));
 } else if (process.argv.includes('--tsv')) {
   console.log('JIS区点\t字\t練習状況\t出典\t保留理由');
   details.sort(([a],[b])=>a.localeCompare(b));

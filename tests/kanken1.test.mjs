@@ -1,3 +1,4 @@
+import {specialistRound28Practice} from '../kanken1/specialist-round28-practice.mjs';
 import {specialistRound27Practice} from '../kanken1/specialist-round27-practice.mjs';
 import {specialistRound26Practice} from '../kanken1/specialist-round26-practice.mjs';
 import {specialistRound25Practice} from '../kanken1/specialist-round25-practice.mjs';
@@ -598,6 +599,7 @@ for (const [round,bank,firstSet,count,alternate,answers,firstLevelCount=0] of [
   [25,specialistRound25Practice,373,164,'眦',undefined,146],
   [26,specialistRound26Practice,390,168,'巌',['いわ'],167],
   [27,specialistRound27Practice,407,170,'謌',undefined,169],
+  [28,specialistRound28Practice,424,191,'犁',undefined,190],
 ]) {
   test('1級第'+round+'便の区点順が固定され、未出題'+count+'字を別文脈で読み書きする',()=>{
     const earlier = new Set([...practice.filter(q=>q.set<firstSet),...mock,...full,...second,...third]
@@ -662,6 +664,7 @@ test('1級の練習は文中の読みと一字の音を区別し、訂正前の�
 for (const [round,bank,examples] of [
   [26,specialistRound26Practice,[['鉄','てっ'],['滑','かっ'],['箔','ぱく'],['胞','ぼう'],['冊','さっ']]],
   [27,specialistRound27Practice,[['匹','ひっ'],['即','そっ'],['却','きゃっ'],['搬','ぱん'],['杯','ぱい'],['咲','ざ'],['柄','がら']]],
+  [28,specialistRound28Practice,[['舟','ぶね'],['迫','ぱく'],['脱','だっ'],['触','しょっ'],['怪','け'],['斤','きん'],['犁','す']]],
 ]) {
   test('1級第'+round+'便の語全体の読み、下線の読み、例文を出典台帳に照合する',async ()=>{
     const tsv = await readFile(new URL('../kanken1/round'+round+'-reading-review.tsv',import.meta.url),'utf8');
@@ -677,7 +680,7 @@ for (const [round,bank,examples] of [
       assert((read.before+read.target+read.after).includes(word),char);
       assert((write.before+write.answer+write.after).includes(word),char);
       assert.equal(read.sources[0],characterSource,char);
-      assert.match(wordSource,/^https:\/\/(?:www\.kanjipedia\.jp\/|kotobank\.jp\/|www\.quint-j\.co\.jp\/)/u,char);
+      assert.match(wordSource,/^https:\/\/(?:www\.kanjipedia\.jp\/|kotobank\.jp\/|www\.quint-j\.co\.jp\/|kanji\.jitenon\.jp\/kanji[a-z]*\/\d+$)/u,char);
     }
     for (const [char,answer] of examples) {
       assert.equal(set.get(char)[0].answer,answer,char);
@@ -694,4 +697,9 @@ test('異体字や慣用の読みを伴う既存練習のIDと読みを保持す
   assert(questionContent(length).includes('訓読み'));
   assert(!questionContent(length).includes('一仭'));
   assert.equal(counterpartPractice(counterpartTarget(length),practice).id,'k1-practice-specialist-w-r19-4eed');
+  const oldWoman = practice.find(q=>q.id==='k1-practice-specialist-r-r23-59e5');
+  assert.equal(oldWoman.answer,'うば');
+  assert(questionContent(oldWoman).includes('「姥」'));
+  assert(!questionContent(oldWoman).includes('山姥'));
+  assert.equal(counterpartPractice(counterpartTarget(oldWoman),practice).id,'k1-practice-specialist-w-r23-59e5');
 });
