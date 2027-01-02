@@ -13,4 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test tests/kanken-elementary-assessment.test.mjs tests/kanken-final.test.mjs tests/kanken-upper.test.mjs tests/kanken10.test.mjs tests/kanken-kanji-review.test.mjs tests/kanken-print.test.mjs tests/kanken3.test.mjs tests/kanken3-paper2.test.mjs tests/kanken3-paper3.test.mjs tests/kanken3-practice-coverage.test.mjs tests/kanken4.test.mjs tests/kanken4-mock.test.mjs tests/kanken4-practice-expansion.test.mjs tests/kanken-pre2-paper3.test.mjs tests/kanken1.test.mjs
+      - run: node scripts/generate-kanken1-practice-index.mjs --check
+      - run: node --test tests/kanken-elementary-assessment.test.mjs tests/kanken-final.test.mjs tests/kanken-upper.test.mjs tests/kanken10.test.mjs tests/kanken-kanji-review.test.mjs tests/kanken-print.test.mjs tests/kanken3.test.mjs tests/kanken3-paper2.test.mjs tests/kanken3-paper3.test.mjs tests/kanken3-practice-coverage.test.mjs tests/kanken4.test.mjs tests/kanken4-mock.test.mjs tests/kanken4-practice-expansion.test.mjs tests/kanken-pre2-paper3.test.mjs tests/kanken1.test.mjs tests/kanken1-practice-loader.test.mjs

@@ -252,6 +252,45 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
   const unitPracticeSections = new Set(['reading','sentence-writing','sec1-reading','sec7-sentence-write']);
   const startPractice = $('start-practice');
   const startLabel = startPractice.textContent;
+  const lazyBank = prototype?.lazyPractice;
+  const lazyNotice = lazyBank && element('p');
+  const lazyControls = lazyBank && new WeakMap();
+  let lazyAction = 0;
+  if (lazyNotice) {
+    lazyNotice.id = 'practice-load-status';
+    lazyNotice.role = 'status';
+    lazyNotice.hidden = true;
+    startPractice.after(lazyNotice);
+  }
+  function showPracticeLoad(text) {
+    lazyNotice.textContent = text;
+    lazyNotice.hidden = !text;
+  }
+  async function withPracticeLoad(control,label,load,open) {
+    const action = ++lazyAction;
+    lazyControls.set(control,action);
+    control.disabled = true;
+    showPracticeLoad(label+'を読み込んでいます。');
+    try {
+      const questions = await load();
+      if (action !== lazyAction || $('home').hidden) return;
+      if (!questions.length) {
+        showPracticeLoad(label+'に該当する問題がありません。');
+        return;
+      }
+      for (const question of questions) byId.set(question.id,question);
+      showPracticeLoad('');
+      open(questions);
+    } catch {
+      if (action === lazyAction && !$('home').hidden) {
+        showPracticeLoad(label+'を読み込めませんでした。同じボタンで再試行できます。');
+      }
+    } finally {
+      if (lazyControls.get(control)===action) {
+        control.disabled = control === startPractice && !practiceSelection().count;
+      }
+    }
+  }
   const fullRange = element('button','ぜんぶの たんげんを えらぶ');
   fullRange.type = 'button';
   fullRange.hidden = true;
@@ -266,6 +305,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     const section = $('section').value;
     const unitId = $('unit').value;
     const requested = $('count').value === 'all' ? Infinity : Number($('count').value);
+    if (lazyBank) return {count:lazyBank.count(section,Number(unitId))};
     const pool = bank.questions.filter(q => q.sectionId === section && !q.retired && !q.examLegacy && !q.examOnly);
     if (prototype) {
       const batch = unitId.startsWith('batch-') ?
@@ -291,12 +331,16 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       const select = $('unit');
       const previous = select.value;
       const section = $('section').value;
-      const sets = [...new Set(bank.questions.filter(q => q.sectionId === section).map(q => q.set))];
+      const sets = lazyBank ? lazyBank.sets(section) : [...new Set(bank.questions.filter(q => q.sectionId === section).map(q => q.set))];
       const batches = prototype.practiceBatches?.[section] || [];
       select.replaceChildren(...sets.map(set => new Option(prototype.practiceSetLabel?.(set,section) ?? 'セット '+set,set)),
         ...batches.map((_,i)=>new Option('本番量セット '+(i+1),'batch-'+(i+1))));
       if ([...select.options].some(option=>option.value===previous)) select.value = previous;
       select.closest('label').hidden = select.options.length < 2;
+      if (lazyBank) {
+        lazyAction++;
+        showPracticeLoad('');
+      }
       const {count} = practiceSelection();
       startPractice.disabled = count === 0;
       $('available').textContent = count+(prototype.countPracticeParts?'小問':'問');
@@ -385,7 +429,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         $('resume-mock').textContent = paper.label+'のつづきから';
       }
     }
-    $('last-result').hidden = !state[resultSlot]?.rows?.every(row => byId.has(row.id));
+    $('last-result').hidden = lazyBank ? !state[resultSlot]?.rows?.length :
+      !state[resultSlot]?.rows?.every(row => byId.has(row.id));
     const best = state.history.reduce((max,row) => Math.max(max,row.score),0);
     const passes = Number.isFinite(bank.passScore) ? state.history.filter(row => row.score >= bank.passScore).length : null;
     $('summary').textContent = state.history.length ? 'さいこう ' + best + '/' + bank.maxScore + 'てん' + (passes === null ? '' : ' ・ ごうかくの めやすに ' + passes + 'かい とうたつ') :
@@ -402,9 +447,9 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       const row = state.attempts[s.id];
       return formatBar(s.title,row?.correct || 0,row?.attempted || 0);
     }));
-    const weak = weakPool();
-    $('start-weak').disabled = !weak.length;
-    $('weak-description').textContent = weak.length ? weak.length + 'つの もんだいを ふりかえろう。' :
+    const weakCount = lazyBank ? Object.keys(state.weak).filter(id=>id.startsWith('k1-practice-') && state.weak[id]>0).length : weakPool().length;
+    $('start-weak').disabled = !weakCount;
+    $('weak-description').textContent = weakCount ? weakCount + 'つの もんだいを ふりかえろう。' :
       'まちがえた もんだいを、あとで ここから れんしゅう できるよ。';
   }
 
@@ -1639,6 +1684,14 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
   refreshOutline();
   $('mock-details').textContent = questionTotal + 'もん ・ ' + bank.timeLimitMinutes + 'ぷん ・ ' + bank.maxScore + 'てん';
   startPractice.onclick = () => {
+    if (lazyBank) {
+      const section = $('section').value;
+      const set = Number($('unit').value);
+      if (!lazyBank.count(section,set)) return;
+      const label = $('unit').selectedOptions[0].textContent;
+      return withPracticeLoad(startPractice,label,()=>lazyBank.selection(section,set),
+        questions=>begin(questions.every(q=>q.practiceInOrder) ? questions : shuffle(questions)));
+    }
     const {count,size,current,review,questions,requested,unitId} = practiceSelection();
     if (!count) return;
     if (prototype) {
@@ -1739,7 +1792,12 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     print.classList.add('mock-print-button');
     $('start-mock').after(print,printNote,printStatus);
   }
-  $('start-weak').onclick = () => begin(weakPool().slice(0,10));
+  $('start-weak').onclick = () => lazyBank
+    ? withPracticeLoad($('start-weak'),'間違えた問題',async ()=>{
+      const ids = await lazyBank.weakEntries(state.weak);
+      return lazyBank.records(ids.slice(0,10));
+    },questions=>begin(questions))
+    : begin(weakPool().slice(0,10));
   $('resume-mock').onclick = () => {
     session = savedTest();
     if (!session) return;
@@ -1793,7 +1851,17 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     if (!reviewOrigin) return home();
     returnToReviewOrigin();
   };
-  $('last-result').onclick = () => { reviewOrigin = null; result = state[resultSlot]; renderResult(); };
+  $('last-result').onclick = () => {
+    const savedResult = state[resultSlot];
+    const showResult = () => { reviewOrigin = null; result = savedResult; renderResult(); };
+    if (!lazyBank) return showResult();
+    const ids = savedResult.rows.map(row=>row.id);
+    return withPracticeLoad($('last-result'),'前回の結果',async ()=>{
+      const questions = await lazyBank.records(ids);
+      if (questions.length !== ids.length) throw Error('Incomplete practice result');
+      return questions;
+    },showResult);
+  };
   $('export-records').onclick = storage.exportRecords;
   $('toggle-timer').onclick = () => {
     if (session.deadline === null) session.deadline = Date.now() + session.remaining;

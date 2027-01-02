@@ -1,7 +1,7 @@
 const partsOf = question => question.items || [question];
 const hasKanaBank = part => Boolean(part.kanaBank?.length || part.sharedKanaBank?.length);
 
-export const reviewFormat = question => [
+export const reviewFormat = question => question.formatKey ?? [
   question.sectionId, question.reviewKind, Boolean(question.passageId),
   ...partsOf(question).map(part=>[
     part.type,part.subtype,hasKanaBank(part),Boolean(part.blankWithoutReading),Boolean(part.kanaTail),
@@ -9,10 +9,29 @@ export const reviewFormat = question => [
 ].join('|');
 
 const normalize = text => (text || '').normalize('NFKC').replace(/\s+/gu,'');
-const prompt = question => JSON.stringify([
+export const reviewPrompt = question => JSON.stringify([
   normalize(question.context?.text || (typeof question.context === 'string' ? question.context : '')),
   ...partsOf(question).map(part=>[part.before,part.target,part.after,part.word].map(normalize)),
 ]);
+// Index generation verifies that different descriptions in the banks have unique keys.
+export function promptKey(question) {
+  if (question.promptKey !== undefined) return question.promptKey;
+  const text=reviewPrompt(question);
+  let hash=2166136261;
+  for (let i=0;i<text.length;i++) hash=Math.imul(hash^text.charCodeAt(i),16777619);
+  return text.length+':'+(hash>>>0).toString(36);
+}
+
+export function compactReviewQuestion(question) {
+  const {id,sectionId,passageId,word}=question;
+  const keepPart = ({type,answer,reading,target,practiceWord,idiomWord,lexicalPair}) =>
+    ({type,answer,reading,target,practiceWord,idiomWord,lexicalPair});
+  return {
+    id,sectionId,passageId,word,formatKey:reviewFormat(question),promptKey:promptKey(question),
+    ...(question.items ? {items:question.items.map(keepPart)} : keepPart(question)),
+  };
+}
+
 const word = part => part.idiomWord || part.practiceWord ||
   (part.type==='handwriting' ? part.answer : part.target);
 const reading = part => part.type==='handwriting' ? part.reading : part.answer;
@@ -44,12 +63,12 @@ function formatCandidates(pool,format) {
 
 export function nextFormatQuestion(question,pool,recent=[]) {
   const visits=new Map(recent.map((id,index)=>[id,index]));
-  const context=prompt(question);
+  const context=promptKey(question);
   let best, bestExact, bestVisit, bestRank;
   for (const candidate of formatCandidates(pool,reviewFormat(question))) {
     if (candidate.id===question.id || (question.passageId && candidate.passageId===question.passageId)) continue;
     // Text equality is relevant only for the same displayed target.
-    if (word(question)===word(candidate) && prompt(candidate)===context) continue;
+    if (word(question)===word(candidate) && promptKey(candidate)===context) continue;
     const exact=Number(exactVocabulary(question,candidate));
     const visit=visits.get(candidate.id) ?? -1;
     const rank=reviewRank(question.id,candidate.id);

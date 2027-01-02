@@ -1,20 +1,28 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=grade1-review-rotation';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=grade1-lazy-sets-1';
 import {confirmWriting} from '../kanken-pre1/writing-policy.mjs';
 import {sections} from './build.mjs';
-import {counterpartPractice,counterpartTarget,nextFormatQuestion} from './practice-review.mjs';
+import {counterpartTarget} from './practice-review.mjs';
 
 const $ = id => document.getElementById(id);
 const mock = document.body.hasAttribute('data-kanken1-mock');
 const full = document.body.hasAttribute('data-kanken1-full');
 const number = Number(document.body.dataset.kanken1Full) || 1;
+let loader;
+const loadPractice = () => loader ??= import('./practice-loader.mjs?v=lazy-sets-1')
+  .then(({createPracticeLoader})=>createPracticeLoader()).catch(error=>{
+    loader = undefined;
+    throw error;
+  });
 try {
-  const [bank,markup] = await Promise.all([
-    number === 3 ? import('./full3-bank.mjs') : number === 2 ? import('./full2-bank.mjs') : full ? import('./full-bank.mjs') : mock ? import('./mock-bank.mjs') : import('./practice-bank.mjs?v=specialist-round39'),
+  const [content,markup] = await Promise.all([
+    number === 3 ? import('./full3-bank.mjs') : number === 2 ? import('./full2-bank.mjs') : full ? import('./full-bank.mjs') : mock ? import('./mock-bank.mjs') : loadPractice(),
     fetch(new URL('../kanken/grade-page.html',import.meta.url)).then(response=>{
       if (!response.ok) throw Error('問題画面を読み込めませんでした。');
       return response.text();
     }),
   ]);
+  const practice = mock ? undefined : content;
+  const bank = mock ? content : {questions:[]};
   const shell = new DOMParser().parseFromString(markup,'text/html');
   const clone = id => shell.getElementById(id).content.cloneNode(true);
   document.querySelector('main').replaceChildren(clone('grade-main'));
@@ -31,7 +39,7 @@ try {
     : sections;
   const counts = listed.map((section,index)=>({
     ...section,sectionNo:mock && !full ? index+1 : section.sectionNo,
-    mockCount:bank.questions.filter(question=>question.sectionId===section.id)
+    mockCount:practice ? practice.total(section.id) : bank.questions.filter(question=>question.sectionId===section.id)
       .reduce((sum,question)=>sum+(question.items?.length || 1),0),
   }));
   const maxScore = counts.reduce((sum,section)=>sum+section.mockCount*section.pointsPerQuestion,0);
@@ -78,19 +86,14 @@ try {
     keepLastMockResult:true,trackReviewedProgress:true,judgeWriting:confirmWriting,
     loadWritingRecognizer:false,acceptedForms:{},printFixedMock:full,countPracticeParts:true,
     storageGrade:number > 1 ? '1-full-'+number : full ? '1-full' : undefined,
-    mockReview:full ? async (question,recent)=>{
-      const practice = await import('./practice-bank.mjs?v=specialist-round39');
-      return nextFormatQuestion(question,practice.questions,recent);
-    } : undefined,
+    lazyPractice:practice,
+    mockReview:full ? async (question,recent)=>(await loadPractice()).followup(question,recent) : undefined,
     characterReview:full || !mock ? question=>{
       const target=counterpartTarget(question);
-      return target && {...target,load:async ()=>{
-        const practice=mock ? await import('./practice-bank.mjs?v=specialist-round39') : bank;
-        return counterpartPractice(target,practice.questions);
-      }};
+      return target && {...target,load:async ()=>(await loadPractice()).counterpart(target)};
     } : undefined,
     practiceSetLabel:(set,section)=>section==='four-kanji' ? (set===2 ? '読みの候補から二字補充' : '意味を手がかりに二字補充') : set>=13 ? '1級固有語彙 '+(set-12) : set>1 ? '一字の読み書き '+(set-1) : '基本セット',
-    practiceReview:mock ? undefined : (question,recent)=>nextFormatQuestion(question,bank.questions,recent),
+    practiceReview:practice && ((question,recent)=>practice.followup(question,recent)),
     papers:paper ? new Map([[paper.id,paper]]) : undefined,
   }});
   if (mock) {
