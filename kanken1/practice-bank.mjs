@@ -1,5 +1,6 @@
 import {build} from './build.mjs';
 
+import {specialistRound15Practice} from './specialist-round15-practice.mjs';
 import {specialistRound14Practice} from './specialist-round14-practice.mjs';
 import {specialistRound13Practice} from './specialist-round13-practice.mjs';
 import {specialistRound12Practice} from './specialist-round12-practice.mjs';
@@ -93,4 +94,5 @@ kokuji-shitsuke|躾|しつけ|国字一字で答える。食事の作法を教�
   ...specialistRound12Practice,
   ...specialistRound13Practice,
   ...specialistRound14Practice,
+  ...specialistRound15Practice,
 ];
