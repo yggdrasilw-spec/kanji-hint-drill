@@ -13,6 +13,9 @@ import {specialistRound2Practice} from '../kanken1/specialist-round2-practice.mj
 import {scopeEvidence,dictionaryEvidence,holdWords} from '../kanken1/specialist-evidence.mjs';
 import {pairedCharacters} from '../kanken1/paired-characters.mjs';
 import {round3Authored} from '../kanken1/specialist-round3-source.mjs';
+import {round4Authored} from '../kanken1/specialist-round4-source.mjs';
+import {round4Evidence} from '../kanken1/specialist-round4-evidence.mjs';
+import {specialistRound4Practice} from '../kanken1/specialist-round4-practice.mjs';
 import {round3Evidence} from '../kanken1/specialist-round3-evidence.mjs';
 import {specialistRound3Practice} from '../kanken1/specialist-round3-practice.mjs';
 import {questions as second} from '../kanken1/full2-bank.mjs';
@@ -311,4 +314,39 @@ test('1級固有語彙の第3便は根拠・語義・表記の区別を保ち別
   assert.deepEqual(specialistRound3Practice.find(q=>q.target==='貪婪').acceptedReadings,['たんらん','とんらん']);
   assert.equal(specialistRound3Practice.find(q=>q.target==='惆悵').answer,'ちゅうちょう');
   assert.equal(specialistRound3Practice.find(q=>q.target==='晩餉').answer,'ばんしょう');
+});
+test('1級固有語彙の第4便は既出語を再出題せず、根拠付きの別文脈をつなぐ',()=>{
+  const pairs=Map.groupBy(specialistRound4Practice,q=>q.lexicalPair);
+  assert.equal(pairs.size,111);
+  assert.equal(new Set(round4Authored.map(row=>row.id)).size,Object.keys(round4Evidence).length);
+  const previous=[...mock,...full,...second,...third,...practice.filter(q=>!q.lexicalPair?.startsWith('r4-'))];
+  const previousKeys=new Set(previous.flatMap(parts).filter(q=>q.target && q.answer).map(q=>q.target+'/'+q.answer));
+  const newKeys=new Set();
+  for(const row of round4Authored) {
+    const evidence=round4Evidence[row.id];
+    const pair=pairs.get('r4-'+row.id);
+    if(evidence.hold) {
+      assert.equal(pair,undefined,row.id);
+      continue;
+    }
+    const key=row.word+'/'+row.kana;
+    assert(!previousKeys.has(key) && !newKeys.has(key),row.id);
+    newKeys.add(key);
+    assert(evidence.grade.some(([char,url,jis])=>row.word.includes(char) &&
+      url.startsWith('https://www.kanjipedia.jp/kanji/') && jis.startsWith(char+':1-')),row.id);
+    assert(evidence.jmdict || evidence.dictionary.startsWith('https://'),row.id);
+    assert.equal(pair.length,2,row.id);
+    const [read,write]=pair;
+    assert(read.set>=42 && read.set===write.set,row.id);
+    assert.equal(read.answer,write.reading,row.id);
+    assert.equal(read.target,write.answer,row.id);
+    assert(!questionContent(write).includes(write.answer),row.id);
+    assert.notEqual(normalized(read.before+read.after),normalized(write.before+write.after),row.id);
+    assert.equal(counterpartPractice(counterpartTarget(read),practice),write,row.id);
+    assert.equal(counterpartPractice(counterpartTarget(write),practice),read,row.id);
+  }
+  assert.deepEqual(specialistRound4Practice.filter(q=>q.target==='礫').map(q=>q.answer),['つぶて','こいし']);
+  assert.deepEqual(specialistRound4Practice.filter(q=>q.target==='靫').map(q=>q.answer),['うつぼ','ゆぎ']);
+  assert.deepEqual(specialistRound4Practice.find(q=>q.target==='蚰蜒').acceptedReadings,['げじげじ']);
+  for(const word of ['鎹','襷','裄','褄','鞐','軈','錺']) assert(specialistRound4Practice.some(q=>q.target===word),word);
 });

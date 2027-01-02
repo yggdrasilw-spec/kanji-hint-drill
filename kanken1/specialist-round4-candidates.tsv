@@ -1,0 +1,199 @@
+候補ID	対象	読み	語義	照合見出し	見出しの読み	許容読み	判定	1級字の確認先とJIS区点	JMdict ID	読み・語義の確認先	下位級の同語同読元ID	出題ID	保留理由
+v001	榛	はしばみ	カバノキ科の低木で、食べられる実がなる	榛	はしばみ	—	保留	—	2066150	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v002	柘植	つげ	細かな細工に向く硬い材を持つ常緑低木	柘植	つげ	—	保留	—	1182370	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v003	柊	ひいらぎ	葉にとがった歯がある常緑樹	柊	ひいらぎ	—	保留	—	1922100	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v004	椣	しで	カバノキ科のシデ類に用いられる国字	椣	しで	—	保留	—	1767000	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v005	椴	とど	トドマツを指す字	椴	とど	—	保留	—	1457190	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v006	橇	そり	雪面や氷の上を滑らせる乗り物	橇	そり	—	採用	橇 橇:1-60-82 https://www.kanjipedia.jp/kanji/0001543800	1573500	—	—	k1-practice-specialist-r-r4-v006 / k1-practice-specialist-w-r4-v006	—
+v007	樏	かんじき	雪で足が沈まないよう履物の下に付ける道具	樏	かんじき	—	保留	—	2002100	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v008	榑	くれ	木を割って作った板材	榑	くれ	—	採用	榑 榑:1-60-52 https://www.kanjipedia.jp/kanji/0006061700	—	https://www.kanjipedia.jp/kotoba/0006062000	—	k1-practice-specialist-r-r4-v008 / k1-practice-specialist-w-r4-v008	—
+v009	梃	てこ	支点を設け、物を動かす棒	梃	てこ	—	採用	梃 梃:1-59-76 https://www.kanjipedia.jp/kanji/0004969000	1598310	—	—	k1-practice-specialist-r-r4-v009 / k1-practice-specialist-w-r4-v009	—
+v010	棊	き	碁や将棋の盤上の石・駒	棊	き	—	保留	—	—	—	—	—	棋の同義異体字。独立見出しとして数えない。
+v011	楕円	だえん	平面上の二つの点からの距離の和が一定となる曲線	楕円	だえん	—	保留	—	1409000	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v012	楔	くさび	隙間に打ち込む、先の細い道具	楔	くさび	—	保留	楔 楔:1-60-24 https://www.kanjipedia.jp/kanji/0004008200	1568290	—	—	—	同語・同読の既存ID k1-full3-article-write-a5・k1-practice-pair-w-118 を再利用。
+v013	棕櫚	しゅろ	扇状の大きな葉と繊維の多い幹を持つヤシ科の木	棕櫚	しゅろ	—	採用	棕 棕:1-60-03 https://www.kanjipedia.jp/kanji/0003068400 / 櫚 櫚:1-61-13 https://www.kanjipedia.jp/kanji/0007332100	1955550	—	—	k1-practice-specialist-r-r4-v013 / k1-practice-specialist-w-r4-v013	—
+v014	椰子	やし	熱帯・亜熱帯に多いヤシ科植物の総称	椰子	やし	—	採用	椰 椰:1-60-31 https://www.kanjipedia.jp/kanji/0006791100	1568330	—	—	k1-practice-specialist-r-r4-v014 / k1-practice-specialist-w-r4-v014	—
+v015	桎梏	しっこく	手足の拘束具	桎梏	しっこく	—	保留	桎 桎:1-59-63 https://www.kanjipedia.jp/kanji/0002927100 / 梏 梏:1-59-71 https://www.kanjipedia.jp/kanji/0002379800	1568050	—	—	—	同語・同読の既存ID k1-full2-w14 を再利用。
+v016	柩	ひつぎ	遺体を納める棺	柩	ひつぎ	—	採用	柩 柩:1-59-45 https://www.kanjipedia.jp/kanji/0001393900	1955980	—	—	k1-practice-specialist-r-r4-v016 / k1-practice-specialist-w-r4-v016	—
+v017	槨	かく	棺を納める外側の囲いや木箱など	槨	かく	—	採用	槨 槨:1-60-58 https://www.kanjipedia.jp/kanji/0007440300	—	https://www.kanjipedia.jp/kanji/0007440300	—	k1-practice-specialist-r-r4-v017 / k1-practice-specialist-w-r4-v017	—
+v018	檄	げき	主張を広く知らせ、行動を呼びかける文書	檄	げき	—	採用	檄 檄:1-60-92 https://www.kanjipedia.jp/kanji/0001849500	1957140	—	—	k1-practice-specialist-r-r4-v018 / k1-practice-specialist-w-r4-v018	—
+v019	樋	とい	雨水などを導く細長い設備	樋	とい	—	保留	—	1485620	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v020	樋	ひ	水を通す管や溝	樋	ひ	—	保留	—	1485620	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v021	柏槙	びゃくしん	ヒノキ科の常緑針葉樹	柏槙	びゃくしん	—	保留	—	1622290	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v022	盞	さかずき	酒を受けて飲む小さな器	盞	さかずき	—	保留	盞 盞:1-66-23 https://www.kanjipedia.jp/kanji/0002664000	1472630	—	—	—	同語・同読の既存ID k1-practice-specialist-w-r2-sakazuki を再利用。
+v023	盂	はち	鉢のように口が広い器	盂	はち	—	採用	盂 盂:1-66-19 https://www.kanjipedia.jp/kanji/0000314600	—	https://www.kanjipedia.jp/kotoba/0000315100	—	k1-practice-specialist-r-r4-v023 / k1-practice-specialist-w-r4-v023	—
+v024	皿	さら	食器	皿	さら	—	保留	—	1299680	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v025	瑕	きず	玉のきず	瑕	きず	—	採用	瑕 瑕:1-64-76 https://www.kanjipedia.jp/kanji/0000703700	1580260	—	—	k1-practice-specialist-r-r4-v025 / k1-practice-specialist-w-r4-v025	—
+v026	瑰奇	かいき	普通と異なり、珍しく優れていること	瑰奇	かいき	—	保留	—	—	—	—	—	この語の表記・読みの辞書根拠を確認できず。
+v027	瓊	たま	美しい玉を表す古い字	瓊	たま	—	採用	瓊 瓊:1-64-91 https://www.kanjipedia.jp/kanji/0001818700	—	https://www.kanjipedia.jp/kotoba/0001819300	—	k1-practice-specialist-r-r4-v027 / k1-practice-specialist-w-r4-v027	—
+v028	珪藻	けいそう	主にケイ酸質の殻を持つ微小な藻類	珪藻	けいそう	—	保留	—	1250070	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v029	碩学	せきがく	学識に優れた人	碩学	せきがく	—	保留	—	1383720	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v030	碾	ひ	臼などでつぶして粉にする	碾く	ひく	—	採用	碾 碾:1-66-90 https://www.kanjipedia.jp/kanji/0005073900	1482080	—	—	k1-practice-specialist-r-r4-v030 / k1-practice-specialist-w-r4-v030	—
+v031	磊落	らいらく	度量が広く、小さなことを気にしないさま	磊落	らいらく	—	採用	磊 磊:1-66-93 https://www.kanjipedia.jp/kanji/0007026800	1739270	—	—	k1-practice-specialist-r-r4-v031 / k1-practice-specialist-w-r4-v031	—
+v032	磋	みが	研いでみがくこと	磋く	みがく	—	採用	磋 磋:1-66-88 https://www.kanjipedia.jp/kanji/0002478000	—	https://www.kanjipedia.jp/kotoba/0002478400	—	k1-practice-specialist-r-r4-v032 / k1-practice-specialist-w-r4-v032	—
+v033	碌碌	ろくろく	これといった働きがないさま	碌碌	ろくろく	—	採用	碌 碌:1-66-81 https://www.kanjipedia.jp/kanji/0007389000	1820070	—	—	k1-practice-specialist-r-r4-v033 / k1-practice-specialist-w-r4-v033	—
+v034	礫	つぶて	投げる小石	礫	つぶて	—	採用	礫 礫:1-67-10 https://www.kanjipedia.jp/kanji/0007282900	1570060	—	—	k1-practice-specialist-r-r4-v034 / k1-practice-specialist-w-r4-v034	—
+v035	礫	こいし	小さな石	礫	こいし	—	採用	礫 礫:1-67-10 https://www.kanjipedia.jp/kanji/0007282900	1348400	https://www.kanjipedia.jp/kanji/0007282900	—	k1-practice-specialist-r-r4-v035 / k1-practice-specialist-w-r4-v035	—
+v036	磔	はりつけ	柱などにくくりつける昔の刑罰	磔	はりつけ	—	採用	磔 磔:1-66-89 https://www.kanjipedia.jp/kanji/0004534500	2235670	—	—	k1-practice-specialist-r-r4-v036 / k1-practice-specialist-w-r4-v036	—
+v037	硼砂	ほうしゃ	ホウ酸ナトリウムの一種で、鉱物としても産する	硼砂	ほうしゃ	—	採用	硼 硼:1-66-79 https://www.kanjipedia.jp/kanji/0006393300	1955650	—	—	k1-practice-specialist-r-r4-v037 / k1-practice-specialist-w-r4-v037	—
+v038	碣	いしぶみ	文字を刻んで立てる石	碣	いしぶみ	—	採用	碣 碣:1-66-82 https://www.kanjipedia.jp/kanji/0001877400	—	https://www.kanjipedia.jp/kanji/0001877400	—	k1-practice-specialist-r-r4-v038 / k1-practice-specialist-w-r4-v038	—
+v039	甍	いらか	瓦屋根の棟	甍	いらか	—	採用	甍 甍:1-65-16 https://www.kanjipedia.jp/kanji/0006458300	2055550	—	—	k1-practice-specialist-r-r4-v039 / k1-practice-specialist-w-r4-v039	—
+v040	甃	いしだたみ	敷き並べた石	甃	いしだたみ	—	採用	甃 甃:1-65-12 https://www.kanjipedia.jp/kanji/0003146300	1382670	—	—	k1-practice-specialist-r-r4-v040 / k1-practice-specialist-w-r4-v040	—
+v041	砧	きぬた	布を台の上で打って整える道具	砧	きぬた	—	保留	—	1956050	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v042	砥礪	しれい	といでみがくこと	砥礪	しれい	—	保留	—	—	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v043	磨礱	まろう	こすり磨くこと	磨礱	まろう	—	保留	—	—	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v044	鈞	きん	古代中国の質量単位の一つ	鈞	きん	—	採用	鈞 鈞:1-78-66 https://www.kanjipedia.jp/kanji/0001627500	2856795	—	—	k1-practice-specialist-r-r4-v044 / k1-practice-specialist-w-r4-v044	—
+v045	鋏	はさみ	二枚の刃などで物を挟み切る道具	鋏	はさみ	—	保留	鋏 鋏:1-78-87 https://www.kanjipedia.jp/kanji/0001540200	1573820	—	—	—	同語・同読の既存ID k1-practice-specialist-w-hasami を再利用。
+v046	鋸	のこぎり	細かい歯のある刃を動かして物を切る道具	鋸	のこぎり	—	保留	—	1232930	—	—	—	同語・同読の既存ID k1-full2-article-write-b1・k1-practice-pair-w-37 を再利用。
+v047	錨	いかり	船の位置を保つため綱などで海底に下ろす器具	錨	いかり	—	保留	—	1609110	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v048	鎹	かすがい	材木をつなぎ留める両端が曲がった金具	鎹	かすがい	—	採用	鎹 鎹:1-79-17 https://www.kanjipedia.jp/kanji/0000951700	1573880	—	—	k1-practice-specialist-r-r4-v048 / k1-practice-specialist-w-r4-v048	—
+v049	鑢	やすり	表面を細かく削り整える道具	鑢	やすり	—	保留	鑢 鑢:1-79-44 https://www.kanjipedia.jp/kanji/0007150000	1573900	—	—	—	同語・同読の既存ID k1-full2-article-write-a5・k1-practice-pair-w-39 を再利用。
+v050	鑿	のみ	木などに穴や溝を彫る刃物	鑿	のみ	—	採用	鑿 鑿:1-79-56 https://www.kanjipedia.jp/kanji/0002581800	1573920	—	—	k1-practice-specialist-r-r4-v050 / k1-practice-specialist-w-r4-v050	—
+v051	鉈	なた	枝払いや薪割りに用いる厚い刃物	鉈	なた	—	採用	鉈 鉈:1-78-77 https://www.kanjipedia.jp/kanji/0002985700	2105610	—	—	k1-practice-specialist-r-r4-v051 / k1-practice-specialist-w-r4-v051	—
+v052	鍔	つば	刀の柄と刀身の間に取り付ける手の防具	鍔	つば	—	保留	—	1433790	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v053	鎚	つち	物をたたく道具	鎚	つち	—	保留	—	1956700	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v054	鉞	まさかり	大きく広い刃を持つおの	鉞	まさかり	—	採用	鉞 鉞:1-78-72 https://www.kanjipedia.jp/kanji/0000428100	2239280	—	—	k1-practice-specialist-r-r4-v054 / k1-practice-specialist-w-r4-v054	—
+v055	斫	き	斧などで切る	斫る	きる	—	採用	斫 斫:1-58-49 https://www.kanjipedia.jp/kanji/0003005400	—	https://www.kanjipedia.jp/kanji/0003005400	—	k1-practice-specialist-r-r4-v055 / k1-practice-specialist-w-r4-v055	—
+v056	轆轤	ろくろ	器などを回転させて成形する台	轆轤	ろくろ	—	採用	轆 轆:1-77-60 https://www.kanjipedia.jp/kanji/0007391600 / 轤 轤:1-77-66 https://www.kanjipedia.jp/kanji/0007338300	1573510	—	—	k1-practice-specialist-r-r4-v056 / k1-practice-specialist-w-r4-v056	—
+v057	靫	うつぼ	筒形の矢入れ	靫	うつぼ	—	採用	靫 靫:1-80-54 https://www.kanjipedia.jp/kanji/0002529400	2033630	—	—	k1-practice-specialist-r-r4-v057 / k1-practice-specialist-w-r4-v057	—
+v058	靫	ゆぎ	箱形の矢入れ	靫	ゆぎ	—	採用	靫 靫:1-80-54 https://www.kanjipedia.jp/kanji/0002529400	—	https://www.kanjipedia.jp/kotoba/0002529800	—	k1-practice-specialist-r-r4-v058 / k1-practice-specialist-w-r4-v058	—
+v059	鞁	しきがわ	革の敷物	鞁	しきがわ	—	保留	鞁 鞁:1-80-59 https://www.kanjipedia.jp/kanji/0005848400	—	—	—	—	表記と読みを裏付ける辞書見出しの確認待ち。
+v060	鞐	こはぜ	足袋などを留めるための小さな金具	鞐	こはぜ	—	採用	鞐 鞐:1-80-64 https://www.kanjipedia.jp/kanji/0002408000	1957200	—	—	k1-practice-specialist-r-r4-v060 / k1-practice-specialist-w-r4-v060	—
+v061	鞨	かわぐつ	古く、革のくつをいう	鞨	かわぐつ	—	採用	鞨 鞨:1-80-66 https://www.kanjipedia.jp/kanji/0000985400	—	https://www.kanjipedia.jp/kanji/0000985400	—	k1-practice-specialist-r-r4-v061 / k1-practice-specialist-w-r4-v061	—
+v062	鞴	ふいご	炉などに空気を送り込む道具	鞴	ふいご	—	保留	鞴 鞴:1-80-70 https://www.kanjipedia.jp/kanji/0006126200	2068270	—	—	—	同語・同読の既存ID k1-practice-format-article-write-smith-fuigo・k1-practice-pair-w-41 を再利用。
+v063	鞘走	さやばし	刀身が意図せず鞘から抜け出ること	鞘走る	さやばしる	—	保留	—	2086450	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v064	帷子	かたびら	主に夏に着る裏地のない着物	帷子	かたびら	—	採用	帷 帷:1-54-73 https://www.kanjipedia.jp/kanji/0000145800	1566510	—	—	k1-practice-specialist-r-r4-v064 / k1-practice-specialist-w-r4-v064	—
+v065	帷幄	いあく	幕を張った場所	帷幄	いあく	—	保留	帷 帷:1-54-73 https://www.kanjipedia.jp/kanji/0000145800 / 幄 幄:1-54-74 https://www.kanjipedia.jp/kanji/0000049400	1566540	—	—	—	同語・同読の既存ID k1-full3-r03 を再利用。
+v066	帷幕	いばく	周囲を取り囲む幕	帷幕	いばく	—	保留	帷 帷:1-54-73 https://www.kanjipedia.jp/kanji/0000145800	1566530	—	—	—	既出の帷幄と同義になる軍陣の文脈を避けるため保留。
+v067	帷	とばり	布を垂らして設ける仕切り	帷	とばり	—	採用	帷 帷:1-54-73 https://www.kanjipedia.jp/kanji/0000145800	2546060	—	—	k1-practice-specialist-r-r4-v067 / k1-practice-specialist-w-r4-v067	—
+v068	幔幕	まんまく	会場などに張り巡らす広い幕	幔幕	まんまく	—	採用	幔 幔:1-54-79 https://www.kanjipedia.jp/kanji/0006586400	1566580	—	—	k1-practice-specialist-r-r4-v068 / k1-practice-specialist-w-r4-v068	—
+v069	幄舎	あくしゃ	幕で設けた仮の建物など	幄舎	あくしゃ	—	保留	幄 幄:1-54-74 https://www.kanjipedia.jp/kanji/0000049400	1566570	—	—	—	古い軍用語の文脈を再検討。
+v070	幢	はた	旗、特に儀礼で用いる長い旗を指す	幢	はた	—	採用	幢 幢:1-54-81 https://www.kanjipedia.jp/kanji/0005222800	—	https://www.kanjipedia.jp/kotoba/0005223300	—	k1-practice-specialist-r-r4-v070 / k1-practice-specialist-w-r4-v070	—
+v071	旒	りゅう	旗や礼冠から垂らす飾り	旒	りゅう	—	採用	旒 旒:1-58-56 https://www.kanjipedia.jp/kanji/0007136900	2844102	—	—	k1-practice-specialist-r-r4-v071 / k1-practice-specialist-w-r4-v071	—
+v072	旃檀	せんだん	仏典に出る香木	旃檀	せんだん	—	保留	旃 旃:1-58-51 https://www.kanjipedia.jp/kanji/0004067900	—	—	—	—	表記と読みを裏付ける辞書見出しの確認待ち。
+v073	裲襠	うちかけ	帯の上から羽織る衣装	裲襠	うちかけ	—	保留	裲 裲:1-74-76 https://www.kanjipedia.jp/kanji/0007175700 / 襠 襠:1-74-93 https://www.kanjipedia.jp/kanji/0005243200	1776670	—	—	—	表記・読みの複数候補を整理してから出題する。
+v074	裃	かみしも	肩衣とはかまを組にした武家の礼装	裃	かみしも	—	保留	裃 裃:1-74-65 https://www.kanjipedia.jp/kanji/0000999000	1607340	—	—	—	同語・同読の既存ID k1-full1-write20・k1-practice-pair-w-30 を再利用。
+v075	袴	はかま	腰から下にはく和装	袴	はかま	—	保留	—	1267440	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v076	裾	すそ	衣服の下端	裾	すそ	—	保留	—	1373610	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v077	襷	たすき	肩から斜めに掛けるひも	襷	たすき	—	採用	襷 襷:1-75-07 https://www.kanjipedia.jp/kanji/0004546600	2013620	—	—	k1-practice-specialist-r-r4-v077 / k1-practice-specialist-w-r4-v077	—
+v078	襦袢	じゅばん	着物の下に着る下着	襦袢	じゅばん	—	採用	襦 襦:1-75-01 https://www.kanjipedia.jp/kanji/0003093100 / 袢 袢:1-74-59 https://www.kanjipedia.jp/kanji/0005750800	1572490	—	—	k1-practice-specialist-r-r4-v078 / k1-practice-specialist-w-r4-v078	—
+v079	袈裟	けさ	僧が衣の上から身に着ける布	袈裟	けさ	—	保留	—	1249270	—	準1級 kp1-longform-reading-02	—	同語・同読の既存ID k1-full1-article-read-a9 を再利用。
+v080	褞袍	どてら	綿を入れたゆったりした室内の防寒着	褞袍	どてら	—	保留	褞 褞:1-74-82 https://www.kanjipedia.jp/kanji/0000376100 / 袍 袍:1-74-60 https://www.kanjipedia.jp/kanji/0006378900	1955720	—	—	—	同語・同読の既存ID k1-full2-article-write-b5 を再利用。
+v081	袂	たもと	和服の袖の下に垂れる袋状の部分	袂	たもと	—	保留	袂 袂:1-74-54 https://www.kanjipedia.jp/kanji/0006229700	2078380	—	—	—	同語・同読の既存ID k1-practice-format-article-write-smith-tamoto・k1-practice-pair-w-29 を再利用。
+v082	袂	ふもと	橋などの近く	袂	ふもと	—	保留	袂 袂:1-74-54 https://www.kanjipedia.jp/kanji/0006229700	—	—	—	—	橋の袂は「たもと」。既出の語と同表記・同読。
+v083	裄	ゆき	和裁で背の中心から肩を通って袖口までの長さ	裄	ゆき	—	採用	裄 裄:1-74-66 https://www.kanjipedia.jp/kanji/0006898700	2180280	—	—	k1-practice-specialist-r-r4-v083 / k1-practice-specialist-w-r4-v083	—
+v084	褄	つま	和服の前身頃の裾の左右の角	褄	つま	—	採用	褄 褄:1-74-77 https://www.kanjipedia.jp/kanji/0004923500	2592340	—	—	k1-practice-specialist-r-r4-v084 / k1-practice-specialist-w-r4-v084	—
+v085	襠	まち	袋や衣服に幅やゆとりを出すための布	襠	まち	—	採用	襠 襠:1-74-93 https://www.kanjipedia.jp/kanji/0005243200	2257380	—	—	k1-practice-specialist-r-r4-v085 / k1-practice-specialist-w-r4-v085	—
+v086	褌	ふんどし	腰に巻いて股間を覆う布	褌	ふんどし	—	採用	褌 褌:1-74-78 https://www.kanjipedia.jp/kanji/0002444400	1572380	—	—	k1-practice-specialist-r-r4-v086 / k1-practice-specialist-w-r4-v086	—
+v087	褪	あ	色が薄れ、鮮やかさが失われる	褪せる	あせる	—	採用	褪 褪:1-74-84 https://www.kanjipedia.jp/kanji/0004466400	1572410	—	—	k1-practice-specialist-r-r4-v087 / k1-practice-specialist-w-r4-v087	—
+v088	衽	おくみ	和服の前身頃の端に縫い付ける半幅の布	衽	おくみ	—	保留	—	2060560	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v089	襯衣	しんい	肌に直接着る衣類	襯衣	しんい	—	採用	襯 襯:1-75-05 https://www.kanjipedia.jp/kanji/0003677100	1572520	—	—	k1-practice-specialist-r-r4-v089 / k1-practice-specialist-w-r4-v089	—
+v090	襤褸	ぼろ	使い古して破れたり擦り切れたりした布や衣服	襤褸	ぼろ	—	採用	襤 襤:1-75-02 https://www.kanjipedia.jp/kanji/0007062900 / 褸 褸:1-74-90 https://www.kanjipedia.jp/kanji/0007225600	1572500	—	—	k1-practice-specialist-r-r4-v090 / k1-practice-specialist-w-r4-v090	—
+v091	襤褸	らんる	破れたり擦り切れたりした衣	襤褸	らんる	—	保留	襤 襤:1-75-02 https://www.kanjipedia.jp/kanji/0007062900 / 褸 褸:1-74-90 https://www.kanjipedia.jp/kanji/0007225600	2859027	—	—	—	同じ意味の「ぼろ」に絞り、別読みは解説で扱う。
+v092	縺	もつ	糸などが絡まり、ほどけにくくなる	縺れる	もつれる	—	採用	縺 縺:1-69-65 https://www.kanjipedia.jp/kanji/0007313700	1612070	—	—	k1-practice-specialist-r-r4-v092 / k1-practice-specialist-w-r4-v092	—
+v093	綛	かせ	糸を巻き取る道具	綛	かせ	—	採用	綛 綛:1-69-25 https://www.kanjipedia.jp/kanji/0000953200	1570460	—	—	k1-practice-specialist-r-r4-v093 / k1-practice-specialist-w-r4-v093	—
+v094	纜	ともづな	船を岸や杭などにつなぐ綱	纜	ともづな	—	採用	纜 纜:1-69-92 https://www.kanjipedia.jp/kanji/0007069000	2267090	—	—	k1-practice-specialist-r-r4-v094 / k1-practice-specialist-w-r4-v094	—
+v095	纏	まと	身に巻きつけたり着たりする	纏う	まとう	—	保留	—	1440900	—	—	—	同語・同読の既存ID k1-full2-w05・k1-practice-pair-w-24 を再利用。
+v096	纏	まとい	江戸時代の火消などが掲げた目印	纏	まとい	—	保留	—	2834613	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v097	絆	ほだ	情などによって心や行動を縛る	絆す	ほだす	—	保留	絆 絆:1-69-11 https://www.kanjipedia.jp/kanji/0005751400	2833307	—	—	—	同語・同読の既存ID k1-practice-pair-w-71 を再利用。
+v098	紊	みだ	整っていたものが乱れる	紊れる	みだれる	—	採用	紊 紊:1-69-04 https://www.kanjipedia.jp/kanji/0006189600	1548940	—	—	k1-practice-specialist-r-r4-v098 / k1-practice-specialist-w-r4-v098	—
+v099	綺	あや	模様のある薄い絹織物	綺	あや	—	採用	綺 綺:1-69-26 https://www.kanjipedia.jp/kanji/0001270200	—	https://www.kanjipedia.jp/kotoba/0001270700	—	k1-practice-specialist-r-r4-v099 / k1-practice-specialist-w-r4-v099	—
+v100	綸	いと	糸	綸	いと	—	採用	綸 綸:1-69-37 https://www.kanjipedia.jp/kanji/0007206800	—	https://www.kanjipedia.jp/kotoba/0007207300	—	k1-practice-specialist-r-r4-v100 / k1-practice-specialist-w-r4-v100	—
+v101	絖	ぬめ	光沢のある絹織物	絖	ぬめ	—	採用	絖 絖:1-69-13 https://www.kanjipedia.jp/kanji/0002282200	—	https://www.kanjipedia.jp/kotoba/0002282600	—	k1-practice-specialist-r-r4-v101 / k1-practice-specialist-w-r4-v101	—
+v102	紲	きずな	動物をつなぐための綱	紲	きずな	—	保留	紲 紲:1-69-08 https://www.kanjipedia.jp/kanji/0003999400	1570420	—	—	—	同音同義の「絆」と、馬をつなぐ綱の具体的な場面の区別を再確認。
+v103	纈	しぼり	布を部分的に締めて色が入らないように染める技法	纈	しぼり	—	保留	纈 纈:1-69-82 https://www.kanjipedia.jp/kanji/0001852900	—	—	—	—	表記と読みを裏付ける辞書見出しの確認待ち。
+v104	絣	かすり	染め分けた糸で模様を織る織物	絣	かすり	—	採用	絣 絣:1-69-19 https://www.kanjipedia.jp/kanji/0006391500	1929810	—	—	k1-practice-specialist-r-r4-v104 / k1-practice-specialist-w-r4-v104	—
+v105	緞帳	どんちょう	舞台手前の上げ下ろしできる厚い幕	緞帳	どんちょう	—	採用	緞 緞:1-69-43 https://www.kanjipedia.jp/kanji/0004626100	1570510	—	—	k1-practice-specialist-r-r4-v105 / k1-practice-specialist-w-r4-v105	—
+v106	経緯	けいい	いきさつ	経緯	けいい	—	保留	—	1251120	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v107	繻子	しゅす	表に浮いた糸で光沢を出した織物	繻子	しゅす	—	採用	繻 繻:1-69-76 https://www.kanjipedia.jp/kanji/0003075100	1570570	—	—	k1-practice-specialist-r-r4-v107 / k1-practice-specialist-w-r4-v107	—
+v108	綟	もじ	糸をからませて織る目の粗い織物	綟	もじ	—	採用	綟 綟:1-69-38 https://www.kanjipedia.jp/kanji/0007259500	2174930	—	—	k1-practice-specialist-r-r4-v108 / k1-practice-specialist-w-r4-v108	—
+v109	縹	はなだ	藍で染めた淡い青色	縹	はなだ	—	採用	縹 縹:1-69-61 https://www.kanjipedia.jp/kanji/0005950200	2149770	—	—	k1-practice-specialist-r-r4-v109 / k1-practice-specialist-w-r4-v109	—
+v110	縉紳	しんしん	高い位にある官吏や身分の高い人	縉紳	しんしん	—	採用	縉 縉:1-69-54 https://www.kanjipedia.jp/kanji/0003666300	2174870	—	—	k1-practice-specialist-r-r4-v110 / k1-practice-specialist-w-r4-v110	—
+v111	繚乱	りょうらん	花など多くの物が入り乱れること	繚乱	りょうらん	—	採用	繚 繚:1-69-71 https://www.kanjipedia.jp/kanji/0007190500	1796480	—	準1級 kp1-dictionary-reading-16	k1-practice-specialist-r-r4-v111 / k1-practice-specialist-w-r4-v111	—
+v112	色糸	いろいと	色を付けた糸	色糸	いろいと	—	保留	—	1817910	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v113	躋	のぼ	高い所に上がる、または位に上がる	躋る	のぼる	—	採用	躋 躋:1-77-19 https://www.kanjipedia.jp/kanji/0003936600	—	https://www.kanjipedia.jp/kotoba/0003937000	—	k1-practice-specialist-r-r4-v113 / k1-practice-specialist-w-r4-v113	—
+v114	蹇	なや	進み方が思うようにならない、なやむ	蹇む	なやむ	—	保留	蹇 蹇:1-77-01 https://www.kanjipedia.jp/kanji/0001970100	—	—	—	—	典拠の訓と、例文で使った現代語の意味の差を再検討。
+v115	踰	こ	境界などを越える	踰える	こえる	—	採用	踰 踰:1-76-92 https://www.kanjipedia.jp/kanji/0006838100	—	https://www.kanjipedia.jp/kotoba/0006838400	—	k1-practice-specialist-r-r4-v115 / k1-practice-specialist-w-r4-v115	—
+v116	蹶起	けっき	勢いよく立ち上がって行動すること	蹶起	けっき	—	採用	蹶 蹶:1-77-12 https://www.kanjipedia.jp/kanji/0001882700	1592620	—	—	k1-practice-specialist-r-r4-v116 / k1-practice-specialist-w-r4-v116	—
+v117	趺	あし	足または足の甲を表す字	趺	あし	—	保留	趺 趺:1-76-71 https://www.kanjipedia.jp/kanji/0006052000	—	—	—	—	仏像の足裏と足の甲を混同するので保留。
+v118	跏趺	かふ	両足の甲を反対側の腿にのせて座る姿勢	跏趺	かふ	—	採用	跏 跏:1-76-72 https://www.kanjipedia.jp/kanji/0000694300 / 趺 趺:1-76-71 https://www.kanjipedia.jp/kanji/0006052000	—	https://www.kanjipedia.jp/kotoba/0000694800	—	k1-practice-specialist-r-r4-v118 / k1-practice-specialist-w-r4-v118	—
+v119	璽	じ	天皇や君主が用いる印章	璽	じ	—	保留	—	1316920	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v120	瑪瑙	めのう	石英質の鉱物	瑪瑙	めのう	—	保留	瑪 瑪:1-64-85 https://www.kanjipedia.jp/kanji/0006665600 / 瑙 瑙:1-64-79 https://www.kanjipedia.jp/kanji/0005503000	1569470	—	—	—	同語・同読の既存ID k1-practice-specialist-w-r3-t025 を再利用。
+v121	匕首	あいくち	鍔のない短刀	匕首	あいくち	—	採用	匕 匕:1-50-24 https://www.kanjipedia.jp/kanji/0005790300	1585640	—	—	k1-practice-specialist-r-r4-v121 / k1-practice-specialist-w-r4-v121	—
+v122	匕	さじ	物をすくう道具	匕	さじ	—	採用	匕 匕:1-50-24 https://www.kanjipedia.jp/kanji/0005790300	1585630	—	—	k1-practice-specialist-r-r4-v122 / k1-practice-specialist-w-r4-v122	—
+v123	匙	さじ	液体や粉などをすくう道具	匙	さじ	—	保留	—	1585630	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v124	鬲	かなえ	中国古代の煮炊き用器	鬲	かなえ	—	保留	—	2182400	—	—	—	かなえと読む根拠・器の区別・級表示の確認待ち。
+v125	鼎	かなえ	古代に用いられた煮炊きの器	鼎	かなえ	—	保留	—	1436850	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v126	匣	はこ	ふた付きの箱や容器	匣	はこ	—	保留	匣 匣:1-50-26 https://www.kanjipedia.jp/kanji/0002178200	1585650	—	—	—	同語・同読の既存ID k1-practice-specialist-w-hako を再利用。
+v127	匱	ひつ	物を入れる大きな箱	匱	ひつ	—	採用	匱 匱:1-50-28 https://www.kanjipedia.jp/kanji/0001266800	—	https://www.kanjipedia.jp/kotoba/0001267300	—	k1-practice-specialist-r-r4-v127 / k1-practice-specialist-w-r4-v127	—
+v128	卮	さかずき	古代中国で用いられた酒杯	卮	さかずき	—	採用	卮 卮:1-50-40 https://www.kanjipedia.jp/kanji/0002711000	1472630	—	—	k1-practice-specialist-r-r4-v128 / k1-practice-specialist-w-r4-v128	—
+v129	鬯	ちょう	古代中国で祭祀に用いた香りのある酒	鬯	ちょう	—	保留	鬯 鬯:1-82-14 https://www.kanjipedia.jp/kanji/0004794700	—	https://www.kanjipedia.jp/kanji/0004794700	—	—	歴史用語の実用文脈と語彙の優先順位を再検討。
+v130	盥漱	かんそう	手・顔などを洗い、口をすすいで身を整えること	盥漱	かんそう	—	採用	盥 盥:1-66-25 https://www.kanjipedia.jp/kanji/0001122700 / 漱 漱:1-62-91 https://www.kanjipedia.jp/kanji/0004275600	2061730	—	—	k1-practice-specialist-r-r4-v130 / k1-practice-specialist-w-r4-v130	—
+v131	盞	さん	酒や茶を飲む小さな器を表す音読み	盞	さん	—	保留	盞 盞:1-66-23 https://www.kanjipedia.jp/kanji/0002664000	—	—	—	—	同じ器を指す別音。独立した出題文脈がないため保留。
+v132	罍	らい	古代中国の酒などを入れる大きなつぼ	罍	らい	—	保留	罍 罍:1-70-03 https://www.kanjipedia.jp/kanji/0007031500	—	https://www.kanjipedia.jp/kanji/0007031500	—	—	歴史用語の実用文脈と語彙の優先順位を再検討。
+v133	甕	かめ	水や酒などを入れる大きな陶器	甕	かめ	—	保留	甕 甕:1-65-17 https://www.kanjipedia.jp/kanji/0000537200	1491110	—	—	—	同語・同読の既存ID k1-practice-pair-w-68 を再利用。
+v134	瓮	もたい	酒や水などを入れる古い容器	瓮	もたい	—	採用	瓮 瓮:1-65-05 https://www.kanjipedia.jp/kanji/0000522300	2199740	—	—	k1-practice-specialist-r-r4-v134 / k1-practice-specialist-w-r4-v134	—
+v135	瓢	ひさご	ひょうたんの実、または実を乾かして作った器	瓢	ひさご	—	保留	—	2229450	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v136	瓢箪	ひょうたん	ユウガオの一群	瓢箪	ひょうたん	—	保留	—	1797060	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v137	匍匐	ほふく	地をはうように進むこと	匍匐	ほふく	—	採用	匍 匍:1-50-21 https://www.kanjipedia.jp/kanji/0006301900 / 匐 匐:1-50-22 https://www.kanjipedia.jp/kanji/0006108300	1564940	—	—	k1-practice-specialist-r-r4-v137 / k1-practice-specialist-w-r4-v137	—
+v138	仄聞	そくぶん	ほかの人から間接にちらりと聞くこと	仄聞	そくぶん	—	採用	仄 仄:1-48-28 https://www.kanjipedia.jp/kanji/0004329300	1596500	—	—	k1-practice-specialist-r-r4-v138 / k1-practice-specialist-w-r4-v138	—
+v139	儼然	げんぜん	厳かでいかめしいさま	儼然	げんぜん	—	採用	儼 儼:1-49-23 https://www.kanjipedia.jp/kanji/0002019900	1262730	—	—	k1-practice-specialist-r-r4-v139 / k1-practice-specialist-w-r4-v139	—
+v140	僂	かが	体を折ってかがむ、背を丸める	僂む	かがむ	—	保留	僂 僂:1-49-04 https://www.kanjipedia.jp/kanji/0007362200	—	—	—	—	表記と読みを裏付ける辞書見出しの確認待ち。
+v141	傀儡	かいらい	糸などで操る人形	傀儡	かいらい	—	保留	傀 傀:1-48-90 https://www.kanjipedia.jp/kanji/0000800800 / 儡 儡:1-49-20 https://www.kanjipedia.jp/kanji/0007030500	1585480	—	—	—	同語・同読の既存ID k1-full3-w13 を再利用。
+v142	僥倖	ぎょうこう	思いがけない幸運	僥倖	ぎょうこう	—	保留	僥 僥:1-49-07 https://www.kanjipedia.jp/kanji/0001566400	1564010	—	—	—	同語・同読の既存ID k1-full2-w17 を再利用。
+v143	俯瞰	ふかん	高い所から見下ろす	俯瞰	ふかん	—	採用	俯 俯:1-48-77 https://www.kanjipedia.jp/kanji/0006041900 / 瞰 瞰:1-66-55 https://www.kanjipedia.jp/kanji/0001130800	1563670	—	—	k1-practice-specialist-r-r4-v143 / k1-practice-specialist-w-r4-v143	—
+v144	俯	うつむ	顔を下に向ける	俯く	うつむく	—	採用	俯 俯:1-48-77 https://www.kanjipedia.jp/kanji/0006041900	1563570	—	—	k1-practice-specialist-r-r4-v144 / k1-practice-specialist-w-r4-v144	—
+v145	偃臥	えんが	腹ばいになって横たわること	偃臥	えんが	—	採用	偃 偃:1-48-80 https://www.kanjipedia.jp/kanji/0000453600	1563710	https://kotobank.jp/word/%E5%81%83%E8%87%A5-447344	—	k1-practice-specialist-r-r4-v145 / k1-practice-specialist-w-r4-v145	—
+v146	偃	ふ	体を低くして横たわる、伏せる	偃す	ふす	—	採用	偃 偃:1-48-80 https://www.kanjipedia.jp/kanji/0000453600	—	https://www.kanjipedia.jp/kanji/0000453600	—	k1-practice-specialist-r-r4-v146 / k1-practice-specialist-w-r4-v146	—
+v147	俎上	そじょう	まな板の上	俎上	そじょう	—	採用	俎 俎:1-48-57 https://www.kanjipedia.jp/kanji/0004159000	1563340	—	—	k1-practice-specialist-r-r4-v147 / k1-practice-specialist-w-r4-v147	—
+v148	俎	まないた	食材を切る際に下に置く板	俎	まないた	—	採用	俎 俎:1-48-57 https://www.kanjipedia.jp/kanji/0004159000	1604140	—	—	k1-practice-specialist-r-r4-v148 / k1-practice-specialist-w-r4-v148	—
+v149	俚諺	りげん	民間に伝わることわざ	俚諺	りげん	—	採用	俚 俚:1-48-61 https://www.kanjipedia.jp/kanji/0007077800	1563390	—	—	k1-practice-specialist-r-r4-v149 / k1-practice-specialist-w-r4-v149	—
+v150	傅	かしず	子どもを大切に育てる	傅く	かしずく	—	採用	傅 傅:1-48-92 https://www.kanjipedia.jp/kanji/0006052500	1563890	—	—	k1-practice-specialist-r-r4-v150 / k1-practice-specialist-w-r4-v150	—
+v151	耆宿	きしゅく	年齢を重ね、その道で経験と功績を積んだ人	耆宿	きしゅく	—	採用	耆 耆:1-70-45 https://www.kanjipedia.jp/kanji/0001221900	—	https://www.kanjipedia.jp/kotoba/0001222400	—	k1-practice-specialist-r-r4-v151 / k1-practice-specialist-w-r4-v151	—
+v152	耄碌	もうろく	老いて心身の働きが衰えること	耄碌	もうろく	—	採用	耄 耄:1-70-46 https://www.kanjipedia.jp/kanji/0006728400 / 碌 碌:1-66-81 https://www.kanjipedia.jp/kanji/0007389000	1570760	—	—	k1-practice-specialist-r-r4-v152 / k1-practice-specialist-w-r4-v152	—
+v153	耘	くさぎ	雑草を取り除いて耕作を助ける	耘る	くさぎる	—	採用	耘 耘:1-70-49 https://www.kanjipedia.jp/kanji/0000366200	—	https://www.kanjipedia.jp/kanji/0000366200	—	k1-practice-specialist-r-r4-v153 / k1-practice-specialist-w-r4-v153	—
+v154	耜	すき	土を掘り返す農具	耜	すき	—	採用	耜 耜:1-70-51 https://www.kanjipedia.jp/kanji/0002792900	—	https://www.kanjipedia.jp/kanji/0002792900	—	k1-practice-specialist-r-r4-v154 / k1-practice-specialist-w-r4-v154	—
+v155	耒	すき	土を掘る古い農具	耒	すき	—	保留	—	—	—	—	—	耜の傍に農具の具体的な違いが提示できるまで保留。
+v156	耨	くさぎ	草を取り除いて畑を手入れする	耨る	くさぎる	—	保留	耨 耨:1-70-53 https://www.kanjipedia.jp/kanji/0005286400	—	—	—	—	耘と同字義の訓。固有の用例を確認待ち。
+v157	韜晦	とうかい	本心や才能などを覆い隠すこと	韜晦	とうかい	—	保留	韜 韜:1-80-75 https://www.kanjipedia.jp/kanji/0005247400	1574240	—	—	—	同語・同読の既存ID k1-full2-w12 を再利用。
+v158	韜	つつ	弓などを袋に入れる	韜む	つつむ	—	採用	韜 韜:1-80-75 https://www.kanjipedia.jp/kanji/0005247400	—	https://www.kanjipedia.jp/kanji/0005247400	—	k1-practice-specialist-r-r4-v158 / k1-practice-specialist-w-r4-v158	—
+v159	韋編	いへん	竹簡を編む革ひも	韋編	いへん	—	採用	韋 韋:1-80-74 https://www.kanjipedia.jp/kanji/0000144000	1859270	—	—	k1-practice-specialist-r-r4-v159 / k1-practice-specialist-w-r4-v159	—
+v160	黻	ふつ	古代中国の礼服の文様の一つ	黻	ふつ	—	保留	黻 黻:1-83-68 https://www.kanjipedia.jp/kanji/0006140500	—	https://www.kanjipedia.jp/kanji/0006140500	—	—	図柄の由来と形を資料で確かめてから出題する。
+v161	黼	ほ	古代中国の礼服などに付す斧形の文様	黼	ほ	—	採用	黼 黼:1-83-69 https://www.kanjipedia.jp/kanji/0006071100	—	https://www.kanjipedia.jp/kanji/0006071100	—	k1-practice-specialist-r-r4-v161 / k1-practice-specialist-w-r4-v161	—
+v162	旌旗	せいき	印となる旗やのぼり	旌旗	せいき	—	採用	旌 旌:1-58-55 https://www.kanjipedia.jp/kanji/0003886900	—	https://www.kanjipedia.jp/kotoba/0003887400	—	k1-practice-specialist-r-r4-v162 / k1-practice-specialist-w-r4-v162	—
+v163	旌	はた	羽飾りなどを付けた旗	旌	はた	—	採用	旌 旌:1-58-55 https://www.kanjipedia.jp/kanji/0003886900	1220240	—	—	k1-practice-specialist-r-r4-v163 / k1-practice-specialist-w-r4-v163	—
+v164	轍	わだち	車輪が通った跡	轍	わだち	—	保留	—	1437770	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v165	轍	てつ	車輪の跡を指す語	轍	てつ	—	保留	—	1437770	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v166	轤	ろ	車の回転に関する字	轤	ろ	—	保留	轤 轤:1-77-66 https://www.kanjipedia.jp/kanji/0007338300	—	—	—	—	既出の轆轤の後ろ一字を切り出したため保留。
+v167	輻輳	ふくそう	物や人などが一か所に集中して込み合うこと	輻輳	ふくそう	—	保留	輻 輻:1-77-53 https://www.kanjipedia.jp/kanji/0006122600 / 輳 輳:1-77-52 https://www.kanjipedia.jp/kanji/0004296200	1573490	—	—	—	同語・同読の既存ID k1-full2-r18 を再利用。
+v168	輜重	しちょう	軍が輸送する糧食や装備などの物資	輜重	しちょう	—	採用	輜 輜:1-77-47 https://www.kanjipedia.jp/kanji/0002831500	2850221	—	—	k1-practice-specialist-r-r4-v168 / k1-practice-specialist-w-r4-v168	—
+v169	輓歌	ばんか	死者を悼む歌	輓歌	ばんか	—	採用	歌 歌:1-18-46 https://www.kanjipedia.jp/kanji/0000713800	1482090	—	—	k1-practice-specialist-r-r4-v169 / k1-practice-specialist-w-r4-v169	—
+v170	轂	こしき	車輪の中央で軸を受ける部分	轂	こしき	—	採用	轂 轂:1-77-56 https://www.kanjipedia.jp/kanji/0002387400	2398590	—	—	k1-practice-specialist-r-r4-v170 / k1-practice-specialist-w-r4-v170	—
+v171	軛	くびき	馬や牛の首に付けて荷車などを引かせる横木	軛	くびき	—	採用	軛 軛:1-77-35 https://www.kanjipedia.jp/kanji/0006803900	1831840	—	—	k1-practice-specialist-r-r4-v171 / k1-practice-specialist-w-r4-v171	—
+v172	轅	ながえ	牛車などの前に伸び、家畜につなぐ棒	轅	ながえ	—	採用	轅 轅:1-77-55 https://www.kanjipedia.jp/kanji/0000491500	2219510	—	—	k1-practice-specialist-r-r4-v172 / k1-practice-specialist-w-r4-v172	—
+v173	軼事	いつじ	あまり知られていなかった逸話	軼事	いつじ	—	採用	軼 軼:1-77-37 https://www.kanjipedia.jp/kanji/0000251600	1167700	—	—	k1-practice-specialist-r-r4-v173 / k1-practice-specialist-w-r4-v173	—
+v174	韆	せん	「鞦韆」に用いられる字	韆	せん	—	保留	—	—	—	—	—	既出の鞦韆の後ろ一字を切り出したため保留。
+v175	惕然	てきぜん	はっと驚くさま	惕然	てきぜん	—	保留	—	—	—	—	—	国語辞典で読みと意味は確認。1級配当の確認に至らず。
+v176	豢養	かんよう	家畜を飼い養うこと	豢養	かんよう	—	採用	豢 豢:1-76-22 https://www.kanjipedia.jp/kanji/0001103100	—	https://kotobank.jp/word/%E8%B1%A2%E9%A4%8A-2026511	—	k1-practice-specialist-r-r4-v176 / k1-practice-specialist-w-r4-v176	—
+v177	饗饌	きょうせん	客をもてなすごちそう	饗饌	きょうせん	—	採用	饌 饌:1-81-34 https://www.kanjipedia.jp/kanji/0004127000	—	https://kotobank.jp/word/%E9%A5%97%E9%A5%8C-478548	—	k1-practice-specialist-r-r4-v177 / k1-practice-specialist-w-r4-v177	—
+v178	瀲灩	れんえん	水面が波立って光るさま	瀲灩	れんえん	—	保留	瀲 瀲:1-63-50 https://www.kanjipedia.jp/kanji/0007319000	—	https://kotobank.jp/word/%E7%80%B2%E7%81%A9-662007	—	—	全出題字のJIS区点を確認できず保留。
+v179	軈	やが	しばらくして、時間がたつと	軈て	やがて	—	採用	軈 軈:1-77-33 https://www.kanjipedia.jp/kanji/0006796500	1012730	—	—	k1-practice-specialist-r-r4-v179 / k1-practice-specialist-w-r4-v179	—
+v180	錺	かざり	器具や建物を飾る金具に使う字	錺	かざり	—	採用	錺 錺:1-79-05 https://www.kanjipedia.jp/kanji/0000947200	—	https://www.kanjipedia.jp/kanji/0000947200	—	k1-practice-specialist-r-r4-v180 / k1-practice-specialist-w-r4-v180	—
+v181	鎌鼬	かまいたち	風に乗り鎌で切ると伝えられた妖怪	鎌鼬	かまいたち	—	採用	鼬 鼬:1-83-76 https://www.kanjipedia.jp/kanji/0006897100	1209140	—	—	k1-practice-specialist-r-r4-v181 / k1-practice-specialist-w-r4-v181	—
+v182	鼇	おおがめ	伝説上の大きな海亀	鼇	おおがめ	—	保留	鼇 鼇:1-83-71 https://www.kanjipedia.jp/kanji/0002362600	—	—	—	—	伝説語で単字と熟語の範囲が曖昧。確かな用例の確認待ち。
+v183	黽	あおがえる	カエルの一種を表す字	黽	あおがえる	—	保留	黽 黽:1-83-70 https://www.kanjipedia.jp/kanji/0006292400	—	—	—	—	字形・訓・意味の一致を再確認。
+v184	螫	さ	虫などが針で刺す	螫す	さす	—	採用	螫 螫:1-74-14 https://www.kanjipedia.jp/kanji/0003980100	1306470	—	—	k1-practice-specialist-r-r4-v184 / k1-practice-specialist-w-r4-v184	—
+v185	螽斯	きりぎりす	秋の草むらなどで鳴く昆虫	螽斯	きりぎりす	—	保留	—	1572145	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v186	蜥蜴	とかげ	体が細長く、尾を持つ爬虫類の一群	蜥蜴	とかげ	—	採用	蜥 蜥:1-73-82 https://www.kanjipedia.jp/kanji/0003974800	1572040	—	—	k1-practice-specialist-r-r4-v186 / k1-practice-specialist-w-r4-v186	—
+v187	蟇	ひきがえる	ヒキガエル科のカエル	蟇	ひきがえる	—	採用	蟇 蟇:1-74-17 https://www.kanjipedia.jp/kanji/0005551100	1572180	—	—	k1-practice-specialist-r-r4-v187 / k1-practice-specialist-w-r4-v187	—
+v188	螟蛉	めいれい	古く青虫などを指す漢語	螟蛉	めいれい	—	採用	螟 螟:1-74-06 https://www.kanjipedia.jp/kanji/0006695900 / 蛉 蛉:1-73-57 https://www.kanjipedia.jp/kanji/0007255400	2230810	—	—	k1-practice-specialist-r-r4-v188 / k1-practice-specialist-w-r4-v188	—
+v189	蚰蜒	げじ	長い脚を持つムカデ類の一群	蚰蜒	げじ	げじげじ	採用	蚰 蚰:1-73-56 https://www.kanjipedia.jp/kanji/0006868700 / 蜒 蜒:1-73-67 https://www.kanjipedia.jp/kanji/0000470600	1571900	https://kotobank.jp/word/%E8%9A%B0%E8%9C%92-489907	—	k1-practice-specialist-r-r4-v189 / k1-practice-specialist-w-r4-v189	—
+v190	蠹	きくいむし	木材を食害する虫	蠹	きくいむし	—	保留	蠹 蠹:1-74-37 https://www.kanjipedia.jp/kanji/0005126700	1807320	—	—	—	害虫の総称と個々の分類を説明できる文脈を要確認。
+v191	蟠	わだかま	物が曲がってまとまる	蟠る	わだかまる	—	採用	蟠 蟠:1-74-22 https://www.kanjipedia.jp/kanji/0005788600	2057040	—	—	k1-practice-specialist-r-r4-v191 / k1-practice-specialist-w-r4-v191	—
+v192	蟠踞	ばんきょ	ある場所に勢力を張って居座ること	蟠踞	ばんきょ	—	保留	蟠 蟠:1-74-22 https://www.kanjipedia.jp/kanji/0005788600 / 踞 踞:1-76-87 https://www.kanjipedia.jp/kanji/0001446500	1732620	—	—	—	同語・同読の既存ID k1-practice-ban を再利用。
+v193	蠟	ろう	ろうそくや封印などに使う、熱で溶ける物質	蠟	ろう	—	保留	—	1561230	—	—	—	JIS区点と1級表示を両方確認できる字がない。
+v194	焜炉	こんろ	鍋などを加熱する小さな調理器具	焜炉	こんろ	—	採用	焜 焜:1-63-67 https://www.kanjipedia.jp/kanji/0002441300	1569000	—	—	k1-practice-specialist-r-r4-v194 / k1-practice-specialist-w-r4-v194	—
+v195	燔祭	はんさい	供え物を焼き神にささげる祭儀	燔祭	はんさい	—	採用	燔 燔:1-63-88 https://www.kanjipedia.jp/kanji/0005766800	2264480	—	—	k1-practice-specialist-r-r4-v195 / k1-practice-specialist-w-r4-v195	—
+v196	炬火	きょか	たいまつの火	炬火	きょか	—	採用	炬 炬:1-63-57 https://www.kanjipedia.jp/kanji/0001431600	1568960	—	—	k1-practice-specialist-r-r4-v196 / k1-practice-specialist-w-r4-v196	—
+v197	煦	あたた	熱を与えて温かくする	煦める	あたためる	—	保留	煦 煦:1-63-72 https://www.kanjipedia.jp/kanji/0001667100	—	—	—	—	表記と読みを裏付ける辞書見出しの確認待ち。
+v198	熏	いぶ	煙を当てる	熏す	いぶす	—	保留	—	—	—	—	—	JIS区点と1級表示を両方確認できる字がない。
