@@ -1,3 +1,4 @@
+import {specialistRound31Practice} from '../kanken1/specialist-round31-practice.mjs';
 import {specialistRound30Practice} from '../kanken1/specialist-round30-practice.mjs';
 import {specialistRound29Practice} from '../kanken1/specialist-round29-practice.mjs';
 import {specialistRound28Practice} from '../kanken1/specialist-round28-practice.mjs';
@@ -604,6 +605,7 @@ for (const [round,bank,firstSet,count,alternate,answers,firstLevelCount=0] of [
   [28,specialistRound28Practice,424,191,'犁',undefined,190],
   [29,specialistRound29Practice,444,191,'女',['にょ'],191],
   [30,specialistRound30Practice,464,153,'怠',['だい'],153],
+  [31,specialistRound31Practice,480,163,'着',['じゃく'],163],
 ]) {
   test('1級第'+round+'便の区点順が固定され、未出題'+count+'字を別文脈で読み書きする',()=>{
     const earlier = new Set([...practice.filter(q=>q.set<firstSet),...mock,...full,...second,...third]
@@ -671,6 +673,7 @@ for (const [round,bank,examples] of [
   [28,specialistRound28Practice,[['舟','ぶね'],['迫','ぱく'],['脱','だっ'],['触','しょっ'],['怪','け'],['斤','きん'],['犁','す']]],
   [29,specialistRound29Practice,[['公','く'],['地','じ'],['女','にょう'],['行','あん'],['風','ぷう'],['弱','じゃっ'],['歩','あゆ']]],
   [30,specialistRound30Practice,[['声','しょう'],['究','く'],['血','けち'],['帆','ぱん'],['甲','かっ'],['客','かく'],['怠','たい']]],
+  [31,specialistRound31Practice,[['打','ちょう'],['億','おっ'],['建','こん'],['調','ちょう'],['礼','らい'],['役','やく'],['飯','ぱん']]],
 ]) {
   test('1級第'+round+'便の語全体の読み、下線の読み、例文を出典台帳に照合する',async ()=>{
     const tsv = await readFile(new URL('../kanken1/round'+round+'-reading-review.tsv',import.meta.url),'utf8');
@@ -696,6 +699,14 @@ for (const [round,bank,examples] of [
 }
 
 test('異体字や慣用の読みを伴う既存練習のIDと読みを保持する',()=>{
+  const meditation = practice.find(q=>q.id==='k1-practice-specialist-r-r29-4e09');
+  assert.equal(meditation.answer,'さん');
+  assert(questionContent(meditation).includes('説法'));
+  assert(!questionContent(meditation).includes('読書三昧'));
+  const meditationWriting = counterpartPractice(counterpartTarget(meditation),practice);
+  assert.equal(meditationWriting.id,'k1-practice-specialist-w-r29-4e09');
+  assert.equal(meditationWriting.reading,'さん');
+  assert(questionContent(meditationWriting).includes('仏教'));
   const legacy = specialistRound18Practice.find(q=>q.type==='reading-choice' && q.target==='弑');
   assert.equal(legacy.answer,'しい');
   assert.deepEqual(legacy.acceptedReadings,['し']);
