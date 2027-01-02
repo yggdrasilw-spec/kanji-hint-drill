@@ -1,3 +1,4 @@
+import {specialistRound11Practice} from '../kanken1/specialist-round11-practice.mjs';
 import {specialistRound10Practice} from '../kanken1/specialist-round10-practice.mjs';
 import {specialistRound9Practice} from '../kanken1/specialist-round9-practice.mjs';
 import {specialistRound8Practice} from '../kanken1/specialist-round8-practice.mjs';
@@ -563,6 +564,7 @@ test('1級第8便は未収録の第二水準111字を独立した文脈で直接
 for (const [round,bank,firstSet,count,alternate,answers] of [
   [9,specialistRound9Practice,90,115,'鮠',['はえ']],
   [10,specialistRound10Practice,102,103,'皹',['ひび']],
+  [11,specialistRound11Practice,113,184,'渣',['かす']],
 ]) {
   test('1級第'+round+'便の区点順が固定され、未出題'+count+'字を別文脈で読み書きする',()=>{
     const earlier = new Set([...practice.filter(q=>q.set<firstSet),...mock,...full,...second,...third]
