@@ -1,5 +1,7 @@
 import {build} from './build.mjs';
 
+import {formatPractice} from './format-practice.mjs';
+
 export const questions = [
   ...build('practice','reading',`
 ain|隘路|あいろ|登山隊は□を通る間、横一列に並ばず一人ずつ進んだ。|通り抜けにくい狭い道。
@@ -54,4 +56,5 @@ gofu|漁夫|ぎょふ|二人が争っている間に第三者が利益を取る�
 goso|五十歩|ごじっぽ|程度の差だけで本質は同じだと指摘するには、□百歩という表現がある。|同じように逃げた者どうしが相手を笑う故事に基づく。
 kan|邯鄲|かんたん|一生の栄華が短い夢だったという故事から、□の夢は栄華のはかなさを表す。|古い中国の地名を冠した表現。
 `),
+  ...formatPractice,
 ];

@@ -1354,6 +1354,12 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       const summaryText = () => 'だいもん ' + section.sectionNo + ' ・ ' + number +
         ((q.pair || q.items) ? (partCount(q) > 2 ? '〜' : '・') + (number + (splitCounts ? section.mockCount : partCount(q) - 1)) : '') + '　' + row.marks.map(statusText).join(' ');
       const summary = element('summary',summaryText());
+      const followup = !result.mock && !reviewOrigin && prototype?.practiceReview?.(q);
+      const nextExercise = followup && button('同じ形式の別問を解く',()=>begin([followup],false,undefined,result));
+      const refreshNextExercise = () => {
+        if (nextExercise) nextExercise.hidden = !row.marks.some(mark=>
+          mark.manual === false || (mark.manual === undefined && mark.status === 'wrong'));
+      };
       review.append(summary);
       if (teacherEnabled) {
         summary.addEventListener('focusin',()=>teacherFocus(q,rowIndex+1,partCount(q)===1 ? 1 : undefined));
@@ -1400,7 +1406,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         if (part.type === 'exam-ink') review.append(examInkComparison(part,userValue,paths));
         else if (part.type === 'correction') review.append(comparison(answer,userValue?.[1]));
         else [...answer].forEach((char,position) => review.append(comparison(char,userValue?.[position])));
-        if (!q.supersededBy && (result.mock || result.confirmedProgress) && ['review','unavailable'].includes(mark.status)) {
+        if (!q.supersededBy && (result.mock || result.confirmedProgress || prototype?.practiceReview) && ['review','unavailable'].includes(mark.status)) {
           const label = element('label',prototype?.trackReviewedProgress ? '解答例で自己確認' : '先生や おうちの 人と たしかめる');
           const select = document.createElement('select');
           const autoLabel = prototype?.trackReviewedProgress ? '確認を保留' : 'じどうの てんすう';
@@ -1412,6 +1418,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
             storage.setManualMark(result,row.sectionId,mark,manual);
             summary.textContent = summaryText();
             renderVerdict();
+            refreshNextExercise();
             tally();
             updateScore();
             saveResult(false);
@@ -1426,6 +1433,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         if (part.type === 'handwriting') review.append(button('「'+part.answer+'」を書き直す',() => retry(part)));
       }
       if (q.explanation) review.append(element('p',q.explanation));
+      if (nextExercise) {
+        refreshNextExercise();
+        review.append(nextExercise);
+      }
       prototype?.formatPrompt?.(review);
       $('review').append(review);
     }
@@ -1702,6 +1713,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       persistTest();
       home();
     } else if (linkedReview) confirm('練習を終えますか？','模試の結果へ戻る',returnToMockReview);
+    else if (prototype?.practiceReview && reviewOrigin) confirm('別問の練習を終了しますか？','振り返りに戻る',returnToReviewOrigin);
     else if (elementaryReviewSlot && reviewOrigin) confirm('練習を終えますか？','模試の結果へ戻る',returnToReviewOrigin);
     else confirm('れんしゅうを おえる？','ホームへ',home);
   };

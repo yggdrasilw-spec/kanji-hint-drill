@@ -1,6 +1,7 @@
 import {startKanken} from '../kanken/shared/kanken-app.mjs?v=grade1-preview';
 import {confirmWriting} from '../kanken-pre1/writing-policy.mjs';
 import {sections} from './build.mjs';
+import {nextFormatQuestion} from './practice-review.mjs';
 
 const $ = id => document.getElementById(id);
 const mock = document.body.hasAttribute('data-kanken1-mock');
@@ -21,9 +22,14 @@ try {
   const paper = mock ? {
     id:'k1-preview-mock-1',label:'試作短縮模試・第1回',questions:bank.questions,
   } : undefined;
-  const counts = sections.map((section,index)=>({
-    ...section,sectionNo:index+1,
-    mockCount:bank.questions.filter(question=>question.sectionId===section.id).length,
+  const listed = mock
+    ? [...new Set(bank.questions.map(question=>question.sectionId))]
+        .map(id=>sections.find(section=>section.id===id))
+    : sections;
+  const counts = listed.map((section,index)=>({
+    ...section,sectionNo:mock ? index+1 : section.sectionNo,
+    mockCount:bank.questions.filter(question=>question.sectionId===section.id)
+      .reduce((sum,question)=>sum+(question.items?.length || 1),0),
   }));
   const maxScore = counts.reduce((sum,section)=>sum+section.mockCount*section.pointsPerQuestion,0);
   const timeLimitMinutes = 25;
@@ -31,14 +37,14 @@ try {
   $('grade-title').textContent = title;
   $('grade-scope').textContent = mock
     ? '独自問題の短縮版です。得点はこのセット内の参考点です。本番の合否判定には使えません。'
-    : '独自問題で一部の出題分野を練習できます。1級の全範囲は準備中です。';
+    : '公開例の9区分を、独自問題で分野別に練習できます。';
   const notice = document.createElement('p');
   notice.textContent = '手書きは提出後に解答例で自己確認します。許容字体の全面照合と筆順例は準備中です。';
   $('grade-scope').after(notice);
   const outline = $('exam-outline').closest('details');
   outline.querySelector('summary').textContent = mock ? '短縮模試の構成' : 'この練習の範囲';
   const outlineNote = outline.querySelector('p');
-  outlineNote.textContent = mock ? '練習とは別の問題です。2回目以降は同じ問題に再挑戦できます。' : '分野を選んで練習できます。';
+  outlineNote.textContent = mock ? '練習とは別の問題です。2回目以降は同じ問題に再挑戦できます。' : '分野ごとに収録欄数と、2026年度第1回の公開例の欄数を表示します。';
   $('kana-mode').querySelectorAll('option:not([value="keyboard"])').forEach(option=>option.remove());
   $('leave-play').textContent = 'ホームへ';
   $('jump').textContent = '問題一覧';
@@ -67,7 +73,8 @@ try {
     }))}},
     newCharacters:[],newCharacterLabel:'試作で扱う漢字',priorCharacterGroups:[],paths:()=>[],
     keepLastMockResult:true,trackReviewedProgress:true,judgeWriting:confirmWriting,
-    loadWritingRecognizer:false,acceptedForms:{},printFixedMock:false,
+    loadWritingRecognizer:false,acceptedForms:{},printFixedMock:false,countPracticeParts:true,
+    practiceReview:mock ? undefined : question=>nextFormatQuestion(question,bank.questions),
     papers:paper ? new Map([[paper.id,paper]]) : undefined,
   }});
   if (mock) {
@@ -75,7 +82,7 @@ try {
   } else {
     $('exam-outline').replaceChildren(...counts.map(section=>{
       const item = document.createElement('li');
-      item.textContent = section.title+' '+section.mockCount+'問';
+      item.textContent = section.title+' '+section.mockCount+'欄（公開例 '+section.officialCount+'欄）';
       return item;
     }));
   }
