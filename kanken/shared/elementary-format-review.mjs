@@ -1,5 +1,6 @@
 import {normalizeReading} from '../../reading.mjs';
 import {approvedElementaryRelation,elementaryRelationTarget} from './elementary-relation-review.mjs';
+import {approvedElementaryFormation,elementaryFormationTarget} from './elementary-word-formation.mjs';
 import {assessmentMark} from './kanken-assessment.mjs';
 import {kanjiReviewVersion} from './kanji-review.mjs';
 import {exposureIndex,questionFingerprints} from './kanken-unseen.mjs';
@@ -8,6 +9,8 @@ const labels = {
   homophone:'同じ読みの漢字',
   antonym:'反対のことば',
   relations:'ことばの関係',
+  compound:'熟語作り',
+  'kanji-choice':'文に合う漢字',
   structure:'熟語の組み立て',
   'sound-pair':'熟語の音と訓',
 };
@@ -39,6 +42,8 @@ function reviewPart(q,p) {
   }
   const relation=elementaryRelationTarget(q,p);
   if (relation) return relation;
+  const formation=elementaryFormationTarget(q,p);
+  if (formation) return formation;
   if (section!=='structure' && section!=='sound-pair') return null;
   const word=wordOf(p);
   if (!word || !(p.choices || []).includes(p.answer)) return null;
@@ -73,6 +78,8 @@ function hasWord(target,next) {
 
 function otherWord(target,next) {
   if (target.left) return next.kind===target.kind && ![next.left,next.right].some(word=>[target.left,target.right].includes(word));
+  if (target.formation) return next.kind===target.kind && next.word!==target.word &&
+    (target.kind!=='choice' || next.answer!==target.answer);
   return target.section==='homophone' ? target.answer!==next.answer :
     target.kind===next.kind && target.word!==next.word;
 }
@@ -85,7 +92,8 @@ export function elementaryFormatCandidates(practice,mockQuestions,originals=[]) 
     const signatures=questionFingerprints(q);
     if (exams.has(q.id,signatures) || (q.sourceId && exams.has(q.sourceId,signatures))) return [];
     const targets=parts(q).map(p=>reviewPart(q,p));
-    return targets.every(target=>target && (!target.left || approvedElementaryRelation(q,target))) ? [{q,targets}] : [];
+    return targets.every(target=>target && (!target.left || approvedElementaryRelation(q,target)) &&
+      (!target.formation || approvedElementaryFormation(q))) ? [{q,targets}] : [];
   });
 }
 

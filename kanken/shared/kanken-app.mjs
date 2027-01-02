@@ -18,7 +18,8 @@ import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
 import {collectKanjiReview, distinctPracticeQuestions, fixedKanjiReviewPractice, kanjiPracticePool, readingReviewPractice, matchesReadingReference, matchesWritingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=elementary-format-review';
 import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewLabels,phraseReviewPractice,phraseReviewTarget} from './phrase-review.mjs?v=remaining-review';
-import {elementaryFormatCandidates,elementaryFormatErrors,elementaryFormatPractice,elementaryHomophoneNote} from './elementary-format-review.mjs?v=elementary-relations';
+import {elementaryFormatCandidates,elementaryFormatErrors,elementaryFormatPractice,elementaryHomophoneNote} from './elementary-format-review.mjs?v=elementary-formation';
+import {elementaryFormationPractice} from './elementary-word-formation.mjs';
 import {elementaryRelationExplanation,elementaryRelationPractice} from './elementary-relation-review.mjs';
 import {migrateElementaryRevisions} from './elementary-homophone-revision.mjs?v=elementary-relations';
 import {renderElementaryStrokeReview} from './elementary-stroke-review-view.mjs';
@@ -113,9 +114,9 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
   const sound = createPracticeSound(settings.sound,{kanken:true});
   const elementaryAssessment = !prototype && Number.isInteger(bank.kankenGrade) && bank.kankenGrade>=5 && bank.kankenGrade<=10;
   const supplementBank = elementaryAssessment ? elementaryOnlineSupplement(String(bank.kankenGrade),bank) : {questions:[],sections:[]};
-  const elementaryRelations=elementaryAssessment ? elementaryRelationPractice(bank,curriculum) : [];
+  const formatPractice=elementaryAssessment ? [...elementaryRelationPractice(bank,curriculum),...elementaryFormationPractice(bank,curriculum)] : [];
   // Review-only exercises are addressable for scoring and history without joining the mock bank.
-  const byId = new Map([...bank.questions,...supplementBank.questions,...reviewPractice,...elementaryRelations].map(q => [q.id,q]));
+  const byId = new Map([...bank.questions,...supplementBank.questions,...reviewPractice,...formatPractice].map(q => [q.id,q]));
   const startupQuestionIds = new Set(byId.keys());
   const reviewBanks = new Map();
   function loadReviewBank(path) {
@@ -1228,7 +1229,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       const list=element('ul','','kanji-review-list');
       const sections=new Set(formatMistakes.map(({target})=>target.section));
       const candidates=elementaryFormatCandidates(
-        [...bank.questions,...reviewPractice,...elementaryRelations].filter(q=>sections.has(q.sectionId)),
+        [...bank.questions,...reviewPractice,...formatPractice].filter(q=>sections.has(q.sectionId)),
         bank.questions.filter(q=>!q.practiceOnly && sections.has(q.sectionId)),
         origin.rows.map(row=>byId.get(row.id)).filter(Boolean)
       );
@@ -1258,8 +1259,17 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
           details.append(element('summary','同じことばの関係を確かめる'),element('p',words));
           if (explanation) details.append(element('p',explanation));
           item.append(details);
+        } else if (target.formation && target.explanation) {
+          const details=element('details');
+          const {reading,note}=target.explanation;
+          details.append(element('summary','同じことばの意味と漢字を確かめる'),
+            element('p',target.word+'（'+reading+'）'),element('p',target.construction));
+          if (target.clue) details.append(element('p','空らんの漢字の読みは「'+target.clue+'」です。'));
+          details.append(element('p',note));
+          item.append(details);
         } else addPractice('same','同じことばを別の文で練習',1);
-        const otherLabel=target.left ? (target.kind==='similar'?'別の似た意味のことばを練習':'別の反対のことばを練習') : '別のことばで練習';
+        const otherLabel=target.left ? (target.kind==='similar'?'別の似た意味のことばを練習':'別の反対のことばを練習') :
+          target.formation ? (target.section==='compound'?'別の熟語を作る':'別の文で漢字を選ぶ') : '別のことばで練習';
         if (!addPractice('other',otherLabel,3)) {
           item.append(element('p','この種類の別の練習問題はありません。'));
         }

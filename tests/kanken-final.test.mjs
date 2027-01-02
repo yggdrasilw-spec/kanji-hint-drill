@@ -481,3 +481,69 @@ test('elementary compound writing errata replace only six prompts and migrate on
     }
   }
 });
+
+
+test('elementary compound and kanji choice mistakes explain the tested word and link independent practice', async ()=>{
+  const {elementaryFormatCandidates,elementaryFormatErrors,elementaryFormatPractice}=await import('../kanken/shared/elementary-format-review.mjs');
+  const {elementaryFormationPractice,elementaryFormationTarget}=await import('../kanken/shared/elementary-word-formation.mjs');
+  for(const [grade,counts] of [[5,[25,0]],[6,[36,0]],[7,[48,78]],[9,[0,26]]]){
+    const dir='kanken'+grade+'/data/';
+    const raw=read(dir+'questions.json');
+    raw.questions.push(...read(dir+'unit-practice.json'),...(grade>=7?read(dir+'whole-practice.json'):[]));
+    const bank=[addPracticeContent,expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections]
+      .reduce((current,expand)=>expand(current,curriculum),raw);
+    const active=bank.questions.filter(q=>!q.practiceOnly&&!q.retired&&!q.examLegacy);
+    const exam=active.filter(q=>{
+      if(q.sectionId==='kanji-choice')return grade===7||grade===9;
+      if(q.sectionId!=='compound')return false;
+      if(grade===5)return Boolean(q.examGroup);
+      if(grade===6)return q.examOnly&&q.items?.length===3;
+      return grade===7&&q.examOnly&&q.items?.length===2;
+    });
+    const byId=new Map(exam.map(q=>[q.id,q]));
+    const result={mock:true,kanjiReviewVersion:1,reviewedBank:true,reviewRevision:999,rows:exam.map(q=>({
+      id:q.id,sectionId:q.sectionId,marks:parts(q).map(()=>({status:'wrong'})),
+    }))};
+    const extra=elementaryFormationPractice(bank,curriculum);
+    assert.equal(extra.length,grade===7?3:0);
+    const pool=elementaryFormatCandidates([...bank.questions,...extra],active);
+    const misses=elementaryFormatErrors(result,byId);
+    assert.deepEqual(['compound','kanji-choice'].map(section=>misses.filter(e=>e.target.section===section).length),counts);
+    for(const {id,index,target} of misses){
+      assert.ok(target.explanation?.reading && target.explanation?.note,id);
+      assert.ok(target.word.includes(target.answer),id+' '+target.word);
+      const p=parts(byId.get(id))[index];
+      assert.equal(target.answer,p.answer,id);
+      if(id==='k7-kanji-choice-58')assert.equal(target.explanation.reading,'みじかい');
+      if(id==='k9-final-choice-赤字')assert.match(target.explanation.note,/赤い色/);
+      for(const c of target.explanation.note.match(/\p{Unified_Ideograph}/gu)||[]){
+        assert.ok(curriculum.glyphs[c]?.grade<=bank.schoolGrade,id+' '+c);
+      }
+      const practice=elementaryFormatPractice(pool,target,'other',3);
+      assert.equal(practice.length,3,id);
+      for(const q of practice){
+        assert.ok(q.practiceOnly&&!byId.has(q.id),q.id);
+        for(const part of parts(q)){
+          const t=elementaryFormationTarget(q,part);
+          assert.notEqual(t.word,target.word,id);
+          assert.equal(t.kind,target.kind,id);
+          if(part.choices)assert.equal(part.choices.filter(c=>c===part.answer).length,1,q.id);
+          for(const c of [part.word,part.before,part.after,...(part.choices||[]),...(part.firstChoices||[]),...(part.secondChoices||[])]
+            .join('').match(/\p{Unified_Ideograph}/gu)||[]){
+            assert.ok(curriculum.glyphs[c]?.grade<=bank.schoolGrade,q.id+' '+c);
+          }
+        }
+      }
+    }
+    const first=exam.find(q=>parts(q).length>1);
+    if(first){
+      const marks=parts(first).map((_,i)=>({status:i===1?'wrong':'blank'}));
+      const group={...result,rows:[{id:first.id,sectionId:first.sectionId,marks}]};
+      assert.deepEqual(elementaryFormatErrors(group,byId).map(e=>e.index),[1]);
+      assert.deepEqual(elementaryFormatErrors({...group,rows:group.rows.map(row=>({...row,assisted:true}))},byId),[]);
+    }
+    for(const seed of [8,17,93]){
+      assert.deepEqual(mockQuestions({...bank,questions:[...bank.questions,...extra]},rng(seed)),mockQuestions(bank,rng(seed)));
+    }
+  }
+});
