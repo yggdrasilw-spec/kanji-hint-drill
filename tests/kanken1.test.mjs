@@ -1,3 +1,4 @@
+import {specialistRound18Practice} from '../kanken1/specialist-round18-practice.mjs';
 import {specialistRound17Practice} from '../kanken1/specialist-round17-practice.mjs';
 import {specialistRound16Practice} from '../kanken1/specialist-round16-practice.mjs';
 import {specialistRound15Practice} from '../kanken1/specialist-round15-practice.mjs';
@@ -63,12 +64,13 @@ test('短縮模試の構成と独自配点を保持する',()=>{
   assert.equal(mock.reduce((sum,q)=>sum+points.get(q.sectionId),0),36);
   for (const question of [...practice,...mock]) {
     assert(points.has(question.sectionId));
-    if (mock.includes(question)) assert.equal(question.set,1);
+    const fixed = mock.includes(question);
+    if (fixed) assert.equal(question.set,1);
     assert(question.explanation);
     for (const part of parts(question)) {
       if (part.type==='reading-choice') {
         assert(part.requireHiragana);
-        assert.match(part.answer,/^[ぁ-ゖ]+$/u);
+        assert.match(part.answer,fixed ? /^[ぁ-ゖ]+$/u : /^[ぁ-ゖー]+$/u);
       } else {
         assert.equal(part.type,'handwriting');
         assert.equal([...part.answer].length,part.boxes);
@@ -577,6 +579,7 @@ for (const [round,bank,firstSet,count,alternate,answers] of [
   [15,specialistRound15Practice,191,173,'朮',['うけら']],
   [16,specialistRound16Practice,209,253,'筧',['かけひ']],
   [17,specialistRound17Practice,235,198,'鵤',['いかるが']],
+  [18,specialistRound18Practice,255,164,'齪',['せく']],
 ]) {
   test('1級第'+round+'便の区点順が固定され、未出題'+count+'字を別文脈で読み書きする',()=>{
     const earlier = new Set([...practice.filter(q=>q.set<firstSet),...mock,...full,...second,...third]

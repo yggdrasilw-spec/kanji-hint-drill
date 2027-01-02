@@ -36,10 +36,10 @@ def prepare(input_lines, prior_targets):
             raise ValueError(f"Row {line_number}: {word} is outside JIS second level")
         if word in prior_targets or word in rows:
             raise ValueError(f"Row {line_number}: {word} already has direct practice")
-        if not re.fullmatch(r"[ぁ-ゖ]+", kana) or not re.fullmatch(r"[ぁ-ゖ]*", suffix):
+        if not re.fullmatch(r"[ぁ-ゖー]+", kana) or not re.fullmatch(r"[ぁ-ゖ]*", suffix):
             raise ValueError(f"Row {line_number}: invalid kana")
         aliases = variants.split("、") if variants else []
-        if any(not re.fullmatch(r"[ぁ-ゖ]+", alias) for alias in aliases):
+        if any(not re.fullmatch(r"[ぁ-ゖー]+", alias) for alias in aliases):
             raise ValueError(f"Row {line_number}: invalid alternate reading")
         if len(set([kana, *aliases])) != len(aliases) + 1:
             raise ValueError(f"Row {line_number}: duplicate reading")

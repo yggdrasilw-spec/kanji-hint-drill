@@ -32,7 +32,7 @@ for (const {target,jis,sources} of questions) {
 
 const skills = new Map();
 for (const [skill,char,,banks] of readTsv('coverage.tsv')) {
-  if (!evidence.has(char) || !banks.split('・').includes('練習')) continue;
+  if (!singleKanji.test(char) || !banks.split('・').includes('練習')) continue;
   if (!skills.has(char)) skills.set(char,new Set());
   skills.get(char).add(skill);
 }
@@ -44,7 +44,52 @@ for (const [char,{position,source,hold}] of evidence) {
   summary[status]++;
   details.push([position,char,status,source,hold]);
 }
-if (process.argv.includes('--tsv')) {
+function reportReference() {
+  const loadJson = path => JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
+  const common = new Set([
+    ...Object.keys(loadJson('data/curriculum.json').glyphs),
+    ...loadJson('kanken/data/upper-allocation.json')['4'],
+    ...loadJson('kanken3/data/allocation.json'),
+    ...loadJson('kanken-pre2/data/allocation.json'),
+    ...loadJson('kanken2/data/allocation.json'),
+  ]);
+  const decoder = new TextDecoder('euc-jp',{fatal:true});
+  const listJis = (first,last) => {
+    const chars = new Set();
+    for (let row=first; row<=last; row++) for (let cell=1; cell<=94; cell++) {
+      try {
+        const char = decoder.decode(Uint8Array.of(row+0xa0,cell+0xa0));
+        if (singleKanji.test(char)) chars.add(char);
+      } catch (error) {
+        if (!(error instanceof TypeError)) throw error;
+      }
+    }
+    return chars;
+  };
+  const first = listJis(16,47);
+  const second = listJis(48,84);
+  if (first.size !== 2965 || second.size !== 3390 || common.size !== 2136) {
+    throw new Error('Reference character counts changed');
+  }
+  const count = (chars,predicate) => [...chars].filter(predicate).length;
+  const describe = chars => ({
+    reference:chars.size,
+    common:count(chars,char=>common.has(char)),
+    pairedPractice:count(chars,char=>skills.get(char)?.size===2),
+  });
+  console.log(JSON.stringify({
+    first:describe(first),
+    second:{...describe(second),outsideEvidence:count(second,char=>!evidence.has(char)),
+      outsideEvidenceCommon:count(second,char=>!evidence.has(char) && common.has(char)),
+      outsideEvidencePaired:count(second,char=>!evidence.has(char) && skills.get(char)?.size===2)},
+    common:describe(common),
+    outsideJisPaired:count(skills.keys(),char=>skills.get(char).size===2 && !first.has(char) && !second.has(char)),
+  }));
+}
+
+if (process.argv.includes('--reference')) {
+  reportReference();
+} else if (process.argv.includes('--tsv')) {
   console.log('JIS区点\t字\t練習状況\t出典\t保留理由');
   details.sort(([a],[b])=>a.localeCompare(b));
   for (const row of details) console.log(row.join('\t'));
