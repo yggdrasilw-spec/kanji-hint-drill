@@ -1,3 +1,4 @@
+import {specialistRound7Practice} from '../kanken1/specialist-round7-practice.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -358,7 +359,7 @@ test('1級固有語彙の第4便は既出語を再出題せず、根拠付きの
 });
 test('1級固有語彙の第5便は未出題の一字を優先して読みと書きの復習を結ぶ',()=>{
   const pairs=Map.groupBy(specialistRound5Practice,q=>q.lexicalPair);
-  const earlier=practice.filter(q=>!q.id.startsWith('k1-practice-review-') && !q.lexicalPair?.startsWith('r5-'));
+  const earlier=practice.filter(q=>!q.id.startsWith('k1-practice-review-') && !q.lexicalPair?.startsWith('r5-') && !q.lexicalPair?.startsWith('r7-'));
   const earlierTargets=new Set([...mock,...full,...second,...third,...earlier].flatMap(parts)
     .map(q=>q.type==='handwriting' ? q.answer : q.target).filter(value=>typeof value==='string'));
   assert.equal(pairs.size,95);
@@ -393,7 +394,7 @@ test('1級固有語彙の第5便は未出題の一字を優先して読みと書
 });
 test('1級固有語彙の第6便は未出の配当字を直接問い、読みごとに復習をつなぐ',()=>{
   const pairs=Map.groupBy(specialistRound6Practice,q=>q.lexicalPair);
-  const earlier=practice.filter(q=>!q.id.startsWith('k1-practice-review-') && !q.lexicalPair?.startsWith('r6-'));
+  const earlier=practice.filter(q=>!q.id.startsWith('k1-practice-review-') && !q.lexicalPair?.startsWith('r6-') && !q.lexicalPair?.startsWith('r7-'));
   const earlierTargets=new Set([...mock,...full,...second,...third,...earlier].flatMap(parts)
     .map(q=>q.type==='handwriting' ? q.answer : q.target).filter(value=>typeof value==='string'));
   assert.equal(pairs.size,89);
@@ -484,4 +485,39 @@ test('1級の復習は履歴より同語・同読の別文脈を優先する',()
     assert.match(reading.dictionary,/^https:\/\/www\.kanjipedia\.jp\//u);
     assert.equal(counterpartPractice(target,practice.filter(q=>q!==reading)),undefined);
   }
+});
+
+
+test('1級第7便は同字同読の逆技能を補い、新しい字を両技能で直接問う',()=>{
+  const added = new Set(specialistRound7Practice);
+  const earlier = new Set([...practice.filter(q=>!added.has(q)),...mock,...full,...second,...third]
+    .flatMap(parts).map(part=>part.type==='handwriting' ? part.answer : part.target));
+  const pairs = Map.groupBy(specialistRound7Practice.filter(q=>q.lexicalPair),q=>q.lexicalPair);
+  assert.equal(specialistRound7Practice.length,85);
+  assert.equal(pairs.size,41);
+  assert.equal([...pairs.values()].filter(([q])=>[...q.practiceWord].length===1).length,39);
+  for (const [read,write] of pairs.values()) {
+    assert(!earlier.has(read.practiceWord),read.id);
+    assert.equal(read.target,write.answer);
+    assert.equal(read.answer,write.reading);
+    assert.equal(read.sources.length,new Set(read.target).size);
+    assert(read.sources.every(url=>url.startsWith('https://www.kanjipedia.jp/kanji/')),read.id);
+    assert(!questionContent(write).includes(write.answer),write.id);
+    assert.notEqual(normalized(read.before+read.after),normalized(write.before+write.after));
+    assert.equal(counterpartPractice(counterpartTarget(read),practice),write);
+    assert.equal(counterpartPractice(counterpartTarget(write),practice),read);
+  }
+  for (const [id,word,sound] of [
+    ['usagi','兎','うさぎ'],['kura','罔','くら'],['namasu','膾','なます'],
+  ]) {
+    const read=practice.find(q=>q.id==='k1-practice-review-'+id);
+    const write=counterpartPractice(counterpartTarget(read),practice);
+    assert.equal(write.id,'k1-practice-review-'+id+'-write');
+    assert.equal(write.answer,word);
+    assert.equal(write.reading,sound);
+    assert.equal(write.boxes,1);
+    assert(!questionContent(write).includes(write.answer));
+    assert.equal(counterpartPractice(counterpartTarget(write),practice),read);
+  }
+  assert.deepEqual(specialistRound7Practice.find(q=>q.target==='箜篌').acceptedReadings,['こうこう','くだらごと']);
 });
