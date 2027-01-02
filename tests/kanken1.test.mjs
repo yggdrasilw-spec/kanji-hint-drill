@@ -1,3 +1,4 @@
+import {essayRelationsPractice} from '../kanken1/essay-relations-practice.mjs';
 import {formatChoicePractice} from '../kanken1/format-choice-practice.mjs';
 import {formatDepthPractice} from '../kanken1/format-depth-practice.mjs';
 import {specialistRound40Practice} from '../kanken1/specialist-round40-practice.mjs';
@@ -63,7 +64,7 @@ import {specialistRound3Practice} from '../kanken1/specialist-round3-practice.mj
 import {questions as second} from '../kanken1/full2-bank.mjs';
 import {questions as full} from '../kanken1/full-bank.mjs';
 import {formatPractice} from '../kanken1/format-practice.mjs';
-import {counterpartPractice,counterpartTarget,nextFormatQuestion,reviewFormat} from '../kanken1/practice-review.mjs';
+import {counterpartPractice,counterpartTarget,nextFormatQuestion,reviewFormat,reviewPrompt} from '../kanken1/practice-review.mjs';
 import {confirmWriting} from '../kanken-pre1/writing-policy.mjs';
 
 const parts = question=>question.items || [question];
@@ -862,5 +863,68 @@ test('1級の語選択と四字熟語の部分読みは各5問×4セットで独
     const reviews=fixedRows.map(q=>nextFormatQuestion(q,practice));
     assert(reviews.every(q=>q?.sectionId===section));
     assert(new Set(reviews.map(q=>q.id)).size>=8,section);
+  }
+});
+
+
+test('1級の対義・類義と文章題は独立した本番量の3セットを追加し、模試と同形式で復習できる',async ()=>{
+  const ledger=(await readFile(new URL('../kanken1/essay-relations-review.tsv',import.meta.url),'utf8'))
+    .trimEnd().split(/\r?\n/).slice(1).map(line=>line.split('\t'));
+  const fixed=[...mock,...full,...second,...third].flatMap(parts);
+  const fixedPrompts=new Set(fixed.map(reviewPrompt));
+  const terms=new Set(fixed.flatMap(q=>[q.type==='handwriting'?q.answer:q.target,q.word,q.before?.split('　')[0]].filter(Boolean)));
+  assert.equal(essayRelationsPractice.length,90);
+  assert.equal(new Set(ledger.map(([id])=>id)).size,90);
+  for(const [section,questions] of Map.groupBy(essayRelationsPractice,q=>q.sectionId)){
+    const sets=Map.groupBy(questions,q=>q.set);
+    assert.deepEqual([...sets].map(([set,rows])=>[set,rows.length]),[[2,10],[3,10],[4,10]]);
+    const prompts=new Set();
+    for(const rows of sets.values()){
+      const expectedBank=rows.map(q=>ledger.find(([id])=>id===q.id)[5]).sort();
+      if(section==='relations'){
+        assert.deepEqual([...Map.groupBy(rows,q=>q.reviewKind)].map(([kind,items])=>[kind,items.length]),
+          [['対義語',5],['類義語',5]]);
+        assert.equal(new Set(expectedBank).size,10);
+      }else{
+        assert.deepEqual([...Map.groupBy(rows,q=>q.passageId).values()].map(group=>group.length),[5,5]);
+      }
+      for(const q of rows){
+        const [,kind,set,head,term,kana,note,headSource,answerSource]=ledger.find(([id])=>id===q.id);
+        assert.equal(kind,section);
+        assert.equal(Number(set),q.set);
+        assert.match(answerSource,/^https:\/\/(?:www\.kanjipedia\.jp\/|kotobank\.jp\/)/);
+        const prompt=reviewPrompt(q);
+        assert(!fixedPrompts.has(prompt) && !prompts.has(prompt),q.id);
+        prompts.add(prompt);
+        assert(!terms.has(term),term);
+        if(section==='relations'){
+          assert(!terms.has(head),head);
+          assert.match(headSource,/^https:\/\//);
+          assert.equal(q.before.trim(),head);
+          assert.equal(q.answer,term);
+          assert(q.blankWithoutReading);
+          assert.equal(q.boxes,2);
+          assert.deepEqual(q.kanaBank,expectedBank);
+        }else{
+          const write=section==='article-write';
+          assert.equal(write?q.answer:q.target,term);
+          assert.equal(write?q.reading:q.answer,kana);
+          assert(!/【|〔|undefined/.test(q.before+q.after),q.id);
+          assert(q.before.startsWith(head+'\n'));
+          if(write){
+            assert(!(q.before+q.after).includes(term),q.id);
+          }else{
+            assert(q.requireHiragana);
+            assert.deepEqual(q.acceptedReadings || [],note==='—'?[]:[note]);
+          }
+          assert(q.practiceInOrder);
+        }
+      }
+    }
+    const fixedRows=[...full,...second,...third].filter(q=>q.sectionId===section);
+    assert.equal(fixedRows.length,30);
+    const reviews=fixedRows.map(q=>nextFormatQuestion(q,practice));
+    assert(reviews.every((q,i)=>q?.sectionId===section && reviewFormat(q)===reviewFormat(fixedRows[i])));
+    assert(new Set(reviews.map(q=>q.id)).size>8,section);
   }
 });

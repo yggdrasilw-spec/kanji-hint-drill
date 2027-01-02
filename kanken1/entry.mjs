@@ -4,7 +4,11 @@ import {sections} from './build.mjs';
 import {counterpartTarget} from './practice-review.mjs';
 
 const $ = id => document.getElementById(id);
+const articleSetLabels = ['基本セット','岬の観測と山村の聞き書き','楽器の修理と冬の輸送','蔵書と寺の庭'];
 const formatSetLabels = {
+  relations: ['基本セット','態度と記憶','状態と心の動き','気質と社会'],
+  'article-write': articleSetLabels,
+  'article-read': articleSetLabels,
   'idiom-meaning': ['基本セット','人への態度','知識と見聞','危機と状況','行動と心構え'],
   'word-choice': ['基本セット','言葉と文書','人と心の動き','動きと状況','補いと改め'],
   ateji: ['基本セット','水辺の生き物と海の語','野山・庭の植物','陸の生き物と暮らしの語'],
@@ -14,7 +18,7 @@ const mock = document.body.hasAttribute('data-kanken1-mock');
 const full = document.body.hasAttribute('data-kanken1-full');
 const number = Number(document.body.dataset.kanken1Full) || 1;
 let loader;
-const loadPractice = () => loader ??= import('./practice-loader.mjs?v=idiom-word-choice-1')
+const loadPractice = () => loader ??= import('./practice-loader.mjs?v=essay-relations-1')
   .then(({createPracticeLoader})=>createPracticeLoader()).catch(error=>{
     loader = undefined;
     throw error;
