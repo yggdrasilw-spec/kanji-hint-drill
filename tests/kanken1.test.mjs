@@ -1,3 +1,4 @@
+import {specialistRound40Practice} from '../kanken1/specialist-round40-practice.mjs';
 import {specialistRound39Practice} from '../kanken1/specialist-round39-practice.mjs';
 import {specialistRound38Practice} from '../kanken1/specialist-round38-practice.mjs';
 import {specialistRound37Practice} from '../kanken1/specialist-round37-practice.mjs';
@@ -622,6 +623,7 @@ for (const [round,bank,firstSet,count,alternate,answers,firstLevelCount=0] of [
   [37,specialistRound37Practice,597,177,'腔',['くう'],177],
   [38,specialistRound38Practice,615,166,'汀',['みぎわ'],166],
   [39,specialistRound39Practice,632,58,'欝',undefined,21],
+  [40,specialistRound40Practice,638,6,'狒',undefined,0],
 ]) {
   test('1級第'+round+'便の区点順が固定され、未出題'+count+'字を別文脈で読み書きする',()=>{
     const earlier = new Set([...practice.filter(q=>q.set<firstSet),...mock,...full,...second,...third]
@@ -696,6 +698,7 @@ for (const [round,bank,examples] of [
   [35,specialistRound35Practice,[['若','にゃ'],['納','なっ'],['珠','ず'],['沸','ふつ'],['唄','ばい'],['拭','しょく'],['巾','きん'],['餅','べい']]],
   [36,specialistRound36Practice,[['耳','じ'],['何','か'],['衆','しゅ'],['装','しょう'],['曹','ぞう'],['漬','づ'],['靴','か'],['拳','げん'],['頬','ほお'],['叱','しっ'],['剥','はく']]],
   [37,specialistRound37Practice,[['舛','せん'],['帖','じょう'],['桔','き'],['惹','じゃっ'],['秤','びん']]],
+  [40,specialistRound40Practice,[['狒','ひ'],['莵','と'],['諞','へつら'],['逎','しゅう'],['鑒','かん'],['鴪','いつ']]],
   [39,specialistRound39Practice,[['詑','あざむ'],['蜘','ち'],['卻','きゃっ'],['榔','ろう'],['鸚','いん'],['幺','よう']]],
   [38,specialistRound38Practice,[['汀','てい'],['唖','あ'],['醗','はっ'],['卦','け'],['倶','とも'],['嵯','さ'],['柚','ゆ'],['蝋','ろう']]],
 ]) {
@@ -714,7 +717,7 @@ for (const [round,bank,examples] of [
       assert((write.before+write.answer+write.after).includes(word),char);
       assert.equal(read.sources[0],characterSource,char);
       if (alternates) assert.deepEqual(read.acceptedReadings ?? [],alternates==='—' ? [] : alternates.split('、'),char);
-      assert.match(wordSource,/^https:\/\/(?:www\.kanjipedia\.jp\/|kotobank\.jp\/|www\.quint-j\.co\.jp\/|www2\.ntj\.jac\.go\.jp\/dglib\/|(?:yoji|kokugo)\.jitenon\.jp\/|kanji\.jitenon\.jp\/kanji[a-z]*\/\d+$|ndlsearch\.ndl\.go\.jp\/books\/R|www\.jwrs\.org\/wqg\/wqgpdf\.pdf#page=12$|bifidus-fund\.jp\/FAQ\/FAQ_13\.shtml$)/u,char);
+      assert.match(wordSource,/^https:\/\/(?:www\.kanjipedia\.jp\/|kotobank\.jp\/|www\.quint-j\.co\.jp\/|www2\.ntj\.jac\.go\.jp\/dglib\/|(?:yoji|kokugo)\.jitenon\.jp\/|kanji\.jitenon\.jp\/kanji[a-z]*\/\d+$|ndlsearch\.ndl\.go\.jp\/books\/R|www\.jwrs\.org\/wqg\/wqgpdf\.pdf#page=12$|ethmed\.toyama-wakan\.net\/Search\/View\/15374$|rakurakukanken\.com\/sonotaf\/kansiF\/kansi16\.html$|bifidus-fund\.jp\/FAQ\/FAQ_13\.shtml$)/u,char);
     }
     for (const [char,answer] of examples) {
       assert.equal(set.get(char)[0].answer,answer,char);

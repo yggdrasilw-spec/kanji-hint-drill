@@ -44,24 +44,25 @@ test('保存済みの全IDを復元でき、別問は読み込み済みの範囲
 });
 
 test('専門セットの失敗は基本セットと目録に波及せず、同じ選択で再試行できる',async ()=>{
+  const latest=questions.findLast(q=>q.sectionId==='reading');
+  const sourceName='specialist-round'+latest.lexicalPair.match(/^r(\d+)-/)[1]+'-practice.mjs';
   const imports=[];
   let block=true;
   const practice=createPracticeLoader({fetchIndex,importSource:url=>{
     imports.push(url);
-    if (block && url.pathname.endsWith('specialist-round39-practice.mjs')) throw Error('offline');
+    if (block && url.pathname.endsWith(sourceName)) throw Error('offline');
     return source(url);
   }});
-  const latest=questions.find(q=>q.set===632 && q.sectionId==='reading');
   assert.equal(imports.length,0);
-  assert.equal(practice.count('reading',632),10);
-  const failures=await Promise.allSettled([practice.selection('reading',632),practice.selection('reading',632)]);
+  assert.equal(practice.count('reading',latest.set),questions.filter(q=>q.sectionId==='reading' && q.set===latest.set).length);
+  const failures=await Promise.allSettled([practice.selection('reading',latest.set),practice.selection('reading',latest.set)]);
   assert(failures.every(task=>task.status==='rejected'));
   assert.equal(imports.length,1);
   assert.equal((await practice.selection('four-kanji',1)).length,6);
   const target=counterpartTarget(latest);
   await assert.rejects(practice.counterpart(target),/offline/);
   block=false;
-  assert.equal((await practice.selection('reading',632))[0].id,latest.id);
+  assert((await practice.selection('reading',latest.set)).some(q=>q.id===latest.id));
   assert.equal((await practice.counterpart(target)).id,counterpartPractice(target,questions).id);
   assert.equal(imports.at(-1).searchParams.get('retry'),'2');
 });

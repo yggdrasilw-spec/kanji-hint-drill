@@ -1,3 +1,4 @@
+import {specialistRound40Practice} from './specialist-round40-practice.mjs';
 import {specialistRound39Practice} from './specialist-round39-practice.mjs';
 import {basePractice} from './practice-base.mjs';
 
@@ -87,4 +88,5 @@ export const questions = [
   ...specialistRound37Practice,
   ...specialistRound38Practice,
   ...specialistRound39Practice,
+  ...specialistRound40Practice,
 ];

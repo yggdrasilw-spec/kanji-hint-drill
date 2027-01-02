@@ -8,7 +8,7 @@ const mock = document.body.hasAttribute('data-kanken1-mock');
 const full = document.body.hasAttribute('data-kanken1-full');
 const number = Number(document.body.dataset.kanken1Full) || 1;
 let loader;
-const loadPractice = () => loader ??= import('./practice-loader.mjs?v=lazy-sets-1')
+const loadPractice = () => loader ??= import('./practice-loader.mjs?v=specialist-round40')
   .then(({createPracticeLoader})=>createPracticeLoader()).catch(error=>{
     loader = undefined;
     throw error;
