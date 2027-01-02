@@ -1,3 +1,4 @@
+import {specialistRound35Practice} from '../kanken1/specialist-round35-practice.mjs';
 import {specialistRound34Practice} from '../kanken1/specialist-round34-practice.mjs';
 import {specialistRound33Practice} from '../kanken1/specialist-round33-practice.mjs';
 import {specialistRound32Practice} from '../kanken1/specialist-round32-practice.mjs';
@@ -612,6 +613,7 @@ for (const [round,bank,firstSet,count,alternate,answers,firstLevelCount=0] of [
   [32,specialistRound32Practice,497,185,'衣',['い'],185],
   [33,specialistRound33Practice,516,191,'発',undefined,191],
   [34,specialistRound34Practice,536,200,'緒',['ちょ'],200],
+  [35,specialistRound35Practice,556,200,'珠',['じゅ'],200],
 ]) {
   test('1級第'+round+'便の区点順が固定され、未出題'+count+'字を別文脈で読み書きする',()=>{
     const earlier = new Set([...practice.filter(q=>q.set<firstSet),...mock,...full,...second,...third]
@@ -683,6 +685,7 @@ for (const [round,bank,examples] of [
   [32,specialistRound32Practice,[['述','じゅっ'],['銅','ど'],['率','そつ'],['判','ほう'],['責','しゃく'],['衣','え'],['属','しょく']]],
   [33,specialistRound33Practice,[['発','ほつ'],['所','しょ'],['勤','ごん'],['除','じ'],['暮','ぼ'],['従','しょう'],['妹','いも']]],
   [34,specialistRound34Practice,[['喜','ぎ'],['供','ぐ'],['敬','ぎょう'],['降','こう'],['裂','れっ'],['還','げん'],['荘','しょう'],['逓','てい']]],
+  [35,specialistRound35Practice,[['若','にゃ'],['納','なっ'],['珠','ず'],['沸','ふつ'],['唄','ばい'],['拭','しょく'],['巾','きん'],['餅','べい']]],
 ]) {
   test('1級第'+round+'便の語全体の読み、下線の読み、例文を出典台帳に照合する',async ()=>{
     const tsv = await readFile(new URL('../kanken1/round'+round+'-reading-review.tsv',import.meta.url),'utf8');
