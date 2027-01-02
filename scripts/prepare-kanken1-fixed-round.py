@@ -21,7 +21,7 @@ def normalized_context(sentence):
     return "".join(unicodedata.normalize("NFKC", sentence).split())
 
 
-def prepare(input_lines, prior_targets):
+def prepare(input_lines, prior_targets, include_first_level=False):
     rows = {}
     contexts = set()
     for line_number, line in enumerate(input_lines, 1):
@@ -32,8 +32,11 @@ def prepare(input_lines, prior_targets):
             raise ValueError(f"Row {line_number}: expected eight tab-separated fields")
         word, kana, suffix, read, write, note, variants, source = values
         encoded = word.encode("euc_jp")
-        if len(word) != 1 or len(encoded) != 2 or not 48 <= encoded[0] - 0xA0 <= 84:
-            raise ValueError(f"Row {line_number}: {word} is outside JIS second level")
+        row = encoded[0] - 0xA0 if len(encoded) == 2 else 0
+        first_row = 16 if include_first_level else 48
+        if len(word) != 1 or len(encoded) != 2 or not first_row <= row <= 84:
+            raise ValueError(f"Row {line_number}: {word} is outside the selected JIS levels")
+        level = 1 if row < 48 else 2
         if word in prior_targets or word in rows:
             raise ValueError(f"Row {line_number}: {word} already has direct practice")
         if not re.fullmatch(r"[ぁ-ゖー]+", kana) or not re.fullmatch(r"[ぁ-ゖ]*", suffix):
@@ -55,7 +58,7 @@ def prepare(input_lines, prior_targets):
             "id": f"{ord(word):x}", "word": word, "kana": kana, "anchor": word,
             "sense": note, "readContext": read, "writeContext": write, "note": note,
             "sources": [f"https://www.kanjipedia.jp/kanji/{source}"],
-            "jis": f"2-{row_key}",
+            "jis": f"{level}-{row_key}",
         }
         if aliases:
             rows[word]["acceptedReadings"] = aliases
@@ -68,6 +71,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("round", type=int)
     parser.add_argument("first_set", type=int)
+    parser.add_argument("--include-first-level", action="store_true")
     args = parser.parse_args()
     if min(args.round, args.first_set) <= 0:
         parser.error("round and first_set must be positive")
@@ -75,11 +79,11 @@ def main():
     ledger = (REPO / "kanken1" / "coverage.tsv").read_text(encoding="utf-8-sig")
     prior_targets = {line.split("\t")[1] for line in ledger.splitlines()[1:] if line}
     try:
-        rows = prepare(sys.stdin, prior_targets)
+        rows = prepare(sys.stdin, prior_targets, args.include_first_level)
     except ValueError as error:
         parser.error(str(error))
     print("import {buildSpecialistPractice} from './specialist-practice.mjs';")
-    print("\n// 漢字ペディアで確認した一字をJIS第二水準の区点順に並べる。")
+    print("\n// 漢字ペディアで確認した一字をJIS水準と区点の順に並べる。")
     print("const rows = [")
     for row in rows:
         print("  " + json.dumps(row, ensure_ascii=False, separators=(",", ":")) + ",")

@@ -1,3 +1,4 @@
+import {specialistRound22Practice} from '../kanken1/specialist-round22-practice.mjs';
 import {specialistRound21Practice} from '../kanken1/specialist-round21-practice.mjs';
 import {specialistRound20Practice} from '../kanken1/specialist-round20-practice.mjs';
 import {specialistRound19Practice} from '../kanken1/specialist-round19-practice.mjs';
@@ -572,7 +573,7 @@ test('1級第8便は未収録の第二水準111字を独立した文脈で直接
 });
 
 
-for (const [round,bank,firstSet,count,alternate,answers] of [
+for (const [round,bank,firstSet,count,alternate,answers,firstLevelCount=0] of [
   [9,specialistRound9Practice,90,115,'鮠',['はえ']],
   [10,specialistRound10Practice,102,103,'皹',['ひび']],
   [11,specialistRound11Practice,113,184,'渣',['かす']],
@@ -586,6 +587,7 @@ for (const [round,bank,firstSet,count,alternate,answers] of [
   [19,specialistRound19Practice,272,157,'檸',['どう']],
   [20,specialistRound20Practice,288,157,'髯',['ひげ']],
   [21,specialistRound21Practice,304,171,'贏',undefined],
+  [22,specialistRound22Practice,322,162,'茄',['なすび'],101],
 ]) {
   test('1級第'+round+'便の区点順が固定され、未出題'+count+'字を別文脈で読み書きする',()=>{
     const earlier = new Set([...practice.filter(q=>q.set<firstSet),...mock,...full,...second,...third]
@@ -593,6 +595,7 @@ for (const [round,bank,firstSet,count,alternate,answers] of [
     const pairs = Map.groupBy(bank,q=>q.lexicalPair);
     assert.equal(pairs.size,count);
     assert.equal(bank.length,count*2);
+    assert.equal(bank.filter(question=>question.jis.startsWith("1-")).length,firstLevelCount*2);
     const words = new Set();
     const contexts = new Set();
     let lastJis = '';
@@ -606,7 +609,7 @@ for (const [round,bank,firstSet,count,alternate,answers] of [
       assert(read.practiceInOrder && write.practiceInOrder);
       assert.equal(read.set,write.set);
       assert.equal(write.jis,read.jis);
-      assert.match(read.jis,/^2-(?:4[89]|[5-7][0-9]|8[0-4])-[0-9]{2}$/u);
+      assert.match(read.jis,/^(?:1-(?:1[6-9]|[23][0-9]|4[0-7])|2-(?:4[89]|[5-7][0-9]|8[0-4]))-(?:0[1-9]|[1-8][0-9]|9[0-4])$/u);
       assert(read.jis>lastJis,read.id);
       lastJis=read.jis;
       assert.match(read.sources[0],/^https:\/\/www\.kanjipedia\.jp\/kanji\/\d{10}$/u);
