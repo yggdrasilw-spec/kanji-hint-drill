@@ -3,6 +3,7 @@ import {build} from './build.mjs';
 import {formatPractice} from './format-practice.mjs';
 import {pairedCharacters} from './paired-characters.mjs';
 import {specialistPractice} from './specialist-practice.mjs';
+import {specialistRound2Practice} from './specialist-round2-practice.mjs';
 
 export const questions = [
   ...build('practice','reading',`
@@ -65,4 +66,5 @@ kokuji-shitsuke|躾|しつけ|国字一字で答える。食事の作法を教�
   ...formatPractice,
   ...pairedCharacters,
   ...specialistPractice,
+  ...specialistRound2Practice,
 ];

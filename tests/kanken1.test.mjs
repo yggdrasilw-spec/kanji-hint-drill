@@ -7,6 +7,9 @@ import {questions as mock} from '../kanken1/mock-bank.mjs';
 import {questions as third} from '../kanken1/full3-bank.mjs';
 import {specialistPractice} from '../kanken1/specialist-practice.mjs';
 import {authored} from '../kanken1/specialist-source.mjs';
+import {round2Authored} from '../kanken1/specialist-round2-source.mjs';
+import {round2Evidence} from '../kanken1/specialist-round2-evidence.mjs';
+import {specialistRound2Practice} from '../kanken1/specialist-round2-practice.mjs';
 import {scopeEvidence,dictionaryEvidence,holdWords} from '../kanken1/specialist-evidence.mjs';
 import {pairedCharacters} from '../kanken1/paired-characters.mjs';
 import {questions as second} from '../kanken1/full2-bank.mjs';
@@ -233,4 +236,39 @@ test('1級固有語彙の各対は根拠を持ち、独立文脈から双方向�
   }
   assert(specialistPractice.every(q=>q.set>=13));
   for (const word of Object.keys(holdWords)) assert(!specialistPractice.some(q=>q.practiceWord===word));
+});
+
+test('1級固有語彙の第2便は確認済みの語・読み・語義で双方向に復習できる',()=>{
+  const pairs = Map.groupBy(specialistRound2Practice,q=>q.lexicalPair);
+  const terms = new Set();
+  assert.equal(pairs.size,104);
+  assert.equal(new Set(round2Authored.map(row=>row.id)).size,Object.keys(round2Evidence).length);
+  for (const row of round2Authored) {
+    const evidence = round2Evidence[row.id];
+    const pair = pairs.get('r2-'+row.id);
+    if (evidence.hold) {
+      assert.equal(pair,undefined,row.id);
+      continue;
+    }
+    assert.match(evidence.entry,/^\d+$/u,row.id);
+    assert(evidence.scope.some(([char,grade,url])=>
+      row.word.includes(char) && grade==='1級' && url.startsWith('https://www.kanjipedia.jp/kanji/') &&
+      evidence.jis.some(position=>position.startsWith(char+':1-'))),row.id);
+    const key = [row.word,row.kana,row.sense].join('/');
+    assert(!terms.has(key),key);
+    terms.add(key);
+    assert.equal(pair.length,2,row.id);
+    const [read,write] = pair;
+    assert(read.set>=20 && read.set===write.set,row.id);
+    assert.equal(read.target,write.answer,row.id);
+    assert.equal(read.answer,write.reading,row.id);
+    assert.equal(counterpartPractice(counterpartTarget(read),practice),write,row.id);
+    assert.equal(counterpartPractice(counterpartTarget(write),practice),read,row.id);
+    assert(!questionContent(write).includes(write.answer),row.id);
+    assert.notEqual(normalized(read.before+read.after),normalized(write.before+write.after),row.id);
+  }
+  const sameGlyph = specialistRound2Practice.filter(q=>q.sectionId==='reading' && q.target==='踵');
+  assert.deepEqual(sameGlyph.map(q=>q.answer),['かかと','きびす']);
+  const sameReading = specialistRound2Practice.filter(q=>q.sectionId==='reading' && q.target==='滔滔');
+  assert.equal(new Set(sameReading.map(q=>q.specialistSense)).size,2);
 });

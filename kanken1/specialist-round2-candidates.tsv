@@ -1,0 +1,143 @@
+候補ID	対象	読み	語義	照合した見出し	見出しの読み	判定	級の確認先	JIS区点	JMdict ID	下位級の同語同読元ID	出題ID	保留理由
+yajiru	野次	やじ	見物人からの声	野次	やじ	保留	—	次:1-28-01	1537390	—	—	1級字を含まない。既存級の資源を優先。
+kitan	喟嘆	きたん	ため息	喟嘆	きたん	保留	喟 1級 https://www.kanjipedia.jp/kanji/0001248000	喟:1-51-32	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+satann	嗟嘆	さたん	嘆き	嗟嘆	さたん	採用	嗟 1級 https://www.kanjipedia.jp/kanji/0002472400	嗟:1-51-45	1845190	—	k1-practice-specialist-r-r2-satann / k1-practice-specialist-w-r2-satann	—
+houkou	咆哮	ほうこう	猛獣のうなり	咆哮	ほうこう	採用	咆 1級 https://www.kanjipedia.jp/kanji/0006344800 / 哮 1級 https://www.kanjipedia.jp/kanji/0002235700	咆:1-50-86 / 哮:1-51-12	1565190	—	k1-practice-specialist-r-r2-houkou / k1-practice-specialist-w-r2-houkou	—
+tokkan	吶喊	とっかん	ときの声	吶喊	とっかん	採用	吶 1級 https://www.kanjipedia.jp/kanji/0005331500	吶:1-50-69	2575610	—	k1-practice-specialist-r-r2-tokkan / k1-practice-specialist-w-r2-tokkan	—
+shunjun	逡巡	しゅんじゅん	ためらい	逡巡	しゅんじゅん	保留	逡 1級 https://www.kanjipedia.jp/kanji/0003238100	逡:1-77-85	2014800	—	—	同語・同読が収録済み（k1-practice-shun）。
+kaikou	邂逅	かいこう	思いがけない出会い	邂逅	かいこう	保留	邂 1級 https://www.kanjipedia.jp/kanji/0000835400 / 逅 1級 https://www.kanjipedia.jp/kanji/0002247500	逅:1-77-80 / 邂:1-78-16	1573670	—	—	同語・同読が収録済み（k1-mock1-kai）。
+zange	懺悔	ざんげ	心から悔いること	懺悔	ざんげ	採用	懺 1級 https://www.kanjipedia.jp/kanji/0002692200	懺:1-56-82	1585740	—	k1-practice-specialist-r-r2-zange / k1-practice-specialist-w-r2-zange	—
+kousou	倥偬	こうそう	多忙で余裕がない	倥偬	こうそう	採用	倥 1級 https://www.kanjipedia.jp/kanji/0002234600 / 偬 1級 https://www.kanjipedia.jp/kanji/0004239100	倥:1-48-69 / 偬:1-48-88	1563530	—	k1-practice-specialist-r-r2-kousou / k1-practice-specialist-w-r2-kousou	—
+joujou	嫋嫋	じょうじょう	音が長くたなびく	嫋嫋	じょうじょう	保留	嫋 1級 https://www.kanjipedia.jp/kanji/0003518900	嫋:1-53-30	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+zangen	讒言	ざんげん	人を陥れる告げ口	讒言	ざんげん	保留	讒 1級 https://www.kanjipedia.jp/kanji/0002692700	讒:1-76-09	1572980	—	—	同語・同読が収録済み（k1-practice-zan）。
+bukoku	誣告	ぶこく	うその告発	誣告	ぶこく	採用	誣 1級 https://www.kanjipedia.jp/kanji/0006064500	誣:1-75-56	1622110	—	k1-practice-specialist-r-r2-bukoku / k1-practice-specialist-w-r2-bukoku	—
+bari	罵詈	ばり	悪口	罵詈	ばり	採用	詈 1級 https://www.kanjipedia.jp/kanji/0007088100	詈:1-75-42	1674380	—	k1-practice-specialist-r-r2-bari / k1-practice-specialist-w-r2-bari	—
+kiben	詭弁	きべん	もっともらしい誤った議論	詭弁	きべん	採用	詭 1級 https://www.kanjipedia.jp/kanji/0001264300	詭:1-75-44	1572650	—	k1-practice-specialist-r-r2-kiben / k1-practice-specialist-w-r2-kiben	—
+hetsurau	諂	へつら	こびる	諂う	へつらう	採用	諂 1級 https://www.kanjipedia.jp/kanji/0005075300	諂:1-75-59	1572790	—	k1-practice-specialist-r-r2-hetsurau / k1-practice-specialist-w-r2-hetsurau	—
+umeku	呻	うめ	苦しそうな声	呻く	うめく	採用	呻 1級 https://www.kanjipedia.jp/kanji/0003598200	呻:1-50-81	1565140	—	k1-practice-specialist-r-r2-umeku / k1-practice-specialist-w-r2-umeku	—
+unaru	唸	うな	低く響く音	唸る	うなる	採用	唸 1級 https://www.kanjipedia.jp/kanji/0005060600	唸:1-51-25	1565300	—	k1-practice-specialist-r-r2-unaru / k1-practice-specialist-w-r2-unaru	—
+musebu	哽	むせ	のどが詰まる	哽ぶ	むせぶ	保留	哽 1級 https://www.kanjipedia.jp/kanji/0002235400	哽:1-51-11	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+takeru	哮	たけ	激しく吠える	哮る	たける	保留	哮 1級 https://www.kanjipedia.jp/kanji/0002235700	哮:1-51-12	2562510	—	—	「哮る」と「猛る」の意味差を確実に示す文脈を再検討。
+hoeru	咆	ほ	大声でほえる	咆える	ほえる	採用	咆 1級 https://www.kanjipedia.jp/kanji/0006344800	咆:1-50-86	1603420	—	k1-practice-specialist-r-r2-hoeru / k1-practice-specialist-w-r2-hoeru	—
+museru	噎	む	飲食でせき込む	噎せる	むせる	採用	噎 1級 https://www.kanjipedia.jp/kanji/0000428600	噎:1-51-57	1565540	—	k1-practice-specialist-r-r2-museru / k1-practice-specialist-w-r2-museru	—
+tsugumu	噤	つぐ	口を閉じ黙る	噤む	つぐむ	採用	噤 1級 https://www.kanjipedia.jp/kanji/0001637000	噤:1-51-65	1573760	—	k1-practice-specialist-r-r2-tsugumu / k1-practice-specialist-w-r2-tsugumu	—
+sasayaku	囁	ささや	小声で伝える	囁く	ささやく	採用	囁 1級 https://www.kanjipedia.jp/kanji/0003475700	囁:1-51-81	1565670	—	k1-practice-specialist-r-r2-sasayaku / k1-practice-specialist-w-r2-sasayaku	—
+tsuru	攣	つ	筋肉のけいれん	攣る	つる	採用	攣 1級 https://www.kanjipedia.jp/kanji/0002677100	攣:1-58-27	1569580	—	k1-practice-specialist-r-r2-tsuru / k1-practice-specialist-w-r2-tsuru	—
+koneru	捏	こ	材料を練る	捏ねる	こねる	採用	捏 1級 https://www.kanjipedia.jp/kanji/0005475300	捏:1-57-52	1567410	—	k1-practice-specialist-r-r2-koneru / k1-practice-specialist-w-r2-koneru	—
+sarau	攫	さら	さらって取る	攫う	さらう	採用	攫 1級 https://www.kanjipedia.jp/kanji/0000920700	攫:1-58-28	1593870	—	k1-practice-specialist-r-r2-sarau / k1-practice-specialist-w-r2-sarau	—
+tsuneru	抓	つね	指先でつまみ痛める	抓る	つねる	採用	抓 1級 https://www.kanjipedia.jp/kanji/0004211500	抓:1-57-20	1567230	—	k1-practice-specialist-r-r2-tsuneru / k1-practice-specialist-w-r2-tsuneru	—
+eguru	抉	えぐ	一部を掘り取る	抉る	えぐる	採用	抉 1級 https://www.kanjipedia.jp/kanji/0001863500	抉:1-57-17	1585570	—	k1-practice-specialist-r-r2-eguru / k1-practice-specialist-w-r2-eguru	—
+karameru	搦	から	糸やひもを巻いて留める	搦める	からめる	採用	搦 1級 https://www.kanjipedia.jp/kanji/0003025500	搦:1-57-78	1949300	—	k1-practice-specialist-r-r2-karameru / k1-practice-specialist-w-r2-karameru	—
+bakushin	驀進	ばくしん	まっしぐらに進む	驀進	ばくしん	採用	驀 1級 https://www.kanjipedia.jp/kanji/0005658300	驀:1-81-62	1574560	—	k1-practice-specialist-r-r2-bakushin / k1-practice-specialist-w-r2-bakushin	—
+shuuu	驟雨	しゅうう	にわか雨	驟雨	しゅうう	採用	驟 1級 https://www.kanjipedia.jp/kanji/0003159400	驟:1-81-69	1574630	—	k1-practice-specialist-r-r2-shuuu / k1-practice-specialist-w-r2-shuuu	—
+gyouyuu	驍勇	ぎょうゆう	勇ましさ	驍勇	ぎょうゆう	採用	驍 1級 https://www.kanjipedia.jp/kanji/0001571100	驍:1-81-66	2871566	—	k1-practice-specialist-r-r2-gyouyuu / k1-practice-specialist-w-r2-gyouyuu	—
+damasu	騙	だま	うそで欺く	騙す	だます	採用	騙 1級 https://www.kanjipedia.jp/kanji/0006280500	騙:1-81-57	1574550	—	k1-practice-specialist-r-r2-damasu / k1-practice-specialist-w-r2-damasu	—
+raba	騾馬	らば	動物の和名	騾馬	らば	採用	騾 1級 https://www.kanjipedia.jp/kanji/0007018400	騾:1-81-64	1574580	—	k1-practice-specialist-r-r2-raba / k1-practice-specialist-w-r2-raba	—
+bin	鬢	びん	耳わきの髪	鬢	びん	採用	鬢 1級 https://www.kanjipedia.jp/kanji/0005995300	鬢:1-82-06	2100300	—	k1-practice-specialist-r-r2-bin / k1-practice-specialist-w-r2-bin	—
+jikuji	忸怩	じくじ	恥ずかしく思う	忸怩	じくじ	採用	忸 1級 https://www.kanjipedia.jp/kanji/0002907800 / 怩 1級 https://www.kanjipedia.jp/kanji/0002870800	忸:1-55-57 / 怩:1-55-66	1566750	—	k1-practice-specialist-r-r2-jikuji / k1-practice-specialist-w-r2-jikuji	—
+chouchou	惆悵	ちょうちょう	失意の嘆き	惆悵	ちょうちょう	保留	惆 1級 https://www.kanjipedia.jp/kanji/0004749300 / 悵 1級 https://www.kanjipedia.jp/kanji/0004799300	惆:1-56-15 / 悵:1-56-16	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+tekizen	惕然	てきぜん	恐れおののく	惕然	てきぜん	保留	—	—	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+futsuzen	怫然	ふつぜん	顔に怒りが出る	怫然	ふつぜん	採用	怫 1級 https://www.kanjipedia.jp/kanji/0006138000	怫:1-55-71	2826797	—	k1-practice-specialist-r-r2-futsuzen / k1-practice-specialist-w-r2-futsuzen	—
+ouzen	怏然	おうぜん	不満な様子	怏然	おうぜん	保留	怏 1級 https://www.kanjipedia.jp/kanji/0000515000	怏:1-55-73	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+kakato	踵	かかと	足の後ろ	踵	かかと	採用	踵 1級 https://www.kanjipedia.jp/kanji/0003458800	踵:1-76-91	1573310	—	k1-practice-specialist-r-r2-kakato / k1-practice-specialist-w-r2-kakato	—
+kibisu	踵	きびす	方向を急に変える慣用句	踵	きびす	採用	踵 1級 https://www.kanjipedia.jp/kanji/0003458800	踵:1-76-91	1573310	—	k1-practice-specialist-r-r2-kibisu / k1-practice-specialist-w-r2-kibisu	—
+hizamazuku	跪	ひざまず	膝をつく	跪く	ひざまずく	採用	跪 1級 https://www.kanjipedia.jp/kanji/0001265600	跪:1-76-78	1573270	—	k1-practice-specialist-r-r2-hizamazuku / k1-practice-specialist-w-r2-hizamazuku	—
+tsumazuku	躓	つまず	足を取られる	躓く	つまずく	採用	躓 1級 https://www.kanjipedia.jp/kanji/0004694300	躓:1-77-21	1573400	—	k1-practice-specialist-r-r2-tsumazuku / k1-practice-specialist-w-r2-tsumazuku	—
+kawasu	躱	かわ	身をよける	躱す	かわす	採用	躱 1級 https://www.kanjipedia.jp/kanji/0004406400	躱:1-77-30	1984880	—	k1-practice-specialist-r-r2-kawasu / k1-practice-specialist-w-r2-kawasu	—
+sonkyo	蹲踞	そんきょ	しゃがむ姿勢	蹲踞	そんきょ	採用	蹲 1級 https://www.kanjipedia.jp/kanji/0004391900 / 踞 1級 https://www.kanjipedia.jp/kanji/0001446500	踞:1-76-87 / 蹲:1-77-13	1700520	—	k1-practice-specialist-r-r2-sonkyo / k1-practice-specialist-w-r2-sonkyo	—
+juurin	蹂躙	じゅうりん	権利などを踏みにじる	蹂躙	じゅうりん	採用	蹂 1級 https://www.kanjipedia.jp/kanji/0003191300	蹂:1-76-90 / 躙:1-77-24	1573300	—	k1-practice-specialist-r-r2-juurin / k1-practice-specialist-w-r2-juurin	—
+sanzen	潸然	さんぜん	涙が流れる	潸然	さんぜん	採用	潸 1級 https://www.kanjipedia.jp/kanji/0002669600	潸:1-63-06	2849499	—	k1-practice-specialist-r-r2-sanzen / k1-practice-specialist-w-r2-sanzen	—
+shimu	沁	し	深く入り感じる	沁みる	しみる	採用	沁 1級 https://www.kanjipedia.jp/kanji/0003586900	沁:1-61-78	1391120	—	k1-practice-specialist-r-r2-shimu / k1-practice-specialist-w-r2-shimu	—
+kanyou	涵養	かんよう	ゆっくり養う	涵養	かんよう	採用	涵 1級 https://www.kanjipedia.jp/kanji/0001064300	涵:1-62-30	1568730	—	k1-practice-specialist-r-r2-kanyou / k1-practice-specialist-w-r2-kanyou	—
+tottou	滔滔	とうとう	水の流れ	滔滔	とうとう	採用	滔 1級 https://www.kanjipedia.jp/kanji/0005217200	滔:1-62-77	1717240	—	k1-practice-specialist-r-r2-tottou / k1-practice-specialist-w-r2-tottou	—
+kanrann	滔滔	とうとう	流れるような弁舌	滔滔	とうとう	採用	滔 1級 https://www.kanjipedia.jp/kanji/0005217200	滔:1-62-77	1717240	—	k1-practice-specialist-r-r2-kanrann / k1-practice-specialist-w-r2-kanrann	—
+ouyou	汪洋	おうよう	広々とした水面	汪洋	おうよう	保留	汪 1級 https://www.kanjipedia.jp/kanji/0000511500	汪:1-61-74	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+koukan	浩瀚	こうかん	分量が多い書物	浩瀚	こうかん	採用	瀚 1級 https://www.kanjipedia.jp/kanji/0001141200	瀚:1-63-43	1279980	—	k1-practice-specialist-r-r2-koukan / k1-practice-specialist-w-r2-koukan	—
+ranshou	濫觴	らんしょう	起源	濫觴	らんしょう	採用	觴 1級 https://www.kanjipedia.jp/kanji/0003469900	觴:1-75-28	1815490	—	k1-practice-specialist-r-r2-ranshou / k1-practice-specialist-w-r2-ranshou	—
+kareru2	涸	か	水が尽きる	涸れる	かれる	採用	涸 1級 https://www.kanjipedia.jp/kanji/0002061000	涸:1-62-33	1568740	—	k1-practice-specialist-r-r2-kareru2 / k1-practice-specialist-w-r2-kareru2	—
+susugu	漱	すす	口を洗う	漱ぐ	すすぐ	採用	漱 1級 https://www.kanjipedia.jp/kanji/0004275600	漱:1-62-91	2827411	—	k1-practice-specialist-r-r2-susugu / k1-practice-specialist-w-r2-susugu	—
+ryougen	燎原	りょうげん	野原を焼く火	燎原	りょうげん	採用	燎 1級 https://www.kanjipedia.jp/kanji/0007186800	燎:1-63-89	2177160	—	k1-practice-specialist-r-r2-ryougen / k1-practice-specialist-w-r2-ryougen	—
+yojin	余燼	よじん	消え残った火	余燼	よじん	採用	燼 1級 https://www.kanjipedia.jp/kanji/0003714800	燼:1-63-94	1544700	—	k1-practice-specialist-r-r2-yojin / k1-practice-specialist-w-r2-yojin	—
+aburu	炙	あぶ	火で加熱する	炙る	あぶる	保留	炙 1級 https://www.kanjipedia.jp/kanji/0002970200	炙:1-63-53	1568910	—	—	「炙る」と「焙る」の区別に必要な表記手掛かりを再検討。
+sogo	齟齬	そご	食い違い	齟齬	そご	保留	齟 1級 https://www.kanjipedia.jp/kanji/0004193800 / 齬 1級 https://www.kanjipedia.jp/kanji/0002116800	齟:1-83-82 / 齬:1-83-87	1575540	—	—	同語・同読が収録済み（k1-practice-sogo）。
+ushi	齲歯	うし	むし歯	齲歯	うし	採用	齲 1級 https://www.kanjipedia.jp/kanji/0000326000	齲:1-83-90	2860148	—	k1-practice-specialist-r-r2-ushi / k1-practice-specialist-w-r2-ushi	—
+hinshuku	顰蹙	ひんしゅく	周囲の不快感	顰蹙	ひんしゅく	保留	蹙 1級 https://www.kanjipedia.jp/kanji/0003208900	蹙:1-77-06 / 顰:1-80-94	1574360	—	—	同語・同読が収録済み（k1-practice-hin）。
+kika	麾下	きか	指揮下	麾下	きか	採用	麾 1級 https://www.kanjipedia.jp/kanji/0001278000	麾:1-61-64	1568570	—	k1-practice-specialist-r-r2-kika / k1-practice-specialist-w-r2-kika	—
+seihyou	旌表	せいひょう	功績を表す	旌表	せいひょう	採用	旌 1級 https://www.kanjipedia.jp/kanji/0003886900	旌:1-58-55	2869196	—	k1-practice-specialist-r-r2-seihyou / k1-practice-specialist-w-r2-seihyou	—
+taoreru	斃	たお	倒れて死ぬ	斃れる	たおれる	採用	斃 1級 https://www.kanjipedia.jp/kanji/0006226600	斃:1-58-45	1445790	—	k1-practice-specialist-r-r2-taoreru / k1-practice-specialist-w-r2-taoreru	—
+chougo	崚嶒	りょうそう	山が険しい	崚嶒	りょうそう	保留	崚 1級 https://www.kanjipedia.jp/kanji/0007163000	崚:1-54-37	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+gigi	巍巍	ぎぎ	高くそびえる	巍巍	ぎぎ	採用	巍 1級 https://www.kanjipedia.jp/kanji/0001325700	巍:1-54-59	2849485	—	k1-practice-specialist-r-r2-gigi / k1-practice-specialist-w-r2-gigi	—
+kennyuu	嵌入	かんにゅう	はまり込む	嵌入	かんにゅう	保留	嵌 1級 https://www.kanjipedia.jp/kanji/0001075700	嵌:1-54-40	1617640	—	—	同語・同読が収録済み（k1-full1-read2）。
+youcho	窈窕	ようちょう	しとやかな美しさ	窈窕	ようちょう	保留	窈 1級 https://www.kanjipedia.jp/kanji/0006949700 / 窕 1級 https://www.kanjipedia.jp/kanji/0004800800	窈:1-67-56 / 窕:1-67-58	2826850	—	—	同語・同読が収録済み（k1-full3-r15）。
+kabi	黴	かび	菌類の和名	黴	かび	保留	黴 1級 https://www.kanjipedia.jp/kanji/0005600800	黴:1-83-64	1575380	—	—	黴と黴菌の既存候補、および同語の表記範囲を追加確認。
+anzenn	黯然	あんぜん	ひどく落胆する	黯然	あんぜん	採用	黯 1級 https://www.kanjipedia.jp/kanji/0000116800	黯:1-83-63	1154640	—	k1-practice-specialist-r-r2-anzenn / k1-practice-specialist-w-r2-anzenn	—
+nosu	熨	の	熱でしわを伸ばす	熨す	のす	保留	熨 1級 https://www.kanjipedia.jp/kanji/0000174700	熨:1-63-81	—	—	—	同語・同読が収録済み（k1-full3-w17）。
+sugomu	竦	すく	すくむ	竦む	すくむ	採用	竦 1級 https://www.kanjipedia.jp/kanji/0003417700	竦:1-67-80	1570220	—	k1-practice-specialist-r-r2-sugomu / k1-practice-specialist-w-r2-sugomu	—
+kouu	篩	ふるい	ふるい分けの道具	篩	ふるい	採用	篩 1級 https://www.kanjipedia.jp/kanji/0002835200	篩:1-68-33	1918270	—	k1-practice-specialist-r-r2-kouu / k1-practice-specialist-w-r2-kouu	—
+kouu2	篩	ふる	ふるい分ける動作	篩う	ふるう	保留	篩 1級 https://www.kanjipedia.jp/kanji/0002835200	篩:1-68-33	2100940	—	—	同語・同読が収録済み（k1-full3-r30）。
+sanou	篡奪	さんだつ	権力の奪取	篡奪	さんだつ	保留	篡 2級 https://www.kanjipedia.jp/kanji/0005071500	—	—	—	—	篡の1級配当とこの表記の読みを追加照合。
+moutou	慟哭	どうこく	声を上げて泣く	慟哭	どうこく	保留	慟 1級 https://www.kanjipedia.jp/kanji/0005279400	慟:1-56-54	1566920	—	—	同語・同読が収録済み（k1-practice-doku）。
+funkei	刎頸	ふんけい	首を刎ねること	刎頸	ふんけい	採用	刎 1級 https://www.kanjipedia.jp/kanji/0006156900	刎:1-49-70	1564440	—	k1-practice-specialist-r-r2-funkei / k1-practice-specialist-w-r2-funkei	—
+itsuraku	佚楽	いつらく	気ままに楽しむ	佚楽	いつらく	採用	佚 1級 https://www.kanjipedia.jp/kanji/0000248300	佚:1-48-37	1587530	—	k1-practice-specialist-r-r2-itsuraku / k1-practice-specialist-w-r2-itsuraku	—
+houkon	豢養	かんよう	動物を飼い養う	豢養	かんよう	保留	豢 1級 https://www.kanjipedia.jp/kanji/0001103100	豢:1-76-22	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+kouno	狡猾	こうかつ	ずるがしこさ	狡猾	こうかつ	保留	狡 1級 https://www.kanjipedia.jp/kanji/0002215300 / 猾 1級 https://www.kanjipedia.jp/kanji/0000979300	狡:1-64-36 / 猾:1-64-49	1569260	—	—	同語・同読が収録済み（k1-full1-read12）。
+kenkai	狷介	けんかい	頑固で人と調和しにくい	狷介	けんかい	保留	狷 1級 https://www.kanjipedia.jp/kanji/0001921100	狷:1-64-38	1957390	—	—	同語・同読が収録済み（k1-full1-read7）。
+youda	慵惰	ようだ	おっくうで怠ける	慵惰	ようだ	保留	慵 1級 https://www.kanjipedia.jp/kanji/0006969800	慵:1-56-57	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+kensou	慳貪	けんどん	けちで思いやりがない	慳貪	けんどん	保留	—	慳:1-56-44	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+kiku	裘	かわごろも	毛皮の衣服	裘	かわごろも	採用	裘 1級 https://www.kanjipedia.jp/kanji/0001409000	裘:1-74-68	1650260	—	k1-practice-specialist-r-r2-kiku / k1-practice-specialist-w-r2-kiku	—
+fusuma	衾	ふすま	昔の寝具	衾	ふすま	採用	衾 1級 https://www.kanjipedia.jp/kanji/0001618600	衾:1-74-48	1585960	—	k1-practice-specialist-r-r2-fusuma / k1-practice-specialist-w-r2-fusuma	—
+kirara	綺羅	きら	美しい衣服や装い	綺羅	きら	採用	綺 1級 https://www.kanjipedia.jp/kanji/0001270200	綺:1-69-26	1570470	—	k1-practice-specialist-r-r2-kirara / k1-practice-specialist-w-r2-kirara	—
+hitotsura	縷縷	るる	細かく長い説明	縷縷	るる	採用	縷 1級 https://www.kanjipedia.jp/kanji/0007225900	縷:1-69-63	1796500	—	k1-practice-specialist-r-r2-hitotsura / k1-practice-specialist-w-r2-hitotsura	—
+eneki	演繹	えんえき	一般から個別への推論	演繹	えんえき	採用	繹 1級 https://www.kanjipedia.jp/kanji/0000421100	繹:1-69-72	1177050	—	k1-practice-specialist-r-r2-eneki / k1-practice-specialist-w-r2-eneki	—
+haku	璞	あらたま	磨く前の玉	璞	あらたま	採用	璞 1級 https://www.kanjipedia.jp/kanji/0005639300	璞:1-64-89	1749720	—	k1-practice-specialist-r-r2-haku / k1-practice-specialist-w-r2-haku	—
+kashi	瑕疵	かし	欠陥	瑕疵	かし	採用	瑕 1級 https://www.kanjipedia.jp/kanji/0000703700	瑕:1-64-76	1569440	—	k1-practice-specialist-r-r2-kashi / k1-practice-specialist-w-r2-kashi	—
+akagire	皸	あかぎれ	荒れてできるひび	皸	あかぎれ	採用	皸 1級 https://www.kanjipedia.jp/kanji/0003238600	皸:1-66-16	2856672	—	k1-practice-specialist-r-r2-akagire / k1-practice-specialist-w-r2-akagire	—
+shiwa	皺	しわ	皮膚・布の細い折れ筋	皺	しわ	採用	皺 1級 https://www.kanjipedia.jp/kanji/0003148000	皺:1-66-18	1569740	—	k1-practice-specialist-r-r2-shiwa / k1-practice-specialist-w-r2-shiwa	—
+sekhaku	皙	しろ	肌の白さ	皙	しろ	保留	皙 1級 https://www.kanjipedia.jp/kanji/0003971100	皙:1-66-12	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+kasabuta	痂	かさぶた	傷の表面の固まり	痂	かさぶた	採用	痂 1級 https://www.kanjipedia.jp/kanji/0000681800	痂:1-65-48	2007640	—	k1-practice-specialist-r-r2-kasabuta / k1-practice-specialist-w-r2-kasabuta	—
+keiren	痙攣	けいれん	筋肉の不随意収縮	痙攣	けいれん	採用	痙 1級 https://www.kanjipedia.jp/kanji/0001793600 / 攣 1級 https://www.kanjipedia.jp/kanji/0002677100	攣:1-58-27 / 痙:1-65-59	1569590	—	k1-practice-specialist-r-r2-keiren / k1-practice-specialist-w-r2-keiren	—
+ko	螯	はさみ	甲殻類の器官	螯	はさみ	採用	螯 1級 https://www.kanjipedia.jp/kanji/0002359800	螯:1-74-08	2029540	—	k1-practice-specialist-r-r2-ko / k1-practice-specialist-w-r2-ko	—
+ene	蜿蜒	えんえん	長く曲がりくねる	蜿蜒	えんえん	保留	蜿 1級 https://www.kanjipedia.jp/kanji/0000481000 / 蜒 1級 https://www.kanjipedia.jp/kanji/0000470600	蜒:1-73-67 / 蜿:1-73-79	1588770	—	—	同語・同読が収録済み（k1-full2-article-read-b7）。
+gendatsu	蛻	もぬけ	抜け殻	蛻	もぬけ	採用	蛻 1級 https://www.kanjipedia.jp/kanji/0003941700	蛻:1-73-72	1402260	—	k1-practice-specialist-r-r2-gendatsu / k1-practice-specialist-w-r2-gendatsu	—
+tarai	盥	たらい	浅い洗い桶	盥	たらい	採用	盥 1級 https://www.kanjipedia.jp/kanji/0001122700	盥:1-66-25	2096310	—	k1-practice-specialist-r-r2-tarai / k1-practice-specialist-w-r2-tarai	—
+sakazuki	盞	さかずき	酒杯	盞	さかずき	採用	盞 1級 https://www.kanjipedia.jp/kanji/0002664000	盞:1-66-23	1472630	—	k1-practice-specialist-r-r2-sakazuki / k1-practice-specialist-w-r2-sakazuki	—
+wana	罠	わな	捕獲・陥れる仕掛け	罠	わな	採用	罠 1級 https://www.kanjipedia.jp/kanji/0005991100	罠:1-70-11	1570620	—	k1-practice-specialist-r-r2-wana / k1-practice-specialist-w-r2-wana	—
+kuji	籤	くじ	抽選札	籤	くじ	採用	籤 1級 https://www.kanjipedia.jp/kanji/0004128400	籤:1-68-62	1570360	—	k1-practice-specialist-r-r2-kuji / k1-practice-specialist-w-r2-kuji	—
+shingen	箴言	しんげん	戒めの言葉	箴言	しんげん	採用	箴 1級 https://www.kanjipedia.jp/kanji/0003663300	箴:1-68-30	1570290	準1級 kp1-dictionary-reading-14	k1-practice-specialist-r-r2-shingen / k1-practice-specialist-w-r2-shingen	—
+otono	啾啾	しゅうしゅう	細い鳥の声	啾啾	しゅうしゅう	保留	啾 1級 https://www.kanjipedia.jp/kanji/0003131000	啾:1-51-34	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+taotetsu	饕餮	とうてつ	古代中国の怪物	饕餮	とうてつ	採用	饕 1級 https://www.kanjipedia.jp/kanji/0005252600	饕:1-81-35	2175020	—	k1-practice-specialist-r-r2-taotetsu / k1-practice-specialist-w-r2-taotetsu	—
+gyousan	饗饌	きょうせん	もてなしの料理	饗饌	きょうせん	保留	饌 1級 https://www.kanjipedia.jp/kanji/0004127000	饌:1-81-34	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+kigi	饋贈	きぞう	贈り物	饋贈	きぞう	保留	饋 1級 https://www.kanjipedia.jp/kanji/0001294200	饋:1-81-31	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+gaku	愕然	がくぜん	非常な驚き	愕然	がくぜん	採用	愕 1級 https://www.kanjipedia.jp/kanji/0000928900	愕:1-56-19	1693200	—	k1-practice-specialist-r-r2-gaku / k1-practice-specialist-w-r2-gaku	—
+souzatsu	喧噪	けんそう	大勢による騒がしさ	喧噪	けんそう	採用	噪 1級 https://www.kanjipedia.jp/kanji/0004292200	噪:1-51-68	1257070	—	k1-practice-specialist-r-r2-souzatsu / k1-practice-specialist-w-r2-souzatsu	—
+renren	瀲灔	れんえん	水がきらめく	瀲灔	れんえん	保留	瀲 1級 https://www.kanjipedia.jp/kanji/0007319000	瀲:1-63-50	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+hitomi	眸	ひとみ	眼の黒い部分	眸	ひとみ	採用	眸 1級 https://www.kanjipedia.jp/kanji/0006442900	眸:1-66-40	1453900	—	k1-practice-specialist-r-r2-hitomi / k1-practice-specialist-w-r2-hitomi	—
+chinmoku	黜陟	ちゅっちょく	官位の昇降	黜陟	ちゅっちょく	保留	黜 1級 https://www.kanjipedia.jp/kanji/0004761800 / 陟 1級 https://www.kanjipedia.jp/kanji/0004857100	陟:1-80-02 / 黜:1-83-57	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+atsureki	軋轢	あつれき	対立	軋轢	あつれき	採用	軋 1級 https://www.kanjipedia.jp/kanji/0000067300 / 轢 1級 https://www.kanjipedia.jp/kanji/0007284000	軋:1-77-34 / 轢:1-77-64	1573460	—	k1-practice-specialist-r-r2-atsureki / k1-practice-specialist-w-r2-atsureki	—
+bekkou	鼈甲	べっこう	装飾材料	鼈甲	べっこう	採用	鼈 1級 https://www.kanjipedia.jp/kanji/0006249800	鼈:1-83-72	1575440	—	k1-practice-specialist-r-r2-bekkou / k1-practice-specialist-w-r2-bekkou	—
+ganken	眼瞼	がんけん	まぶた	眼瞼	がんけん	採用	瞼 1級 https://www.kanjipedia.jp/kanji/0001971500	瞼:1-66-59	1804120	—	k1-practice-specialist-r-r2-ganken / k1-practice-specialist-w-r2-ganken	—
+saitai	臍帯	さいたい	へその緒	臍帯	さいたい	採用	臍 1級 https://www.kanjipedia.jp/kanji/0003933600	臍:1-71-33	1585870	—	k1-practice-specialist-r-r2-saitai / k1-practice-specialist-w-r2-saitai	—
+kasa	暈	かさ	月の光の輪	暈	かさ	採用	暈 1級 https://www.kanjipedia.jp/kanji/0000374800	暈:1-58-84	1957130	—	k1-practice-specialist-r-r2-kasa / k1-practice-specialist-w-r2-kasa	—
+reiyou	羚羊	れいよう	角を持つ草食獣	羚羊	れいよう	採用	羚 1級 https://www.kanjipedia.jp/kanji/0007254600	羚:1-70-25	1570650	—	k1-practice-specialist-r-r2-reiyou / k1-practice-specialist-w-r2-reiyou	—
+doumou	獰猛	どうもう	荒々しさ	獰猛	どうもう	採用	獰 1級 https://www.kanjipedia.jp/kanji/0005286900	獰:1-64-56	1585790	—	k1-practice-specialist-r-r2-doumou / k1-practice-specialist-w-r2-doumou	—
+neishin	佞臣	ねいしん	こびる家臣	佞臣	ねいしん	採用	佞 1級 https://www.kanjipedia.jp/kanji/0005470200	佞:1-53-04	1566010	—	k1-practice-specialist-r-r2-neishin / k1-practice-specialist-w-r2-neishin	—
+kasasagi	鵲	かささぎ	白黒の鳥	鵲	かささぎ	採用	鵲 1級 https://www.kanjipedia.jp/kanji/0003026400	鵲:1-83-07	2077850	—	k1-practice-specialist-r-r2-kasasagi / k1-practice-specialist-w-r2-kasasagi	—
+oumu	鸚鵡	おうむ	物まねする鳥	鸚鵡	おうむ	保留	鸚 準1級 https://www.kanjipedia.jp/kanji/0000543300 / 鵡 準1級 https://www.kanjipedia.jp/kanji/0006655300	鵡:1-44-25 / 鸚:1-83-32	1575140	—	—	鸚・鵡とも準1級配当。
+hiyodori	鵯	ひよどり	鳴き声の大きな鳥	鵯	ひよどり	保留	鵯 準1級 https://www.kanjipedia.jp/kanji/0000541000	鵯:1-83-11	1957230	—	—	鵯は準1級配当。
+uso	鷽	うそ	野鳥	鷽	うそ	採用	鷽 1級 https://www.kanjipedia.jp/kanji/0000921300	鷽:1-83-31	2035960	—	k1-practice-specialist-r-r2-uso / k1-practice-specialist-w-r2-uso	—
+mizore	霙	みぞれ	雨と雪が混じる降水	霙	みぞれ	採用	霙 1級 https://www.kanjipedia.jp/kanji/0000405400	霙:1-80-36	1574090	—	k1-practice-specialist-r-r2-mizore / k1-practice-specialist-w-r2-mizore	—
+moya	靄	もや	水滴によるかすみ	靄	もや	採用	靄 1級 https://www.kanjipedia.jp/kanji/0000027700	靄:1-80-43	1574130	—	k1-practice-specialist-r-r2-moya / k1-practice-specialist-w-r2-moya	—
+rin-u	霖雨	りんう	長く続く雨	霖雨	りんう	採用	霖 1級 https://www.kanjipedia.jp/kanji/0007215100	霖:1-80-35	2101460	—	k1-practice-specialist-r-r2-rin-u / k1-practice-specialist-w-r2-rin-u	—
+toutsuu	疼痛	とうつう	痛み	疼痛	とうつう	採用	疼 1級 https://www.kanjipedia.jp/kanji/0005182700	疼:1-65-54	1569540	—	k1-practice-specialist-r-r2-toutsuu / k1-practice-specialist-w-r2-toutsuu	—
+koshi-tsu	痼疾	こしつ	治りにくい病	痼疾	こしつ	採用	痼 1級 https://www.kanjipedia.jp/kanji/0002069100	痼:1-65-64	1640220	—	k1-practice-specialist-r-r2-koshi-tsu / k1-practice-specialist-w-r2-koshi-tsu	—
+tan	痰	たん	気道からの分泌物	痰	たん	採用	痰 1級 https://www.kanjipedia.jp/kanji/0004616200	痰:1-65-66	1569600	—	k1-practice-specialist-r-r2-tan / k1-practice-specialist-w-r2-tan	—
+mahi	麻痺	まひ	機能のまひ	麻痺	まひ	採用	痺 1級 https://www.kanjipedia.jp/kanji/0005840700	痺:1-65-67	1604160	—	k1-practice-specialist-r-r2-mahi / k1-practice-specialist-w-r2-mahi	—
+kanshaku	癇癪	かんしゃく	抑えきれない怒り	癇癪	かんしゃく	採用	癪 1級 https://www.kanjipedia.jp/kanji/0003014400	癇:1-65-82 / 癪:1-65-91	1569690	—	k1-practice-specialist-r-r2-kanshaku / k1-practice-specialist-w-r2-kanshaku	—
+katsura	鬘	かつら	髪の装具	鬘	かつら	採用	鬘 1級 https://www.kanjipedia.jp/kanji/0003474200	鬘:1-82-03	1609590	—	k1-practice-specialist-r-r2-katsura / k1-practice-specialist-w-r2-katsura	—
+kanzashi	簪	かんざし	髪飾り	簪	かんざし	採用	簪 1級 https://www.kanjipedia.jp/kanji/0007338600	簪:1-68-49	1985350	—	k1-practice-specialist-r-r2-kanzashi / k1-practice-specialist-w-r2-kanzashi	—
+jouzetsu	饒舌	じょうぜつ	口数が多い	饒舌	じょうぜつ	採用	饒 1級 https://www.kanjipedia.jp/kanji/0003532300	饒:1-81-33	1574520	—	k1-practice-specialist-r-r2-jouzetsu / k1-practice-specialist-w-r2-jouzetsu	—
+bange	晩餉	ばんげ	夕食	晩餉	ばんげ	保留	餉 1級 https://www.kanjipedia.jp/kanji/0003453800	餉:1-81-14	—	—	—	この表記・読みの組に対応する辞書IDの確認待ち。
+azami	薊	あざみ	とげのある草	薊	あざみ	採用	薊 1級 https://www.kanjipedia.jp/kanji/0001814700	薊:1-73-09	1634210	—	k1-practice-specialist-r-r2-azami / k1-practice-specialist-w-r2-azami	—
+nazuna	薺	なずな	春の七草	薺	なずな	採用	薺 1級 https://www.kanjipedia.jp/kanji/0003458400	薺:1-73-21	1637180	—	k1-practice-specialist-r-r2-nazuna / k1-practice-specialist-w-r2-nazuna	—
+kamu	咬	か	歯で挟む	咬む	かむ	採用	咬 1級 https://www.kanjipedia.jp/kanji/0004154100	咬:1-50-91	1209240	—	k1-practice-specialist-r-r2-kamu / k1-practice-specialist-w-r2-kamu	—
+shibire	痺	しび	感覚が鈍る	痺れる	しびれる	採用	痺 1級 https://www.kanjipedia.jp/kanji/0005840700	痺:1-65-67	1569620	—	k1-practice-specialist-r-r2-shibire / k1-practice-specialist-w-r2-shibire	—
