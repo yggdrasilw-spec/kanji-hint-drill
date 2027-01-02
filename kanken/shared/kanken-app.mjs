@@ -386,8 +386,8 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     }
     $('last-result').hidden = !state[resultSlot]?.rows?.every(row => byId.has(row.id));
     const best = state.history.reduce((max,row) => Math.max(max,row.score),0);
-    const passes = state.history.filter(row => row.score >= bank.passScore).length;
-    $('summary').textContent = state.history.length ? 'さいこう ' + best + '/' + bank.maxScore + 'てん ・ ごうかくの めやすに ' + passes + 'かい とうたつ' :
+    const passes = Number.isFinite(bank.passScore) ? state.history.filter(row => row.score >= bank.passScore).length : null;
+    $('summary').textContent = state.history.length ? 'さいこう ' + best + '/' + bank.maxScore + 'てん' + (passes === null ? '' : ' ・ ごうかくの めやすに ' + passes + 'かい とうたつ') :
       prototype && !fixedPapers ? '練習を終えると、分野ごとの記録が残ります。' : 'もぎテストを おえると、ここに てんすうが のこるよ。';
     if (elementaryAssessment) {
       const unseen = state.history.filter(row=>row.assessmentMode==='unseen' && row.pending===0);
@@ -1638,7 +1638,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     const mock = selectedMock();
     if (mock) begin(mock.items,true,mock.format);
   };
-  if (!prototype || fixedPapers) {
+  if (!prototype || (fixedPapers && prototype.printFixedMock !== false)) {
     const print = button('全範囲版を印刷（B4横・縦書き）', async () => {
       print.disabled = true;
       printStatus.textContent = '印刷用の問題を準備中…';
