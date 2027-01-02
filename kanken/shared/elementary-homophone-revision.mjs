@@ -32,7 +32,7 @@ export function revisedElementaryHomophones(bank,curriculum) {
 }
 
 // The unaffected sibling still belongs to the same slot and retains its work.
-export function migrateElementaryHomophones(session,byId) {
+export function migrateElementaryRevisions(session,byId) {
   let migrated=false;
   session.choices ??= {};
   session.ids=session.ids.map(id=>{

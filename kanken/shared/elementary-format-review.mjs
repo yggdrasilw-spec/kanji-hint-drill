@@ -1,10 +1,13 @@
 import {normalizeReading} from '../../reading.mjs';
+import {approvedElementaryRelation,elementaryRelationTarget} from './elementary-relation-review.mjs';
 import {assessmentMark} from './kanken-assessment.mjs';
 import {kanjiReviewVersion} from './kanji-review.mjs';
 import {exposureIndex,questionFingerprints} from './kanken-unseen.mjs';
 
 const labels = {
   homophone:'同じ読みの漢字',
+  antonym:'反対のことば',
+  relations:'ことばの関係',
   structure:'熟語の組み立て',
   'sound-pair':'熟語の音と訓',
 };
@@ -34,6 +37,8 @@ function reviewPart(q,p) {
     return {section,answer:p.answer,reading:normalizeReading(p.reading),
       context:context(p),word:p.reviewWord};
   }
+  const relation=elementaryRelationTarget(q,p);
+  if (relation) return relation;
   if (section!=='structure' && section!=='sound-pair') return null;
   const word=wordOf(p);
   if (!word || !(p.choices || []).includes(p.answer)) return null;
@@ -52,7 +57,7 @@ export function elementaryFormatErrors(result,byId) {
       const mark=row.marks?.[index];
       if (!mark || mark.status==='blank' || assessmentMark(row,mark)!=='wrong') return [];
       const target=reviewPart(q,p);
-      return target ? [{id:q.id,index,rowIndex,label:labels[target.section],target}] : [];
+      return target ? [{id:q.id,index,rowIndex,label:target.left ? (target.kind==='similar'?'類義語':p.sampleGroup) : labels[target.section],target}] : [];
     });
   });
 }
@@ -67,6 +72,7 @@ function hasWord(target,next) {
 }
 
 function otherWord(target,next) {
+  if (target.left) return next.kind===target.kind && ![next.left,next.right].some(word=>[target.left,target.right].includes(word));
   return target.section==='homophone' ? target.answer!==next.answer :
     target.kind===next.kind && target.word!==next.word;
 }
@@ -79,7 +85,7 @@ export function elementaryFormatCandidates(practice,mockQuestions,originals=[]) 
     const signatures=questionFingerprints(q);
     if (exams.has(q.id,signatures) || (q.sourceId && exams.has(q.sourceId,signatures))) return [];
     const targets=parts(q).map(p=>reviewPart(q,p));
-    return targets.every(Boolean) ? [{q,targets}] : [];
+    return targets.every(target=>target && (!target.left || approvedElementaryRelation(q,target))) ? [{q,targets}] : [];
   });
 }
 
@@ -92,7 +98,7 @@ export function elementaryFormatPractice(candidates,target,mode,limit=3) {
     if (mode==='same' ? target.section!=='homophone' ||
         !targets.some(next=>hasWord(target,next) && next.context!==target.context) :
         !targets.every(next=>otherWord(target,next))) continue;
-    const keys=targets.map(next=>next.word || next.answer);
+    const keys=targets.map(next=>next.key || next.word || next.answer);
     if (keys.some(word=>words.has(word))) continue;
     const signatures=questionFingerprints(q);
     if (seen.has(q.id,signatures)) continue;

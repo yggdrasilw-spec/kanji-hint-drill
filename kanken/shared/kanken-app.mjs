@@ -18,8 +18,9 @@ import {elementaryOnlineSupplement} from '../mock-print-scope.mjs?v=assessment-1
 import {createStorage,isPendingMark} from './kanken-storage.mjs?v=assessment-1';
 import {collectKanjiReview, distinctPracticeQuestions, fixedKanjiReviewPractice, kanjiPracticePool, readingReviewPractice, matchesReadingReference, matchesWritingReference, kanjiReviewVersion, radicalSlotMistakes, reviewQuestionFingerprints} from './kanji-review.mjs?v=elementary-format-review';
 import {hasSamePhraseReview,phraseReviewErrors,phraseReviewFingerprints,phraseReviewLabels,phraseReviewPractice,phraseReviewTarget} from './phrase-review.mjs?v=remaining-review';
-import {elementaryFormatCandidates,elementaryFormatErrors,elementaryFormatPractice,elementaryHomophoneNote} from './elementary-format-review.mjs';
-import {migrateElementaryHomophones} from './elementary-homophone-revision.mjs';
+import {elementaryFormatCandidates,elementaryFormatErrors,elementaryFormatPractice,elementaryHomophoneNote} from './elementary-format-review.mjs?v=elementary-relations';
+import {elementaryRelationExplanation,elementaryRelationPractice} from './elementary-relation-review.mjs';
+import {migrateElementaryRevisions} from './elementary-homophone-revision.mjs?v=elementary-relations';
 import {renderElementaryStrokeReview} from './elementary-stroke-review-view.mjs';
 import {elementaryLanguageCandidates} from './elementary-language-review.mjs?v=elementary-writing-review';
 import {renderElementaryLanguageReview} from './elementary-language-review-view.mjs?v=elementary-writing-review';
@@ -33,7 +34,7 @@ import {addPracticeContent} from './kanken-practice-content.mjs?v=elementary-ear
 import {dedicatedPracticePool,expandMockBank} from './kanken-mock-content.mjs?v=20261220-4';
 import {expandGradePools,wholeGradeReadingPool} from './kanken-grade-pools.mjs';
 import {expandWritingPools,wholeGradeWritingPool} from './kanken-writing-pools.mjs';
-import {expandFinalQuestions} from './kanken-final-questions.mjs?v=elementary-stroke-review';
+import {expandFinalQuestions} from './kanken-final-questions.mjs?v=elementary-relations';
 
 function loadInkLayout() {
   if (document.getElementById('kanken-ink-layout')) return;
@@ -112,8 +113,9 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
   const sound = createPracticeSound(settings.sound,{kanken:true});
   const elementaryAssessment = !prototype && Number.isInteger(bank.kankenGrade) && bank.kankenGrade>=5 && bank.kankenGrade<=10;
   const supplementBank = elementaryAssessment ? elementaryOnlineSupplement(String(bank.kankenGrade),bank) : {questions:[],sections:[]};
+  const elementaryRelations=elementaryAssessment ? elementaryRelationPractice(bank,curriculum) : [];
   // Review-only exercises are addressable for scoring and history without joining the mock bank.
-  const byId = new Map([...bank.questions,...supplementBank.questions,...reviewPractice].map(q => [q.id,q]));
+  const byId = new Map([...bank.questions,...supplementBank.questions,...reviewPractice,...elementaryRelations].map(q => [q.id,q]));
   const startupQuestionIds = new Set(byId.keys());
   const reviewBanks = new Map();
   function loadReviewBank(path) {
@@ -515,7 +517,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     busy = false;
     session.kanaInk ??= {};
     const previousAssessmentMode=session.assessmentMode;
-    let revisedAnswer = session.mock && elementaryAssessment && migrateElementaryHomophones(session,byId);
+    let revisedAnswer = session.mock && elementaryAssessment && migrateElementaryRevisions(session,byId);
     if (session.mock && fixedPapers) {
       const currentIds = new Set(fixedPapers.get(session.format)?.questions.map(q=>q.id));
       session.ids = session.ids.map(id=>{
@@ -1226,7 +1228,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       const list=element('ul','','kanji-review-list');
       const sections=new Set(formatMistakes.map(({target})=>target.section));
       const candidates=elementaryFormatCandidates(
-        [...bank.questions,...reviewPractice].filter(q=>sections.has(q.sectionId)),
+        [...bank.questions,...reviewPractice,...elementaryRelations].filter(q=>sections.has(q.sectionId)),
         bank.questions.filter(q=>!q.practiceOnly && sections.has(q.sectionId)),
         origin.rows.map(row=>byId.get(row.id)).filter(Boolean)
       );
@@ -1249,8 +1251,16 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
           return true;
         };
         item.append(button('元の問題で確かめる',()=>openQuestion(id)));
-        addPractice('same','同じことばを別の文で練習',1);
-        if (!addPractice('other','別のことばで練習',3)) {
+        if (target.left) {
+          const details=element('details');
+          const words=target.left+' ・ '+target.right;
+          const explanation=elementaryRelationExplanation(bank.kankenGrade,target);
+          details.append(element('summary','同じことばの関係を確かめる'),element('p',words));
+          if (explanation) details.append(element('p',explanation));
+          item.append(details);
+        } else addPractice('same','同じことばを別の文で練習',1);
+        const otherLabel=target.left ? (target.kind==='similar'?'別の似た意味のことばを練習':'別の反対のことばを練習') : '別のことばで練習';
+        if (!addPractice('other',otherLabel,3)) {
           item.append(element('p','この種類の別の練習問題はありません。'));
         }
         list.append(item);

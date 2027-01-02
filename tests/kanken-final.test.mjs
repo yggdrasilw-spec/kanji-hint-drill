@@ -159,7 +159,7 @@ test('elementary mock review separates the same word, the same skill and a singl
       answer:parts(q).map(()=>[[{x:1,y:2},{x:5,y:7}]]),
       marks:parts(q).map(()=>({status:'wrong',manual:false})),
     }))};
-    const errors=elementaryFormatErrors(result,seen);
+    const errors=elementaryFormatErrors(result,seen).filter(e=>['homophone','structure','sound-pair'].includes(e.target.section));
     assert.ok(errors.some(e=>e.target.section==='homophone'),grade);
     for (const {id,target} of errors) {
       const other=elementaryFormatPractice(candidates,target,'other',2);
@@ -224,7 +224,7 @@ test('stroke review deduplicates grouping and separates the target stroke from t
 });
 
 test('elementary homophone revision keeps exam history and resumes only the corrected blank', async ()=>{
-  const {migrateElementaryHomophones}=await import('../kanken/shared/elementary-homophone-revision.mjs');
+  const {migrateElementaryRevisions}=await import('../kanken/shared/elementary-homophone-revision.mjs');
   const {legacyExposures}=await import('../kanken/shared/kanken-unseen.mjs');
   for (const [grade,ids] of [[5,['k5-homophone-19']],[6,['k6-homophone-34','k6-homophone-pair-単短']],[7,['k7-homophone-14']]]) {
     const raw=read('kanken'+grade+'/data/questions.json');
@@ -240,7 +240,7 @@ test('elementary homophone revision keeps exam history and resumes only the corr
       const present=parts(old).map((_,i)=>'work-'+i);
       const session={ids:[id],assessmentMode:'unseen',deadline:12345,index:0,choices:{[id]:[null,null]},
         answers:{[id]:present},kanaInk:{[id]:present},rows:{}};
-      assert.ok(migrateElementaryHomophones(session,byId));
+      assert.ok(migrateElementaryRevisions(session,byId));
       assert.deepEqual(session.ids,[current.id]);
       assert.equal(session.assessmentMode,'retry');
       assert.equal(session.deadline,12345);
@@ -378,6 +378,106 @@ test('elementary word writing and okurigana keep the exact assessed answer and p
         assert.notEqual(elementaryLanguageTarget(otherQuestion).word,t.word,q.id);
         assert.equal(elementaryLanguageTarget(otherQuestion).kind,t.kind,q.id);
       }
+    }
+  }
+});
+
+
+test('elementary relation errors lead to the same pair explanation and a different pair of the same kind', async ()=>{
+  const {elementaryFormatCandidates,elementaryFormatErrors,elementaryFormatPractice}=await import('../kanken/shared/elementary-format-review.mjs');
+  const {elementaryRelationExplanation,elementaryRelationPractice,elementaryRelationTarget}=await import('../kanken/shared/elementary-relation-review.mjs');
+  const question={id:'test',sectionId:'relations',type:'handwriting',cue:'対義語　笑う',sampleGroup:'対義語',answer:'泣く'};
+  const opposite=elementaryRelationTarget(question,question);
+  const reverse=elementaryRelationTarget({...question,cue:'対義語　泣く',answer:'笑う'},
+    {...question,cue:'対義語　泣く',answer:'笑う'});
+  assert.equal(opposite.key,reverse.key);
+
+  for (const [grade,counts] of [[5,[16,16]],[6,[15,17]],[7,[53,0]],[8,[34,0]]]) {
+    const dir='kanken'+grade+'/data/';
+    const raw=read(dir+'questions.json');
+    raw.questions.push(...read(dir+'unit-practice.json'),...(grade>=7?read(dir+'whole-practice.json'):[]));
+    const bank=[addPracticeContent,expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections]
+      .reduce((current,expand)=>expand(current,curriculum),raw);
+    const active=bank.questions.filter(q=>!q.practiceOnly&&!q.examLegacy&&!q.retired);
+    const relationExam=active.filter(q=>grade<=6?q.sectionId==='relations':q.sectionId==='antonym' && (grade===8 || q.dedicatedSection));
+    const extra=elementaryRelationPractice(bank,curriculum);
+    if(grade===8) assert.ok(extra.length>=5);
+    const practice=elementaryFormatCandidates([...bank.questions,...extra],active);
+    const result={mock:true,kanjiReviewVersion:1,reviewedBank:true,reviewRevision:999,rows:relationExam.map(q=>({
+      id:q.id,sectionId:q.sectionId,marks:[{status:'wrong'}],
+    }))};
+    const byId=new Map(relationExam.map(q=>[q.id,q]));
+    const checked=elementaryFormatErrors(result,byId);
+    assert.deepEqual(['opposite','similar'].map(kind=>checked.filter(row=>row.target.kind===kind).length),counts);
+    assert.deepEqual(elementaryFormatErrors({...result,rows:result.rows.map(row=>({...row,assisted:true}))},byId),[]);
+    for(const {target,id} of checked) {
+      assert.ok(elementaryRelationExplanation(grade,target),id);
+      const alternatives=elementaryFormatPractice(practice,target,'other',3);
+      assert.equal(alternatives.length,3,id);
+      for(const q of alternatives){
+        assert.ok(q.practiceOnly);
+        assert.ok(!byId.has(q.id));
+        const t=elementaryRelationTarget(q,q);
+        assert.equal(t.kind,target.kind,id);
+        assert.notEqual(t.key,target.key,id);
+        assert.ok(![t.left,t.right].some(word=>[target.left,target.right].includes(word)));
+        const content=[t.left,t.right,q.cue,q.word,...(q.choices||[])].filter(Boolean).join('');
+        for(const c of content.match(/\p{Unified_Ideograph}/gu)||[]){
+          assert.ok(curriculum.glyphs[c]?.grade<=bank.schoolGrade,q.id+' '+c);
+        }
+        if(q.choices) assert.equal(q.choices.filter(option=>option===q.answer).length,1,q.id);
+      }
+    }
+    assert.deepEqual(mockQuestions({...bank,questions:[...bank.questions,...extra]},rng(211)),mockQuestions(bank,rng(211)));
+  }
+});
+
+test('elementary compound writing errata replace only six prompts and migrate only those answers', async ()=>{
+  const {migrateElementaryRevisions}=await import('../kanken/shared/elementary-homophone-revision.mjs');
+  const {legacyExposures}=await import('../kanken/shared/kanken-unseen.mjs');
+  for (const [grade,ids] of [[5,[452,748,1335]],[6,[449,745]],[7,[445]]]){
+    const raw=read('kanken'+grade+'/data/questions.json');
+    const bank=[addPracticeContent,expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections]
+      .reduce((current,fn)=>fn(current,curriculum),raw);
+    const byId=new Map(bank.questions.map(q=>[q.id,q]));
+    const originalIds=ids.map(n=>'k'+grade+'-sentence-writing-'+n);
+    const revisions=new Map(originalIds.map(id=>[id+'-r2',id]));
+    const originalBank={...bank,questions:bank.questions.flatMap(q=>{
+      if(originalIds.includes(q.id)){
+        const {examLegacy,practiceOnly,archiveNote,supersededBy,...original}=q;
+        return [original];
+      }
+      return revisions.has(q.id)?[]:[q];
+    })};
+    for(const id of originalIds){
+      const legacy=byId.get(id),updated=byId.get(id+'-r2');
+      assert.ok(legacy.examLegacy && legacy.practiceOnly && legacy.archiveNote,id);
+      const {id:oldId,examLegacy,practiceOnly,supersededBy,archiveNote,before,after,...oldContent}=legacy;
+      const {id:newId,supersedes,revisedPart,before:newBefore,after:newAfter,...newContent}=updated;
+      assert.deepEqual(oldContent,newContent,id);
+      assert.equal(supersedes,oldId);
+      assert.equal(supersededBy,newId);
+      assert.match(newBefore+updated.answer+newAfter,/対話を|成績が|運賃を/);
+      const history={lastMockResult:{rows:[{id,marks:[{status:'correct'}]}]},history:[{questionIds:[id]}]};
+      assert.equal(legacyExposures(history,byId)[0],legacy);
+      const session={ids:['untouched',id],index:1,deadline:17,assessmentMode:'unseen',
+        choices:{untouched:[null],[id]:[null]},answers:{untouched:'keep',[id]:[[],[]]},
+        rows:{untouched:{},[id]:{}},kanaInk:{untouched:[],[id]:[]}};
+      assert.ok(migrateElementaryRevisions(session,byId));
+      assert.deepEqual(session.ids,['untouched',updated.id]);
+      assert.deepEqual(session.answers,{untouched:'keep'});
+      assert.deepEqual(session.rows,{untouched:{}});
+      assert.deepEqual(session.kanaInk,{untouched:[]});
+      assert.equal(session.index,1);
+      assert.equal(session.deadline,17);
+      assert.equal(session.assessmentMode,'retry');
+      assert.ok(!migrateElementaryRevisions(session,byId));
+      const tiny={...bank,questions:[legacy,updated],sections:[{id:'sentence-writing',mockCount:1,parts:1}]};
+      assert.equal(drawUnseen(tiny,'current',[[id,[]]],rng(19)),null);
+    }
+    for (const seed of [8,17,93,221]) {
+      const revisedPaper=mockQuestions(bank,rng(seed)).map(q=>revisions.get(q.id)||q.id);
+      assert.deepEqual(revisedPaper,mockQuestions(originalBank,rng(seed)).map(q=>q.id));
     }
   }
 });
