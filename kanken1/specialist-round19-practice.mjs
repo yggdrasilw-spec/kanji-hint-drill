@@ -3,7 +3,7 @@ import {buildSpecialistPractice} from './specialist-practice.mjs';
 // 漢字ペディアで確認した一字をJIS第二水準の区点順に並べる。
 const rows = [
   {"id":"8212","word":"舒","kana":"の","anchor":"舒","sense":"のばす。巻いたものを広げる。","readContext":"古い記録では、目の前に巻物を□ばして読んだとある。","writeContext":"固く巻いた紙を机の上に□ばす。舍の右に予を書く。","note":"のばす。巻いたものを広げる。","sources":["https://www.kanjipedia.jp/kanji/0003329000"],"jis":"2-48-16"},
-  {"id":"4eed","word":"仭","kana":"ひろ","anchor":"仭","sense":"仭は仞の異体字で、古い中国の長さの単位。","readContext":"古い中国の物差しで、壁の高さを一□と記した。","writeContext":"周代に七尺または八尺に当たる長さを、仞の異体字を使って一□と記す。","note":"仭は仞の異体字で、古い中国の長さの単位。","sources":["https://www.kanjipedia.jp/kanji/0003697000"],"jis":"2-48-33"},
+  {"id":"4eed","word":"仭","kana":"ひろ","anchor":"仭","sense":"仭は仞の異体字で、古い中国の長さの単位。","readContext":"古い中国の長さの単位「□」の訓読みを答える。高さや深さを測るために用いられた。","writeContext":"中国の周代で七尺または八尺に当たる長さの単位を、仞の異体字で「□」と書く。","note":"仭は仞の異体字。長さの単位を表すときの訓は「ひろ」。音は「じん」。","sources":["https://www.kanjipedia.jp/kanji/0003697000"],"jis":"2-48-33"},
   {"id":"4ef7","word":"价","kana":"よ","anchor":"价","sense":"善い。すぐれている。","readContext":"古い史書には、村に□い人が多いと記されている。","writeContext":"優れた考えをもつ□い人。にんべんに介を書く。","note":"善い。すぐれている。","sources":["https://www.kanjipedia.jp/kanji/0000759900"],"jis":"2-48-35"},
   {"id":"4f76","word":"佶","kana":"きつ","anchor":"佶","sense":"キツ。佶屈は文章などが堅く読みにくい様子。","readContext":"古い漢詩の評で、読み進めにくい文章を□屈と評した。","writeContext":"文の調子が堅く滑らかに読みづらい「□屈」。にんべんに吉を書く。","note":"キツ。佶屈は文章などが堅く読みにくい様子。","sources":["https://www.kanjipedia.jp/kanji/0001340500"],"jis":"2-48-43"},
   {"id":"4f96","word":"侖","kana":"おも","anchor":"侖","sense":"思う。また、順序を立てる。","readContext":"古い随筆の主は遠方の友を□って手紙を書いた。","writeContext":"故郷の家族を□う。倫からにんべんを除いた字を書く。","note":"思う。また、順序を立てる。","sources":["https://www.kanjipedia.jp/kanji/0007393300"],"jis":"2-48-53"},
