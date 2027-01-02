@@ -292,7 +292,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       const previous = select.value;
       const sets = [...new Set(bank.questions.filter(q => q.sectionId === $('section').value).map(q => q.set))];
       const batches = prototype.practiceBatches?.[$('section').value] || [];
-      select.replaceChildren(...sets.map(set => new Option('セット '+set,set)),
+      select.replaceChildren(...sets.map(set => new Option(prototype.practiceSetLabel?.(set) ?? 'セット '+set,set)),
         ...batches.map((_,i)=>new Option('本番量セット '+(i+1),'batch-'+(i+1))));
       if ([...select.options].some(option=>option.value===previous)) select.value = previous;
       select.closest('label').hidden = select.options.length < 2;
@@ -1359,19 +1359,19 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       const summary = element('summary',summaryText());
       const followup = !result.mock && !reviewOrigin && prototype?.practiceReview?.(q);
       const loadFollowup = result.mock && prototype?.mockReview;
-      const nextExercise = (followup || loadFollowup) && button('同じ形式の別問を解く',async ()=>{
-        if (followup) {
-          begin([followup],false,undefined,result);
-          return;
-        }
+      const counterpart = !reviewOrigin && prototype?.characterReview?.(q);
+      const reviewNotice = (loadFollowup || counterpart) && element('p');
+      if (reviewNotice) reviewNotice.role = 'status';
+      const lazyPractice = (label,load) => button(label,async event=>{
+        const control = event.currentTarget;
         const origin = result;
-        nextExercise.disabled = true;
+        control.disabled = true;
         reviewNotice.textContent = '別問を読み込んでいます。';
         try {
-          const candidate = await loadFollowup(q);
-          if (!nextExercise.isConnected || result !== origin || $('result').hidden) return;
+          const candidate = await load();
+          if (!control.isConnected || result !== origin || $('result').hidden) return;
           if (!candidate) {
-            reviewNotice.textContent = '同じ形式の別問は準備中です。';
+            reviewNotice.textContent = '対象の別問は準備中です。';
             return;
           }
           byId.set(candidate.id,candidate);
@@ -1379,14 +1379,16 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         } catch {
           reviewNotice.textContent = '別問を読み込めませんでした。再試行できます。';
         } finally {
-          nextExercise.disabled = false;
+          control.disabled = false;
         }
       });
-      const reviewNotice = loadFollowup && element('p');
-      if (reviewNotice) reviewNotice.role = 'status';
+      const nextExercise = followup ? button('同じ形式の別問を解く',()=>begin([followup],false,undefined,result)) :
+        loadFollowup && lazyPractice('同じ形式の別問を解く',()=>loadFollowup(q));
+      const pairedExercise = counterpart && lazyPractice(counterpart.label,counterpart.load);
+      const wrong = mark=>mark.manual === false || (mark.manual === undefined && mark.status === 'wrong');
       const refreshNextExercise = () => {
-        if (nextExercise) nextExercise.hidden = !row.marks.some(mark=>
-          mark.manual === false || (mark.manual === undefined && mark.status === 'wrong'));
+        if (nextExercise) nextExercise.hidden = !row.marks.some(wrong);
+        if (pairedExercise) pairedExercise.hidden = !wrong(row.marks[counterpart.index]);
       };
       review.append(summary);
       if (teacherEnabled) {
@@ -1461,11 +1463,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         if (part.type === 'handwriting') review.append(button('「'+part.answer+'」を書き直す',() => retry(part)));
       }
       if (q.explanation) review.append(element('p',q.explanation));
-      if (nextExercise) {
-        refreshNextExercise();
-        review.append(nextExercise);
-        if (reviewNotice) review.append(reviewNotice);
-      }
+      refreshNextExercise();
+      if (nextExercise) review.append(nextExercise);
+      if (pairedExercise) review.append(pairedExercise);
+      if (reviewNotice) review.append(reviewNotice);
       prototype?.formatPrompt?.(review);
       $('review').append(review);
     }

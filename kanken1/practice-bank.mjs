@@ -1,6 +1,7 @@
 import {build} from './build.mjs';
 
 import {formatPractice} from './format-practice.mjs';
+import {pairedCharacters} from './paired-characters.mjs';
 
 export const questions = [
   ...build('practice','reading',`
@@ -61,4 +62,5 @@ kokuji-monme|匁|もんめ|国字一字で答える。古い帳簿では貫の�
 kokuji-shitsuke|躾|しつけ|国字一字で答える。食事の作法を教えることも、家庭での□の一つだ。|礼儀や習慣を身に付けさせること。身と美を合わせた国字。
 `).map(question=>({...question,reviewKind:'国字'})),
   ...formatPractice,
+  ...pairedCharacters,
 ];

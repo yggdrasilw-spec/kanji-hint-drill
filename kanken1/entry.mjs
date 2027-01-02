@@ -1,16 +1,15 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=grade1-full-paper';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=grade1-paired-review';
 import {confirmWriting} from '../kanken-pre1/writing-policy.mjs';
 import {sections} from './build.mjs';
-import {nextFormatQuestion} from './practice-review.mjs';
+import {counterpartPractice,counterpartTarget,nextFormatQuestion} from './practice-review.mjs';
 
 const $ = id => document.getElementById(id);
 const mock = document.body.hasAttribute('data-kanken1-mock');
 const full = document.body.hasAttribute('data-kanken1-full');
-const second = document.body.dataset.kanken1Full === '2';
-const number = second ? 2 : 1;
+const number = Number(document.body.dataset.kanken1Full) || 1;
 try {
   const [bank,markup] = await Promise.all([
-    second ? import('./full2-bank.mjs') : full ? import('./full-bank.mjs') : mock ? import('./mock-bank.mjs') : import('./practice-bank.mjs'),
+    number === 3 ? import('./full3-bank.mjs') : number === 2 ? import('./full2-bank.mjs') : full ? import('./full-bank.mjs') : mock ? import('./mock-bank.mjs') : import('./practice-bank.mjs'),
     fetch(new URL('../kanken/grade-page.html',import.meta.url)).then(response=>{
       if (!response.ok) throw Error('問題画面を読み込めませんでした。');
       return response.text();
@@ -41,7 +40,7 @@ try {
   $('grade-title').textContent = title;
   $('grade-scope').textContent = full ? '公開例の配点に合わせた独自模試です。得点は目安で、公式の合否は判定しません。' : mock
     ? '独自問題の短縮版です。得点はこのセット内の参考点です。本番の合否判定には使えません。'
-    : '公開例の9区分を、独自問題で分野別に練習できます。';
+    : '公開例の9区分を、独自問題で分野別に練習できます。読み・書きの「一字の読み書き」は両方で同じ字を練習できます。';
   const notice = document.createElement('p');
   notice.textContent = '手書きは提出後に解答例で自己確認します。手書き認識では細かな字形と許容字体を判別できません。未照合の字体は自動採点せず、迷った欄は保留できます。';
   $('grade-scope').after(notice);
@@ -78,11 +77,19 @@ try {
     newCharacters:[],newCharacterLabel:'試作で扱う漢字',priorCharacterGroups:[],paths:()=>[],
     keepLastMockResult:true,trackReviewedProgress:true,judgeWriting:confirmWriting,
     loadWritingRecognizer:false,acceptedForms:{},printFixedMock:full,countPracticeParts:true,
-    storageGrade:second ? '1-full-2' : full ? '1-full' : undefined,
+    storageGrade:number > 1 ? '1-full-'+number : full ? '1-full' : undefined,
     mockReview:full ? async question=>{
       const practice = await import('./practice-bank.mjs');
       return nextFormatQuestion(question,practice.questions);
     } : undefined,
+    characterReview:full || !mock ? question=>{
+      const target=counterpartTarget(question);
+      return target && {...target,load:async ()=>{
+        const practice=mock ? await import('./practice-bank.mjs') : bank;
+        return counterpartPractice(target,practice.questions);
+      }};
+    } : undefined,
+    practiceSetLabel:set=>set>1 ? '一字の読み書き '+(set-1) : '基本セット',
     practiceReview:mock ? undefined : question=>nextFormatQuestion(question,bank.questions),
     papers:paper ? new Map([[paper.id,paper]]) : undefined,
   }});

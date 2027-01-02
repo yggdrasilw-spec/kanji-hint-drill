@@ -4,10 +4,12 @@ import {readFile} from 'node:fs/promises';
 import {sections} from '../kanken1/build.mjs';
 import {questions as practice} from '../kanken1/practice-bank.mjs';
 import {questions as mock} from '../kanken1/mock-bank.mjs';
+import {questions as third} from '../kanken1/full3-bank.mjs';
+import {pairedCharacters} from '../kanken1/paired-characters.mjs';
 import {questions as second} from '../kanken1/full2-bank.mjs';
 import {questions as full} from '../kanken1/full-bank.mjs';
 import {formatPractice} from '../kanken1/format-practice.mjs';
-import {nextFormatQuestion} from '../kanken1/practice-review.mjs';
+import {counterpartPractice,counterpartTarget,nextFormatQuestion} from '../kanken1/practice-review.mjs';
 import {confirmWriting} from '../kanken-pre1/writing-policy.mjs';
 
 const parts = question=>question.items || [question];
@@ -20,7 +22,7 @@ test('1級試作は専用IDと独立した語・文脈を持つ',()=>{
   assert.equal(new Set(all.map(question=>question.id)).size,all.length);
   assert.equal(new Set(all.map(question=>question.passageId ? question.sectionId+'/'+question.passageId+'/'+question.before.length : normalized(questionContent(question)))).size,all.length);
   const key = q=>q.idiomWord || (q.type==='handwriting' ? q.answer : q.target);
-  const practiceWords = new Set(practice.flatMap(q=>parts(q).map(key)));
+  const practiceWords = new Set(practice.filter(q=>!q.practiceWord).flatMap(q=>parts(q).map(key)));
   for (const question of mock) assert(!practiceWords.has(key(question)),question.id);
   assert(practice.every(q=>q.gradeId==='1' && q.id.startsWith('k1-practice-')));
   assert(mock.every(q=>q.gradeId==='1' && q.id.startsWith('k1-mock1-')));
@@ -32,7 +34,7 @@ test('短縮模試の構成と独自配点を保持する',()=>{
   assert.equal(mock.reduce((sum,q)=>sum+points.get(q.sectionId),0),36);
   for (const question of [...practice,...mock]) {
     assert(points.has(question.sectionId));
-    assert.equal(question.set,1);
+    if (!question.practiceWord) assert.equal(question.set,1);
     assert(question.explanation);
     for (const part of parts(question)) {
       if (part.type==='reading-choice') {
@@ -87,7 +89,7 @@ test('1級完全形式は公開例に対応する9区分・130欄・200点で独
   const all = [...previous,...full];
   assert.equal(new Set(all.map(q=>q.id)).size,all.length);
   const term = q=>q.idiomWord || (q.type==='handwriting' ? q.answer : q.target);
-  const priorTerms = new Set(previous.flatMap(q=>parts(q).map(term)).filter(Boolean));
+  const priorTerms = new Set(previous.filter(q=>!q.practiceWord).flatMap(q=>parts(q).map(term)).filter(Boolean));
   const priorPrompts = new Set(previous.map(q=>normalized(questionContent(q))));
   for (const q of full) {
     assert.equal(q.gradeId,'1');
@@ -124,7 +126,7 @@ test('第2回は全130欄を独立して出題し、どの誤答も既存練習�
   const earlier = [...practice,...mock,...full];
   const identities = new Set(earlier.map(q=>q.id));
   const term = q=>q.idiomWord || (q.type==='handwriting' ? q.answer : q.target);
-  const vocabulary = new Set(earlier.flatMap(q=>parts(q).map(term)).filter(Boolean));
+  const vocabulary = new Set(earlier.filter(q=>!q.practiceWord).flatMap(q=>parts(q).map(term)).filter(Boolean));
   const prompts = new Set(earlier.map(q=>normalized(questionContent(q))));
   for (const q of second) {
     assert(!identities.has(q.id),q.id);
@@ -155,4 +157,48 @@ test('第2回は全130欄を独立して出題し、どの誤答も既存練習�
   assert.deepEqual(second.filter(q=>q.reviewKind==='国字').map(q=>q.answer),['雫','辷']);
   assert.deepEqual(second.find(q=>q.target==='暁闇').acceptedReadings,['あかつきやみ']);
   assert.deepEqual(second.find(q=>q.target==='掉尾').acceptedReadings,['ちょうび']);
+});
+
+test('第3回の130欄は短縮・第1回・第2回から独立し全欄に復習先がある',()=>{
+  const earlier=[...practice,...mock,...full,...second];
+  const term=q=>q.idiomWord || (q.type==='handwriting' ? q.answer : q.target);
+  const previousWords=new Set(earlier.filter(q=>!q.practiceWord).flatMap(q=>parts(q).map(term)).filter(Boolean));
+  const previousTexts=new Set(earlier.map(q=>normalized(questionContent(q))));
+  const inputs=[...earlier,...third];
+  assert.equal(new Set(inputs.map(q=>q.id)).size,inputs.length);
+  assert.equal(third.flatMap(parts).length,130);
+  for (const section of sections) {
+    assert.equal(third.filter(q=>q.sectionId===section.id).flatMap(parts).length,section.officialCount);
+  }
+  assert.equal(sections.reduce((sum,section)=>sum+section.officialCount*section.pointsPerQuestion,0),200);
+  for (const q of third) {
+    assert(!previousTexts.has(normalized(questionContent(q))),q.id);
+    assert(nextFormatQuestion(q,practice),q.id);
+    for (const part of parts(q)) {
+      assert(!previousWords.has(term(part)),q.id);
+      if (part.type==='handwriting') assert(!questionContent(part).includes(part.answer),q.id);
+      else assert.match(part.answer,/^[ぁ-ゖ]+$/u);
+    }
+  }
+  assert.deepEqual(third.filter(q=>q.reviewKind==='国字').map(q=>q.answer),['畑','鰯']);
+});
+
+test('一字対象の読みと書きを異なる独立例文で練習できる',()=>{
+  const legacy=practice.filter(q=>!q.practiceWord);
+  const direct=new Set(['reading','sentence-writing','onkun','ateji','article-read','article-write']);
+  const all=[...legacy,...mock,...full,...second,...third].filter(q=>direct.has(q.sectionId));
+  const pairs=Map.groupBy(pairedCharacters,q=>q.practiceWord);
+  assert.equal(pairs.size,122);
+  for (const q of all) {
+    const target=counterpartTarget(q);
+    if (!target) continue;
+    assert(pairs.has(target.character),q.id);
+    assert(counterpartPractice(target,practice),q.id);
+  }
+  for (const pair of pairs.values()) {
+    assert.equal(pair.length,2);
+    assert.notEqual(normalized(questionContent(pair[0])),normalized(questionContent(pair[1])));
+    assert.equal(counterpartPractice(counterpartTarget(pair[0]),practice),pair[1]);
+    assert.equal(counterpartPractice(counterpartTarget(pair[1]),practice),pair[0]);
+  }
 });

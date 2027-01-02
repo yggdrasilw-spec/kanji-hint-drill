@@ -5,10 +5,11 @@ import {questions as practice} from '../kanken1/practice-bank.mjs';
 import {questions as short} from '../kanken1/mock-bank.mjs';
 import {questions as first} from '../kanken1/full-bank.mjs';
 import {questions as second} from '../kanken1/full2-bank.mjs';
+import {questions as third} from '../kanken1/full3-bank.mjs';
 import {sections} from '../kanken1/build.mjs';
 import {nextFormatQuestion} from '../kanken1/practice-review.mjs';
 
-const banks = [['練習',practice],['短縮模試',short],['第1回',first],['第2回',second]];
+const banks = [['練習',practice],['短縮模試',short],['第1回',first],['第2回',second],['第3回',third]];
 const parts = question=>question.items || question.pair || [question];
 const kana = value=>String(value || '').normalize('NFC').trim();
 const compare = (a,b)=>a===b ? 0 : a<b ? -1 : 1;
