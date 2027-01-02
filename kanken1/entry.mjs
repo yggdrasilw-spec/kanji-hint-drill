@@ -9,7 +9,7 @@ const full = document.body.hasAttribute('data-kanken1-full');
 const number = Number(document.body.dataset.kanken1Full) || 1;
 try {
   const [bank,markup] = await Promise.all([
-    number === 3 ? import('./full3-bank.mjs') : number === 2 ? import('./full2-bank.mjs') : full ? import('./full-bank.mjs') : mock ? import('./mock-bank.mjs') : import('./practice-bank.mjs?v=specialist-round31'),
+    number === 3 ? import('./full3-bank.mjs') : number === 2 ? import('./full2-bank.mjs') : full ? import('./full-bank.mjs') : mock ? import('./mock-bank.mjs') : import('./practice-bank.mjs?v=specialist-round32'),
     fetch(new URL('../kanken/grade-page.html',import.meta.url)).then(response=>{
       if (!response.ok) throw Error('問題画面を読み込めませんでした。');
       return response.text();
@@ -79,13 +79,13 @@ try {
     loadWritingRecognizer:false,acceptedForms:{},printFixedMock:full,countPracticeParts:true,
     storageGrade:number > 1 ? '1-full-'+number : full ? '1-full' : undefined,
     mockReview:full ? async (question,recent)=>{
-      const practice = await import('./practice-bank.mjs?v=specialist-round31');
+      const practice = await import('./practice-bank.mjs?v=specialist-round32');
       return nextFormatQuestion(question,practice.questions,recent);
     } : undefined,
     characterReview:full || !mock ? question=>{
       const target=counterpartTarget(question);
       return target && {...target,load:async ()=>{
-        const practice=mock ? await import('./practice-bank.mjs?v=specialist-round31') : bank;
+        const practice=mock ? await import('./practice-bank.mjs?v=specialist-round32') : bank;
         return counterpartPractice(target,practice.questions);
       }};
     } : undefined,

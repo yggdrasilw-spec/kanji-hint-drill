@@ -10,6 +10,7 @@
 書き	与	よ	練習	k1-practice-specialist-w-r27-4e0e	比較3バンクに同技能語なし	—	—	—	—
 書き	丐	こ	練習	k1-practice-specialist-w-r14-4e10	比較3バンクに同技能語なし	—	—	—	—
 書き	丕	おお	練習	k1-practice-specialist-w-r14-4e15	比較3バンクに同技能語なし	—	—	—	—
+書き	世	せい	練習	k1-practice-specialist-w-r32-4e16	比較3バンクに同技能語なし	—	—	—	—
 書き	丗	みそ	練習	k1-practice-specialist-w-r19-4e17	比較3バンクに同技能語なし	—	—	—	—
 書き	丘	きゅう	練習	k1-practice-specialist-w-r27-4e18	比較3バンクに同技能語なし	—	—	—	—
 書き	両	りょう	練習	k1-practice-specialist-w-r31-4e21	比較3バンクに同技能語なし	—	—	—	—
@@ -30,6 +31,7 @@
 書き	乾	かん	練習	k1-practice-specialist-w-r26-4e7e	比較3バンクに同技能語なし	—	—	—	かわ・準1級・kp1-literacy2-onkun-04
 書き	亂	らん	練習	k1-practice-specialist-w-r21-4e82	比較3バンクに同技能語なし	—	—	—	—
 書き	了	りょう	練習	k1-practice-specialist-w-r30-4e86	比較3バンクに同技能語なし	—	—	—	—
+書き	争	そう	練習	k1-practice-specialist-w-r32-4e89	比較3バンクに同技能語なし	—	—	—	—
 書き	事	じ	練習	k1-practice-specialist-w-r31-4e8b	比較3バンクに同技能語なし	—	—	—	—
 書き	二	に	練習	k1-practice-specialist-w-r29-4e8c	比較3バンクに同技能語なし	—	—	—	—
 書き	于	ここ	練習	k1-practice-specialist-w-r17-4e8e	比較3バンクに同技能語なし	—	—	—	—
@@ -57,13 +59,18 @@
 書き	今	こん	練習	k1-practice-specialist-w-r29-4eca	比較3バンクに同技能語なし	—	—	—	—
 書き	介	かい	練習	k1-practice-specialist-w-r27-4ecb	比較3バンクに同技能語なし	—	—	—	—
 書き	仍	かさ	練習	k1-practice-specialist-w-r14-4ecd	比較3バンクに同技能語なし	—	—	—	—
+書き	仏	ぶつ	練習	k1-practice-specialist-w-r32-4ecf	比較3バンクに同技能語なし	—	—	—	—
 書き	仗	ほこ	練習	k1-practice-specialist-w-r14-4ed7	比較3バンクに同技能語なし	—	—	—	—
+書き	付	ふ	練習	k1-practice-specialist-w-r32-4ed8	比較3バンクに同技能語なし	—	—	—	つ・準2級・kp2-reading-r4-direct-4ed8
 書き	仞	ひろ	練習	k1-practice-specialist-w-r14-4ede	比較3バンクに同技能語なし	—	—	—	—
 書き	仟	かしら	練習	k1-practice-specialist-w-r14-4edf	比較3バンクに同技能語なし	—	—	—	—
 書き	代	たい	練習	k1-practice-specialist-w-r31-4ee3	比較3バンクに同技能語なし	—	—	—	か・準1級・kp1-usage2-onkun-01
+書き	令	れい	練習	k1-practice-specialist-w-r32-4ee4	下位バンク同語同読	2級	k2-sentence-writing-r3-direct-4ee4	—	れい・2級・k2-reading-r3-direct-4ee4
 書き	仭	ひろ	練習	k1-practice-specialist-w-r19-4eed	比較3バンクに同技能語なし	—	—	—	—
+書き	仮	か	練習	k1-practice-specialist-w-r32-4eee	比較3バンクに同技能語なし	—	—	—	—
 書き	仰	ぎょう	練習	k1-practice-specialist-w-r27-4ef0	下位バンク異読のみ	—	—	あお・準2級・kp2-sentence-writing-direct-review-4ef0	あお・準1級・kp1-reach-onkun-03
 書き	价	よ	練習	k1-practice-specialist-w-r19-4ef7	比較3バンクに同技能語なし	—	—	—	—
+書き	任	にん	練習	k1-practice-specialist-w-r32-4efb	比較3バンクに同技能語なし	—	—	—	まか・2級・k2-reading-r3-direct-4efb
 書き	企	き	練習	k1-practice-specialist-w-r28-4f01	下位バンク同語同読	準2級	kp2-sentence-writing-r5-direct-4f01	くわだ・2級・k2-sentence-writing-direct-review-4f01	き・準2級・kp2-reading-r5-direct-4f01／くわだ・準1級・kp1-horizon-onkun-01
 書き	伉	なら	練習	k1-practice-specialist-w-r15-4f09	比較3バンクに同技能語なし	—	—	—	—
 書き	伊	い	練習	k1-practice-specialist-w-r25-4f0a	比較3バンクに同技能語なし	—	—	—	—
@@ -113,9 +120,11 @@
 書き	侘	わび	練習	k1-practice-specialist-w-r10-4f98	比較3バンクに同技能語なし	—	—	—	—
 書き	依	い	練習	k1-practice-specialist-w-r27-4f9d	比較3バンクに同技能語なし	—	—	—	—
 書き	侠	きょう	練習	k1-practice-specialist-w-r23-4fa0	比較3バンクに同技能語なし	—	—	—	—
+書き	価	か	練習	k1-practice-specialist-w-r32-4fa1	比較3バンクに同技能語なし	—	—	—	—
 書き	侯	こう	練習	k1-practice-specialist-w-r30-4faf	下位バンク同語同読	準2級	kp2-sentence-writing-direct-finish-4faf	—	こう・準2級・kp2-reading-direct-finish-4faf
 書き	侵	しん	練習	k1-practice-specialist-w-r27-4fb5	下位バンク異読のみ	—	—	おか・準2級・kp2-sentence-writing-direct-review-4fb5	おか・準1級・kp1-readwrite-onkun-09
 書き	侶	りょ	練習	k1-practice-specialist-w-r24-4fb6	下位バンク同語同読	2級	k2-sentence-writing-new-direct-4fb6	—	りょ・2級・k2-reading-new-direct-4fb6
+書き	便	べん	練習	k1-practice-specialist-w-r32-4fbf	比較3バンクに同技能語なし	—	—	—	—
 書き	係留	けいりゅう	第1回	k1-full1-article-write-a1	下位バンク同語同読	準1級	kp1-characters-article-write-02	—	—
 書き	俎	まないた	練習	k1-practice-specialist-w-r4-v148	比較3バンクに同技能語なし	—	—	—	—
 書き	俎上	そじょう	練習	k1-practice-specialist-w-r4-v147	比較3バンクに同技能語なし	—	—	—	—
@@ -170,6 +179,7 @@
 書き	偕	とも	練習	k1-practice-specialist-w-r14-5055	比較3バンクに同技能語なし	—	—	—	—
 書き	偖	さて	練習	k1-practice-specialist-w-r10-5056	比較3バンクに同技能語なし	—	—	—	—
 書き	做	な	練習	k1-practice-specialist-w-r12-505a	比較3バンクに同技能語なし	—	—	—	—
+書き	停	てい	練習	k1-practice-specialist-w-r32-505c	比較3バンクに同技能語なし	—	—	—	—
 書き	健	けん	練習	k1-practice-specialist-w-r31-5065	比較3バンクに同技能語なし	—	—	—	—
 書き	偬	そう	練習	k1-practice-specialist-w-r18-506c	比較3バンクに同技能語なし	—	—	—	—
 書き	偲	しの	練習	k1-practice-pair-w-91	下位バンク異読のみ	—	—	シノ・準1級・kp1-coverage15-sentence-writing-45	—
@@ -193,6 +203,7 @@
 書き	僅	わず	練習	k1-practice-specialist-w-r25-50c5	下位バンク同語同読	2級	k2-sentence-writing-second-b-50c5	—	わず・2級・k2-reading-direct-finish-50c5
 書き	僉	みな	練習	k1-practice-specialist-w-r14-50c9	比較3バンクに同技能語なし	—	—	—	—
 書き	僊	せん	練習	k1-practice-specialist-w-r19-50ca	比較3バンクに同技能語なし	—	—	—	—
+書き	像	ぞう	練習	k1-practice-specialist-w-r32-50cf	比較3バンクに同技能語なし	—	—	—	—
 書き	僖	よろこ	練習	k1-practice-specialist-w-r14-50d6	比較3バンクに同技能語なし	—	—	—	—
 書き	僚	りょう	練習	k1-practice-specialist-w-r25-50da	下位バンク同語同読	準2級	kp2-sentence-writing-new-direct-50da	—	りょう・準2級・kp2-reading-new-direct-50da
 書き	僞	ぎ	練習	k1-practice-specialist-w-r21-50de	比較3バンクに同技能語なし	—	—	—	—
@@ -243,6 +254,7 @@
 書き	公	く	練習	k1-practice-specialist-w-r29-516c	比較3バンクに同技能語なし	—	—	—	—
 書き	六	りく	練習	k1-practice-specialist-w-r29-516d	比較3バンクに同技能語なし	—	—	—	—
 書き	共	きょう	練習	k1-practice-specialist-w-r31-5171	比較3バンクに同技能語なし	—	—	—	—
+書き	兵	へい	練習	k1-practice-specialist-w-r32-5175	比較3バンクに同技能語なし	—	—	—	—
 書き	具	ぐ	練習	k1-practice-specialist-w-r30-5177	比較3バンクに同技能語なし	—	—	—	—
 書き	典	てん	練習	k1-practice-specialist-w-r31-5178	比較3バンクに同技能語なし	—	—	—	つかさど・準1級・kp1-practice-extra-outside-01
 書き	兼	けん	練習	k1-practice-specialist-w-r27-517c	比較3バンクに同技能語なし	—	—	—	—
@@ -268,6 +280,7 @@
 書き	冱	こお	練習	k1-practice-specialist-w-r12-51b1	比較3バンクに同技能語なし	—	—	—	—
 書き	冴	さ	練習	k1-practice-specialist-w-r23-51b4	比較3バンクに同技能語なし	—	—	—	—
 書き	冶	や	練習	k1-practice-specialist-w-r25-51b6	下位バンク同語同読	2級	k2-sentence-writing-direct-finish-51b6	—	や・2級・k2-reading-direct-finish-51b6
+書き	冷	れい	練習	k1-practice-specialist-w-r32-51b7	比較3バンクに同技能語なし	—	—	—	—
 書き	冽	つめ	練習	k1-practice-specialist-w-r9-51bd	比較3バンクに同技能語なし	—	—	—	—
 書き	凅	こお	練習	k1-practice-specialist-w-r13-51c5	比較3バンクに同技能語なし	—	—	—	—
 書き	凌	りょう	練習	k1-practice-specialist-w-r26-51cc	比較3バンクに同技能語なし	—	—	—	—
@@ -294,6 +307,9 @@
 書き	刎頸	ふんけい	練習	k1-practice-specialist-w-r2-funkei	比較3バンクに同技能語なし	—	—	—	—
 書き	刑	けい	練習	k1-practice-specialist-w-r28-5211	下位バンク同語同読	準2級	kp2-sentence-writing-r4-direct-5211	—	けい・準2級・kp2-reading-r4-direct-5211
 書き	刔	えぐ	練習	k1-practice-specialist-w-r14-5214	比較3バンクに同技能語なし	—	—	—	—
+書き	判	ほう	練習	k1-practice-specialist-w-r32-5224	比較3バンクに同技能語なし	—	—	—	—
+書き	別	べつ	練習	k1-practice-specialist-w-r32-5225	比較3バンクに同技能語なし	—	—	—	—
+書き	利	り	練習	k1-practice-specialist-w-r32-5229	比較3バンクに同技能語なし	—	—	—	—
 書き	刪	けず	練習	k1-practice-specialist-w-r10-522a	比較3バンクに同技能語なし	—	—	—	—
 書き	刮	こそ	練習	k1-practice-specialist-w-r10-522e	比較3バンクに同技能語なし	—	—	—	—
 書き	到	とう	練習	k1-practice-specialist-w-r27-5230	比較3バンクに同技能語なし	—	—	—	—
@@ -325,16 +341,21 @@
 書き	劣	れっ	練習	k1-practice-specialist-w-r27-52a3	比較3バンクに同技能語なし	—	—	—	—
 書き	劬	つか	練習	k1-practice-specialist-w-r10-52ac	比較3バンクに同技能語なし	—	—	—	—
 書き	劭	つと	練習	k1-practice-specialist-w-r15-52ad	比較3バンクに同技能語なし	—	—	—	—
+書き	労	ろう	練習	k1-practice-specialist-w-r32-52b4	比較3バンクに同技能語なし	—	—	—	いたわ・準1級・kp1-format-round-onkun-01
 書き	劼	つつし	練習	k1-practice-specialist-w-r14-52bc	比較3バンクに同技能語なし	—	—	—	—
 書き	勁	つよ	練習	k1-practice-specialist-w-r14-52c1	比較3バンクに同技能語なし	—	—	—	—
+書き	勇	ゆう	練習	k1-practice-specialist-w-r32-52c7	比較3バンクに同技能語なし	—	—	—	—
+書き	勉	べん	練習	k1-practice-specialist-w-r32-52c9	比較3バンクに同技能語なし	—	—	—	—
 書き	勍	つよ	練習	k1-practice-specialist-w-r14-52cd	比較3バンクに同技能語なし	—	—	—	—
 書き	勒	きざ	練習	k1-practice-specialist-w-r16-52d2	比較3バンクに同技能語なし	—	—	—	—
 書き	動	どう	練習	k1-practice-specialist-w-r31-52d5	比較3バンクに同技能語なし	—	—	—	うご・2級・k2-reading-r3-direct-52d5
 書き	勗	きょく	練習	k1-practice-specialist-w-r20-52d7	比較3バンクに同技能語なし	—	—	—	—
 書き	勘	かん	練習	k1-practice-specialist-w-r30-52d8	比較3バンクに同技能語なし	—	—	—	かん・準2級・kp2-reading-r3-direct-52d8
+書き	務	む	練習	k1-practice-specialist-w-r32-52d9	比較3バンクに同技能語なし	—	—	—	—
 書き	勝	しょう	練習	k1-practice-specialist-w-r31-52dd	比較3バンクに同技能語なし	—	—	—	—
 書き	勞	ろう	練習	k1-practice-specialist-w-r21-52de	比較3バンクに同技能語なし	—	—	—	—
 書き	勠	あ	練習	k1-practice-specialist-w-r10-52e0	比較3バンクに同技能語なし	—	—	—	—
+書き	勢	せい	練習	k1-practice-specialist-w-r32-52e2	比較3バンクに同技能語なし	—	—	—	いきお・準2級・kp2-reading-r4-direct-52e2
 書き	勣	いさお	練習	k1-practice-specialist-w-r14-52e3	比較3バンクに同技能語なし	—	—	—	—
 書き	勦	た	練習	k1-practice-specialist-w-r14-52e6	比較3バンクに同技能語なし	—	—	—	—
 書き	勧	かん	練習	k1-practice-specialist-w-r27-52e7	比較3バンクに同技能語なし	—	—	—	すす・準2級・kp2-reading-r3-direct-52e7
@@ -343,6 +364,7 @@
 書き	勸	かん	練習	k1-practice-specialist-w-r21-52f8	比較3バンクに同技能語なし	—	—	—	—
 書き	勺	しゃく	練習	k1-practice-specialist-w-r23-52fa	比較3バンクに同技能語なし	—	—	—	しゃく・準1級・kp1-coverage12-reading-13
 書き	匁	もんめ	練習	k1-practice-kokuji-monme・k1-practice-pair-w-1	比較3バンクに同技能語なし	—	—	—	もんめ・準1級・kp1-nuance-reading-13
+書き	包	ほう	練習	k1-practice-specialist-w-r32-5305	比較3バンクに同技能語なし	—	—	—	—
 書き	匆	いそが	練習	k1-practice-specialist-w-r10-5306	比較3バンクに同技能語なし	—	—	—	—
 書き	匈	むね	練習	k1-practice-specialist-w-r17-5308	比較3バンクに同技能語なし	—	—	—	—
 書き	匍	は	練習	k1-practice-specialist-w-r10-530d	比較3バンクに同技能語なし	—	—	—	—
@@ -384,6 +406,7 @@
 書き	卿	きょう	練習	k1-practice-specialist-w-r24-537f	比較3バンクに同技能語なし	—	—	—	—
 書き	厖	あつ	練習	k1-practice-specialist-w-r12-5396	比較3バンクに同技能語なし	—	—	—	—
 書き	厘	りん	練習	k1-practice-specialist-w-r24-5398	比較3バンクに同技能語なし	—	—	—	—
+書き	厚	こう	練習	k1-practice-specialist-w-r32-539a	比較3バンクに同技能語なし	—	—	—	—
 書き	原	げん	練習	k1-practice-specialist-w-r29-539f	比較3バンクに同技能語なし	—	—	—	—
 書き	厠	かわや	練習	k1-practice-specialist-w-r19-53a0	比較3バンクに同技能語なし	—	—	—	—
 書き	厥	それ	練習	k1-practice-specialist-w-r14-53a5	比較3バンクに同技能語なし	—	—	—	—
@@ -405,6 +428,7 @@
 書き	叢	そう	練習	k1-practice-specialist-w-r24-53e2	比較3バンクに同技能語なし	—	—	—	くさむら・準1級・kp1-practice-extra-onkun-01
 書き	口	こう	練習	k1-practice-specialist-w-r29-53e3	比較3バンクに同技能語なし	—	—	—	—
 書き	古	こ	練習	k1-practice-specialist-w-r29-53e4	比較3バンクに同技能語なし	—	—	—	—
+書き	句	く	練習	k1-practice-specialist-w-r32-53e5	比較3バンクに同技能語なし	—	—	—	—
 書き	叨	みだ	練習	k1-practice-specialist-w-r12-53e8	比較3バンクに同技能語なし	—	—	—	—
 書き	叫	きょう	練習	k1-practice-specialist-w-r27-53eb	下位バンク異読のみ	—	—	さけ・準2級・kp2-sentence-writing-direct-review-53eb	さけ・準2級・kp2-reading-direct-review-53eb
 書き	召	しょう	練習	k1-practice-specialist-w-r27-53ec	比較3バンクに同技能語なし	—	—	—	—
@@ -439,6 +463,7 @@
 書き	吽	うん	練習	k1-practice-specialist-w-r19-543d	比較3バンクに同技能語なし	—	—	—	—
 書き	吾	われ	練習	k1-practice-specialist-w-r26-543e	比較3バンクに同技能語なし	—	—	—	—
 書き	呉	ご	練習	k1-practice-specialist-w-r25-5449	下位バンク同語同読	2級	k2-sentence-writing-r4-direct-5449	—	く・準1級・kp1-breadth4-onkun-03／ご・2級・k2-reading-r4-direct-5449
+書き	告	こく	練習	k1-practice-specialist-w-r32-544a	比較3バンクに同技能語なし	—	—	—	—
 書き	呎	ふぃーと	練習	k1-practice-specialist-w-r19-544e	比較3バンクに同技能語なし	—	—	—	—
 書き	呟	つぶや	練習	k1-practice-specialist-w-r10-545f	比較3バンクに同技能語なし	—	—	—	—
 書き	周	しゅう	練習	k1-practice-specialist-w-r25-5468	比較3バンクに同技能語なし	—	—	—	—
@@ -450,12 +475,14 @@
 書き	呶呶	どど	練習	k1-practice-specialist-w-r6-p059	比較3バンクに同技能語なし	—	—	—	—
 書き	呷	あお	練習	k1-practice-specialist-w-r14-5477	比較3バンクに同技能語なし	—	—	—	—
 書き	呻	うめ	練習	k1-practice-specialist-w-r2-umeku	比較3バンクに同技能語なし	—	—	—	—
+書き	命	めい	練習	k1-practice-specialist-w-r32-547d	比較3バンクに同技能語なし	—	—	—	—
 書き	咀	あじ	練習	k1-practice-specialist-w-r12-5480	比較3バンクに同技能語なし	—	—	—	—
 書き	咀嚼	そしゃく	第1回	k1-full1-write15	比較3バンクに同技能語なし	—	—	—	—
 書き	咄	しか	練習	k1-practice-specialist-w-r8-5484	比較3バンクに同技能語なし	—	—	—	—
 書き	咄嗟	とっさ	練習	k1-practice-specialist-w-r3-t066	比較3バンクに同技能語なし	—	—	—	—
 書き	咆	ほ	練習	k1-practice-specialist-w-r2-hoeru	比較3バンクに同技能語なし	—	—	—	—
 書き	咆哮	ほうこう	練習	k1-practice-specialist-w-r2-houkou	比較3バンクに同技能語なし	—	—	—	—
+書き	和	わ	練習	k1-practice-specialist-w-r32-548c	比較3バンクに同技能語なし	—	—	—	—
 書き	咎	とが	練習	k1-practice-specialist-w-r5-n133	比較3バンクに同技能語なし	—	—	—	—
 書き	咏	えい	練習	k1-practice-specialist-w-r20-548f	比較3バンクに同技能語なし	—	—	—	—
 書き	咐	ふ	練習	k1-practice-specialist-w-r17-5490	比較3バンクに同技能語なし	—	—	—	—
@@ -489,6 +516,7 @@
 書き	唐	とう	練習	k1-practice-specialist-w-r27-5510	比較3バンクに同技能語なし	—	—	—	—
 書き	唔	ご	練習	k1-practice-specialist-w-r18-5514	比較3バンクに同技能語なし	—	—	—	—
 書き	售	う	練習	k1-practice-specialist-w-r14-552e	比較3バンクに同技能語なし	—	—	—	—
+書き	唱	しょう	練習	k1-practice-specialist-w-r32-5531	比較3バンクに同技能語なし	—	—	—	とな・準1級・kp1-field-onkun-03
 書き	唳	れい	練習	k1-practice-specialist-w-r19-5533	比較3バンクに同技能語なし	—	—	—	—
 書き	唸	うな	練習	k1-practice-specialist-w-r2-unaru	比較3バンクに同技能語なし	—	—	—	—
 書き	唹	わら	練習	k1-practice-specialist-w-r19-5539	比較3バンクに同技能語なし	—	—	—	—
@@ -583,7 +611,10 @@
 書き	囓	かじ	練習	k1-practice-specialist-w-r20-56d3	比較3バンクに同技能語なし	—	—	—	—
 書き	四	し	練習	k1-practice-specialist-w-r29-56db	比較3バンクに同技能語なし	—	—	—	よ・2級・k2-reading-r4-direct-56db
 書き	回	かい	練習	k1-practice-specialist-w-r29-56de	比較3バンクに同技能語なし	—	—	—	まわ・2級・k2-reading-r4-direct-56de
+書き	因	いん	練習	k1-practice-specialist-w-r32-56e0	比較3バンクに同技能語なし	—	—	—	ちな・準1級・kp1-practice-extra-outside-08
+書き	団	だん	練習	k1-practice-specialist-w-r32-56e3	比較3バンクに同技能語なし	—	—	—	—
 書き	囮	おとり	練習	k1-practice-specialist-w-r19-56ee	比較3バンクに同技能語なし	—	—	—	—
+書き	囲	い	練習	k1-practice-specialist-w-r32-56f2	比較3バンクに同技能語なし	—	—	—	—
 書き	図	と	練習	k1-practice-specialist-w-r29-56f3	比較3バンクに同技能語なし	—	—	—	—
 書き	囹	ひとや	練習	k1-practice-specialist-w-r15-56f9	比較3バンクに同技能語なし	—	—	—	—
 書き	固	こ	練習	k1-practice-specialist-w-r31-56fa	比較3バンクに同技能語なし	—	—	—	—
@@ -604,11 +635,13 @@
 書き	圜	えん	練習	k1-practice-specialist-w-r20-571c	比較3バンクに同技能語なし	—	—	—	—
 書き	土	ど	練習	k1-practice-specialist-w-r29-571f	比較3バンクに同技能語なし	—	—	—	—
 書き	圦	いり	練習	k1-practice-specialist-w-r10-5726	比較3バンクに同技能語なし	—	—	—	—
+書き	圧	あっ	練習	k1-practice-specialist-w-r32-5727	比較3バンクに同技能語なし	—	—	—	—
 書き	圭	けい	練習	k1-practice-specialist-w-r22-572d	比較3バンクに同技能語なし	—	—	—	—
 書き	地	じ	練習	k1-practice-specialist-w-r29-5730	比較3バンクに同技能語なし	—	—	—	—
 書き	圻	さかい	練習	k1-practice-specialist-w-r10-573b	比較3バンクに同技能語なし	—	—	—	—
 書き	址	あと	練習	k1-practice-specialist-w-r14-5740	比較3バンクに同技能語なし	—	—	—	—
 書き	坂	さか	練習	k1-practice-specialist-w-r25-5742	比較3バンクに同技能語なし	—	—	—	—
+書き	均	きん	練習	k1-practice-specialist-w-r32-5747	比較3バンクに同技能語なし	—	—	—	—
 書き	坊	ぼう	練習	k1-practice-specialist-w-r27-574a	比較3バンクに同技能語なし	—	—	—	—
 書き	坎	あな	練習	k1-practice-specialist-w-r10-574e	比較3バンクに同技能語なし	—	—	—	—
 書き	坏	つき	練習	k1-practice-specialist-w-r13-574f	比較3バンクに同技能語なし	—	—	—	—
@@ -631,7 +664,9 @@
 書き	埒	らち	練習	k1-practice-specialist-w-r3-t149	比較3バンクに同技能語なし	—	—	—	—
 書き	埴	はに	練習	k1-practice-specialist-w-r24-57f4	比較3バンクに同技能語なし	—	—	—	—
 書き	執	しゅう	練習	k1-practice-specialist-w-r27-57f7	比較3バンクに同技能語なし	—	—	—	しゅう・準2級・kp2-reading-r3-direct-57f7／と・準1級・kp1-variety2-onkun-01
+書き	基	き	練習	k1-practice-specialist-w-r32-57fa	比較3バンクに同技能語なし	—	—	—	—
 書き	埼	さい	練習	k1-practice-specialist-w-r25-57fc	比較3バンクに同技能語なし	—	—	—	—
+書き	堂	どう	練習	k1-practice-specialist-w-r32-5802	比較3バンクに同技能語なし	—	—	—	—
 書き	堅	けん	練習	k1-practice-specialist-w-r26-5805	比較3バンクに同技能語なし	—	—	—	—
 書き	堊	しろつち	練習	k1-practice-specialist-w-r3-t151	比較3バンクに同技能語なし	—	—	—	—
 書き	堋	あずち	練習	k1-practice-specialist-w-r19-580b	比較3バンクに同技能語なし	—	—	—	—
@@ -643,6 +678,7 @@
 書き	堤	てい	練習	k1-practice-specialist-w-r25-5824	比較3バンクに同技能語なし	—	—	—	—
 書き	堯	ぎょう	練習	k1-practice-specialist-w-r22-582f	比較3バンクに同技能語なし	—	—	—	—
 書き	堰	せき	練習・第3回	k1-full3-article-write-a1・k1-practice-pair-w-114	比較3バンクに同技能語なし	—	—	—	せき・準1級・kp1-practice-next-onkun-05
+書き	報	ほう	練習	k1-practice-specialist-w-r32-5831	比較3バンクに同技能語なし	—	—	—	むく・準1級・kp1-practice4-onkun-03
 書き	場	じょう	練習	k1-practice-specialist-w-r29-5834	比較3バンクに同技能語なし	—	—	—	—
 書き	堺	さかい	練習	k1-practice-specialist-w-r24-583a	比較3バンクに同技能語なし	—	—	—	—
 書き	塊	かい	練習	k1-practice-specialist-w-r28-584a	下位バンク異読のみ	—	—	かたまり・準2級・kp2-sentence-writing-r5-direct-584a	かたまり・準2級・kp2-reading-r5-direct-584a
@@ -654,8 +690,10 @@
 書き	塙	はなわ	練習	k1-practice-specialist-w-r24-5859	下位バンク同語同読	準1級	kp1-coverage15-sentence-writing-07	—	—
 書き	填	てん	練習	k1-practice-specialist-w-r25-586b	下位バンク同語同読	2級	k2-sentence-writing-direct-finish-586b	—	てん・2級・k2-reading-direct-finish-586b
 書き	塹	ほり	練習	k1-practice-specialist-w-r14-5879	比較3バンクに同技能語なし	—	—	—	—
+書き	境	きょう	練習	k1-practice-specialist-w-r32-5883	比較3バンクに同技能語なし	—	—	—	—
 書き	墅	なや	練習	k1-practice-specialist-w-r14-5885	比較3バンクに同技能語なし	—	—	—	—
 書き	墓	はか	練習	k1-practice-specialist-w-r25-5893	比較3バンクに同技能語なし	—	—	—	—
+書き	増	ぞう	練習	k1-practice-specialist-w-r32-5897	比較3バンクに同技能語なし	—	—	—	—
 書き	墟	あと	練習	k1-practice-specialist-w-r10-589f	比較3バンクに同技能語なし	—	—	—	—
 書き	墳	ふん	練習	k1-practice-specialist-w-r25-58b3	比較3バンクに同技能語なし	—	—	—	—
 書き	墻	へい	練習	k1-practice-specialist-w-r20-58bb	比較3バンクに同技能語なし	—	—	—	—
@@ -674,6 +712,7 @@
 書き	壟	うね	練習	k1-practice-specialist-w-r10-58df	比較3バンクに同技能語なし	—	—	—	—
 書き	壤	じょう	練習	k1-practice-specialist-w-r21-58e4	比較3バンクに同技能語なし	—	—	—	—
 書き	壥	てん	練習	k1-practice-specialist-w-r20-58e5	比較3バンクに同技能語なし	—	—	—	—
+書き	士	し	練習	k1-practice-specialist-w-r32-58eb	比較3バンクに同技能語なし	—	—	—	—
 書き	壬	みずのえ	練習	k1-practice-specialist-w-r24-58ec	比較3バンクに同技能語なし	—	—	—	みずのえ・準1級・kp1-coverage12-reading-14
 書き	壯	そう	練習	k1-practice-specialist-w-r21-58ef	比較3バンクに同技能語なし	—	—	—	—
 書き	声	しょう	練習	k1-practice-specialist-w-r30-58f0	比較3バンクに同技能語なし	—	—	—	—
@@ -696,6 +735,7 @@
 書き	夫	ぷ	練習	k1-practice-specialist-w-r31-592b	比較3バンクに同技能語なし	—	—	—	—
 書き	夬	ゆがけ	練習	k1-practice-specialist-w-r10-592c	比較3バンクに同技能語なし	—	—	—	—
 書き	夭	わかじに	練習	k1-practice-specialist-w-r12-592d	比較3バンクに同技能語なし	—	—	—	—
+書き	失	しっ	練習	k1-practice-specialist-w-r32-5931	比較3バンクに同技能語なし	—	—	—	—
 書き	夲	とう	練習	k1-practice-specialist-w-r19-5932	比較3バンクに同技能語なし	—	—	—	—
 書き	夷	えみし	練習	k1-practice-specialist-w-r22-5937	比較3バンクに同技能語なし	—	—	—	—
 書き	夸	ほこ	練習	k1-practice-specialist-w-r14-5938	比較3バンクに同技能語なし	—	—	—	—
@@ -730,6 +770,7 @@
 書き	妣	なきはは	練習	k1-practice-specialist-w-r10-59a3	比較3バンクに同技能語なし	—	—	—	—
 書き	妨	ぼう	練習	k1-practice-specialist-w-r30-59a8	比較3バンクに同技能語なし	—	—	—	さまた・準1級・kp1-field2-onkun-01
 書き	妲	だつ	練習	k1-practice-specialist-w-r18-59b2	比較3バンクに同技能語なし	—	—	—	—
+書き	妻	さい	練習	k1-practice-specialist-w-r32-59bb	比較3バンクに同技能語なし	—	—	—	—
 書き	姆	うば	練習	k1-practice-specialist-w-r10-59c6	比較3バンクに同技能語なし	—	—	—	—
 書き	姐	あね	練習	k1-practice-specialist-w-r22-59d0	下位バンク異読のみ	—	—	ねえ・準1級・kp1-coverage13-sentence-writing-04	—
 書き	姓	せい	練習	k1-practice-specialist-w-r27-59d3	比較3バンクに同技能語なし	—	—	—	—
@@ -762,6 +803,7 @@
 書き	婉	しとやか	練習	k1-practice-specialist-w-r8-5a49	比較3バンクに同技能語なし	—	—	—	—
 書き	婚	こん	練習	k1-practice-specialist-w-r27-5a5a	比較3バンクに同技能語なし	—	—	—	—
 書き	婢	はしため	練習	k1-practice-specialist-w-r14-5a62	比較3バンクに同技能語なし	—	—	—	—
+書き	婦	ふ	練習	k1-practice-specialist-w-r32-5a66	比較3バンクに同技能語なし	—	—	—	—
 書き	婪	むさぼ	練習	k1-practice-specialist-w-r8-5a6a	比較3バンクに同技能語なし	—	—	—	—
 書き	婬	たわむ	練習	k1-practice-specialist-w-r15-5a6c	比較3バンクに同技能語なし	—	—	—	—
 書き	婿	むこ	練習	k1-practice-specialist-w-r28-5a7f	比較3バンクに同技能語なし	—	—	—	—
@@ -837,8 +879,10 @@
 書き	宿	しゅく	練習	k1-practice-specialist-w-r31-5bbf	比較3バンクに同技能語なし	—	—	—	—
 書き	寂	せき	練習	k1-practice-specialist-w-r27-5bc2	比較3バンクに同技能語なし	—	—	—	—
 書き	寃	えん	練習	k1-practice-specialist-w-r20-5bc3	比較3バンクに同技能語なし	—	—	—	—
+書き	寄	き	練習	k1-practice-specialist-w-r32-5bc4	比較3バンクに同技能語なし	—	—	—	—
 書き	寅	とら	練習	k1-practice-specialist-w-r25-5bc5	下位バンク同語同読	準1級	kp1-meaning-sentence-writing-03	—	—
 書き	寇	かたき	練習	k1-practice-specialist-w-r14-5bc7	比較3バンクに同技能語なし	—	—	—	—
+書き	富	ふ	練習	k1-practice-specialist-w-r32-5bcc	比較3バンクに同技能語なし	—	—	—	—
 書き	寐	ね	練習	k1-practice-specialist-w-r14-5bd0	比較3バンクに同技能語なし	—	—	—	—
 書き	寒	かん	練習	k1-practice-specialist-w-r30-5bd2	比較3バンクに同技能語なし	—	—	—	—
 書き	寓	ぐう	練習	k1-practice-specialist-w-r25-5bd3	比較3バンクに同技能語なし	—	—	—	—
@@ -855,6 +899,7 @@
 書き	寫	しゃ	練習	k1-practice-specialist-w-r21-5beb	比較3バンクに同技能語なし	—	—	—	—
 書き	寰	かん	練習	k1-practice-specialist-w-r18-5bf0	比較3バンクに同技能語なし	—	—	—	—
 書き	寺	じ	練習	k1-practice-specialist-w-r29-5bfa	比較3バンクに同技能語なし	—	—	—	—
+書き	対	たい	練習	k1-practice-specialist-w-r32-5bfe	比較3バンクに同技能語なし	—	—	—	—
 書き	寿	じゅ	練習	k1-practice-specialist-w-r28-5bff	下位バンク同語同読	準2級	kp2-sentence-writing-r5-direct-5bff	—	じゅ・準2級・kp2-reading-r5-direct-5bff
 書き	封	ふう	練習	k1-practice-specialist-w-r30-5c01	下位バンク同語同読	2級	k2-sentence-writing-direct-review-5c01	—	ふう・2級・k2-reading-direct-review-5c01
 書き	將	しょう	練習	k1-practice-specialist-w-r21-5c07	比較3バンクに同技能語なし	—	—	—	—
@@ -862,6 +907,7 @@
 書き	尉	い	練習	k1-practice-specialist-w-r30-5c09	下位バンク同語同読	準2級	kp2-sentence-writing-direct-finish-5c09	—	い・準2級・kp2-reading-direct-finish-5c09
 書き	尋	じん	練習	k1-practice-specialist-w-r27-5c0b	下位バンク異読のみ	—	—	たず・準2級・kp2-sentence-writing-direct-review-5c0b	たず・準2級・kp2-reading-direct-review-5c0b
 書き	對	たい	練習	k1-practice-specialist-w-r21-5c0d	比較3バンクに同技能語なし	—	—	—	—
+書き	導	どう	練習	k1-practice-specialist-w-r32-5c0e	比較3バンクに同技能語なし	—	—	—	みちび・準1級・kp1-consolidation-onkun-03
 書き	小	しょう	練習	k1-practice-specialist-w-r31-5c0f	比較3バンクに同技能語なし	—	—	—	—
 書き	少	しょう	練習	k1-practice-specialist-w-r29-5c11	比較3バンクに同技能語なし	—	—	—	すく・2級・k2-reading-r5-direct-5c11
 書き	尠	すく	練習	k1-practice-specialist-w-r10-5c20	比較3バンクに同技能語なし	—	—	—	—
@@ -873,6 +919,7 @@
 書き	尾	び	練習	k1-practice-specialist-w-r27-5c3e	比較3バンクに同技能語なし	—	—	—	—
 書き	尿	にょう	練習	k1-practice-specialist-w-r30-5c3f	比較3バンクに同技能語なし	—	—	—	—
 書き	屁	へ	練習	k1-practice-specialist-w-r15-5c41	比較3バンクに同技能語なし	—	—	—	—
+書き	居	きょ	練習	k1-practice-specialist-w-r32-5c45	比較3バンクに同技能語なし	—	—	—	—
 書き	屆	とど	練習	k1-practice-specialist-w-r21-5c46	比較3バンクに同技能語なし	—	—	—	—
 書き	屈	くっ	練習	k1-practice-specialist-w-r27-5c48	比較3バンクに同技能語なし	—	—	—	かが・準1級・kp1-depth4-onkun-07
 書き	屋	おく	練習	k1-practice-specialist-w-r30-5c4b	比較3バンクに同技能語なし	—	—	—	—
@@ -880,6 +927,7 @@
 書き	屏	びょう	練習	k1-practice-specialist-w-r24-5c4f	比較3バンクに同技能語なし	—	—	—	—
 書き	屑	くず	練習	k1-practice-specialist-w-r22-5c51	比較3バンクに同技能語なし	—	—	—	—
 書き	屓	き	練習	k1-practice-specialist-w-r19-5c53	比較3バンクに同技能語なし	—	—	—	—
+書き	属	しょく	練習	k1-practice-specialist-w-r32-5c5e	比較3バンクに同技能語なし	—	—	—	—
 書き	屬	ぞく	練習	k1-practice-specialist-w-r21-5c6c	比較3バンクに同技能語なし	—	—	—	—
 書き	山	さん	練習	k1-practice-specialist-w-r29-5c71	比較3バンクに同技能語なし	—	—	—	—
 書き	屶	なた	練習	k1-practice-specialist-w-r17-5c76	比較3バンクに同技能語なし	—	—	—	—
@@ -955,6 +1003,7 @@
 書き	巷	こう	練習	k1-practice-specialist-w-r26-5df7	比較3バンクに同技能語なし	—	—	—	—
 書き	巽	たつみ	練習	k1-practice-specialist-w-r25-5dfd	比較3バンクに同技能語なし	—	—	—	—
 書き	市	し	練習	k1-practice-specialist-w-r29-5e02	比較3バンクに同技能語なし	—	—	—	—
+書き	布	ふ	練習	k1-practice-specialist-w-r32-5e03	比較3バンクに同技能語なし	—	—	—	—
 書き	帆	ぱん	練習	k1-practice-specialist-w-r30-5e06	比較3バンクに同技能語なし	—	—	—	—
 書き	帆桁	ほげた	第1回	k1-full1-article-write-a5	下位バンク同語同読	準1級	kp1-literate-sentence-writing-10	—	—
 書き	帑	かねぐら	練習	k1-practice-specialist-w-r20-5e11	比較3バンクに同技能語なし	—	—	—	—
@@ -962,10 +1011,13 @@
 書き	帚	ほうき	練習	k1-practice-specialist-w-r14-5e1a	比較3バンクに同技能語なし	—	—	—	—
 書き	帛	しろぎぬ	練習	k1-practice-specialist-w-r10-5e1b	比較3バンクに同技能語なし	—	—	—	—
 書き	帝	てい	練習	k1-practice-specialist-w-r30-5e1d	比較3バンクに同技能語なし	—	—	—	—
+書き	師	し	練習	k1-practice-specialist-w-r32-5e2b	比較3バンクに同技能語なし	—	—	—	—
 書き	帰	き	練習	k1-practice-specialist-w-r29-5e30	比較3バンクに同技能語なし	—	—	—	—
+書き	帳	ちょう	練習	k1-practice-specialist-w-r32-5e33	比較3バンクに同技能語なし	—	—	—	—
 書き	帶	たい	練習	k1-practice-specialist-w-r20-5e36	比較3バンクに同技能語なし	—	—	—	—
 書き	帷	とばり	練習	k1-practice-specialist-w-r4-v067	比較3バンクに同技能語なし	—	—	—	—
 書き	帷子	かたびら	練習	k1-practice-specialist-w-r4-v064	比較3バンクに同技能語なし	—	—	—	—
+書き	常	じょう	練習	k1-practice-specialist-w-r32-5e38	比較3バンクに同技能語なし	—	—	—	—
 書き	帽	ぼう	練習	k1-practice-specialist-w-r27-5e3d	比較3バンクに同技能語なし	—	—	—	—
 書き	幀	てい	練習	k1-practice-specialist-w-r18-5e40	比較3バンクに同技能語なし	—	—	—	—
 書き	幃	とばり	練習	k1-practice-specialist-w-r12-5e43	比較3バンクに同技能語なし	—	—	—	—
@@ -991,9 +1043,12 @@
 書き	広	こう	練習	k1-practice-specialist-w-r29-5e83	比較3バンクに同技能語なし	—	—	—	—
 書き	庇	ひさし	練習	k1-practice-format-article-write-smith-hisashi・k1-practice-pair-w-4	下位バンク異読のみ	—	—	かば・準1級・kp1-longform-sentence-writing-37	ひさし・準1級・kp1-practice-next-reading-24
 書き	床	しょう	練習	k1-practice-specialist-w-r27-5e8a	比較3バンクに同技能語なし	—	—	—	—
+書き	序	じょ	練習	k1-practice-specialist-w-r32-5e8f	比較3バンクに同技能語なし	—	—	—	じょ・2級・k2-reading-r4-direct-5e8f
+書き	底	てい	練習	k1-practice-specialist-w-r32-5e95	比較3バンクに同技能語なし	—	—	—	—
 書き	庖	ほう	練習	k1-practice-specialist-w-r23-5e96	比較3バンクに同技能語なし	—	—	—	—
 書き	店	たな	練習	k1-practice-specialist-w-r29-5e97	比較3バンクに同技能語なし	—	—	—	—
 書き	庚	かのえ	練習	k1-practice-specialist-w-r22-5e9a	比較3バンクに同技能語なし	—	—	—	かのえ・準1級・kp1-coverage12-reading-15
+書き	府	ふ	練習	k1-practice-specialist-w-r32-5e9c	比較3バンクに同技能語なし	—	—	—	—
 書き	庠	まなびや	練習	k1-practice-specialist-w-r10-5ea0	比較3バンクに同技能語なし	—	—	—	—
 書き	度	ど	練習	k1-practice-specialist-w-r31-5ea6	比較3バンクに同技能語なし	—	—	—	—
 書き	庫	く	練習	k1-practice-specialist-w-r30-5eab	比較3バンクに同技能語なし	—	—	—	—
@@ -1027,6 +1082,7 @@
 書き	建	こん	練習	k1-practice-specialist-w-r31-5efa	比較3バンクに同技能語なし	—	—	—	た・準1級・kp1-extension-onkun-05
 書き	廻	まわ	練習	k1-practice-specialist-w-r23-5efb	比較3バンクに同技能語なし	—	—	—	—
 書き	廿	にじゅう	練習	k1-practice-specialist-w-r26-5eff	比較3バンクに同技能語なし	—	—	—	—
+書き	弁	べん	練習	k1-practice-specialist-w-r32-5f01	比較3バンクに同技能語なし	—	—	—	わきま・準1級・kp1-meaning-onkun-13
 書き	弄	もてあそ	練習	k1-practice-pair-w-46	下位バンク同語同読	2級	k2-sentence-writing-first-b-5f04	—	もてあそ・準1級・kp1-breadth-onkun-12
 書き	弉	じょう	練習	k1-practice-specialist-w-r20-5f09	比較3バンクに同技能語なし	—	—	—	—
 書き	弋	いぐるみ	練習	k1-practice-specialist-w-r10-5f0b	比較3バンクに同技能語なし	—	—	—	—
@@ -1046,6 +1102,7 @@
 書き	弭	ゆはず	練習	k1-practice-specialist-w-r8-5f2d	比較3バンクに同技能語なし	—	—	—	—
 書き	弯	わん	練習	k1-practice-specialist-w-r24-5f2f	比較3バンクに同技能語なし	—	—	—	—
 書き	弱	じゃっ	練習	k1-practice-specialist-w-r29-5f31	比較3バンクに同技能語なし	—	—	—	—
+書き	張	ちょう	練習	k1-practice-specialist-w-r32-5f35	比較3バンクに同技能語なし	—	—	—	は・準1級・kp1-depth4-onkun-06
 書き	強	きょう	練習	k1-practice-specialist-w-r29-5f37	比較3バンクに同技能語なし	—	—	—	—
 書き	弸	ほう	練習	k1-practice-specialist-w-r20-5f38	比較3バンクに同技能語なし	—	—	—	—
 書き	弾	だん	練習	k1-practice-specialist-w-r27-5f3e	比較3バンクに同技能語なし	—	—	—	ひ・準1級・kp1-forms3-onkun-01
@@ -1068,6 +1125,7 @@
 書き	役	やく	練習	k1-practice-specialist-w-r31-5f79	比較3バンクに同技能語なし	—	—	—	—
 書き	彼	ひ	練習	k1-practice-specialist-w-r27-5f7c	比較3バンクに同技能語なし	—	—	—	—
 書き	彿	ふつ	練習	k1-practice-specialist-w-r18-5f7f	比較3バンクに同技能語なし	—	—	—	—
+書き	往	おう	練習	k1-practice-specialist-w-r32-5f80	比較3バンクに同技能語なし	—	—	—	—
 書き	征	せい	練習	k1-practice-specialist-w-r26-5f81	比較3バンクに同技能語なし	—	—	—	—
 書き	徂	ゆ	練習	k1-practice-specialist-w-r10-5f82	比較3バンクに同技能語なし	—	—	—	—
 書き	径	けい	練習	k1-practice-specialist-w-r31-5f84	比較3バンクに同技能語なし	—	—	—	みち・準1級・kp1-format-final-article-read-05
@@ -1078,11 +1136,13 @@
 書き	徐	じょ	練習	k1-practice-specialist-w-r24-5f90	下位バンク同語同読	準2級	kp2-sentence-writing-r5-direct-5f90	—	おもむろ・準1級・kp1-depth5-onkun-04／じょ・準2級・kp2-reading-r5-direct-5f90
 書き	徑	けい	練習	k1-practice-specialist-w-r20-5f91	比較3バンクに同技能語なし	—	—	—	—
 書き	徒	と	練習	k1-practice-specialist-w-r31-5f92	比較3バンクに同技能語なし	—	—	—	あだ・準1級・kp1-practice-outside-01／と・2級・k2-reading-r4-direct-5f92
+書き	得	とく	練習	k1-practice-specialist-w-r32-5f97	比較3バンクに同技能語なし	—	—	—	—
 書き	徘	さまよ	練習	k1-practice-specialist-w-r17-5f98	比較3バンクに同技能語なし	—	—	—	—
 書き	徙	うつ	練習	k1-practice-specialist-w-r17-5f99	比較3バンクに同技能語なし	—	—	—	—
 書き	從	じゅう	練習	k1-practice-specialist-w-r20-5f9e	比較3バンクに同技能語なし	—	—	—	—
 書き	御	ぎょ	練習	k1-practice-specialist-w-r27-5fa1	比較3バンクに同技能語なし	—	—	—	—
 書き	徨	さまよ	練習	k1-practice-specialist-w-r10-5fa8	比較3バンクに同技能語なし	—	—	—	—
+書き	復	ふっ	練習	k1-practice-specialist-w-r32-5fa9	比較3バンクに同技能語なし	—	—	—	—
 書き	循	じゅん	練習	k1-practice-specialist-w-r30-5faa	下位バンク同語同読	2級	k2-sentence-writing-r5-direct-5faa	—	じゅん・2級・k2-reading-r5-direct-5faa
 書き	徭	よう	練習	k1-practice-specialist-w-r19-5fad	比較3バンクに同技能語なし	—	—	—	—
 書き	微	び	練習	k1-practice-specialist-w-r27-5fae	比較3バンクに同技能語なし	—	—	—	—
@@ -1093,9 +1153,12 @@
 書き	心	しん	練習	k1-practice-specialist-w-r29-5fc3	比較3バンクに同技能語なし	—	—	—	—
 書き	忌	き	練習	k1-practice-specialist-w-r28-5fcc	比較3バンクに同技能語なし	—	—	—	い・準1級・kp1-field-onkun-02
 書き	忖	はか	練習	k1-practice-specialist-w-r8-5fd6	比較3バンクに同技能語なし	—	—	—	—
+書き	志	し	練習	k1-practice-specialist-w-r32-5fd7	比較3バンクに同技能語なし	—	—	—	—
 書き	忙	ぼう	練習	k1-practice-specialist-w-r27-5fd9	比較3バンクに同技能語なし	—	—	—	—
+書き	応	おう	練習	k1-practice-specialist-w-r32-5fdc	比較3バンクに同技能語なし	—	—	—	まさ・準1級・kp1-practice-extra-outside-07
 書き	忝	かたじけな	練習	k1-practice-specialist-w-r11-5fdd	比較3バンクに同技能語なし	—	—	—	—
 書き	忤	さか	練習	k1-practice-specialist-w-r11-5fe4	比較3バンクに同技能語なし	—	—	—	—
+書き	快	かい	練習	k1-practice-specialist-w-r32-5feb	比較3バンクに同技能語なし	—	—	—	—
 書き	忰	せがれ	練習	k1-practice-specialist-w-r20-5ff0	比較3バンクに同技能語なし	—	—	—	—
 書き	忱	まこと	練習	k1-practice-specialist-w-r13-5ff1	比較3バンクに同技能語なし	—	—	—	—
 書き	忸	な	練習	k1-practice-specialist-w-r17-5ff8	比較3バンクに同技能語なし	—	—	—	—
@@ -1118,6 +1181,7 @@
 書き	怡	よろこ	練習	k1-practice-specialist-w-r13-6021	比較3バンクに同技能語なし	—	—	—	—
 書き	急	きゅう	練習	k1-practice-specialist-w-r30-6025	下位バンク異読のみ	—	—	いそ・2級・k2-sentence-writing-r3-direct-6025	いそ・2級・k2-reading-r3-direct-6025
 書き	怦	ほう	練習	k1-practice-specialist-w-r18-6026	比較3バンクに同技能語なし	—	—	—	—
+書き	性	しょう	練習	k1-practice-specialist-w-r32-6027	比較3バンクに同技能語なし	—	—	—	—
 書き	怨	うら	練習	k1-practice-specialist-w-r25-6028	下位バンク異読のみ	—	—	おん・2級・k2-sentence-writing-direct-finish-6028	おん・2級・k2-reading-direct-finish-6028
 書き	怩	は	練習	k1-practice-specialist-w-r17-6029	比較3バンクに同技能語なし	—	—	—	—
 書き	怪	け	練習	k1-practice-specialist-w-r28-602a	下位バンク異読のみ	—	—	あや・準2級・kp2-sentence-writing-r5-direct-602a	あや・準2級・kp2-reading-r5-direct-602a
@@ -1176,6 +1240,7 @@
 書き	悶	もん	練習	k1-practice-specialist-w-r26-60b6	比較3バンクに同技能語なし	—	—	—	—
 書き	悸	き	練習	k1-practice-specialist-w-r19-60b8	比較3バンクに同技能語なし	—	—	—	—
 書き	悽	かな	練習	k1-practice-specialist-w-r17-60bd	比較3バンクに同技能語なし	—	—	—	—
+書き	情	じょう	練習	k1-practice-specialist-w-r32-60c5	比較3バンクに同技能語なし	—	—	—	—
 書き	惆	いた	練習	k1-practice-specialist-w-r9-60c6	比較3バンクに同技能語なし	—	—	—	—
 書き	惆悵	ちゅうちょう	練習	k1-practice-specialist-w-r3-t005	比較3バンクに同技能語なし	—	—	—	—
 書き	惇	じゅん	練習	k1-practice-specialist-w-r24-60c7	比較3バンクに同技能語なし	—	—	—	—
@@ -1220,6 +1285,7 @@
 書き	慇懃	いんぎん	練習	k1-practice-specialist-w-r6-p076	比較3バンクに同技能語なし	—	—	—	—
 書き	慈	じ	練習	k1-practice-specialist-w-r28-6148	比較3バンクに同技能語なし	—	—	—	—
 書き	慊	あきた	練習	k1-practice-specialist-w-r11-614a	比較3バンクに同技能語なし	—	—	—	—
+書き	態	たい	練習	k1-practice-specialist-w-r32-614b	比較3バンクに同技能語なし	—	—	—	—
 書き	慌	こう	練習	k1-practice-specialist-w-r28-614c	下位バンク異読のみ	—	—	あわ・準2級・kp2-sentence-writing-r3-direct-614c	あわ・準2級・kp2-reading-r3-direct-614c
 書き	慍	いか	練習	k1-practice-specialist-w-r5-n153	比較3バンクに同技能語なし	—	—	—	—
 書き	慎	しん	練習	k1-practice-specialist-w-r27-614e	比較3バンクに同技能語なし	—	—	—	つつし・準1級・kp1-extension-onkun-02
@@ -1356,6 +1422,7 @@
 書き	拔	ばつ	練習	k1-practice-specialist-w-r20-62d4	比較3バンクに同技能語なし	—	—	—	—
 書き	拗	こじ	練習	k1-practice-pair-w-53	比較3バンクに同技能語なし	—	—	—	—
 書き	拘	こう	練習	k1-practice-specialist-w-r28-62d8	下位バンク同語同読	準2級	kp2-sentence-writing-r5-direct-62d8	—	こう・準2級・kp2-reading-r5-direct-62d8
+書き	招	しょう	練習	k1-practice-specialist-w-r32-62db	下位バンク異読のみ	—	—	まね・準2級・kp2-sentence-writing-r5-direct-62db	まね・準2級・kp2-onkun-r4-exam-2
 書き	拜	はい	練習	k1-practice-specialist-w-r20-62dc	比較3バンクに同技能語なし	—	—	—	—
 書き	拠	きょ	練習	k1-practice-specialist-w-r26-62e0	比較3バンクに同技能語なし	—	—	—	—
 書き	拮	はたら	練習	k1-practice-specialist-w-r11-62ee	比較3バンクに同技能語なし	—	—	—	—
@@ -1384,6 +1451,7 @@
 書き	捶	う	練習	k1-practice-specialist-w-r17-6376	比較3バンクに同技能語なし	—	—	—	—
 書き	掀	かか	練習	k1-practice-specialist-w-r17-6380	比較3バンクに同技能語なし	—	—	—	—
 書き	掃	そう	練習	k1-practice-specialist-w-r30-6383	下位バンク異読のみ	—	—	は・2級・k2-sentence-writing-direct-review-6383	は・2級・k2-reading-direct-review-6383
+書き	授	じゅ	練習	k1-practice-specialist-w-r32-6388	比較3バンクに同技能語なし	—	—	—	—
 書き	掉	ふ	練習	k1-practice-specialist-w-r11-6389	比較3バンクに同技能語なし	—	—	—	—
 書き	掌	しょう	練習	k1-practice-specialist-w-r28-638c	下位バンク同語同読	準2級	kp2-sentence-writing-r5-direct-638c	—	しょう・準2級・kp2-reading-r5-direct-638c／たなごころ・準1級・kp1-formats-outside-01／つかさど・準1級・kp1-mastery-onkun-04
 書き	掎	ひ	練習	k1-practice-specialist-w-r11-638e	比較3バンクに同技能語なし	—	—	—	—
@@ -1393,6 +1461,7 @@
 書き	掟	おきて	練習	k1-practice-specialist-w-r11-639f	比較3バンクに同技能語なし	—	—	—	—
 書き	掠	かす	練習	k1-practice-specialist-w-r23-63a0	比較3バンクに同技能語なし	—	—	—	—
 書き	掣	ひ	練習	k1-practice-specialist-w-r17-63a3	比較3バンクに同技能語なし	—	—	—	—
+書き	接	せっ	練習	k1-practice-specialist-w-r32-63a5	比較3バンクに同技能語なし	—	—	—	せつ・準2級・kp2-reading-r4-direct-63a5
 書き	控	こう	練習	k1-practice-specialist-w-r28-63a7	下位バンク異読のみ	—	—	ひか・準2級・kp2-sentence-writing-r4-direct-63a7	ひか・準2級・kp2-reading-r4-direct-63a7
 書き	措	そ	練習	k1-practice-specialist-w-r28-63aa	比較3バンクに同技能語なし	—	—	—	そ・準2級・kp2-reading-r3-direct-63aa
 書き	掫	よまわり	練習	k1-practice-specialist-w-r11-63ab	比較3バンクに同技能語なし	—	—	—	—
@@ -1403,6 +1472,7 @@
 書き	揆	はか	練習	k1-practice-specialist-w-r17-63c6	比較3バンクに同技能語なし	—	—	—	—
 書き	揉	ため	練習	k1-practice-specialist-w-r12-63c9	比較3バンクに同技能語なし	—	—	—	—
 書き	描	びょう	練習	k1-practice-specialist-w-r27-63cf	下位バンク異読のみ	—	—	えが・準2級・kp2-sentence-writing-direct-review-63cf	えが・準2級・kp2-reading-direct-review-63cf
+書き	提	てい	練習	k1-practice-specialist-w-r32-63d0	比較3バンクに同技能語なし	—	—	—	さ・準2級・kp2-reading-r4-direct-63d0
 書き	插	そう	練習	k1-practice-specialist-w-r20-63d2	比較3バンクに同技能語なし	—	—	—	—
 書き	揚	よう	練習	k1-practice-specialist-w-r30-63da	下位バンク異読のみ	—	—	あ・2級・k2-sentence-writing-direct-review-63da	あ・準1級・kp1-precision-onkun-02
 書き	換	かん	練習	k1-practice-specialist-w-r28-63db	下位バンク異読のみ	—	—	か・準2級・kp2-sentence-writing-r4-direct-63db	か・準2級・kp2-reading-r4-direct-63db
@@ -1412,6 +1482,7 @@
 書き	援	えん	練習	k1-practice-specialist-w-r27-63f4	比較3バンクに同技能語なし	—	—	—	えん・準2級・kp2-reading-r3-direct-63f4
 書き	揶	からか	練習	k1-practice-specialist-w-r11-63f6	比較3バンクに同技能語なし	—	—	—	—
 書き	搆	かま	練習	k1-practice-specialist-w-r20-6406	比較3バンクに同技能語なし	—	—	—	—
+書き	損	そん	練習	k1-practice-specialist-w-r32-640d	比較3バンクに同技能語なし	—	—	—	—
 書き	搏	はばた	練習	k1-practice-specialist-w-r17-640f	比較3バンクに同技能語なし	—	—	—	—
 書き	搓	よ	練習	k1-practice-specialist-w-r17-6413	比較3バンクに同技能語なし	—	—	—	—
 書き	搖	よう	練習	k1-practice-specialist-w-r20-6416	比較3バンクに同技能語なし	—	—	—	—
@@ -1474,6 +1545,8 @@
 書き	收	しゅう	練習	k1-practice-specialist-w-r20-6536	比較3バンクに同技能語なし	—	—	—	—
 書き	攻	こう	練習	k1-practice-specialist-w-r27-653b	比較3バンクに同技能語なし	—	—	—	せ・準1級・kp1-context4-onkun-03
 書き	放	ほう	練習	k1-practice-specialist-w-r31-653e	下位バンク異読のみ	—	—	はな・2級・k2-sentence-writing-r3-direct-653e	はな・2級・k2-reading-r3-direct-653e
+書き	政	しょう	練習	k1-practice-specialist-w-r32-653f	比較3バンクに同技能語なし	—	—	—	—
+書き	故	こ	練習	k1-practice-specialist-w-r32-6545	下位バンク同語同読	準2級	kp2-sentence-writing-r3-direct-6545	—	こ・準2級・kp2-reading-r3-direct-6545
 書き	效	こう	練習	k1-practice-specialist-w-r20-6548	比較3バンクに同技能語なし	—	—	—	—
 書き	敍	じょ	練習	k1-practice-specialist-w-r24-654d	比較3バンクに同技能語なし	—	—	—	—
 書き	敏	びん	練習	k1-practice-specialist-w-r27-654f	比較3バンクに同技能語なし	—	—	—	—
@@ -1486,6 +1559,7 @@
 書き	散	さん	練習	k1-practice-specialist-w-r31-6563	比較3バンクに同技能語なし	—	—	—	ち・準1級・kp1-precision2-onkun-04
 書き	数	すう	練習	k1-practice-specialist-w-r29-6570	比較3バンクに同技能語なし	—	—	—	しばしば・準1級・kp1-practice-next-outside-08
 書き	敲	たた	練習	k1-practice-specialist-w-r11-6572	比較3バンクに同技能語なし	—	—	—	—
+書き	整	せい	練習	k1-practice-specialist-w-r32-6574	比較3バンクに同技能語なし	—	—	—	—
 書き	敷	ふ	練習	k1-practice-specialist-w-r27-6577	下位バンク異読のみ	—	—	し・準2級・kp2-sentence-writing-direct-review-6577	し・準2級・kp2-reading-direct-review-6577
 書き	數	すう	練習	k1-practice-specialist-w-r20-6578	比較3バンクに同技能語なし	—	—	—	—
 書き	斂	おさ	練習	k1-practice-pair-w-56	比較3バンクに同技能語なし	—	—	—	—
@@ -1494,6 +1568,7 @@
 書き	斎	さい	練習	k1-practice-specialist-w-r30-658e	下位バンク同語同読	2級	k2-sentence-writing-r5-direct-658e	—	さい・2級・k2-reading-r5-direct-658e
 書き	斐	ひ	練習	k1-practice-specialist-w-r22-6590	比較3バンクに同技能語なし	—	—	—	—
 書き	斑	まだら	練習・第3回	k1-full3-w09・k1-practice-pair-w-101	下位バンク異読のみ	—	—	はん・2級・k2-sentence-writing-direct-finish-6591	はん・2級・k2-reading-direct-finish-6591／まだら・準1級・kp1-breadth-article-read-05／むら・準1級・kp1-breadth-article-read-05
+書き	料	りょう	練習	k1-practice-specialist-w-r32-6599	比較3バンクに同技能語なし	—	—	—	—
 書き	斛	ます	練習	k1-practice-specialist-w-r15-659b	比較3バンクに同技能語なし	—	—	—	—
 書き	斜	しゃ	練習	k1-practice-specialist-w-r27-659c	比較3バンクに同技能語なし	—	—	—	—
 書き	斟	く	練習	k1-practice-specialist-w-r11-659f	比較3バンクに同技能語なし	—	—	—	—
@@ -1520,6 +1595,7 @@
 書き	旛	はた	練習	k1-practice-specialist-w-r13-65db	比較3バンクに同技能語なし	—	—	—	—
 書き	既	き	練習	k1-practice-specialist-w-r28-65e2	下位バンク同語同読	準2級	kp2-sentence-writing-r5-direct-65e2	—	き・準2級・kp2-reading-r5-direct-65e2
 書き	日	にっ	練習	k1-practice-specialist-w-r29-65e5	比較3バンクに同技能語なし	—	—	—	—
+書き	旧	きゅう	練習	k1-practice-specialist-w-r32-65e7	下位バンク同語同読	2級	k2-sentence-writing-r3-direct-65e7	—	—
 書き	旨	し	練習	k1-practice-specialist-w-r27-65e8	比較3バンクに同技能語なし	—	—	—	—
 書き	早	そう	練習	k1-practice-specialist-w-r29-65e9	比較3バンクに同技能語なし	—	—	—	—
 書き	旬	じゅん	練習	k1-practice-specialist-w-r27-65ec	比較3バンクに同技能語なし	—	—	—	—
@@ -1533,6 +1609,7 @@
 書き	昊	そら	練習	k1-practice-specialist-w-r15-660a	比較3バンクに同技能語なし	—	—	—	—
 書き	明	めい	練習	k1-practice-specialist-w-r30-660e	比較3バンクに同技能語なし	—	—	—	あ・準2級・kp2-reading-r4-direct-660e
 書き	昏	こん	練習	k1-practice-specialist-w-r23-660f	比較3バンクに同技能語なし	—	—	—	—
+書き	易	えき	練習	k1-practice-specialist-w-r32-6613	比較3バンクに同技能語なし	—	—	—	—
 書き	昜	あ	練習	k1-practice-specialist-w-r11-661c	比較3バンクに同技能語なし	—	—	—	—
 書き	星	せい	練習	k1-practice-specialist-w-r29-661f	比較3バンクに同技能語なし	—	—	—	—
 書き	春	しゅん	練習	k1-practice-specialist-w-r29-6625	比較3バンクに同技能語なし	—	—	—	—
@@ -1595,12 +1672,14 @@
 書き	書	しょ	練習	k1-practice-specialist-w-r29-66f8	比較3バンクに同技能語なし	—	—	—	—
 書き	曼	なが	練習	k1-practice-specialist-w-r14-66fc	比較3バンクに同技能語なし	—	—	—	—
 書き	替	たい	練習	k1-practice-specialist-w-r27-66ff	比較3バンクに同技能語なし	—	—	—	か・準2級・kp2-reading-r5-direct-66ff
+書き	最	さい	練習	k1-practice-specialist-w-r32-6700	比較3バンクに同技能語なし	—	—	—	もっと・準2級・kp2-reading-r4-direct-6700
 書き	會	かい	練習	k1-practice-specialist-w-r21-6703	比較3バンクに同技能語なし	—	—	—	—
 書き	月	げっ	練習	k1-practice-specialist-w-r29-6708	比較3バンクに同技能語なし	—	—	—	—
 書き	有	う	練習	k1-practice-specialist-w-r31-6709	比較3バンクに同技能語なし	—	—	—	—
 書き	服	ふく	練習	k1-practice-specialist-w-r31-670d	比較3バンクに同技能語なし	—	—	—	—
 書き	朏	みかづき	練習	k1-practice-specialist-w-r9-670f	比較3バンクに同技能語なし	—	—	—	—
 書き	朔	さく	練習	k1-practice-specialist-w-r23-6714	比較3バンクに同技能語なし	—	—	—	—
+書き	望	ぼう	練習	k1-practice-specialist-w-r32-671b	比較3バンクに同技能語なし	—	—	—	—
 書き	朝	ちょう	練習	k1-practice-specialist-w-r29-671d	比較3バンクに同技能語なし	—	—	—	—
 書き	朞	ひとまわり	練習	k1-practice-specialist-w-r9-671e	比較3バンクに同技能語なし	—	—	—	—
 書き	期	き	練習	k1-practice-specialist-w-r30-671f	比較3バンクに同技能語なし	—	—	—	き・準2級・kp2-reading-r4-direct-671f
@@ -1609,6 +1688,7 @@
 書き	朧	おぼろ	練習	k1-practice-specialist-w-r15-6727	比較3バンクに同技能語なし	—	—	—	—
 書き	木	ぼく	練習	k1-practice-specialist-w-r29-6728	比較3バンクに同技能語なし	—	—	—	—
 書き	木槿	むくげ	練習	k1-practice-specialist-w-r3-t046	比較3バンクに同技能語なし	—	—	—	—
+書き	末	まつ	練習	k1-practice-specialist-w-r32-672b	比較3バンクに同技能語なし	—	—	—	—
 書き	本	ほん	練習	k1-practice-specialist-w-r29-672c	比較3バンクに同技能語なし	—	—	—	—
 書き	朮	おけら	練習	k1-practice-specialist-w-r15-672e	比較3バンクに同技能語なし	—	—	—	—
 書き	朱	しゅ	練習	k1-practice-specialist-w-r26-6731	比較3バンクに同技能語なし	—	—	—	—
@@ -1628,6 +1708,7 @@
 書き	杞憂	きゆう	練習	k1-practice-specialist-w-r3-t024	比較3バンクに同技能語なし	—	—	—	—
 書き	束	そく	練習	k1-practice-specialist-w-r31-675f	比較3バンクに同技能語なし	—	—	—	—
 書き	杠	こう	練習	k1-practice-specialist-w-r24-6760	比較3バンクに同技能語なし	—	—	—	—
+書き	条	じょう	練習	k1-practice-specialist-w-r32-6761	比較3バンクに同技能語なし	—	—	—	—
 書き	杣	そま	練習	k1-practice-specialist-w-soma	比較3バンクに同技能語なし	—	—	—	—
 書き	来	らい	練習	k1-practice-specialist-w-r30-6765	比較3バンクに同技能語なし	—	—	—	—
 書き	杪	こずえ	練習	k1-practice-specialist-w-r6-p035	比較3バンクに同技能語なし	—	—	—	—
@@ -1647,6 +1728,7 @@
 書き	枌	そぎ	練習	k1-practice-specialist-w-r9-678c	比較3バンクに同技能語なし	—	—	—	—
 書き	林	りん	練習	k1-practice-specialist-w-r29-6797	比較3バンクに同技能語なし	—	—	—	—
 書き	果	か	練習	k1-practice-specialist-w-r31-679c	下位バンク異読のみ	—	—	は・2級・k2-sentence-writing-r3-direct-679c	は・2級・k2-reading-r3-direct-679c
+書き	枝	し	練習	k1-practice-specialist-w-r32-679d	比較3バンクに同技能語なし	—	—	—	えだ・準2級・kp2-reading-r4-direct-679d
 書き	枡	ます	練習	k1-practice-specialist-w-r6-p126	比較3バンクに同技能語なし	—	—	—	—
 書き	枯	こ	練習	k1-practice-specialist-w-r27-67af	比較3バンクに同技能語なし	—	—	—	か・準1級・kp1-lexical4-onkun-06
 書き	枳	からたち	練習	k1-practice-specialist-w-r9-67b3	比較3バンクに同技能語なし	—	—	—	—
@@ -1670,7 +1752,10 @@
 書き	柬	てがみ	練習	k1-practice-specialist-w-r11-67ec	比較3バンクに同技能語なし	—	—	—	—
 書き	柮	とつ	練習	k1-practice-specialist-w-r18-67ee	比較3バンクに同技能語なし	—	—	—	—
 書き	柯	え	練習	k1-practice-specialist-w-r9-67ef	比較3バンクに同技能語なし	—	—	—	—
+書き	柱	ちゅう	練習	k1-practice-specialist-w-r32-67f1	比較3バンクに同技能語なし	—	—	—	—
+書き	査	さ	練習	k1-practice-specialist-w-r32-67fb	比較3バンクに同技能語なし	—	—	—	—
 書き	柿	かき	練習	k1-practice-specialist-w-r24-67ff	下位バンク同語同読	2級	k2-sentence-writing-first-a-67ff	—	かき・2級・k2-reading-first-a-67ff
+書き	栄	えい	練習	k1-practice-specialist-w-r32-6804	比較3バンクに同技能語なし	—	—	—	—
 書き	栖	す	練習	k1-practice-specialist-w-r24-6816	比較3バンクに同技能語なし	—	—	—	—
 書き	栗	くり	練習	k1-practice-specialist-w-r24-6817	下位バンク同語同読	準1級	kp1-practice-next-article-write-04	—	—
 書き	栞	しおり	練習	k1-practice-specialist-w-r5-n087	比較3バンクに同技能語なし	—	—	—	—
@@ -1680,6 +1765,7 @@
 書き	栫	ふさ	練習	k1-practice-specialist-w-r9-682b	比較3バンクに同技能語なし	—	—	—	—
 書き	栲	たえ	練習	k1-practice-specialist-w-r15-6832	比較3バンクに同技能語なし	—	—	—	—
 書き	根	こん	練習	k1-practice-specialist-w-r31-6839	比較3バンクに同技能語なし	—	—	—	—
+書き	格	かく	練習	k1-practice-specialist-w-r32-683c	比較3バンクに同技能語なし	—	—	—	—
 書き	桀	けつ	練習	k1-practice-specialist-w-r20-6840	比較3バンクに同技能語なし	—	—	—	—
 書き	桂	かつら	練習	k1-practice-specialist-w-r22-6842	比較3バンクに同技能語なし	—	—	—	—
 書き	桃	とう	練習	k1-practice-specialist-w-r27-6843	比較3バンクに同技能語なし	—	—	—	—
@@ -1688,6 +1774,7 @@
 書き	桎梏	しっこく	第2回	k1-full2-w14	比較3バンクに同技能語なし	—	—	—	—
 書き	桑	そう	練習	k1-practice-specialist-w-r30-6851	比較3バンクに同技能語なし	—	—	—	—
 書き	桙	ほこ	練習	k1-practice-specialist-w-r10-6859	比較3バンクに同技能語なし	—	—	—	—
+書き	桜	おう	練習	k1-practice-specialist-w-r32-685c	比較3バンクに同技能語なし	—	—	—	—
 書き	桴	いかだ	練習	k1-practice-specialist-w-r15-6874	比較3バンクに同技能語なし	—	—	—	—
 書き	桶	おけ	練習	k1-practice-specialist-w-r22-6876	下位バンク同語同読	準1級	kp1-practice-sentence-writing-05	—	—
 書き	桷	たるき	練習	k1-practice-specialist-w-r11-6877	比較3バンクに同技能語なし	—	—	—	—
@@ -1844,6 +1931,7 @@
 書き	權	けん	練習	k1-practice-specialist-w-r20-6b0a	比較3バンクに同技能語なし	—	—	—	—
 書き	欒	まる	練習	k1-practice-specialist-w-r15-6b12	比較3バンクに同技能語なし	—	—	—	—
 書き	欖	らん	練習	k1-practice-specialist-w-r18-6b16	比較3バンクに同技能語なし	—	—	—	—
+書き	次	じ	練習	k1-practice-specialist-w-r32-6b21	比較3バンクに同技能語なし	—	—	—	—
 書き	欧	おう	練習	k1-practice-specialist-w-r28-6b27	下位バンク同語同読	準2級	kp2-sentence-writing-r5-direct-6b27	—	おう・準2級・kp2-reading-r5-direct-6b27
 書き	欷	すすりな	練習	k1-practice-specialist-w-r15-6b37	比較3バンクに同技能語なし	—	—	—	—
 書き	欸	ああ	練習	k1-practice-specialist-w-r15-6b38	比較3バンクに同技能語なし	—	—	—	—
@@ -1866,6 +1954,7 @@
 書き	止	し	練習	k1-practice-specialist-w-r29-6b62	比較3バンクに同技能語なし	—	—	—	と・2級・k2-reading-r3-direct-6b62
 書き	正	せい	練習	k1-practice-specialist-w-r29-6b63	比較3バンクに同技能語なし	—	—	—	ただ・2級・k2-reading-r4-direct-6b63
 書き	此	ここ	練習	k1-practice-specialist-w-r23-6b64	比較3バンクに同技能語なし	—	—	—	—
+書き	武	ぶ	練習	k1-practice-specialist-w-r32-6b66	比較3バンクに同技能語なし	—	—	—	—
 書き	歩	あゆ	練習	k1-practice-specialist-w-r29-6b69	比較3バンクに同技能語なし	—	—	—	—
 書き	歪	ゆが	練習	k1-practice-specialist-w-r23-6b6a	比較3バンクに同技能語なし	—	—	—	—
 書き	歯	し	練習	k1-practice-specialist-w-r31-6b6f	比較3バンクに同技能語なし	—	—	—	—
@@ -1889,12 +1978,14 @@
 書き	殲	ほろ	練習	k1-practice-specialist-w-r8-6bb2	比較3バンクに同技能語なし	—	—	—	—
 書き	殴	おう	練習	k1-practice-specialist-w-r28-6bb4	下位バンク異読のみ	—	—	なぐ・準2級・kp2-sentence-writing-r5-direct-6bb4	なぐ・準2級・kp2-reading-r5-direct-6bb4
 書き	殷	にぎ	練習	k1-practice-specialist-w-r11-6bb7	比較3バンクに同技能語なし	—	—	—	—
+書き	殺	せっ	練習	k1-practice-specialist-w-r32-6bba	比較3バンクに同技能語なし	—	—	—	—
 書き	殼	かく	練習	k1-practice-specialist-w-r21-6bbc	比較3バンクに同技能語なし	—	—	—	—
 書き	殿	でん	練習	k1-practice-specialist-w-r26-6bbf	比較3バンクに同技能語なし	—	—	—	—
 書き	毀	き	練習	k1-practice-specialist-w-r21-6bc0	下位バンク同語同読	2級	k2-sentence-writing-direct-finish-6bc0	—	き・2級・k2-reading-direct-finish-6bc0
 書き	毆	おう	練習	k1-practice-specialist-w-r22-6bc6	比較3バンクに同技能語なし	—	—	—	—
 書き	毋	なか	練習	k1-practice-specialist-w-r11-6bcb	比較3バンクに同技能語なし	—	—	—	—
 書き	母	ぼ	練習	k1-practice-specialist-w-r30-6bcd	比較3バンクに同技能語なし	—	—	—	—
+書き	毒	どく	練習	k1-practice-specialist-w-r32-6bd2	比較3バンクに同技能語なし	—	—	—	—
 書き	毛	もう	練習	k1-practice-specialist-w-r30-6bdb	比較3バンクに同技能語なし	—	—	—	—
 書き	毟	むし	練習	k1-practice-pair-w-60	比較3バンクに同技能語なし	—	—	—	—
 書き	毫	わず	練習	k1-practice-specialist-w-r11-6beb	比較3バンクに同技能語なし	—	—	—	—
@@ -1908,6 +1999,7 @@
 書き	氣	き	練習	k1-practice-specialist-w-r21-6c23	比較3バンクに同技能語なし	—	—	—	—
 書き	水	すい	練習	k1-practice-specialist-w-r29-6c34	比較3バンクに同技能語なし	—	—	—	—
 書き	氷	ひょう	練習	k1-practice-specialist-w-r31-6c37	比較3バンクに同技能語なし	—	—	—	—
+書き	永	えい	練習	k1-practice-specialist-w-r32-6c38	比較3バンクに同技能語なし	—	—	—	—
 書き	求	ぐ	練習	k1-practice-specialist-w-r31-6c42	下位バンク異読のみ	—	—	もと・2級・k2-sentence-writing-r3-direct-6c42	もと・2級・k2-reading-r3-direct-6c42
 書き	汎	はん	練習	k1-practice-specialist-w-r24-6c4e	下位バンク同語同読	2級	k2-sentence-writing-direct-finish-6c4e	—	はん・2級・k2-reading-direct-finish-6c4e
 書き	汕	あみ	練習	k1-practice-specialist-w-r12-6c55	比較3バンクに同技能語なし	—	—	—	—
@@ -1936,6 +2028,7 @@
 書き	沢	たく	練習	k1-practice-specialist-w-r27-6ca2	比較3バンクに同技能語なし	—	—	—	—
 書き	沮	はば	練習	k1-practice-specialist-w-r15-6cae	比較3バンクに同技能語なし	—	—	—	—
 書き	沱	だ	練習	k1-practice-specialist-w-r18-6cb1	比較3バンクに同技能語なし	—	—	—	—
+書き	河	か	練習	k1-practice-specialist-w-r32-6cb3	比較3バンクに同技能語なし	—	—	—	—
 書き	油	ゆう	練習	k1-practice-specialist-w-r31-6cb9	比較3バンクに同技能語なし	—	—	—	—
 書き	沼	ぬま	練習	k1-practice-specialist-w-r27-6cbc	比較3バンクに同技能語なし	—	—	—	—
 書き	沽	こ	練習	k1-practice-specialist-w-r24-6cbd	比較3バンクに同技能語なし	—	—	—	—
@@ -1945,6 +2038,7 @@
 書き	泅	およ	練習	k1-practice-specialist-w-r5-n167	比較3バンクに同技能語なし	—	—	—	—
 書き	泊	ぱく	練習	k1-practice-specialist-w-r27-6cca	比較3バンクに同技能語なし	—	—	—	—
 書き	泓	ふち	練習	k1-practice-specialist-w-r9-6cd3	比較3バンクに同技能語なし	—	—	—	—
+書き	法	ほう	練習	k1-practice-specialist-w-r32-6cd5	比較3バンクに同技能語なし	—	—	—	—
 書き	泗	なみだ	練習	k1-practice-specialist-w-r15-6cd7	比較3バンクに同技能語なし	—	—	—	—
 書き	泛	うか	練習	k1-practice-specialist-w-r15-6cdb	比較3バンクに同技能語なし	—	—	—	—
 書き	泝	さかのぼ	練習	k1-practice-specialist-w-r15-6cdd	比較3バンクに同技能語なし	—	—	—	—
@@ -1976,6 +2070,7 @@
 書き	浩瀚	こうかん	練習	k1-practice-specialist-w-r2-koukan	比較3バンクに同技能語なし	—	—	—	—
 書き	浪	ろう	練習	k1-practice-specialist-w-r30-6d6a	比較3バンクに同技能語なし	—	—	—	—
 書き	浮	ふ	練習	k1-practice-specialist-w-r27-6d6e	比較3バンクに同技能語なし	—	—	—	—
+書き	浴	よく	練習	k1-practice-specialist-w-r32-6d74	比較3バンクに同技能語なし	—	—	—	—
 書き	海	かい	練習	k1-practice-specialist-w-r29-6d77	比較3バンクに同技能語なし	—	—	—	—
 書き	浸	しん	練習	k1-practice-specialist-w-r27-6d78	下位バンク異読のみ	—	—	ひた・準2級・kp2-sentence-writing-r3-direct-6d78	ひた・準1級・kp1-depth5-onkun-05
 書き	浹	うるお	練習	k1-practice-specialist-w-r10-6d79	比較3バンクに同技能語なし	—	—	—	—
@@ -1986,6 +2081,7 @@
 書き	涕	なみだ	練習	k1-practice-specialist-w-r8-6d95	比較3バンクに同技能語なし	—	—	—	—
 書き	涕泣	ていきゅう	練習	k1-practice-specialist-w-teikyuu	比較3バンクに同技能語なし	—	—	—	—
 書き	涙	るい	練習	k1-practice-specialist-w-r27-6d99	比較3バンクに同技能語なし	—	—	—	—
+書き	液	えき	練習	k1-practice-specialist-w-r32-6db2	比較3バンクに同技能語なし	—	—	—	—
 書き	涵	ひた	練習	k1-practice-specialist-w-r15-6db5	比較3バンクに同技能語なし	—	—	—	—
 書き	涵養	かんよう	練習	k1-practice-specialist-w-r2-kanyou	比較3バンクに同技能語なし	—	—	—	—
 書き	涸	か	練習	k1-practice-specialist-w-r2-kareru2	比較3バンクに同技能語なし	—	—	—	—
@@ -2004,6 +2100,7 @@
 書き	深	しん	練習	k1-practice-specialist-w-r31-6df1	比較3バンクに同技能語なし	—	—	—	—
 書き	淳	じゅん	練習	k1-practice-specialist-w-r24-6df3	比較3バンクに同技能語なし	—	—	—	—
 書き	淵	えん	練習	k1-practice-specialist-w-r25-6df5	比較3バンクに同技能語なし	—	—	—	ふち・準1級・kp1-contextual-article-read-04
+書き	混	こん	練習	k1-practice-specialist-w-r32-6df7	比較3バンクに同技能語なし	—	—	—	—
 書き	淹	ひた	練習	k1-practice-specialist-w-r9-6df9	比較3バンクに同技能語なし	—	—	—	—
 書き	淺	せん	練習	k1-practice-specialist-w-r21-6dfa	比較3バンクに同技能語なし	—	—	—	—
 書き	添	てん	練習	k1-practice-specialist-w-r27-6dfb	下位バンク異読のみ	—	—	そ・準2級・kp2-sentence-writing-direct-review-6dfb	そ・準1級・kp1-application-onkun-03
@@ -2012,6 +2109,7 @@
 書き	渕	ふち	練習	k1-practice-specialist-w-r23-6e15	比較3バンクに同技能語なし	—	—	—	—
 書き	渙	と	練習	k1-practice-specialist-w-r9-6e19	比較3バンクに同技能語なし	—	—	—	—
 書き	渚	なぎさ	練習	k1-practice-specialist-w-r24-6e1a	比較3バンクに同技能語なし	—	—	—	—
+書き	減	げん	練習	k1-practice-specialist-w-r32-6e1b	比較3バンクに同技能語なし	—	—	—	—
 書き	渝	か	練習	k1-practice-specialist-w-r11-6e1d	比較3バンクに同技能語なし	—	—	—	—
 書き	渟	た	練習	k1-practice-specialist-w-r11-6e1f	比較3バンクに同技能語なし	—	—	—	—
 書き	渠	きょ	練習	k1-practice-specialist-w-r22-6e20	比較3バンクに同技能語なし	—	—	—	—
@@ -2038,8 +2136,10 @@
 書き	湯	とう	練習	k1-practice-specialist-w-r31-6e6f	比較3バンクに同技能語なし	—	—	—	—
 書き	湲	かん	練習	k1-practice-specialist-w-r18-6e72	比較3バンクに同技能語なし	—	—	—	—
 書き	湿	しつ	練習	k1-practice-specialist-w-r30-6e7f	比較3バンクに同技能語なし	—	—	—	—
+書き	満	まん	練習	k1-practice-specialist-w-r32-6e80	比較3バンクに同技能語なし	—	—	—	—
 書き	溂	らつ	練習	k1-practice-specialist-w-r19-6e82	比較3バンクに同技能語なし	—	—	—	—
 書き	溏	いけ	練習	k1-practice-specialist-w-r15-6e8f	比較3バンクに同技能語なし	—	—	—	—
+書き	準	じゅん	練習	k1-practice-specialist-w-r32-6e96	比較3バンクに同技能語なし	—	—	—	なぞら・準1級・kp1-practice-next-outside-10
 書き	溘	たちまち	練習	k1-practice-specialist-w-r9-6e98	比較3バンクに同技能語なし	—	—	—	—
 書き	溜	た	練習	k1-practice-specialist-w-r25-6e9c	比較3バンクに同技能語なし	—	—	—	—
 書き	溟	うみ	練習	k1-practice-specialist-w-r15-6e9f	比較3バンクに同技能語なし	—	—	—	—
@@ -2068,10 +2168,12 @@
 書き	滸	ほとり	練習	k1-practice-specialist-w-r15-6ef8	比較3バンクに同技能語なし	—	—	—	—
 書き	滾	たぎ	練習	k1-practice-pair-w-63	比較3バンクに同技能語なし	—	—	—	—
 書き	滿	まん	練習	k1-practice-specialist-w-r21-6eff	比較3バンクに同技能語なし	—	—	—	—
+書き	漁	ぎょ	練習	k1-practice-specialist-w-r32-6f01	比較3バンクに同技能語なし	—	—	—	—
 書き	漂	ひょう	練習	k1-practice-specialist-w-r30-6f02	下位バンク異読のみ	—	—	ただよ・2級・k2-sentence-writing-direct-review-6f02	ただよ・2級・k2-reading-direct-review-6f02
 書き	漏	ろう	練習	k1-practice-specialist-w-r30-6f0f	下位バンク異読のみ	—	—	も・2級・k2-sentence-writing-direct-review-6f0f	も・2級・k2-reading-direct-review-6f0f
 書き	漑	がい	練習	k1-practice-specialist-w-r23-6f11	比較3バンクに同技能語なし	—	—	—	—
 書き	漓	したた	練習	k1-practice-specialist-w-r15-6f13	比較3バンクに同技能語なし	—	—	—	—
+書き	演	えん	練習	k1-practice-specialist-w-r32-6f14	比較3バンクに同技能語なし	—	—	—	—
 書き	演繹	えんえき	練習	k1-practice-specialist-w-r2-eneki	比較3バンクに同技能語なし	—	—	—	—
 書き	漕	こ	練習	k1-practice-specialist-w-r24-6f15	比較3バンクに同技能語なし	—	—	—	—
 書き	漢	かん	練習	k1-practice-specialist-w-r30-6f22	比較3バンクに同技能語なし	—	—	—	—
@@ -2081,6 +2183,7 @@
 書き	漲	みなぎ	練習	k1-practice-specialist-w-r15-6f32	比較3バンクに同技能語なし	—	—	—	—
 書き	漾	ただよ	練習	k1-practice-specialist-w-r15-6f3e	比較3バンクに同技能語なし	—	—	—	—
 書き	漿	しる	練習	k1-practice-specialist-w-r15-6f3f	比較3バンクに同技能語なし	—	—	—	—
+書き	潔	けつ	練習	k1-practice-specialist-w-r32-6f54	比較3バンクに同技能語なし	—	—	—	—
 書き	潘	しろみず	練習	k1-practice-specialist-w-r15-6f58	比較3バンクに同技能語なし	—	—	—	—
 書き	潛	せん	練習	k1-practice-specialist-w-r21-6f5b	比較3バンクに同技能語なし	—	—	—	—
 書き	潜	せん	練習	k1-practice-specialist-w-r28-6f5c	下位バンク異読のみ	—	—	もぐ・準2級・kp2-sentence-writing-r5-direct-6f5c	せん・2級・k2-reading-r4-direct-6f5c／ひそ・準1級・kp1-meaning-onkun-18／もぐ・準2級・kp2-reading-r5-direct-6f5c
@@ -2155,6 +2258,7 @@
 書き	灯籠	とうろう	第3回	k1-full3-article-write-b4	比較3バンクに同技能語なし	—	—	—	—
 書き	灸	きゅう	練習	k1-practice-specialist-w-r23-7078	比較3バンクに同技能語なし	—	—	—	—
 書き	灼	しゃく	練習	k1-practice-specialist-w-r26-707c	比較3バンクに同技能語なし	—	—	—	や・準1級・kp1-practice-next-onkun-01
+書き	災	さい	練習	k1-practice-specialist-w-r32-707d	比較3バンクに同技能語なし	—	—	—	—
 書き	炉	ろ	練習	k1-practice-specialist-w-r30-7089	下位バンク同語同読	準2級	kp2-sentence-writing-r3-direct-7089	—	ろ・準2級・kp2-reading-r3-direct-7089
 書き	炊	すい	練習	k1-practice-specialist-w-r28-708a	下位バンク異読のみ	—	—	た・2級・k2-sentence-writing-direct-review-708a	た・2級・k2-reading-direct-review-708a
 書き	炎	えん	練習	k1-practice-specialist-w-r28-708e	下位バンク異読のみ	—	—	ほのお・準2級・kp2-sentence-writing-r4-direct-708e	ほのお・準2級・kp2-reading-r4-direct-708e
@@ -2183,6 +2287,7 @@
 書き	焚	ふん	練習	k1-practice-specialist-w-r26-711a	比較3バンクに同技能語なし	—	—	—	—
 書き	焜	かがや	練習	k1-practice-specialist-w-r8-711c	比較3バンクに同技能語なし	—	—	—	—
 書き	焜炉	こんろ	練習	k1-practice-specialist-w-r4-v194	比較3バンクに同技能語なし	—	—	—	—
+書き	無	む	練習	k1-practice-specialist-w-r32-7121	比較3バンクに同技能語なし	—	—	—	—
 書き	焦	しょう	練習	k1-practice-specialist-w-r26-7126	比較3バンクに同技能語なし	—	—	—	—
 書き	然	ぜん	練習	k1-practice-specialist-w-r31-7136	比較3バンクに同技能語なし	—	—	—	しか・準1級・kp1-practice-next-outside-12
 書き	焼	しょう	練習	k1-practice-specialist-w-r31-713c	比較3バンクに同技能語なし	—	—	—	—
@@ -2248,6 +2353,7 @@
 書き	父	ふ	練習	k1-practice-specialist-w-r29-7236	比較3バンクに同技能語なし	—	—	—	—
 書き	牀	ねだい	練習	k1-practice-specialist-w-r15-7240	比較3バンクに同技能語なし	—	—	—	—
 書き	牆	かき	練習	k1-practice-specialist-w-r15-7246	比較3バンクに同技能語なし	—	—	—	—
+書き	版	はん	練習	k1-practice-specialist-w-r32-7248	比較3バンクに同技能語なし	—	—	—	—
 書き	牋	てがみ	練習	k1-practice-specialist-w-r13-724b	比較3バンクに同技能語なし	—	—	—	—
 書き	牒	ちょう	練習	k1-practice-specialist-w-r24-7252	比較3バンクに同技能語なし	—	—	—	—
 書き	牘	ふだ	練習	k1-practice-specialist-w-r11-7258	比較3バンクに同技能語なし	—	—	—	—
@@ -2256,6 +2362,8 @@
 書き	牝	ひん	練習	k1-practice-specialist-w-r23-725d	比較3バンクに同技能語なし	—	—	—	—
 書き	牟	ぼう	練習	k1-practice-specialist-w-r24-725f	比較3バンクに同技能語なし	—	—	—	—
 書き	牡	ぼ	練習	k1-practice-specialist-w-r22-7261	比較3バンクに同技能語なし	—	—	—	—
+書き	牧	ぼく	練習	k1-practice-specialist-w-r32-7267	比較3バンクに同技能語なし	—	—	—	—
+書き	物	ぶっ	練習	k1-practice-specialist-w-r32-7269	比較3バンクに同技能語なし	—	—	—	—
 書き	牴	ふ	練習	k1-practice-specialist-w-r11-7274	比較3バンクに同技能語なし	—	—	—	—
 書き	牽	けん	練習	k1-practice-specialist-w-r23-727d	比較3バンクに同技能語なし	—	—	—	—
 書き	牾	さか	練習	k1-practice-specialist-w-r11-727e	比較3バンクに同技能語なし	—	—	—	—
@@ -2268,6 +2376,7 @@
 書き	犢	こうし	練習	k1-practice-specialist-w-r11-72a2	比較3バンクに同技能語なし	—	—	—	—
 書き	犧	ぎ	練習	k1-practice-specialist-w-r21-72a7	比較3バンクに同技能語なし	—	—	—	—
 書き	犬	けん	練習	k1-practice-specialist-w-r29-72ac	比較3バンクに同技能語なし	—	—	—	—
+書き	犯	ぱん	練習	k1-practice-specialist-w-r32-72af	比較3バンクに同技能語なし	—	—	—	—
 書き	犲	やまいぬ	練習	k1-practice-specialist-w-r15-72b2	比較3バンクに同技能語なし	—	—	—	—
 書き	狂	きょう	練習	k1-practice-specialist-w-r27-72c2	比較3バンクに同技能語なし	—	—	—	くる・準1級・kp1-consolidation-onkun-02
 書き	狃	な	練習	k1-practice-specialist-w-r11-72c3	比較3バンクに同技能語なし	—	—	—	—
@@ -2279,6 +2388,7 @@
 書き	狡	ずる	練習	k1-practice-specialist-w-r11-72e1	比較3バンクに同技能語なし	—	—	—	—
 書き	狢	むじな	練習	k1-practice-specialist-w-r11-72e2	比較3バンクに同技能語なし	—	—	—	—
 書き	狩	か	練習	k1-practice-specialist-w-r26-72e9	下位バンク同語同読	準2級	kp2-sentence-writing-direct-review-72e9	—	か・準2級・kp2-reading-direct-review-72e9
+書き	独	どっ	練習	k1-practice-specialist-w-r32-72ec	比較3バンクに同技能語なし	—	—	—	—
 書き	狭	きょう	練習	k1-practice-specialist-w-r26-72ed	比較3バンクに同技能語なし	—	—	—	—
 書き	狷	けん	練習	k1-practice-specialist-w-r19-72f7	比較3バンクに同技能語なし	—	—	—	—
 書き	狸	たぬき	練習	k1-practice-specialist-w-r23-72f8	下位バンク同語同読	準1級	kp1-practice-extra-sentence-writing-07	—	—
@@ -2310,6 +2420,7 @@
 書き	獺	かわうそ	練習	k1-practice-specialist-w-kawauso	比較3バンクに同技能語なし	—	—	—	—
 書き	獻	けん	練習	k1-practice-specialist-w-r21-737b	比較3バンクに同技能語なし	—	—	—	—
 書き	玄	げん	練習	k1-practice-specialist-w-r27-7384	比較3バンクに同技能語なし	—	—	—	—
+書き	率	そつ	練習	k1-practice-specialist-w-r32-7387	比較3バンクに同技能語なし	—	—	—	—
 書き	玉	ぎょく	練習	k1-practice-specialist-w-r29-7389	比較3バンクに同技能語なし	—	—	—	—
 書き	王	おう	練習	k1-practice-specialist-w-r29-738b	比較3バンクに同技能語なし	—	—	—	—
 書き	玖	きゅう	練習	k1-practice-specialist-w-r22-7396	比較3バンクに同技能語なし	—	—	—	きゅう・準1級・kp1-coverage15-reading-03
@@ -2324,6 +2435,7 @@
 書き	珥	みみだま	練習	k1-practice-specialist-w-r11-73e5	比較3バンクに同技能語なし	—	—	—	—
 書き	珪	けい	練習	k1-practice-specialist-w-r26-73ea	比較3バンクに同技能語なし	—	—	—	—
 書き	珮	おびだま	練習	k1-practice-specialist-w-r11-73ee	比較3バンクに同技能語なし	—	—	—	—
+書き	現	げん	練習	k1-practice-specialist-w-r32-73fe	比較3バンクに同技能語なし	—	—	—	—
 書き	琅	ろう	練習	k1-practice-specialist-w-r18-7405	比較3バンクに同技能語なし	—	—	—	—
 書き	理	り	練習	k1-practice-specialist-w-r31-7406	比較3バンクに同技能語なし	—	—	—	—
 書き	琢	たく	練習	k1-practice-specialist-w-r23-7422	比較3バンクに同技能語なし	—	—	—	—
@@ -2385,6 +2497,7 @@
 書き	甕	かめ	練習	k1-practice-pair-w-68	比較3バンクに同技能語なし	—	—	—	—
 書き	甘	かん	練習	k1-practice-specialist-w-r27-7518	比較3バンクに同技能語なし	—	—	—	あま・準1級・kp1-forms3-onkun-05
 書き	生	せい	練習	k1-practice-specialist-w-r29-751f	比較3バンクに同技能語なし	—	—	—	—
+書き	産	さん	練習	k1-practice-specialist-w-r32-7523	比較3バンクに同技能語なし	—	—	—	—
 書き	甥	おい	練習	k1-practice-specialist-w-r22-7525	比較3バンクに同技能語なし	—	—	—	—
 書き	甦	よみがえ	練習	k1-practice-specialist-w-r15-7526	比較3バンクに同技能語なし	—	—	—	—
 書き	用	よう	練習	k1-practice-specialist-w-r30-7528	比較3バンクに同技能語なし	—	—	—	もち・準2級・kp2-reading-r4-direct-7528
@@ -2404,6 +2517,7 @@
 書き	畜	ちく	練習	k1-practice-specialist-w-r30-755c	比較3バンクに同技能語なし	—	—	—	—
 書き	畠	はたけ	練習	k1-practice-specialist-w-r23-7560	比較3バンクに同技能語なし	—	—	—	—
 書き	畤	まつりのにわ	練習	k1-practice-specialist-w-r11-7564	比較3バンクに同技能語なし	—	—	—	—
+書き	略	りゃく	練習	k1-practice-specialist-w-r32-7565	比較3バンクに同技能語なし	—	—	—	ほぼ・準1級・kp1-precision2-outside-01
 書き	畦	あぜ	練習	k1-practice-specialist-w-r23-7566	下位バンク同語同読	準1級	kp1-balanced-sentence-writing-05	—	—
 書き	番	ばん	練習	k1-practice-specialist-w-r29-756a	比較3バンクに同技能語なし	—	—	—	—
 書き	畫	が	練習	k1-practice-specialist-w-r21-756b	比較3バンクに同技能語なし	—	—	—	—
@@ -2490,6 +2604,7 @@
 書き	皙	しろ	練習	k1-practice-specialist-w-r3-t007	比較3バンクに同技能語なし	—	—	—	—
 書き	皚	しろ	練習	k1-practice-specialist-w-r8-769a	比較3バンクに同技能語なし	—	—	—	—
 書き	皚皚	がいがい	練習	k1-practice-specialist-w-r3-t015	比較3バンクに同技能語なし	—	—	—	—
+書き	皮	ひ	練習	k1-practice-specialist-w-r32-76ae	比較3バンクに同技能語なし	—	—	—	—
 書き	皰	にきび	練習	k1-practice-specialist-w-r9-76b0	比較3バンクに同技能語なし	—	—	—	—
 書き	皴	ひび	練習	k1-practice-specialist-w-r8-76b4	比較3バンクに同技能語なし	—	—	—	—
 書き	皸	あかぎれ	練習	k1-practice-specialist-w-r2-akagire	比較3バンクに同技能語なし	—	—	—	—
@@ -2498,6 +2613,7 @@
 書き	盂	はち	練習	k1-practice-specialist-w-r4-v023	比較3バンクに同技能語なし	—	—	—	—
 書き	盃	さかずき	練習	k1-practice-specialist-w-r23-76c3	比較3バンクに同技能語なし	—	—	—	—
 書き	盆	ぼん	練習	k1-practice-specialist-w-r27-76c6	比較3バンクに同技能語なし	—	—	—	—
+書き	益	えき	練習	k1-practice-specialist-w-r32-76ca	比較3バンクに同技能語なし	—	—	—	—
 書き	盍	おお	練習	k1-practice-specialist-w-r10-76cd	比較3バンクに同技能語なし	—	—	—	—
 書き	盒	ふたもの	練習	k1-practice-specialist-w-r15-76d2	比較3バンクに同技能語なし	—	—	—	—
 書き	盞	さかずき	練習	k1-practice-specialist-w-r2-sakazuki	比較3バンクに同技能語なし	—	—	—	—
@@ -2513,6 +2629,7 @@
 書き	相	しょう	練習	k1-practice-specialist-w-r31-76f8	比較3バンクに同技能語なし	—	—	—	—
 書き	盻	にら	練習	k1-practice-specialist-w-r12-76fb	比較3バンクに同技能語なし	—	—	—	—
 書き	盾	じゅん	練習	k1-practice-specialist-w-r27-76fe	比較3バンクに同技能語なし	—	—	—	—
+書き	省	せい	練習	k1-practice-specialist-w-r32-7701	比較3バンクに同技能語なし	—	—	—	かえり・準2級・kp2-reading-r4-direct-7701／はぶ・準1級・kp1-field2-onkun-02
 書き	眄	ながしめ	練習	k1-practice-specialist-w-r9-7704	比較3バンクに同技能語なし	—	—	—	—
 書き	眇	すが	練習	k1-practice-specialist-w-r9-7707	比較3バンクに同技能語なし	—	—	—	—
 書き	眈	にら	練習	k1-practice-specialist-w-r12-7708	比較3バンクに同技能語なし	—	—	—	—
@@ -2527,6 +2644,7 @@
 書き	眩暈	めまい	練習	k1-practice-specialist-w-memai	比較3バンクに同技能語なし	—	—	—	—
 書き	眷	けん	練習	k1-practice-specialist-w-r19-7737	比較3バンクに同技能語なし	—	—	—	—
 書き	眸	ひとみ	練習	k1-practice-specialist-w-r2-hitomi	比較3バンクに同技能語なし	—	—	—	—
+書き	眼	がん	練習	k1-practice-specialist-w-r32-773c	比較3バンクに同技能語なし	—	—	—	—
 書き	眼瞼	がんけん	練習	k1-practice-specialist-w-r2-ganken	比較3バンクに同技能語なし	—	—	—	—
 書き	眼窩	がんか	練習	k1-practice-specialist-w-r3-t021	比較3バンクに同技能語なし	—	—	—	—
 書き	着	ちゃく	練習	k1-practice-specialist-w-r31-7740	比較3バンクに同技能語なし	—	—	—	—
@@ -2576,6 +2694,7 @@
 書き	砦	とりで	練習	k1-practice-specialist-w-r26-7826	比較3バンクに同技能語なし	—	—	—	—
 書き	砧	きぬた	練習	k1-practice-specialist-w-r22-7827	下位バンク同語同読	準1級	kp1-practice-next-sentence-writing-14	—	—
 書き	砲	ほう	練習	k1-practice-specialist-w-r27-7832	比較3バンクに同技能語なし	—	—	—	—
+書き	破	は	練習	k1-practice-specialist-w-r32-7834	比較3バンクに同技能語なし	—	—	—	—
 書き	硅	けい	練習	k1-practice-specialist-w-r18-7845	比較3バンクに同技能語なし	—	—	—	—
 書き	硬	こう	練習	k1-practice-specialist-w-r28-786c	下位バンク同語同読	準2級	kp2-sentence-writing-r5-direct-786c	—	こう・準2級・kp2-reading-r5-direct-786c
 書き	硯	すずり	練習・第1回	k1-full1-article-write-b3・k1-practice-pair-w-17	比較3バンクに同技能語なし	—	—	—	—
@@ -2593,6 +2712,7 @@
 書き	碧	へき	練習	k1-practice-specialist-w-r24-78a7	比較3バンクに同技能語なし	—	—	—	—
 書き	碩	せき	練習	k1-practice-specialist-w-r24-78a9	比較3バンクに同技能語なし	—	—	—	—
 書き	碪	きぬた	練習	k1-practice-specialist-w-r11-78aa	比較3バンクに同技能語なし	—	—	—	—
+書き	確	かっ	練習	k1-practice-specialist-w-r32-78ba	比較3バンクに同技能語なし	—	—	—	—
 書き	碼	やーど	練習	k1-practice-specialist-w-r19-78bc	比較3バンクに同技能語なし	—	—	—	—
 書き	碾	ひ	練習	k1-practice-specialist-w-r4-v030	比較3バンクに同技能語なし	—	—	—	—
 書き	磅	ぽんど	練習	k1-practice-specialist-w-r18-78c5	比較3バンクに同技能語なし	—	—	—	—
@@ -2617,6 +2737,7 @@
 書き	礫	こいし	練習	k1-practice-specialist-w-r4-v035	比較3バンクに同技能語なし	—	—	—	—
 書き	礫	つぶて	練習	k1-practice-specialist-w-r4-v034	比較3バンクに同技能語なし	—	—	—	—
 書き	礬	ばん	練習	k1-practice-specialist-w-r18-792c	比較3バンクに同技能語なし	—	—	—	—
+書き	示	じ	練習	k1-practice-specialist-w-r32-793a	下位バンク異読のみ	—	—	しめ・2級・k2-sentence-writing-r3-direct-793a	しめ・準1級・kp1-field2-onkun-03
 書き	礼	らい	練習	k1-practice-specialist-w-r31-793c	比較3バンクに同技能語なし	—	—	—	れい・準2級・kp2-reading-r4-direct-793c
 書き	社	しゃ	練習	k1-practice-specialist-w-r29-793e	比較3バンクに同技能語なし	—	—	—	—
 書き	祀	まつ	練習	k1-practice-specialist-w-r11-7940	比較3バンクに同技能語なし	—	—	—	—
@@ -2626,6 +2747,7 @@
 書き	祐	ゆう	練習	k1-practice-specialist-w-r24-7950	比較3バンクに同技能語なし	—	—	—	—
 書き	祓	はら	練習	k1-practice-specialist-w-r5-n189	比較3バンクに同技能語なし	—	—	—	—
 書き	祕	ひ	練習	k1-practice-specialist-w-r21-7955	比較3バンクに同技能語なし	—	—	—	—
+書き	祖	そ	練習	k1-practice-specialist-w-r32-7956	比較3バンクに同技能語なし	—	—	—	—
 書き	祗	つつし	練習	k1-practice-specialist-w-r6-p020	比較3バンクに同技能語なし	—	—	—	—
 書き	祚	くらい	練習	k1-practice-specialist-w-r11-795a	比較3バンクに同技能語なし	—	—	—	—
 書き	祝	しゅく	練習	k1-practice-specialist-w-r31-795d	比較3バンクに同技能語なし	—	—	—	—
@@ -2636,6 +2758,7 @@
 書き	祺	さいわい	練習	k1-practice-specialist-w-r6-p026	比較3バンクに同技能語なし	—	—	—	—
 書き	祿	ろく	練習	k1-practice-specialist-w-r21-797f	比較3バンクに同技能語なし	—	—	—	—
 書き	禀	りん	練習	k1-practice-specialist-w-r20-7980	比較3バンクに同技能語なし	—	—	—	—
+書き	禁	きん	練習	k1-practice-specialist-w-r32-7981	比較3バンクに同技能語なし	—	—	—	—
 書き	禄	ろく	練習	k1-practice-specialist-w-r24-7984	比較3バンクに同技能語なし	—	—	—	—
 書き	禅	ぜん	練習	k1-practice-specialist-w-r26-7985	下位バンク同語同読	準2級	kp2-sentence-writing-direct-finish-7985	—	ぜん・準2級・kp2-reading-direct-finish-7985
 書き	禊	みそぎ	練習	k1-practice-specialist-w-r5-n188	比較3バンクに同技能語なし	—	—	—	—
@@ -2831,6 +2954,7 @@
 書き	籾	もみ	練習	k1-practice-specialist-w-r24-7c7e	下位バンク同語同読	準1級	kp1-practice-sentence-writing-08	—	—
 書き	粁	きろめーとる	練習	k1-practice-specialist-w-r22-7c81	下位バンク同語同読	準1級	kp1-coverage12-sentence-writing-02	—	きろめーとる・準1級・kp1-coverage12-reading-02
 書き	粃	しいな	練習	k1-practice-specialist-w-r19-7c83	比較3バンクに同技能語なし	—	—	—	—
+書き	粉	ふん	練習	k1-practice-specialist-w-r32-7c89	比較3バンクに同技能語なし	—	—	—	—
 書き	粋	すい	練習	k1-practice-specialist-w-r28-7c8b	下位バンク同語同読	準2級	kp2-sentence-writing-r5-direct-7c8b	—	すい・準2級・kp2-reading-r5-direct-7c8b
 書き	粒	し	練習	k1-practice-specialist-w-r28-7c92	比較3バンクに同技能語なし	—	—	—	—
 書き	粕	かす	練習	k1-practice-specialist-w-r23-7c95	比較3バンクに同技能語なし	—	—	—	—
@@ -2847,6 +2971,7 @@
 書き	粳	うるち	練習	k1-practice-specialist-w-r13-7cb3	比較3バンクに同技能語なし	—	—	—	—
 書き	粹	すい	練習	k1-practice-specialist-w-r21-7cb9	比較3バンクに同技能語なし	—	—	—	—
 書き	粽	ちまき	練習	k1-practice-specialist-w-r13-7cbd	比較3バンクに同技能語なし	—	—	—	—
+書き	精	せい	練習	k1-practice-specialist-w-r32-7cbe	比較3バンクに同技能語なし	—	—	—	—
 書き	糀	こうじ	練習	k1-practice-specialist-w-r13-7cc0	比較3バンクに同技能語なし	—	—	—	—
 書き	糂	こながき	練習	k1-practice-specialist-w-r14-7cc2	比較3バンクに同技能語なし	—	—	—	—
 書き	糅	ま	練習	k1-practice-specialist-w-r13-7cc5	比較3バンクに同技能語なし	—	—	—	—
@@ -2861,6 +2986,7 @@
 書き	糶	せり	練習	k1-practice-specialist-w-r3-t094	比較3バンクに同技能語なし	—	—	—	—
 書き	糸	し	練習	k1-practice-specialist-w-r29-7cf8	比較3バンクに同技能語なし	—	—	—	いと・準1級・kp1-consolidation-onkun-05
 書き	糺	あざな	練習	k1-practice-specialist-w-r16-7cfa	比較3バンクに同技能語なし	—	—	—	—
+書き	紀	き	練習	k1-practice-specialist-w-r32-7d00	比較3バンクに同技能語なし	—	—	—	—
 書き	紂	しりがい	練習	k1-practice-specialist-w-r16-7d02	比較3バンクに同技能語なし	—	—	—	—
 書き	紆	ま	練習	k1-practice-pair-w-111	比較3バンクに同技能語なし	—	—	—	—
 書き	紊	みだ	練習	k1-practice-specialist-w-r4-v098	比較3バンクに同技能語なし	—	—	—	—
@@ -2889,6 +3015,7 @@
 書き	絃	げん	練習	k1-practice-specialist-w-r24-7d43	比較3バンクに同技能語なし	—	—	—	—
 書き	絅	うすぎぬ	練習	k1-practice-specialist-w-r16-7d45	比較3バンクに同技能語なし	—	—	—	—
 書き	絆	ほだ	練習	k1-practice-pair-w-71	比較3バンクに同技能語なし	—	—	—	—
+書き	経	きょう	練習	k1-practice-specialist-w-r32-7d4c	下位バンク異読のみ	—	—	へ・準2級・kp2-sentence-writing-r5-direct-7d4c	—
 書き	絎	く	練習	k1-practice-specialist-w-r6-p142	比較3バンクに同技能語なし	—	—	—	—
 書き	絏	しば	練習	k1-practice-specialist-w-r13-7d4f	比較3バンクに同技能語なし	—	—	—	—
 書き	結	けっ	練習	k1-practice-specialist-w-r31-7d50	下位バンク異読のみ	—	—	むす・準2級・kp2-sentence-writing-r3-direct-7d50	むす・準2級・kp2-reading-r3-direct-7d50
@@ -2901,6 +3028,7 @@
 書き	絣	かすり	練習	k1-practice-specialist-w-r4-v104	比較3バンクに同技能語なし	—	—	—	—
 書き	絨	じゅう	練習	k1-practice-specialist-w-r18-7d68	比較3バンクに同技能語なし	—	—	—	—
 書き	絮	わた	練習	k1-practice-specialist-w-r16-7d6e	比較3バンクに同技能語なし	—	—	—	—
+書き	統	とう	練習	k1-practice-specialist-w-r32-7d71	比較3バンクに同技能語なし	—	—	—	—
 書き	絲	いと	練習	k1-practice-specialist-w-r21-7d72	比較3バンクに同技能語なし	—	—	—	—
 書き	絳	あか	練習	k1-practice-specialist-w-r16-7d73	比較3バンクに同技能語なし	—	—	—	—
 書き	絵	え	練習	k1-practice-specialist-w-r29-7d75	比較3バンクに同技能語なし	—	—	—	—
@@ -2928,9 +3056,11 @@
 書き	綺	あや	練習	k1-practice-specialist-w-r4-v099	比較3バンクに同技能語なし	—	—	—	—
 書き	綺羅	きら	練習	k1-practice-specialist-w-r2-kirara	比較3バンクに同技能語なし	—	—	—	—
 書き	綽	ゆる	練習	k1-practice-specialist-w-r16-7dbd	比較3バンクに同技能語なし	—	—	—	—
+書き	綿	めん	練習	k1-practice-specialist-w-r32-7dbf	比較3バンクに同技能語なし	—	—	—	—
 書き	緇	くろぎぬ	練習	k1-practice-specialist-w-r16-7dc7	比較3バンクに同技能語なし	—	—	—	—
 書き	緊	きん	練習	k1-practice-specialist-w-r28-7dca	下位バンク同語同読	準2級	kp2-sentence-writing-r4-direct-7dca	—	きん・準2級・kp2-reading-r4-direct-7dca
 書き	緋	ひ	練習	k1-practice-specialist-w-r24-7dcb	比較3バンクに同技能語なし	—	—	—	—
+書き	総	そう	練習	k1-practice-specialist-w-r32-7dcf	比較3バンクに同技能語なし	—	—	—	—
 書き	緑	りょく	練習	k1-practice-specialist-w-r31-7dd1	比較3バンクに同技能語なし	—	—	—	—
 書き	緘	と	練習	k1-practice-specialist-w-r16-7dd8	比較3バンクに同技能語なし	—	—	—	—
 書き	緝	つむ	練習	k1-practice-specialist-w-r13-7ddd	比較3バンクに同技能語なし	—	—	—	—
@@ -2970,6 +3100,7 @@
 書き	繃	ほう	練習	k1-practice-specialist-w-r20-7e43	比較3バンクに同技能語なし	—	—	—	—
 書き	繆	たが	練習	k1-practice-specialist-w-r16-7e46	比較3バンクに同技能語なし	—	—	—	—
 書き	繍	しゅう	練習	k1-practice-specialist-w-r25-7e4d	比較3バンクに同技能語なし	—	—	—	—
+書き	織	しょく	練習	k1-practice-specialist-w-r32-7e54	比較3バンクに同技能語なし	—	—	—	お・準1級・kp1-literate-onkun-07
 書き	繕	つくろ	練習	k1-practice-specialist-w-r25-7e55	下位バンク同語同読	2級	k2-sentence-writing-r5-direct-7e55	—	つくろ・準1級・kp1-breadth-onkun-24
 書き	繖	きぬがさ	練習	k1-practice-specialist-w-r16-7e56	比較3バンクに同技能語なし	—	—	—	—
 書き	繙	ひもと	練習	k1-practice-pair-w-72	比較3バンクに同技能語なし	—	—	—	—
@@ -3016,6 +3147,7 @@
 書き	罨	おお	練習	k1-practice-specialist-w-r8-7f68	比較3バンクに同技能語なし	—	—	—	—
 書き	罨法	あんぽう	練習	k1-practice-specialist-w-r6-p097	比較3バンクに同技能語なし	—	—	—	—
 書き	罩	かご	練習	k1-practice-specialist-w-r10-7f69	比較3バンクに同技能語なし	—	—	—	—
+書き	罪	ざい	練習	k1-practice-specialist-w-r32-7f6a	比較3バンクに同技能語なし	—	—	—	—
 書き	罰	ばつ	練習	k1-practice-specialist-w-r28-7f70	比較3バンクに同技能語なし	—	—	—	—
 書き	罵詈	ばり	練習	k1-practice-specialist-w-r2-bari	比較3バンクに同技能語なし	—	—	—	—
 書き	罹	かか	練習	k1-practice-specialist-w-r3-t132	比較3バンクに同技能語なし	—	—	—	—
@@ -3029,12 +3161,14 @@
 書き	羈絆	きはん	練習	k1-practice-specialist-w-r3-t133	比較3バンクに同技能語なし	—	—	—	—
 書き	羊	よう	練習	k1-practice-specialist-w-r31-7f8a	比較3バンクに同技能語なし	—	—	—	—
 書き	羌	きょう	練習	k1-practice-specialist-w-r18-7f8c	比較3バンクに同技能語なし	—	—	—	—
+書き	美	び	練習	k1-practice-specialist-w-r32-7f8e	比較3バンクに同技能語なし	—	—	—	うつく・準2級・kp2-reading-r4-direct-7f8e
 書き	羔	こひつじ	練習	k1-practice-specialist-w-r16-7f94	比較3バンクに同技能語なし	—	—	—	—
 書き	羚	かもしか	練習	k1-practice-specialist-w-r16-7f9a	比較3バンクに同技能語なし	—	—	—	—
 書き	羚羊	れいよう	練習	k1-practice-specialist-w-r2-reiyou	比較3バンクに同技能語なし	—	—	—	—
 書き	羝	おひつじ	練習	k1-practice-specialist-w-r13-7f9d	比較3バンクに同技能語なし	—	—	—	—
 書き	羞	しゅう	練習	k1-practice-specialist-w-r21-7f9e	下位バンク同語同読	2級	k2-sentence-writing-direct-finish-7f9e	—	しゅう・2級・k2-reading-direct-finish-7f9e
 書き	群	ぐん	練習	k1-practice-specialist-w-r31-7fa4	比較3バンクに同技能語なし	—	—	—	む・準2級・kp2-reading-r5-direct-7fa4
+書き	義	ぎ	練習	k1-practice-specialist-w-r32-7fa9	比較3バンクに同技能語なし	—	—	—	—
 書き	羯	かつ	練習	k1-practice-specialist-w-r18-7faf	比較3バンクに同技能語なし	—	—	—	—
 書き	羯鼓	かっこ	練習	k1-practice-specialist-w-r6-p203	比較3バンクに同技能語なし	—	—	—	—
 書き	羲	ぎ	練習	k1-practice-specialist-w-r18-7fb2	比較3バンクに同技能語なし	—	—	—	—
@@ -3062,6 +3196,7 @@
 書き	翹望	ぎょうぼう	練習	k1-practice-specialist-w-r6-p106	比較3バンクに同技能語なし	—	—	—	—
 書き	翻	ほん	練習	k1-practice-specialist-w-r30-7ffb	下位バンク異読のみ	—	—	ひるがえ・準2級・kp2-sentence-writing-r3-direct-7ffb	ひるがえ・準1級・kp1-meaning-onkun-19
 書き	翼	よく	練習	k1-practice-specialist-w-r28-7ffc	比較3バンクに同技能語なし	—	—	—	—
+書き	老	ろう	練習	k1-practice-specialist-w-r32-8001	比較3バンクに同技能語なし	—	—	—	—
 書き	考	こう	練習	k1-practice-specialist-w-r29-8003	比較3バンクに同技能語なし	—	—	—	—
 書き	耄	ほう	練習	k1-practice-specialist-w-r9-8004	比較3バンクに同技能語なし	—	—	—	—
 書き	耄碌	もうろく	練習	k1-practice-specialist-w-r4-v152	比較3バンクに同技能語なし	—	—	—	—
@@ -3069,6 +3204,7 @@
 書き	耆宿	きしゅく	練習	k1-practice-specialist-w-r4-v151	比較3バンクに同技能語なし	—	—	—	—
 書き	耋	てつ	練習	k1-practice-specialist-w-r24-800b	比較3バンクに同技能語なし	—	—	—	—
 書き	耐	たい	練習	k1-practice-specialist-w-r28-8010	比較3バンクに同技能語なし	—	—	—	た・準1級・kp1-practice4-onkun-02
+書き	耕	こう	練習	k1-practice-specialist-w-r32-8015	下位バンク異読のみ	—	—	たがや・2級・k2-sentence-writing-r4-direct-8015	たがや・準1級・kp1-application-onkun-01
 書き	耘	くさぎ	練習	k1-practice-specialist-w-r4-v153	比較3バンクに同技能語なし	—	—	—	—
 書き	耙	まぐわ	練習	k1-practice-specialist-w-r7-maguwa	比較3バンクに同技能語なし	—	—	—	—
 書き	耜	すき	練習	k1-practice-specialist-w-r4-v154	比較3バンクに同技能語なし	—	—	—	—
@@ -3092,6 +3228,7 @@
 書き	聳立	しょうりつ	第2回	k1-full2-w07	比較3バンクに同技能語なし	—	—	—	—
 書き	聴	ちょう	練習	k1-practice-specialist-w-r30-8074	比較3バンクに同技能語なし	—	—	—	き・準1級・kp1-paired2-onkun-01
 書き	聶	ささや	練習	k1-practice-specialist-w-r24-8076	比較3バンクに同技能語なし	—	—	—	—
+書き	職	しょく	練習	k1-practice-specialist-w-r32-8077	比較3バンクに同技能語なし	—	—	—	—
 書き	聽	ちょう	練習	k1-practice-specialist-w-r21-807d	比較3バンクに同技能語なし	—	—	—	—
 書き	聿	ふで	練習	k1-practice-specialist-w-r16-807f	比較3バンクに同技能語なし	—	—	—	—
 書き	肄	なら	練習	k1-practice-specialist-w-r16-8084	比較3バンクに同技能語なし	—	—	—	—
@@ -3113,6 +3250,7 @@
 書き	肱	ひじ	練習	k1-practice-specialist-w-r25-80b1	比較3バンクに同技能語なし	—	—	—	ひじ・準1級・kp1-coverage11-reading-04
 書き	育	いく	練習	k1-practice-specialist-w-r30-80b2	比較3バンクに同技能語なし	—	—	—	—
 書き	肴	さかな	練習	k1-practice-specialist-w-r25-80b4	比較3バンクに同技能語なし	—	—	—	さかな・準1級・kp1-practice-next-reading-23
+書き	胃	い	練習	k1-practice-specialist-w-r32-80c3	比較3バンクに同技能語なし	—	—	—	—
 書き	胄	ちすじ	練習	k1-practice-specialist-w-r6-p140	比較3バンクに同技能語なし	—	—	—	—
 書き	胆	たん	練習	k1-practice-specialist-w-r30-80c6	比較3バンクに同技能語なし	—	—	—	—
 書き	胎	たい	練習	k1-practice-specialist-w-r25-80ce	比較3バンクに同技能語なし	—	—	—	—
@@ -3128,9 +3266,11 @@
 書き	胱	こう	練習	k1-practice-specialist-w-r19-80f1	比較3バンクに同技能語なし	—	—	—	—
 書き	胴	どう	練習	k1-practice-specialist-w-r26-80f4	比較3バンクに同技能語なし	—	—	—	—
 書き	胼	へん	練習	k1-practice-specialist-w-r19-80fc	比較3バンクに同技能語なし	—	—	—	—
+書き	能	のう	練習	k1-practice-specialist-w-r32-80fd	比較3バンクに同技能語なし	—	—	—	—
 書き	脂	し	練習	k1-practice-specialist-w-r28-8102	比較3バンクに同技能語なし	—	—	—	—
 書き	脅	きょう	練習	k1-practice-specialist-w-r28-8105	下位バンク異読のみ	—	—	おど・2級・k2-sentence-writing-direct-review-8105	おど・2級・k2-reading-direct-review-8105
 書き	脆	ぜい	練習	k1-practice-specialist-w-r26-8106	比較3バンクに同技能語なし	—	—	—	—
+書き	脈	みゃく	練習	k1-practice-specialist-w-r32-8108	比較3バンクに同技能語なし	—	—	—	—
 書き	脚	きゃく	練習	k1-practice-specialist-w-r28-811a	比較3バンクに同技能語なし	—	—	—	—
 書き	脛	すね	練習	k1-practice-specialist-w-sune	比較3バンクに同技能語なし	—	—	—	—
 書き	脛骨	けいこつ	練習	k1-practice-specialist-w-keikon	比較3バンクに同技能語なし	—	—	—	—
@@ -3201,8 +3341,10 @@
 書き	舂	つ	練習	k1-practice-specialist-w-r12-8202	比較3バンクに同技能語なし	—	—	—	—
 書き	舅	しゅうと	練習	k1-practice-specialist-w-r12-8205	比較3バンクに同技能語なし	—	—	—	—
 書き	與	よ	練習	k1-practice-specialist-w-r21-8207	比較3バンクに同技能語なし	—	—	—	—
+書き	興	こう	練習	k1-practice-specialist-w-r32-8208	比較3バンクに同技能語なし	—	—	—	—
 書き	舊	きゅう	練習	k1-practice-specialist-w-r21-820a	比較3バンクに同技能語なし	—	—	—	—
 書き	舍	しゃ	練習	k1-practice-specialist-w-r21-820d	比較3バンクに同技能語なし	—	—	—	—
+書き	舎	じゃ	練習	k1-practice-specialist-w-r32-820e	比較3バンクに同技能語なし	—	—	—	—
 書き	舐	な	練習	k1-practice-specialist-w-r3-t158	比較3バンクに同技能語なし	—	—	—	—
 書き	舒	の	練習	k1-practice-specialist-w-r19-8212	比較3バンクに同技能語なし	—	—	—	—
 書き	舖	ほ	練習	k1-practice-specialist-w-r21-8216	比較3バンクに同技能語なし	—	—	—	—
@@ -3225,6 +3367,7 @@
 書き	艨	いくさぶね	練習	k1-practice-specialist-w-r12-8268	比較3バンクに同技能語なし	—	—	—	—
 書き	艪	かい	練習	k1-practice-specialist-w-r13-826a	比較3バンクに同技能語なし	—	—	—	—
 書き	艫	とも	練習	k1-practice-specialist-w-r12-826b	比較3バンクに同技能語なし	—	—	—	—
+書き	良	りょう	練習	k1-practice-specialist-w-r32-826f	比較3バンクに同技能語なし	—	—	—	—
 書き	艱	なや	練習	k1-practice-specialist-w-r12-8271	比較3バンクに同技能語なし	—	—	—	—
 書き	色	しき	練習	k1-practice-specialist-w-r29-8272	比較3バンクに同技能語なし	—	—	—	—
 書き	艷	えん	練習	k1-practice-specialist-w-r21-8277	比較3バンクに同技能語なし	—	—	—	—
@@ -3571,11 +3714,13 @@
 書き	行	あん	練習	k1-practice-specialist-w-r29-884c	下位バンク異読のみ	—	—	おこな・2級・k2-sentence-writing-r4-direct-884c	—
 書き	衍	えん	練習	k1-practice-specialist-w-r24-884d	比較3バンクに同技能語なし	—	—	—	—
 書き	衒	てら	練習	k1-practice-specialist-w-r12-8852	比較3バンクに同技能語なし	—	—	—	—
+書き	術	じゅつ	練習	k1-practice-specialist-w-r32-8853	比較3バンクに同技能語なし	—	—	—	—
 書き	衙	つかさ	練習	k1-practice-specialist-w-r13-8859	比較3バンクに同技能語なし	—	—	—	—
 書き	衝	しょう	練習	k1-practice-specialist-w-r28-885d	比較3バンクに同技能語なし	—	—	—	—
 書き	衞	えい	練習	k1-practice-specialist-w-r21-885e	比較3バンクに同技能語なし	—	—	—	—
 書き	衡	こう	練習	k1-practice-specialist-w-r25-8861	下位バンク同語同読	準2級	kp2-sentence-writing-direct-finish-8861	—	こう・2級・k2-reading-r4-direct-8861
 書き	衢	わかれみち	練習	k1-practice-specialist-w-r12-8862	比較3バンクに同技能語なし	—	—	—	—
+書き	衣	え	練習	k1-practice-specialist-w-r32-8863	下位バンク異読のみ	—	—	ころも・2級・k2-sentence-writing-r3-direct-8863	ころも・2級・k2-reading-r3-direct-8863
 書き	衫	はだぎ	練習	k1-practice-specialist-w-r13-886b	比較3バンクに同技能語なし	—	—	—	—
 書き	衰	すい	練習	k1-practice-specialist-w-r26-8870	下位バンク異読のみ	—	—	おとろ・準2級・kp2-sentence-writing-r5-direct-8870	おとろ・準2級・kp2-reading-r5-direct-8870／すい・2級・k2-reading-r4-direct-8870
 書き	衲	ころも	練習	k1-practice-specialist-w-r6-p141	比較3バンクに同技能語なし	—	—	—	—
@@ -3618,6 +3763,7 @@
 書き	裸	ら	練習	k1-practice-specialist-w-r30-88f8	比較3バンクに同技能語なし	—	—	—	—
 書き	裹	つつ	練習	k1-practice-pair-w-90	比較3バンクに同技能語なし	—	—	—	—
 書き	裼	はだぬ	練習	k1-practice-specialist-w-r10-88fc	比較3バンクに同技能語なし	—	—	—	—
+書き	製	せい	練習	k1-practice-specialist-w-r32-88fd	比較3バンクに同技能語なし	—	—	—	—
 書き	裾	すそ	練習	k1-practice-specialist-w-r25-88fe	下位バンク同語同読	2級	k2-sentence-writing-first-b-88fe	—	すそ・2級・k2-reading-first-b-88fe
 書き	褂	うちかけ	練習	k1-practice-specialist-w-r12-8902	比較3バンクに同技能語なし	—	—	—	—
 書き	褄	つま	練習	k1-practice-specialist-w-r4-v084	比較3バンクに同技能語なし	—	—	—	—
@@ -3654,6 +3800,7 @@
 書き	襴	ひとえ	練習	k1-practice-specialist-w-r14-8974	比較3バンクに同技能語なし	—	—	—	—
 書き	襷	たすき	練習	k1-practice-specialist-w-r4-v077	比較3バンクに同技能語なし	—	—	—	—
 書き	西	さい	練習	k1-practice-specialist-w-r29-897f	比較3バンクに同技能語なし	—	—	—	—
+書き	要	よう	練習	k1-practice-specialist-w-r32-8981	比較3バンクに同技能語なし	—	—	—	—
 書き	覃	ふか	練習	k1-practice-specialist-w-r13-8983	比較3バンクに同技能語なし	—	—	—	—
 書き	覆	ふく	練習	k1-practice-specialist-w-r30-8986	下位バンク異読のみ	—	—	おお・2級・k2-sentence-writing-direct-review-8986	おお・準1級・kp1-depth4-onkun-05
 書き	覈	しら	練習	k1-practice-specialist-w-r12-8988	比較3バンクに同技能語なし	—	—	—	—
@@ -3677,6 +3824,7 @@
 書き	觚	こ	練習	k1-practice-specialist-w-r19-89da	比較3バンクに同技能語なし	—	—	—	—
 書き	觜	くちばし	練習	k1-practice-specialist-w-r12-89dc	比較3バンクに同技能語なし	—	—	—	—
 書き	觝	ふ	練習	k1-practice-specialist-w-r13-89dd	比較3バンクに同技能語なし	—	—	—	—
+書き	解	げ	練習	k1-practice-specialist-w-r32-89e3	比較3バンクに同技能語なし	—	—	—	—
 書き	触	しょっ	練習	k1-practice-specialist-w-r28-89e6	比較3バンクに同技能語なし	—	—	—	ふ・準1級・kp1-context3-onkun-03
 書き	觴	さかずき	練習	k1-practice-specialist-w-r16-89f4	比較3バンクに同技能語なし	—	—	—	—
 書き	觸	しょく	練習	k1-practice-specialist-w-r22-89f8	比較3バンクに同技能語なし	—	—	—	—
@@ -3698,6 +3846,7 @@
 書き	訴	そ	練習	k1-practice-specialist-w-r28-8a34	比較3バンクに同技能語なし	—	—	—	—
 書き	訶	しか	練習	k1-practice-specialist-w-r12-8a36	比較3バンクに同技能語なし	—	—	—	—
 書き	註	ちゅう	練習	k1-practice-specialist-w-r25-8a3b	比較3バンクに同技能語なし	—	—	—	—
+書き	証	しょう	練習	k1-practice-specialist-w-r32-8a3c	比較3バンクに同技能語なし	—	—	—	あか・準1級・kp1-context4-onkun-01／しょう・2級・k2-reading-r3-direct-8a3c
 書き	詁	と	練習	k1-practice-specialist-w-r12-8a41	比較3バンクに同技能語なし	—	—	—	—
 書き	詆	そし	練習	k1-practice-specialist-w-r16-8a46	比較3バンクに同技能語なし	—	—	—	—
 書き	詈	ののし	練習	k1-practice-specialist-w-nonoshiru	比較3バンクに同技能語なし	—	—	—	—
@@ -3775,6 +3924,7 @@
 書き	謗	そし	練習	k1-practice-specialist-w-r8-8b17	比較3バンクに同技能語なし	—	—	—	—
 書き	謙	けん	練習	k1-practice-specialist-w-r26-8b19	下位バンク同語同読	準2級	kp2-sentence-writing-direct-finish-8b19	—	けん・準2級・kp2-reading-direct-finish-8b19
 書き	謚	し	練習	k1-practice-specialist-w-r19-8b1a	比較3バンクに同技能語なし	—	—	—	—
+書き	謝	しゃ	練習	k1-practice-specialist-w-r32-8b1d	比較3バンクに同技能語なし	—	—	—	—
 書き	謠	よう	練習	k1-practice-specialist-w-r22-8b20	比較3バンクに同技能語なし	—	—	—	—
 書き	謡	よう	練習	k1-practice-specialist-w-r28-8b21	比較3バンクに同技能語なし	—	—	—	うた・準1級・kp1-meaning-onkun-06
 書き	謦	しわぶき	練習	k1-practice-specialist-w-r8-8b26	比較3バンクに同技能語なし	—	—	—	—
@@ -3789,6 +3939,7 @@
 書き	譎	けつ	練習	k1-practice-specialist-w-r24-8b4e	比較3バンクに同技能語なし	—	—	—	—
 書き	譏	そし	練習	k1-practice-specialist-w-r6-p067	比較3バンクに同技能語なし	—	—	—	—
 書き	譖	そし	練習	k1-practice-specialist-w-r13-8b56	比較3バンクに同技能語なし	—	—	—	—
+書き	識	しき	練習	k1-practice-specialist-w-r32-8b58	比較3バンクに同技能語なし	—	—	—	—
 書き	譚	たん	練習	k1-practice-pair-w-82	比較3バンクに同技能語なし	—	—	—	—
 書き	譛	そし	練習	k1-practice-specialist-w-r20-8b5b	比較3バンクに同技能語なし	—	—	—	—
 書き	譜	ふ	練習	k1-practice-specialist-w-r25-8b5c	下位バンク同語同読	準2級	kp2-sentence-writing-direct-finish-8b5c	—	ふ・準2級・kp2-reading-direct-finish-8b5c
@@ -3801,6 +3952,7 @@
 書き	譲	じょう	練習	k1-practice-specialist-w-r28-8b72	下位バンク異読のみ	—	—	ゆず・準2級・kp2-sentence-writing-r5-direct-8b72	ゆず・準1級・kp1-formats-onkun-07
 書き	譴	とが	練習	k1-practice-specialist-w-r8-8b74	比較3バンクに同技能語なし	—	—	—	—
 書き	譴責	けんせき	練習	k1-practice-specialist-w-r6-p066	比較3バンクに同技能語なし	—	—	—	—
+書き	護	ご	練習	k1-practice-specialist-w-r32-8b77	比較3バンクに同技能語なし	—	—	—	—
 書き	譽	よ	練習	k1-practice-specialist-w-r21-8b7d	比較3バンクに同技能語なし	—	—	—	—
 書き	讀	とう	練習	k1-practice-specialist-w-r22-8b80	比較3バンクに同技能語なし	—	—	—	—
 書き	讃	さん	練習	k1-practice-specialist-w-r24-8b83	比較3バンクに同技能語なし	—	—	—	—
@@ -3818,6 +3970,7 @@
 書き	谿	たに	練習	k1-practice-specialist-w-r5-n185	比較3バンクに同技能語なし	—	—	—	—
 書き	豁	かつ	練習	k1-practice-specialist-w-r19-8c41	比較3バンクに同技能語なし	—	—	—	—
 書き	豈	あに	練習	k1-practice-specialist-w-r13-8c48	比較3バンクに同技能語なし	—	—	—	—
+書き	豊	ほう	練習	k1-practice-specialist-w-r32-8c4a	比較3バンクに同技能語なし	—	—	—	—
 書き	豌	えん	練習	k1-practice-specialist-w-r17-8c4c	比較3バンクに同技能語なし	—	—	—	—
 書き	豎	じゅ	練習	k1-practice-specialist-w-r23-8c4e	比較3バンクに同技能語なし	—	—	—	—
 書き	豐	ほう	練習	k1-practice-specialist-w-r21-8c50	比較3バンクに同技能語なし	—	—	—	—
@@ -3837,24 +3990,32 @@
 書き	貘	ばく	練習	k1-practice-specialist-w-r18-8c98	比較3バンクに同技能語なし	—	—	—	—
 書き	貝	かい	練習	k1-practice-specialist-w-r26-8c9d	比較3バンクに同技能語なし	—	—	—	—
 書き	負	ふ	練習	k1-practice-specialist-w-r31-8ca0	下位バンク異読のみ	—	—	お・準2級・kp2-sentence-writing-r5-direct-8ca0	—
+書き	財	ざい	練習	k1-practice-specialist-w-r32-8ca1	比較3バンクに同技能語なし	—	—	—	—
+書き	貨	か	練習	k1-practice-specialist-w-r32-8ca8	比較3バンクに同技能語なし	—	—	—	—
 書き	販	はん	練習	k1-practice-specialist-w-r28-8ca9	比較3バンクに同技能語なし	—	—	—	—
 書き	貪	どん	練習	k1-practice-specialist-w-r21-8caa	下位バンク異読のみ	—	—	むさぼ・2級・k2-sentence-writing-first-b-8caa	—
 書き	貪婪	どんらん	練習	k1-practice-specialist-w-r3-t103	比較3バンクに同技能語なし	—	—	—	—
 書き	貫	かん	練習	k1-practice-specialist-w-r28-8cab	下位バンク異読のみ	—	—	つらぬ・2級・k2-sentence-writing-r3-direct-8cab	つらぬ・準1級・kp1-transfer-onkun-04
+書き	責	しゃく	練習	k1-practice-specialist-w-r32-8cac	比較3バンクに同技能語なし	—	—	—	—
 書き	貰	もら	練習	k1-practice-specialist-w-r23-8cb0	下位バンク同語同読	準1級	kp1-coverage13-sentence-writing-07	—	—
 書き	貲	し	練習	k1-practice-specialist-w-r24-8cb2	比較3バンクに同技能語なし	—	—	—	—
 書き	貳	に	練習	k1-practice-specialist-w-r22-8cb3	比較3バンクに同技能語なし	—	—	—	—
 書き	貶	しりぞ	練習	k1-practice-specialist-w-r13-8cb6	比較3バンクに同技能語なし	—	—	—	—
+書き	費	ひ	練習	k1-practice-specialist-w-r32-8cbb	比較3バンクに同技能語なし	—	—	—	—
 書き	貽	のこ	練習	k1-practice-specialist-w-r13-8cbd	比較3バンクに同技能語なし	—	—	—	—
 書き	賀	が	練習	k1-practice-specialist-w-r31-8cc0	比較3バンクに同技能語なし	—	—	—	—
 書き	賁	ほん	練習	k1-practice-specialist-w-r20-8cc1	比較3バンクに同技能語なし	—	—	—	—
+書き	資	し	練習	k1-practice-specialist-w-r32-8cc7	比較3バンクに同技能語なし	—	—	—	—
 書き	賈	あきな	練習	k1-practice-specialist-w-r16-8cc8	比較3バンクに同技能語なし	—	—	—	—
 書き	賑	にぎ	練習	k1-practice-specialist-w-r23-8cd1	下位バンク同語同読	準1級	kp1-characters-sentence-writing-27	—	—
 書き	賚	たま	練習	k1-practice-specialist-w-r13-8cda	比較3バンクに同技能語なし	—	—	—	—
+書き	賛	さん	練習	k1-practice-specialist-w-r32-8cdb	比較3バンクに同技能語なし	—	—	—	さん・準2級・kp2-reading-r4-direct-8cdb
+書き	賞	しょう	練習	k1-practice-specialist-w-r32-8cde	比較3バンクに同技能語なし	—	—	—	しょう・2級・k2-reading-r5-direct-8cde
 書き	賢	けん	練習	k1-practice-specialist-w-r28-8ce2	下位バンク異読のみ	—	—	かしこ・準2級・kp2-sentence-writing-r4-direct-8ce2	かしこ・準2級・kp2-reading-r4-direct-8ce2
 書き	賣	ばい	練習	k1-practice-specialist-w-r22-8ce3	比較3バンクに同技能語なし	—	—	—	—
 書き	賤	せん	練習	k1-practice-specialist-w-r23-8ce4	比較3バンクに同技能語なし	—	—	—	—
 書き	賦	ふ	練習	k1-practice-specialist-w-r28-8ce6	比較3バンクに同技能語なし	—	—	—	—
+書き	質	しつ	練習	k1-practice-specialist-w-r32-8cea	比較3バンクに同技能語なし	—	—	—	—
 書き	賺	だま	練習	k1-practice-specialist-w-r16-8cfa	比較3バンクに同技能語なし	—	—	—	—
 書き	賻	おく	練習	k1-practice-specialist-w-r16-8cfb	比較3バンクに同技能語なし	—	—	—	—
 書き	賽	さいころ	練習	k1-practice-specialist-w-r13-8cfd	比較3バンクに同技能語なし	—	—	—	—
@@ -3995,7 +4156,9 @@
 書き	輟	や	練習	k1-practice-specialist-w-r13-8f1f	比較3バンクに同技能語なし	—	—	—	—
 書き	輦	てぐるま	練習	k1-practice-specialist-w-r13-8f26	比較3バンクに同技能語なし	—	—	—	—
 書き	輩	はい	練習	k1-practice-specialist-w-r28-8f29	比較3バンクに同技能語なし	—	—	—	ともがら・準1級・kp1-context3-outside-07
+書き	輪	りん	練習	k1-practice-specialist-w-r32-8f2a	比較3バンクに同技能語なし	—	—	—	—
 書き	輳	あつ	練習	k1-practice-specialist-w-r13-8f33	比較3バンクに同技能語なし	—	—	—	—
+書き	輸	しゅ	練習	k1-practice-specialist-w-r32-8f38	比較3バンクに同技能語なし	—	—	—	—
 書き	輹	とこしばり	練習	k1-practice-specialist-w-r16-8f39	比較3バンクに同技能語なし	—	—	—	—
 書き	輻	や	練習	k1-practice-specialist-w-r13-8f3b	比較3バンクに同技能語なし	—	—	—	—
 書き	輾	ころ	練習	k1-practice-specialist-w-r13-8f3e	比較3バンクに同技能語なし	—	—	—	—
@@ -4023,6 +4186,7 @@
 書き	辯	べん	練習	k1-practice-specialist-w-r21-8faf	比較3バンクに同技能語なし	—	—	—	—
 書き	辱	じょく	練習	k1-practice-specialist-w-r28-8fb1	比較3バンクに同技能語なし	—	—	—	はずかし・準1級・kp1-meaning-onkun-10
 書き	辷	すべ	練習・第2回	k1-full2-w20・k1-practice-pair-w-34	比較3バンクに同技能語なし	—	—	—	—
+書き	辺	へん	練習	k1-practice-specialist-w-r32-8fba	比較3バンクに同技能語なし	—	—	—	—
 書き	辻	つじ	練習	k1-practice-specialist-w-r23-8fbb	比較3バンクに同技能語なし	—	—	—	つじ・準1級・kp1-dictionary-reading-19
 書き	込	こ	練習	k1-practice-specialist-w-r28-8fbc	比較3バンクに同技能語なし	—	—	—	—
 書き	迂	う	練習	k1-practice-specialist-w-r22-8fc2	比較3バンクに同技能語なし	—	—	—	—
@@ -4037,13 +4201,17 @@
 書き	迪	みちび	練習	k1-practice-specialist-w-r16-8fea	比較3バンクに同技能語なし	—	—	—	—
 書き	迫	ぱく	練習	k1-practice-specialist-w-r28-8feb	下位バンク異読のみ	—	—	せま・準2級・kp2-sentence-writing-r3-direct-8feb	せま・準1級・kp1-forms3-onkun-03
 書き	迭	てつ	練習	k1-practice-specialist-w-r26-8fed	下位バンク同語同読	準2級	kp2-sentence-writing-direct-finish-8fed	—	てつ・準2級・kp2-reading-direct-finish-8fed
+書き	述	じゅっ	練習	k1-practice-specialist-w-r32-8ff0	比較3バンクに同技能語なし	—	—	—	—
 書き	迴	めぐ	練習	k1-practice-specialist-w-r14-8ff4	比較3バンクに同技能語なし	—	—	—	—
+書き	迷	めい	練習	k1-practice-specialist-w-r32-8ff7	比較3バンクに同技能語なし	—	—	—	—
 書き	迸	ほとばし	練習	k1-practice-specialist-w-r19-8ff8	比較3バンクに同技能語なし	—	—	—	—
 書き	迹	あと	練習	k1-practice-specialist-w-r16-8ff9	比較3バンクに同技能語なし	—	—	—	—
 書き	迺	の	練習	k1-practice-specialist-w-r23-8ffa	比較3バンクに同技能語なし	—	—	—	—
 書き	追	つい	練習	k1-practice-specialist-w-r31-8ffd	比較3バンクに同技能語なし	—	—	—	お・2級・k2-reading-r3-direct-8ffd
+書き	送	そう	練習	k1-practice-specialist-w-r32-9001	下位バンク異読のみ	—	—	おく・2級・k2-sentence-writing-r3-direct-9001	おく・準1級・kp1-context4-onkun-05
 書き	逃	とう	練習	k1-practice-specialist-w-r28-9003	下位バンク異読のみ	—	—	に・準2級・kp2-sentence-writing-direct-review-9003	に・準2級・kp2-reading-direct-review-9003
 書き	逅	こう	練習	k1-practice-specialist-w-r18-9005	比較3バンクに同技能語なし	—	—	—	—
+書き	逆	げき	練習	k1-practice-specialist-w-r32-9006	比較3バンクに同技能語なし	—	—	—	—
 書き	逋	のが	練習	k1-practice-specialist-w-r13-900b	比較3バンクに同技能語なし	—	—	—	—
 書き	逍	さまよ	練習	k1-practice-specialist-w-r13-900d	比較3バンクに同技能語なし	—	—	—	—
 書き	透	とう	練習	k1-practice-specialist-w-r28-900f	比較3バンクに同技能語なし	—	—	—	—
@@ -4054,9 +4222,12 @@
 書き	通	つう	練習	k1-practice-specialist-w-r29-901a	下位バンク異読のみ	—	—	とお・2級・k2-sentence-writing-r3-direct-901a	—
 書き	逝	せい	練習	k1-practice-specialist-w-r26-901d	下位バンク異読のみ	—	—	ゆ・準2級・kp2-sentence-writing-context2-901d	せい・準2級・kp2-reading-direct-finish-901d
 書き	逞	たくま	練習	k1-practice-specialist-w-r3-t109	比較3バンクに同技能語なし	—	—	—	—
+書き	造	ぞう	練習	k1-practice-specialist-w-r32-9020	比較3バンクに同技能語なし	—	—	—	—
 書き	逡	しりぞ	練習	k1-practice-specialist-w-r14-9021	比較3バンクに同技能語なし	—	—	—	—
+書き	連	れん	練習	k1-practice-specialist-w-r32-9023	比較3バンクに同技能語なし	—	—	—	—
 書き	逧	さこ	練習	k1-practice-specialist-w-r13-9027	比較3バンクに同技能語なし	—	—	—	—
 書き	逮	たい	練習	k1-practice-specialist-w-r30-902e	比較3バンクに同技能語なし	—	—	—	—
+書き	進	しん	練習	k1-practice-specialist-w-r32-9032	比較3バンクに同技能語なし	—	—	—	すす・準2級・kp2-reading-r4-direct-9032
 書き	逵	おおじ	練習	k1-practice-specialist-w-r3-t113	比較3バンクに同技能語なし	—	—	—	—
 書き	逸	そ	練習・第2回	k1-full2-w10・k1-practice-pair-w-35	下位バンク異読のみ	—	—	いつ・2級・k2-sentence-writing-r5-direct-9038	いつ・2級・k2-reading-r5-direct-9038
 書き	逼	ひっ	練習	k1-practice-specialist-w-r26-903c	下位バンク異読のみ	—	—	せま・準1級・kp1-mastery-sentence-writing-01	—
@@ -4070,11 +4241,13 @@
 書き	遊	ゆう	練習	k1-practice-specialist-w-r31-904a	比較3バンクに同技能語なし	—	—	—	—
 書き	運	うん	練習	k1-practice-specialist-w-r30-904b	比較3バンクに同技能語なし	—	—	—	はこ・2級・k2-reading-r5-direct-904b
 書き	遍	へん	練習	k1-practice-specialist-w-r26-904d	下位バンク同語同読	準2級	kp2-sentence-writing-direct-finish-904d	—	へん・準2級・kp2-reading-direct-finish-904d
+書き	過	か	練習	k1-practice-specialist-w-r32-904e	下位バンク異読のみ	—	—	す・準2級・kp2-sentence-writing-r3-direct-904e	す・準2級・kp2-reading-r3-direct-904e
 書き	遏	さえぎ	練習	k1-practice-specialist-w-r16-904f	比較3バンクに同技能語なし	—	—	—	—
 書き	遐	はる	練習	k1-practice-specialist-w-r16-9050	比較3バンクに同技能語なし	—	—	—	—
 書き	遑	いとま	練習	k1-practice-specialist-w-r16-9051	比較3バンクに同技能語なし	—	—	—	—
 書き	遒	せま	練習	k1-practice-specialist-w-r16-9052	比較3バンクに同技能語なし	—	—	—	—
 書き	道	どう	練習	k1-practice-specialist-w-r29-9053	比較3バンクに同技能語なし	—	—	—	—
+書き	達	たつ	練習	k1-practice-specialist-w-r32-9054	比較3バンクに同技能語なし	—	—	—	—
 書き	違	い	練習	k1-practice-specialist-w-r28-9055	比較3バンクに同技能語なし	—	—	—	—
 書き	遖	あっぱれ	練習	k1-practice-specialist-w-r13-9056	比較3バンクに同技能語なし	—	—	—	—
 書き	遘	こう	練習	k1-practice-specialist-w-r20-9058	比較3バンクに同技能語なし	—	—	—	—
@@ -4085,6 +4258,7 @@
 書き	遡	さかのぼ	練習	k1-practice-specialist-w-r26-9061	下位バンク同語同読	2級	k2-sentence-writing-second-d-9061	—	さかのぼ・2級・k2-reading-direct-finish-9061
 書き	遣	けん	練習	k1-practice-specialist-w-r28-9063	比較3バンクに同技能語なし	—	—	—	—
 書き	遨	あそ	練習	k1-practice-specialist-w-r13-9068	比較3バンクに同技能語なし	—	—	—	—
+書き	適	てき	練習	k1-practice-specialist-w-r32-9069	比較3バンクに同技能語なし	—	—	—	てき・2級・k2-reading-r4-direct-9069
 書き	遭	そう	練習	k1-practice-specialist-w-r30-906d	比較3バンクに同技能語なし	—	—	—	あ・準1級・kp1-format-round-onkun-07
 書き	遯	かく	練習	k1-practice-specialist-w-r14-906f	比較3バンクに同技能語なし	—	—	—	—
 書き	遲	ち	練習	k1-practice-specialist-w-r22-9072	比較3バンクに同技能語なし	—	—	—	—
@@ -4118,6 +4292,7 @@
 書き	郤	すきま	練習	k1-practice-specialist-w-r14-90e4	比較3バンクに同技能語なし	—	—	—	—
 書き	郭	かく	練習	k1-practice-specialist-w-r28-90ed	比較3バンクに同技能語なし	—	—	—	—
 書き	郷	きょう	練習	k1-practice-specialist-w-r24-90f7	比較3バンクに同技能語なし	—	—	—	—
+書き	都	と	練習	k1-practice-specialist-w-r32-90fd	比較3バンクに同技能語なし	—	—	—	—
 書き	鄂	がく	練習	k1-practice-specialist-w-r18-9102	比較3バンクに同技能語なし	—	—	—	—
 書き	鄒	すう	練習	k1-practice-specialist-w-r19-9112	比較3バンクに同技能語なし	—	—	—	—
 書き	鄙	ひな	練習	k1-practice-specialist-w-hinabiru	比較3バンクに同技能語なし	—	—	—	—
@@ -4172,7 +4347,9 @@
 書き	鉞	まさかり	練習	k1-practice-specialist-w-r4-v054	比較3バンクに同技能語なし	—	—	—	—
 書き	鉤	かぎ	練習	k1-practice-specialist-w-r23-9264	比較3バンクに同技能語なし	—	—	—	—
 書き	鉦	かね	練習・第3回	k1-full3-article-write-a4・k1-practice-pair-w-117	比較3バンクに同技能語なし	—	—	—	—
+書き	鉱	こう	練習	k1-practice-specialist-w-r32-9271	比較3バンクに同技能語なし	—	—	—	—
 書き	銀	ぎん	練習	k1-practice-specialist-w-r30-9280	比較3バンクに同技能語なし	—	—	—	—
+書き	銅	ど	練習	k1-practice-specialist-w-r32-9285	比較3バンクに同技能語なし	—	—	—	—
 書き	銑	せん	練習	k1-practice-specialist-w-r25-9291	比較3バンクに同技能語なし	—	—	—	—
 書き	銓	せん	練習	k1-practice-specialist-w-r20-9293	比較3バンクに同技能語なし	—	—	—	—
 書き	銕	くろがね	練習	k1-practice-specialist-w-r14-9295	比較3バンクに同技能語なし	—	—	—	—
@@ -4200,6 +4377,7 @@
 書き	錫	すず	練習	k1-practice-specialist-w-r25-932b	比較3バンクに同技能語なし	—	—	—	—
 書き	錮	こ	練習	k1-practice-specialist-w-r21-932e	下位バンク同語同読	2級	k2-sentence-writing-direct-finish-932e	—	—
 書き	錯	さく	練習	k1-practice-specialist-w-r28-932f	下位バンク同語同読	準2級	kp2-sentence-writing-r5-direct-932f	—	さく・準2級・kp2-reading-r5-direct-932f
+書き	録	ろく	練習	k1-practice-specialist-w-r32-9332	比較3バンクに同技能語なし	—	—	—	—
 書き	錵	にえ	練習	k1-practice-specialist-w-r13-9335	比較3バンクに同技能語なし	—	—	—	—
 書き	錺	かざり	練習	k1-practice-specialist-w-r4-v180	比較3バンクに同技能語なし	—	—	—	—
 書き	錻	ぶ	練習	k1-practice-specialist-w-r18-933b	比較3バンクに同技能語なし	—	—	—	—
@@ -4268,6 +4446,7 @@
 書き	閘	ひのくち	練習	k1-practice-specialist-w-r8-9598	比較3バンクに同技能語なし	—	—	—	—
 書き	閘門	こうもん	練習	k1-practice-specialist-w-r5-n104	比較3バンクに同技能語なし	—	—	—	—
 書き	閙	とう	練習	k1-practice-specialist-w-r24-9599	比較3バンクに同技能語なし	—	—	—	—
+書き	関	かん	練習	k1-practice-specialist-w-r32-95a2	比較3バンクに同技能語なし	—	—	—	—
 書き	閧	とき	練習	k1-practice-specialist-w-r5-n114	比較3バンクに同技能語なし	—	—	—	—
 書き	閨	ねや	練習	k1-practice-specialist-w-r5-n103	比較3バンクに同技能語なし	—	—	—	—
 書き	閭	さと	練習	k1-practice-specialist-w-r8-95ad	比較3バンクに同技能語なし	—	—	—	—
@@ -4315,6 +4494,8 @@
 書き	陲	さかい	練習	k1-practice-specialist-w-r16-9672	比較3バンクに同技能語なし	—	—	—	—
 書き	陵	りょう	練習	k1-practice-specialist-w-r30-9675	比較3バンクに同技能語なし	—	—	—	—
 書き	陶	とう	練習	k1-practice-specialist-w-r30-9676	比較3バンクに同技能語なし	—	—	—	—
+書き	陸	りく	練習	k1-practice-specialist-w-r32-9678	比較3バンクに同技能語なし	—	—	—	—
+書き	険	けん	練習	k1-practice-specialist-w-r32-967a	比較3バンクに同技能語なし	—	—	—	—
 書き	陽	よう	練習	k1-practice-specialist-w-r31-967d	比較3バンクに同技能語なし	—	—	—	—
 書き	隆	りゅう	練習	k1-practice-specialist-w-r30-9686	比較3バンクに同技能語なし	—	—	—	—
 書き	隈	くま	練習	k1-practice-specialist-w-r22-9688	下位バンク同語同読	準1級	kp1-reinforcement-sentence-writing-07	—	—
@@ -4328,6 +4509,7 @@
 書き	隕石	いんせき	第1回	k1-full1-write11	比較3バンクに同技能語なし	—	—	—	—
 書き	隗	けわ	練習	k1-practice-specialist-w-r16-9697	比較3バンクに同技能語なし	—	—	—	—
 書き	隘	せま	練習	k1-practice-specialist-w-r16-9698	比較3バンクに同技能語なし	—	—	—	—
+書き	際	さい	練習	k1-practice-specialist-w-r32-969b	比較3バンクに同技能語なし	—	—	—	—
 書き	隠	いん	練習	k1-practice-specialist-w-r28-96a0	下位バンク異読のみ	—	—	かく・準2級・kp2-sentence-writing-direct-review-96a0	かく・準2級・kp2-reading-direct-review-96a0
 書き	隣	りん	練習	k1-practice-specialist-w-r28-96a3	比較3バンクに同技能語なし	—	—	—	—
 書き	隧	みち	練習	k1-practice-specialist-w-r16-96a7	比較3バンクに同技能語なし	—	—	—	—
@@ -4399,6 +4581,7 @@
 書き	静	せい	練習	k1-practice-specialist-w-r31-9759	比較3バンクに同技能語なし	—	—	—	—
 書き	静謐	せいひつ	短縮模試	k1-mock1-sei	比較3バンクに同技能語なし	—	—	—	—
 書き	靜	せい	練習	k1-practice-specialist-w-r21-975c	比較3バンクに同技能語なし	—	—	—	—
+書き	非	ひ	練習	k1-practice-specialist-w-r32-975e	比較3バンクに同技能語なし	—	—	—	—
 書き	靠	もた	練習	k1-practice-specialist-w-r17-9760	比較3バンクに同技能語なし	—	—	—	—
 書き	靡	なび	練習	k1-practice-specialist-w-r3-t128	比較3バンクに同技能語なし	—	—	—	—
 書き	靤	にきび	練習	k1-practice-specialist-w-r16-9764	比較3バンクに同技能語なし	—	—	—	—
@@ -4455,9 +4638,11 @@
 書き	頽	たい	練習	k1-practice-specialist-w-r20-983d	比較3バンクに同技能語なし	—	—	—	—
 書き	顆	つぶ	練習	k1-practice-specialist-w-r16-9846	比較3バンクに同技能語なし	—	—	—	—
 書き	顋	えら	練習	k1-practice-specialist-w-r16-984b	比較3バンクに同技能語なし	—	—	—	—
+書き	額	がく	練習	k1-practice-specialist-w-r32-984d	比較3バンクに同技能語なし	—	—	—	—
 書き	顏	がん	練習	k1-practice-specialist-w-r22-984f	比較3バンクに同技能語なし	—	—	—	—
 書き	顔	がん	練習	k1-practice-specialist-w-r29-9854	比較3バンクに同技能語なし	—	—	—	—
 書き	願	がん	練習	k1-practice-specialist-w-r31-9858	比較3バンクに同技能語なし	—	—	—	—
+書き	類	るい	練習	k1-practice-specialist-w-r32-985e	比較3バンクに同技能語なし	—	—	—	—
 書き	顧	こ	練習	k1-practice-specialist-w-r28-9867	下位バンク異読のみ	—	—	かえり・2級・k2-sentence-writing-direct-review-9867	かえり・準1級・kp1-formats-onkun-06
 書き	顫	ふる	練習	k1-practice-specialist-w-r3-t144	比較3バンクに同技能語なし	—	—	—	—
 書き	顫動	せんどう	練習	k1-practice-specialist-w-r3-t143	比較3バンクに同技能語なし	—	—	—	—
@@ -4857,6 +5042,7 @@
 読み	与	よ	練習	k1-practice-specialist-r-r27-4e0e	比較3バンクに同技能語なし	—	—	—	—
 読み	丐	こ	練習	k1-practice-specialist-r-r14-4e10	比較3バンクに同技能語なし	—	—	—	—
 読み	丕	おお	練習	k1-practice-specialist-r-r14-4e15	比較3バンクに同技能語なし	—	—	—	—
+読み	世	せい	練習	k1-practice-specialist-r-r32-4e16	比較3バンクに同技能語なし	—	—	—	—
 読み	丗	みそ	練習	k1-practice-specialist-r-r19-4e17	比較3バンクに同技能語なし	—	—	—	—
 読み	丘	きゅう	練習	k1-practice-specialist-r-r27-4e18	比較3バンクに同技能語なし	—	—	—	—
 読み	両	りょう	練習	k1-practice-specialist-r-r31-4e21	比較3バンクに同技能語なし	—	—	—	—
@@ -4877,6 +5063,7 @@
 読み	乾	かん	練習	k1-practice-specialist-r-r26-4e7e	下位バンク異読のみ	—	—	かわ・準1級・kp1-literacy2-onkun-04	—
 読み	亂	らん	練習	k1-practice-specialist-r-r21-4e82	比較3バンクに同技能語なし	—	—	—	—
 読み	了	りょう	練習	k1-practice-specialist-r-r30-4e86	比較3バンクに同技能語なし	—	—	—	—
+読み	争	そう	練習	k1-practice-specialist-r-r32-4e89	比較3バンクに同技能語なし	—	—	—	—
 読み	事	じ	練習	k1-practice-specialist-r-r31-4e8b	比較3バンクに同技能語なし	—	—	—	—
 読み	二	に	練習	k1-practice-specialist-r-r29-4e8c	比較3バンクに同技能語なし	—	—	—	—
 読み	于	ここ	練習	k1-practice-specialist-r-r17-4e8e	比較3バンクに同技能語なし	—	—	—	—
@@ -4905,13 +5092,18 @@
 読み	今	こん	練習	k1-practice-specialist-r-r29-4eca	比較3バンクに同技能語なし	—	—	—	—
 読み	介	かい	練習	k1-practice-specialist-r-r27-4ecb	比較3バンクに同技能語なし	—	—	—	—
 読み	仍	かさ	練習	k1-practice-specialist-r-r14-4ecd	比較3バンクに同技能語なし	—	—	—	—
+読み	仏	ぶつ	練習	k1-practice-specialist-r-r32-4ecf	比較3バンクに同技能語なし	—	—	—	—
 読み	仗	ほこ	練習	k1-practice-specialist-r-r14-4ed7	比較3バンクに同技能語なし	—	—	—	—
+読み	付	ふ	練習	k1-practice-specialist-r-r32-4ed8	下位バンク異読のみ	—	—	つ・準2級・kp2-reading-r4-direct-4ed8	—
 読み	仞	ひろ	練習	k1-practice-specialist-r-r14-4ede	比較3バンクに同技能語なし	—	—	—	—
 読み	仟	かしら	練習	k1-practice-specialist-r-r14-4edf	比較3バンクに同技能語なし	—	—	—	—
 読み	代	たい	練習	k1-practice-specialist-r-r31-4ee3	下位バンク異読のみ	—	—	か・準1級・kp1-usage2-onkun-01	—
+読み	令	れい	練習	k1-practice-specialist-r-r32-4ee4	下位バンク同語同読	2級	k2-reading-r3-direct-4ee4	—	れい・2級・k2-sentence-writing-r3-direct-4ee4
 読み	仭	ひろ	練習	k1-practice-specialist-r-r19-4eed	比較3バンクに同技能語なし	—	—	—	—
+読み	仮	か	練習	k1-practice-specialist-r-r32-4eee	比較3バンクに同技能語なし	—	—	—	—
 読み	仰	ぎょう	練習	k1-practice-specialist-r-r27-4ef0	下位バンク異読のみ	—	—	あお・準1級・kp1-reach-onkun-03	あお・準2級・kp2-sentence-writing-direct-review-4ef0
 読み	价	よ	練習	k1-practice-specialist-r-r19-4ef7	比較3バンクに同技能語なし	—	—	—	—
+読み	任	にん	練習	k1-practice-specialist-r-r32-4efb	下位バンク異読のみ	—	—	まか・2級・k2-reading-r3-direct-4efb	—
 読み	企	き	練習	k1-practice-specialist-r-r28-4f01	下位バンク同語同読	準2級	kp2-reading-r5-direct-4f01	くわだ・準1級・kp1-horizon-onkun-01	き・準2級・kp2-sentence-writing-r5-direct-4f01／くわだ・2級・k2-sentence-writing-direct-review-4f01
 読み	伉	なら	練習	k1-practice-specialist-r-r15-4f09	比較3バンクに同技能語なし	—	—	—	—
 読み	伊	い	練習	k1-practice-specialist-r-r25-4f0a	比較3バンクに同技能語なし	—	—	—	—
@@ -4962,9 +5154,11 @@
 読み	侘	わび	練習	k1-practice-specialist-r-r10-4f98	比較3バンクに同技能語なし	—	—	—	—
 読み	依	い	練習	k1-practice-specialist-r-r27-4f9d	比較3バンクに同技能語なし	—	—	—	—
 読み	侠	きょう	練習	k1-practice-specialist-r-r23-4fa0	比較3バンクに同技能語なし	—	—	—	—
+読み	価	か	練習	k1-practice-specialist-r-r32-4fa1	比較3バンクに同技能語なし	—	—	—	—
 読み	侯	こう	練習	k1-practice-specialist-r-r30-4faf	下位バンク同語同読	準2級	kp2-reading-direct-finish-4faf	—	こう・準2級・kp2-sentence-writing-direct-finish-4faf
 読み	侵	しん	練習	k1-practice-specialist-r-r27-4fb5	下位バンク異読のみ	—	—	おか・準1級・kp1-readwrite-onkun-09	おか・準2級・kp2-sentence-writing-direct-review-4fb5
 読み	侶	りょ	練習	k1-practice-specialist-r-r24-4fb6	下位バンク同語同読	2級	k2-reading-new-direct-4fb6	—	りょ・2級・k2-sentence-writing-new-direct-4fb6
+読み	便	べん	練習	k1-practice-specialist-r-r32-4fbf	比較3バンクに同技能語なし	—	—	—	—
 読み	俄然	がぜん	第2回	k1-full2-r19	比較3バンクに同技能語なし	—	—	—	—
 読み	俎	まないた	練習	k1-practice-specialist-r-r4-v148	比較3バンクに同技能語なし	—	—	—	—
 読み	俎上	そじょう	練習	k1-practice-specialist-r-r4-v147	比較3バンクに同技能語なし	—	—	—	—
@@ -5021,6 +5215,7 @@
 読み	偕	とも	練習	k1-practice-specialist-r-r14-5055	比較3バンクに同技能語なし	—	—	—	—
 読み	偖	さて	練習	k1-practice-specialist-r-r10-5056	比較3バンクに同技能語なし	—	—	—	—
 読み	做	な	練習	k1-practice-specialist-r-r12-505a	比較3バンクに同技能語なし	—	—	—	—
+読み	停	てい	練習	k1-practice-specialist-r-r32-505c	比較3バンクに同技能語なし	—	—	—	—
 読み	健	けん	練習	k1-practice-specialist-r-r31-5065	比較3バンクに同技能語なし	—	—	—	—
 読み	偬	そう	練習	k1-practice-specialist-r-r18-506c	比較3バンクに同技能語なし	—	—	—	—
 読み	偲	しの	練習・第3回	k1-full3-r25・k1-practice-pair-r-91	比較3バンクに同技能語なし	—	—	—	シノ・準1級・kp1-coverage15-sentence-writing-45
@@ -5045,6 +5240,7 @@
 読み	僅	わず	練習	k1-practice-specialist-r-r25-50c5	下位バンク同語同読	2級	k2-reading-direct-finish-50c5	—	わず・2級・k2-sentence-writing-second-b-50c5
 読み	僉	みな	練習	k1-practice-specialist-r-r14-50c9	比較3バンクに同技能語なし	—	—	—	—
 読み	僊	せん	練習	k1-practice-specialist-r-r19-50ca	比較3バンクに同技能語なし	—	—	—	—
+読み	像	ぞう	練習	k1-practice-specialist-r-r32-50cf	比較3バンクに同技能語なし	—	—	—	—
 読み	僖	よろこ	練習	k1-practice-specialist-r-r14-50d6	比較3バンクに同技能語なし	—	—	—	—
 読み	僚	りょう	練習	k1-practice-specialist-r-r25-50da	下位バンク同語同読	準2級	kp2-reading-new-direct-50da	—	りょう・準2級・kp2-sentence-writing-new-direct-50da
 読み	僞	ぎ	練習	k1-practice-specialist-r-r21-50de	比較3バンクに同技能語なし	—	—	—	—
@@ -5096,6 +5292,7 @@
 読み	公孫樹	いちょう	第3回	k1-full3-a07	比較3バンクに同技能語なし	—	—	—	—
 読み	六	りく	練習	k1-practice-specialist-r-r29-516d	比較3バンクに同技能語なし	—	—	—	—
 読み	共	きょう	練習	k1-practice-specialist-r-r31-5171	比較3バンクに同技能語なし	—	—	—	—
+読み	兵	へい	練習	k1-practice-specialist-r-r32-5175	比較3バンクに同技能語なし	—	—	—	—
 読み	具	ぐ	練習	k1-practice-specialist-r-r30-5177	比較3バンクに同技能語なし	—	—	—	—
 読み	典	てん	練習	k1-practice-specialist-r-r31-5178	下位バンク異読のみ	—	—	つかさど・準1級・kp1-practice-extra-outside-01	—
 読み	兼	けん	練習	k1-practice-specialist-r-r27-517c	比較3バンクに同技能語なし	—	—	—	—
@@ -5121,6 +5318,7 @@
 読み	冱	こお	練習	k1-practice-specialist-r-r12-51b1	比較3バンクに同技能語なし	—	—	—	—
 読み	冴	さ	練習	k1-practice-specialist-r-r23-51b4	比較3バンクに同技能語なし	—	—	—	—
 読み	冶	や	練習	k1-practice-specialist-r-r25-51b6	下位バンク同語同読	2級	k2-reading-direct-finish-51b6	—	や・2級・k2-sentence-writing-direct-finish-51b6
+読み	冷	れい	練習	k1-practice-specialist-r-r32-51b7	比較3バンクに同技能語なし	—	—	—	—
 読み	冽	つめ	練習	k1-practice-specialist-r-r9-51bd	比較3バンクに同技能語なし	—	—	—	—
 読み	凅	こお	練習	k1-practice-specialist-r-r13-51c5	比較3バンクに同技能語なし	—	—	—	—
 読み	凌	りょう	練習	k1-practice-specialist-r-r26-51cc	比較3バンクに同技能語なし	—	—	—	—
@@ -5148,6 +5346,9 @@
 読み	刎頸	ふんけい	練習	k1-practice-specialist-r-r2-funkei	比較3バンクに同技能語なし	—	—	—	—
 読み	刑	けい	練習	k1-practice-specialist-r-r28-5211	下位バンク同語同読	準2級	kp2-reading-r4-direct-5211	—	けい・準2級・kp2-sentence-writing-r4-direct-5211
 読み	刔	えぐ	練習	k1-practice-specialist-r-r14-5214	比較3バンクに同技能語なし	—	—	—	—
+読み	判	ほう	練習	k1-practice-specialist-r-r32-5224	比較3バンクに同技能語なし	—	—	—	—
+読み	別	べつ	練習	k1-practice-specialist-r-r32-5225	比較3バンクに同技能語なし	—	—	—	—
+読み	利	り	練習	k1-practice-specialist-r-r32-5229	比較3バンクに同技能語なし	—	—	—	—
 読み	刪	けず	練習	k1-practice-specialist-r-r10-522a	比較3バンクに同技能語なし	—	—	—	—
 読み	刮	こそ	練習	k1-practice-specialist-r-r10-522e	比較3バンクに同技能語なし	—	—	—	—
 読み	到	とう	練習	k1-practice-specialist-r-r27-5230	比較3バンクに同技能語なし	—	—	—	—
@@ -5180,16 +5381,21 @@
 読み	劣	れっ	練習	k1-practice-specialist-r-r27-52a3	比較3バンクに同技能語なし	—	—	—	—
 読み	劬	つか	練習	k1-practice-specialist-r-r10-52ac	比較3バンクに同技能語なし	—	—	—	—
 読み	劭	つと	練習	k1-practice-specialist-r-r15-52ad	比較3バンクに同技能語なし	—	—	—	—
+読み	労	ろう	練習	k1-practice-specialist-r-r32-52b4	下位バンク異読のみ	—	—	いたわ・準1級・kp1-format-round-onkun-01	—
 読み	劼	つつし	練習	k1-practice-specialist-r-r14-52bc	比較3バンクに同技能語なし	—	—	—	—
 読み	勁	つよ	練習	k1-practice-specialist-r-r14-52c1	比較3バンクに同技能語なし	—	—	—	—
+読み	勇	ゆう	練習	k1-practice-specialist-r-r32-52c7	比較3バンクに同技能語なし	—	—	—	—
+読み	勉	べん	練習	k1-practice-specialist-r-r32-52c9	比較3バンクに同技能語なし	—	—	—	—
 読み	勍	つよ	練習	k1-practice-specialist-r-r14-52cd	比較3バンクに同技能語なし	—	—	—	—
 読み	勒	きざ	練習	k1-practice-specialist-r-r16-52d2	比較3バンクに同技能語なし	—	—	—	—
 読み	動	どう	練習	k1-practice-specialist-r-r31-52d5	下位バンク異読のみ	—	—	うご・2級・k2-reading-r3-direct-52d5	—
 読み	勗	きょく	練習	k1-practice-specialist-r-r20-52d7	比較3バンクに同技能語なし	—	—	—	—
 読み	勘	かん	練習	k1-practice-specialist-r-r30-52d8	下位バンク同語同読	準2級	kp2-reading-r3-direct-52d8	—	—
+読み	務	む	練習	k1-practice-specialist-r-r32-52d9	比較3バンクに同技能語なし	—	—	—	—
 読み	勝	しょう	練習	k1-practice-specialist-r-r31-52dd	比較3バンクに同技能語なし	—	—	—	—
 読み	勞	ろう	練習	k1-practice-specialist-r-r21-52de	比較3バンクに同技能語なし	—	—	—	—
 読み	勠	あ	練習	k1-practice-specialist-r-r10-52e0	比較3バンクに同技能語なし	—	—	—	—
+読み	勢	せい	練習	k1-practice-specialist-r-r32-52e2	下位バンク異読のみ	—	—	いきお・準2級・kp2-reading-r4-direct-52e2	—
 読み	勣	いさお	練習	k1-practice-specialist-r-r14-52e3	比較3バンクに同技能語なし	—	—	—	—
 読み	勦	た	練習	k1-practice-specialist-r-r14-52e6	比較3バンクに同技能語なし	—	—	—	—
 読み	勧	かん	練習	k1-practice-specialist-r-r27-52e7	下位バンク異読のみ	—	—	すす・準2級・kp2-reading-r3-direct-52e7	—
@@ -5198,6 +5404,7 @@
 読み	勸	かん	練習	k1-practice-specialist-r-r21-52f8	比較3バンクに同技能語なし	—	—	—	—
 読み	勺	しゃく	練習	k1-practice-specialist-r-r23-52fa	下位バンク同語同読	準1級	kp1-coverage12-reading-13	—	—
 読み	匁	もんめ	練習	k1-practice-pair-r-1	下位バンク同語同読	準1級	kp1-nuance-reading-13	—	—
+読み	包	ほう	練習	k1-practice-specialist-r-r32-5305	比較3バンクに同技能語なし	—	—	—	—
 読み	匆	いそが	練習	k1-practice-specialist-r-r10-5306	比較3バンクに同技能語なし	—	—	—	—
 読み	匈	むね	練習	k1-practice-specialist-r-r17-5308	比較3バンクに同技能語なし	—	—	—	—
 読み	匍	は	練習	k1-practice-specialist-r-r10-530d	比較3バンクに同技能語なし	—	—	—	—
@@ -5240,6 +5447,7 @@
 読み	卿	きょう	練習	k1-practice-specialist-r-r24-537f	比較3バンクに同技能語なし	—	—	—	—
 読み	厖	あつ	練習	k1-practice-specialist-r-r12-5396	比較3バンクに同技能語なし	—	—	—	—
 読み	厘	りん	練習	k1-practice-specialist-r-r24-5398	比較3バンクに同技能語なし	—	—	—	—
+読み	厚	こう	練習	k1-practice-specialist-r-r32-539a	比較3バンクに同技能語なし	—	—	—	—
 読み	原	げん	練習	k1-practice-specialist-r-r29-539f	比較3バンクに同技能語なし	—	—	—	—
 読み	厠	かわや	練習	k1-practice-specialist-r-r19-53a0	比較3バンクに同技能語なし	—	—	—	—
 読み	厥	それ	練習	k1-practice-specialist-r-r14-53a5	比較3バンクに同技能語なし	—	—	—	—
@@ -5262,6 +5470,7 @@
 読み	叢	そう	練習	k1-practice-specialist-r-r24-53e2	下位バンク異読のみ	—	—	くさむら・準1級・kp1-practice-extra-onkun-01	—
 読み	口	こう	練習	k1-practice-specialist-r-r29-53e3	比較3バンクに同技能語なし	—	—	—	—
 読み	古	こ	練習	k1-practice-specialist-r-r29-53e4	比較3バンクに同技能語なし	—	—	—	—
+読み	句	く	練習	k1-practice-specialist-r-r32-53e5	比較3バンクに同技能語なし	—	—	—	—
 読み	叨	みだ	練習	k1-practice-specialist-r-r12-53e8	比較3バンクに同技能語なし	—	—	—	—
 読み	叫	きょう	練習	k1-practice-specialist-r-r27-53eb	下位バンク異読のみ	—	—	さけ・準2級・kp2-reading-direct-review-53eb	さけ・準2級・kp2-sentence-writing-direct-review-53eb
 読み	召	しょう	練習	k1-practice-specialist-r-r27-53ec	比較3バンクに同技能語なし	—	—	—	—
@@ -5296,6 +5505,7 @@
 読み	吽	うん	練習	k1-practice-specialist-r-r19-543d	比較3バンクに同技能語なし	—	—	—	—
 読み	吾	われ	練習	k1-practice-specialist-r-r26-543e	比較3バンクに同技能語なし	—	—	—	—
 読み	呉	ご	練習	k1-practice-specialist-r-r25-5449	下位バンク同語同読	2級	k2-reading-r4-direct-5449	く・準1級・kp1-breadth4-onkun-03	ご・2級・k2-sentence-writing-r4-direct-5449
+読み	告	こく	練習	k1-practice-specialist-r-r32-544a	比較3バンクに同技能語なし	—	—	—	—
 読み	呎	ふぃーと	練習	k1-practice-specialist-r-r19-544e	比較3バンクに同技能語なし	—	—	—	—
 読み	呟	つぶや	練習	k1-practice-specialist-r-r10-545f	比較3バンクに同技能語なし	—	—	—	—
 読み	周	しゅう	練習	k1-practice-specialist-r-r25-5468	比較3バンクに同技能語なし	—	—	—	—
@@ -5307,11 +5517,13 @@
 読み	呶呶	どど	練習	k1-practice-specialist-r-r6-p059	比較3バンクに同技能語なし	—	—	—	—
 読み	呷	あお	練習	k1-practice-specialist-r-r14-5477	比較3バンクに同技能語なし	—	—	—	—
 読み	呻	うめ	練習	k1-practice-specialist-r-r2-umeku	比較3バンクに同技能語なし	—	—	—	—
+読み	命	めい	練習	k1-practice-specialist-r-r32-547d	比較3バンクに同技能語なし	—	—	—	—
 読み	咀	あじ	練習	k1-practice-specialist-r-r12-5480	比較3バンクに同技能語なし	—	—	—	—
 読み	咄	しか	練習	k1-practice-specialist-r-r8-5484	比較3バンクに同技能語なし	—	—	—	—
 読み	咄嗟	とっさ	練習	k1-practice-specialist-r-r3-t066	比較3バンクに同技能語なし	—	—	—	—
 読み	咆	ほ	練習	k1-practice-specialist-r-r2-hoeru	比較3バンクに同技能語なし	—	—	—	—
 読み	咆哮	ほうこう	練習	k1-practice-specialist-r-r2-houkou	比較3バンクに同技能語なし	—	—	—	—
+読み	和	わ	練習	k1-practice-specialist-r-r32-548c	比較3バンクに同技能語なし	—	—	—	—
 読み	咎	とが	練習	k1-practice-specialist-r-r5-n133	比較3バンクに同技能語なし	—	—	—	—
 読み	咏	えい	練習	k1-practice-specialist-r-r20-548f	比較3バンクに同技能語なし	—	—	—	—
 読み	咐	ふ	練習	k1-practice-specialist-r-r17-5490	比較3バンクに同技能語なし	—	—	—	—
@@ -5345,6 +5557,7 @@
 読み	唐	とう	練習	k1-practice-specialist-r-r27-5510	比較3バンクに同技能語なし	—	—	—	—
 読み	唔	ご	練習	k1-practice-specialist-r-r18-5514	比較3バンクに同技能語なし	—	—	—	—
 読み	售	う	練習	k1-practice-specialist-r-r14-552e	比較3バンクに同技能語なし	—	—	—	—
+読み	唱	しょう	練習	k1-practice-specialist-r-r32-5531	下位バンク異読のみ	—	—	とな・準1級・kp1-field-onkun-03	—
 読み	唳	れい	練習	k1-practice-specialist-r-r19-5533	比較3バンクに同技能語なし	—	—	—	—
 読み	唸	うな	練習	k1-practice-specialist-r-r2-unaru	比較3バンクに同技能語なし	—	—	—	—
 読み	唹	わら	練習	k1-practice-specialist-r-r19-5539	比較3バンクに同技能語なし	—	—	—	—
@@ -5443,7 +5656,10 @@
 読み	囓	かじ	練習	k1-practice-specialist-r-r20-56d3	比較3バンクに同技能語なし	—	—	—	—
 読み	四	し	練習	k1-practice-specialist-r-r29-56db	下位バンク異読のみ	—	—	よ・2級・k2-reading-r4-direct-56db	—
 読み	回	かい	練習	k1-practice-specialist-r-r29-56de	下位バンク異読のみ	—	—	まわ・2級・k2-reading-r4-direct-56de	—
+読み	因	いん	練習	k1-practice-specialist-r-r32-56e0	下位バンク異読のみ	—	—	ちな・準1級・kp1-practice-extra-outside-08	—
+読み	団	だん	練習	k1-practice-specialist-r-r32-56e3	比較3バンクに同技能語なし	—	—	—	—
 読み	囮	おとり	練習	k1-practice-specialist-r-r19-56ee	比較3バンクに同技能語なし	—	—	—	—
+読み	囲	い	練習	k1-practice-specialist-r-r32-56f2	比較3バンクに同技能語なし	—	—	—	—
 読み	図	と	練習	k1-practice-specialist-r-r29-56f3	比較3バンクに同技能語なし	—	—	—	—
 読み	囹	ひとや	練習	k1-practice-specialist-r-r15-56f9	比較3バンクに同技能語なし	—	—	—	—
 読み	固	こ	練習	k1-practice-specialist-r-r31-56fa	比較3バンクに同技能語なし	—	—	—	—
@@ -5466,11 +5682,13 @@
 読み	土竜	もぐら	第2回	k1-full2-a08	比較3バンクに同技能語なし	—	—	—	—
 読み	土筆	つくし	練習	k1-practice-tsukushi	下位バンク同語同読	準1級	kp1-practice-jukujikun-01	—	—
 読み	圦	いり	練習	k1-practice-specialist-r-r10-5726	比較3バンクに同技能語なし	—	—	—	—
+読み	圧	あっ	練習	k1-practice-specialist-r-r32-5727	比較3バンクに同技能語なし	—	—	—	—
 読み	圭	けい	練習	k1-practice-specialist-r-r22-572d	比較3バンクに同技能語なし	—	—	—	—
 読み	地	じ	練習	k1-practice-specialist-r-r29-5730	比較3バンクに同技能語なし	—	—	—	—
 読み	圻	さかい	練習	k1-practice-specialist-r-r10-573b	比較3バンクに同技能語なし	—	—	—	—
 読み	址	あと	練習	k1-practice-specialist-r-r14-5740	比較3バンクに同技能語なし	—	—	—	—
 読み	坂	さか	練習	k1-practice-specialist-r-r25-5742	比較3バンクに同技能語なし	—	—	—	—
+読み	均	きん	練習	k1-practice-specialist-r-r32-5747	比較3バンクに同技能語なし	—	—	—	—
 読み	坊	ぼう	練習	k1-practice-specialist-r-r27-574a	比較3バンクに同技能語なし	—	—	—	—
 読み	坎	あな	練習	k1-practice-specialist-r-r10-574e	比較3バンクに同技能語なし	—	—	—	—
 読み	坏	つき	練習	k1-practice-specialist-r-r13-574f	比較3バンクに同技能語なし	—	—	—	—
@@ -5493,7 +5711,9 @@
 読み	埒	らち	練習	k1-practice-specialist-r-r3-t149	比較3バンクに同技能語なし	—	—	—	—
 読み	埴	はに	練習	k1-practice-specialist-r-r24-57f4	比較3バンクに同技能語なし	—	—	—	—
 読み	執	しゅう	練習	k1-practice-specialist-r-r27-57f7	下位バンク同語同読	準2級	kp2-reading-r3-direct-57f7	と・準1級・kp1-variety2-onkun-01	—
+読み	基	き	練習	k1-practice-specialist-r-r32-57fa	比較3バンクに同技能語なし	—	—	—	—
 読み	埼	さい	練習	k1-practice-specialist-r-r25-57fc	比較3バンクに同技能語なし	—	—	—	—
+読み	堂	どう	練習	k1-practice-specialist-r-r32-5802	比較3バンクに同技能語なし	—	—	—	—
 読み	堅	けん	練習	k1-practice-specialist-r-r26-5805	比較3バンクに同技能語なし	—	—	—	—
 読み	堊	しろつち	練習	k1-practice-specialist-r-r3-t151	比較3バンクに同技能語なし	—	—	—	—
 読み	堋	あずち	練習	k1-practice-specialist-r-r19-580b	比較3バンクに同技能語なし	—	—	—	—
@@ -5505,6 +5725,7 @@
 読み	堤	てい	練習	k1-practice-specialist-r-r25-5824	比較3バンクに同技能語なし	—	—	—	—
 読み	堯	ぎょう	練習	k1-practice-specialist-r-r22-582f	比較3バンクに同技能語なし	—	—	—	—
 読み	堰	せき	練習	k1-practice-pair-r-114	下位バンク同語同読	準1級	kp1-practice-next-onkun-05	—	—
+読み	報	ほう	練習	k1-practice-specialist-r-r32-5831	下位バンク異読のみ	—	—	むく・準1級・kp1-practice4-onkun-03	—
 読み	場	じょう	練習	k1-practice-specialist-r-r29-5834	比較3バンクに同技能語なし	—	—	—	—
 読み	堺	さかい	練習	k1-practice-specialist-r-r24-583a	比較3バンクに同技能語なし	—	—	—	—
 読み	塊	かい	練習	k1-practice-specialist-r-r28-584a	下位バンク異読のみ	—	—	かたまり・準2級・kp2-reading-r5-direct-584a	かたまり・準2級・kp2-sentence-writing-r5-direct-584a
@@ -5516,8 +5737,10 @@
 読み	塙	はなわ	練習	k1-practice-specialist-r-r24-5859	比較3バンクに同技能語なし	—	—	—	はなわ・準1級・kp1-coverage15-sentence-writing-07
 読み	填	てん	練習	k1-practice-specialist-r-r25-586b	下位バンク同語同読	2級	k2-reading-direct-finish-586b	—	てん・2級・k2-sentence-writing-direct-finish-586b
 読み	塹	ほり	練習	k1-practice-specialist-r-r14-5879	比較3バンクに同技能語なし	—	—	—	—
+読み	境	きょう	練習	k1-practice-specialist-r-r32-5883	比較3バンクに同技能語なし	—	—	—	—
 読み	墅	なや	練習	k1-practice-specialist-r-r14-5885	比較3バンクに同技能語なし	—	—	—	—
 読み	墓	はか	練習	k1-practice-specialist-r-r25-5893	比較3バンクに同技能語なし	—	—	—	—
+読み	増	ぞう	練習	k1-practice-specialist-r-r32-5897	比較3バンクに同技能語なし	—	—	—	—
 読み	墟	あと	練習	k1-practice-specialist-r-r10-589f	比較3バンクに同技能語なし	—	—	—	—
 読み	墨守	ぼくしゅ	短縮模試	k1-mock1-boku	比較3バンクに同技能語なし	—	—	—	—
 読み	墳	ふん	練習	k1-practice-specialist-r-r25-58b3	比較3バンクに同技能語なし	—	—	—	—
@@ -5539,6 +5762,7 @@
 読み	壟断	ろうだん	第3回	k1-full3-r17	比較3バンクに同技能語なし	—	—	—	—
 読み	壤	じょう	練習	k1-practice-specialist-r-r21-58e4	比較3バンクに同技能語なし	—	—	—	—
 読み	壥	てん	練習	k1-practice-specialist-r-r20-58e5	比較3バンクに同技能語なし	—	—	—	—
+読み	士	し	練習	k1-practice-specialist-r-r32-58eb	比較3バンクに同技能語なし	—	—	—	—
 読み	壬	みずのえ	練習	k1-practice-specialist-r-r24-58ec	下位バンク同語同読	準1級	kp1-coverage12-reading-14	—	—
 読み	壯	そう	練習	k1-practice-specialist-r-r21-58ef	比較3バンクに同技能語なし	—	—	—	—
 読み	声	しょう	練習	k1-practice-specialist-r-r30-58f0	比較3バンクに同技能語なし	—	—	—	—
@@ -5563,6 +5787,7 @@
 読み	夫	ぷ	練習	k1-practice-specialist-r-r31-592b	比較3バンクに同技能語なし	—	—	—	—
 読み	夬	ゆがけ	練習	k1-practice-specialist-r-r10-592c	比較3バンクに同技能語なし	—	—	—	—
 読み	夭	わかじに	練習	k1-practice-specialist-r-r12-592d	比較3バンクに同技能語なし	—	—	—	—
+読み	失	しっ	練習	k1-practice-specialist-r-r32-5931	比較3バンクに同技能語なし	—	—	—	—
 読み	夲	とう	練習	k1-practice-specialist-r-r19-5932	比較3バンクに同技能語なし	—	—	—	—
 読み	夷	えみし	練習	k1-practice-specialist-r-r22-5937	比較3バンクに同技能語なし	—	—	—	—
 読み	夸	ほこ	練習	k1-practice-specialist-r-r14-5938	比較3バンクに同技能語なし	—	—	—	—
@@ -5598,6 +5823,7 @@
 読み	妣	なきはは	練習	k1-practice-specialist-r-r10-59a3	比較3バンクに同技能語なし	—	—	—	—
 読み	妨	ぼう	練習	k1-practice-specialist-r-r30-59a8	下位バンク異読のみ	—	—	さまた・準1級・kp1-field2-onkun-01	—
 読み	妲	だつ	練習	k1-practice-specialist-r-r18-59b2	比較3バンクに同技能語なし	—	—	—	—
+読み	妻	さい	練習	k1-practice-specialist-r-r32-59bb	比較3バンクに同技能語なし	—	—	—	—
 読み	姆	うば	練習	k1-practice-specialist-r-r10-59c6	比較3バンクに同技能語なし	—	—	—	—
 読み	姐	あね	練習	k1-practice-specialist-r-r22-59d0	比較3バンクに同技能語なし	—	—	—	ねえ・準1級・kp1-coverage13-sentence-writing-04
 読み	姓	せい	練習	k1-practice-specialist-r-r27-59d3	比較3バンクに同技能語なし	—	—	—	—
@@ -5631,6 +5857,7 @@
 読み	婉曲	えんきょく	第3回	k1-full3-r07	比較3バンクに同技能語なし	—	—	—	—
 読み	婚	こん	練習	k1-practice-specialist-r-r27-5a5a	比較3バンクに同技能語なし	—	—	—	—
 読み	婢	はしため	練習	k1-practice-specialist-r-r14-5a62	比較3バンクに同技能語なし	—	—	—	—
+読み	婦	ふ	練習	k1-practice-specialist-r-r32-5a66	比較3バンクに同技能語なし	—	—	—	—
 読み	婪	むさぼ	練習	k1-practice-specialist-r-r8-5a6a	比較3バンクに同技能語なし	—	—	—	—
 読み	婬	たわむ	練習	k1-practice-specialist-r-r15-5a6c	比較3バンクに同技能語なし	—	—	—	—
 読み	婿	むこ	練習	k1-practice-specialist-r-r28-5a7f	比較3バンクに同技能語なし	—	—	—	—
@@ -5710,9 +5937,11 @@
 読み	寂	せき	練習	k1-practice-specialist-r-r27-5bc2	比較3バンクに同技能語なし	—	—	—	—
 読み	寂寥	せきりょう	練習	k1-practice-format-article-read-valley-sekiryo	比較3バンクに同技能語なし	—	—	—	—
 読み	寃	えん	練習	k1-practice-specialist-r-r20-5bc3	比較3バンクに同技能語なし	—	—	—	—
+読み	寄	き	練習	k1-practice-specialist-r-r32-5bc4	比較3バンクに同技能語なし	—	—	—	—
 読み	寅	とら	練習	k1-practice-specialist-r-r25-5bc5	比較3バンクに同技能語なし	—	—	—	とら・準1級・kp1-meaning-sentence-writing-03
 読み	寇	あだ	練習	k1-practice-specialist-r-r14-5bc7	比較3バンクに同技能語なし	—	—	—	—
 読み	寇	かたき	練習	k1-practice-specialist-r-r14-5bc7	比較3バンクに同技能語なし	—	—	—	—
+読み	富	ふ	練習	k1-practice-specialist-r-r32-5bcc	比較3バンクに同技能語なし	—	—	—	—
 読み	寐	ね	練習	k1-practice-specialist-r-r14-5bd0	比較3バンクに同技能語なし	—	—	—	—
 読み	寒	かん	練習	k1-practice-specialist-r-r30-5bd2	比較3バンクに同技能語なし	—	—	—	—
 読み	寓	ぐう	練習	k1-practice-specialist-r-r25-5bd3	比較3バンクに同技能語なし	—	—	—	—
@@ -5730,6 +5959,7 @@
 読み	寫	しゃ	練習	k1-practice-specialist-r-r21-5beb	比較3バンクに同技能語なし	—	—	—	—
 読み	寰	かん	練習	k1-practice-specialist-r-r18-5bf0	比較3バンクに同技能語なし	—	—	—	—
 読み	寺	じ	練習	k1-practice-specialist-r-r29-5bfa	比較3バンクに同技能語なし	—	—	—	—
+読み	対	たい	練習	k1-practice-specialist-r-r32-5bfe	比較3バンクに同技能語なし	—	—	—	—
 読み	寿	じゅ	練習	k1-practice-specialist-r-r28-5bff	下位バンク同語同読	準2級	kp2-reading-r5-direct-5bff	—	じゅ・準2級・kp2-sentence-writing-r5-direct-5bff
 読み	封	ふう	練習	k1-practice-specialist-r-r30-5c01	下位バンク同語同読	2級	k2-reading-direct-review-5c01	—	ふう・2級・k2-sentence-writing-direct-review-5c01
 読み	將	しょう	練習	k1-practice-specialist-r-r21-5c07	比較3バンクに同技能語なし	—	—	—	—
@@ -5737,6 +5967,7 @@
 読み	尉	い	練習	k1-practice-specialist-r-r30-5c09	下位バンク同語同読	準2級	kp2-reading-direct-finish-5c09	—	い・準2級・kp2-sentence-writing-direct-finish-5c09
 読み	尋	じん	練習	k1-practice-specialist-r-r27-5c0b	下位バンク異読のみ	—	—	たず・準2級・kp2-reading-direct-review-5c0b	たず・準2級・kp2-sentence-writing-direct-review-5c0b
 読み	對	たい	練習	k1-practice-specialist-r-r21-5c0d	比較3バンクに同技能語なし	—	—	—	—
+読み	導	どう	練習	k1-practice-specialist-r-r32-5c0e	下位バンク異読のみ	—	—	みちび・準1級・kp1-consolidation-onkun-03	—
 読み	小	しょう	練習	k1-practice-specialist-r-r31-5c0f	比較3バンクに同技能語なし	—	—	—	—
 読み	少	しょう	練習	k1-practice-specialist-r-r29-5c11	下位バンク異読のみ	—	—	すく・2級・k2-reading-r5-direct-5c11	—
 読み	尠	すく	練習	k1-practice-specialist-r-r10-5c20	比較3バンクに同技能語なし	—	—	—	—
@@ -5749,6 +5980,7 @@
 読み	尾	び	練習	k1-practice-specialist-r-r27-5c3e	比較3バンクに同技能語なし	—	—	—	—
 読み	尿	にょう	練習	k1-practice-specialist-r-r30-5c3f	比較3バンクに同技能語なし	—	—	—	—
 読み	屁	へ	練習	k1-practice-specialist-r-r15-5c41	比較3バンクに同技能語なし	—	—	—	—
+読み	居	きょ	練習	k1-practice-specialist-r-r32-5c45	比較3バンクに同技能語なし	—	—	—	—
 読み	屆	とど	練習	k1-practice-specialist-r-r21-5c46	比較3バンクに同技能語なし	—	—	—	—
 読み	屈	くっ	練習	k1-practice-specialist-r-r27-5c48	下位バンク異読のみ	—	—	かが・準1級・kp1-depth4-onkun-07	—
 読み	屋	おく	練習	k1-practice-specialist-r-r30-5c4b	比較3バンクに同技能語なし	—	—	—	—
@@ -5756,6 +5988,8 @@
 読み	屏	びょう	練習	k1-practice-specialist-r-r24-5c4f	比較3バンクに同技能語なし	—	—	—	—
 読み	屑	くず	練習	k1-practice-specialist-r-r22-5c51	比較3バンクに同技能語なし	—	—	—	—
 読み	屓	き	練習	k1-practice-specialist-r-r19-5c53	比較3バンクに同技能語なし	—	—	—	—
+読み	属	しょく	練習	k1-practice-specialist-r-r32-5c5e	比較3バンクに同技能語なし	—	—	—	—
+読み	属	ぞく	練習	k1-practice-specialist-r-r32-5c5e	比較3バンクに同技能語なし	—	—	—	—
 読み	屬	ぞく	練習	k1-practice-specialist-r-r21-5c6c	比較3バンクに同技能語なし	—	—	—	—
 読み	山	さん	練習	k1-practice-specialist-r-r29-5c71	比較3バンクに同技能語なし	—	—	—	—
 読み	山梔子	くちなし	第3回	k1-full3-a02	比較3バンクに同技能語なし	—	—	—	—
@@ -5840,17 +6074,21 @@
 読み	巷	こう	練習	k1-practice-specialist-r-r26-5df7	比較3バンクに同技能語なし	—	—	—	—
 読み	巽	たつみ	練習	k1-practice-specialist-r-r25-5dfd	比較3バンクに同技能語なし	—	—	—	—
 読み	市	し	練習	k1-practice-specialist-r-r29-5e02	比較3バンクに同技能語なし	—	—	—	—
+読み	布	ふ	練習	k1-practice-specialist-r-r32-5e03	比較3バンクに同技能語なし	—	—	—	—
 読み	帆	ぱん	練習	k1-practice-specialist-r-r30-5e06	比較3バンクに同技能語なし	—	—	—	—
 読み	帑	かねぐら	練習	k1-practice-specialist-r-r20-5e11	比較3バンクに同技能語なし	—	—	—	—
 読み	帙	ちつ	練習	k1-practice-specialist-r-r19-5e19	比較3バンクに同技能語なし	—	—	—	—
 読み	帚	ほうき	練習	k1-practice-specialist-r-r14-5e1a	比較3バンクに同技能語なし	—	—	—	—
 読み	帛	しろぎぬ	練習	k1-practice-specialist-r-r10-5e1b	比較3バンクに同技能語なし	—	—	—	—
 読み	帝	てい	練習	k1-practice-specialist-r-r30-5e1d	比較3バンクに同技能語なし	—	—	—	—
+読み	師	し	練習	k1-practice-specialist-r-r32-5e2b	比較3バンクに同技能語なし	—	—	—	—
 読み	帰	き	練習	k1-practice-specialist-r-r29-5e30	比較3バンクに同技能語なし	—	—	—	—
+読み	帳	ちょう	練習	k1-practice-specialist-r-r32-5e33	比較3バンクに同技能語なし	—	—	—	—
 読み	帶	たい	練習	k1-practice-specialist-r-r20-5e36	比較3バンクに同技能語なし	—	—	—	—
 読み	帷	とばり	練習	k1-practice-specialist-r-r4-v067	比較3バンクに同技能語なし	—	—	—	—
 読み	帷子	かたびら	練習	k1-practice-specialist-r-r4-v064	比較3バンクに同技能語なし	—	—	—	—
 読み	帷幄	いあく	第3回	k1-full3-r03	比較3バンクに同技能語なし	—	—	—	—
+読み	常	じょう	練習	k1-practice-specialist-r-r32-5e38	比較3バンクに同技能語なし	—	—	—	—
 読み	帽	ぼう	練習	k1-practice-specialist-r-r27-5e3d	比較3バンクに同技能語なし	—	—	—	—
 読み	幀	てい	練習	k1-practice-specialist-r-r18-5e40	比較3バンクに同技能語なし	—	—	—	—
 読み	幃	とばり	練習	k1-practice-specialist-r-r12-5e43	比較3バンクに同技能語なし	—	—	—	—
@@ -5877,9 +6115,12 @@
 読み	広	こう	練習	k1-practice-specialist-r-r29-5e83	比較3バンクに同技能語なし	—	—	—	—
 読み	庇	ひさし	練習	k1-practice-pair-r-4	下位バンク同語同読	準1級	kp1-practice-next-reading-24	—	かば・準1級・kp1-longform-sentence-writing-37
 読み	床	しょう	練習	k1-practice-specialist-r-r27-5e8a	比較3バンクに同技能語なし	—	—	—	—
+読み	序	じょ	練習	k1-practice-specialist-r-r32-5e8f	下位バンク同語同読	2級	k2-reading-r4-direct-5e8f	—	—
+読み	底	てい	練習	k1-practice-specialist-r-r32-5e95	比較3バンクに同技能語なし	—	—	—	—
 読み	庖	ほう	練習	k1-practice-specialist-r-r23-5e96	比較3バンクに同技能語なし	—	—	—	—
 読み	店	たな	練習	k1-practice-specialist-r-r29-5e97	比較3バンクに同技能語なし	—	—	—	—
 読み	庚	かのえ	練習	k1-practice-specialist-r-r22-5e9a	下位バンク同語同読	準1級	kp1-coverage12-reading-15	—	—
+読み	府	ふ	練習	k1-practice-specialist-r-r32-5e9c	比較3バンクに同技能語なし	—	—	—	—
 読み	庠	まなびや	練習	k1-practice-specialist-r-r10-5ea0	比較3バンクに同技能語なし	—	—	—	—
 読み	度	ど	練習	k1-practice-specialist-r-r31-5ea6	比較3バンクに同技能語なし	—	—	—	—
 読み	庫	く	練習	k1-practice-specialist-r-r30-5eab	比較3バンクに同技能語なし	—	—	—	—
@@ -5913,6 +6154,7 @@
 読み	建	こん	練習	k1-practice-specialist-r-r31-5efa	下位バンク異読のみ	—	—	た・準1級・kp1-extension-onkun-05	—
 読み	廻	まわ	練習	k1-practice-specialist-r-r23-5efb	比較3バンクに同技能語なし	—	—	—	—
 読み	廿	にじゅう	練習	k1-practice-specialist-r-r26-5eff	比較3バンクに同技能語なし	—	—	—	—
+読み	弁	べん	練習	k1-practice-specialist-r-r32-5f01	下位バンク異読のみ	—	—	わきま・準1級・kp1-meaning-onkun-13	—
 読み	弄	もてあそ	練習	k1-practice-format-onkun-hon・k1-practice-pair-r-46	下位バンク同語同読	準1級	kp1-breadth-onkun-12	—	もてあそ・2級・k2-sentence-writing-first-b-5f04
 読み	弉	じょう	練習	k1-practice-specialist-r-r20-5f09	比較3バンクに同技能語なし	—	—	—	—
 読み	弋	いぐるみ	練習	k1-practice-specialist-r-r10-5f0b	比較3バンクに同技能語なし	—	—	—	—
@@ -5933,6 +6175,7 @@
 読み	弭	ゆはず	練習	k1-practice-specialist-r-r8-5f2d	比較3バンクに同技能語なし	—	—	—	—
 読み	弯	わん	練習	k1-practice-specialist-r-r24-5f2f	比較3バンクに同技能語なし	—	—	—	—
 読み	弱	じゃっ	練習	k1-practice-specialist-r-r29-5f31	比較3バンクに同技能語なし	—	—	—	—
+読み	張	ちょう	練習	k1-practice-specialist-r-r32-5f35	下位バンク異読のみ	—	—	は・準1級・kp1-depth4-onkun-06	—
 読み	強	きょう	練習	k1-practice-specialist-r-r29-5f37	比較3バンクに同技能語なし	—	—	—	—
 読み	弸	ほう	練習	k1-practice-specialist-r-r20-5f38	比較3バンクに同技能語なし	—	—	—	—
 読み	弾	だん	練習	k1-practice-specialist-r-r27-5f3e	下位バンク異読のみ	—	—	ひ・準1級・kp1-forms3-onkun-01	—
@@ -5957,6 +6200,7 @@
 読み	役	やく	練習	k1-practice-specialist-r-r31-5f79	比較3バンクに同技能語なし	—	—	—	—
 読み	彼	ひ	練習	k1-practice-specialist-r-r27-5f7c	比較3バンクに同技能語なし	—	—	—	—
 読み	彿	ふつ	練習	k1-practice-specialist-r-r18-5f7f	比較3バンクに同技能語なし	—	—	—	—
+読み	往	おう	練習	k1-practice-specialist-r-r32-5f80	比較3バンクに同技能語なし	—	—	—	—
 読み	征	せい	練習	k1-practice-specialist-r-r26-5f81	比較3バンクに同技能語なし	—	—	—	—
 読み	徂	ゆ	練習	k1-practice-specialist-r-r10-5f82	比較3バンクに同技能語なし	—	—	—	—
 読み	径	けい	練習	k1-practice-specialist-r-r31-5f84	下位バンク異読のみ	—	—	みち・準1級・kp1-format-final-article-read-05	—
@@ -5968,11 +6212,13 @@
 読み	徑	けい	練習	k1-practice-specialist-r-r20-5f91	比較3バンクに同技能語なし	—	—	—	—
 読み	徒	と	練習	k1-practice-specialist-r-r31-5f92	下位バンク同語同読	2級	k2-reading-r4-direct-5f92	あだ・準1級・kp1-practice-outside-01	—
 読み	徒然	つれづれ	第1回	k1-full1-article-read-a8	比較3バンクに同技能語なし	—	—	—	—
+読み	得	とく	練習	k1-practice-specialist-r-r32-5f97	比較3バンクに同技能語なし	—	—	—	—
 読み	徘	さまよ	練習	k1-practice-specialist-r-r17-5f98	比較3バンクに同技能語なし	—	—	—	—
 読み	徙	うつ	練習	k1-practice-specialist-r-r17-5f99	比較3バンクに同技能語なし	—	—	—	—
 読み	從	じゅう	練習	k1-practice-specialist-r-r20-5f9e	比較3バンクに同技能語なし	—	—	—	—
 読み	御	ぎょ	練習	k1-practice-specialist-r-r27-5fa1	比較3バンクに同技能語なし	—	—	—	—
 読み	徨	さまよ	練習	k1-practice-specialist-r-r10-5fa8	比較3バンクに同技能語なし	—	—	—	—
+読み	復	ふっ	練習	k1-practice-specialist-r-r32-5fa9	比較3バンクに同技能語なし	—	—	—	—
 読み	循	じゅん	練習	k1-practice-specialist-r-r30-5faa	下位バンク同語同読	2級	k2-reading-r5-direct-5faa	—	じゅん・2級・k2-sentence-writing-r5-direct-5faa
 読み	徭	よう	練習	k1-practice-specialist-r-r19-5fad	比較3バンクに同技能語なし	—	—	—	—
 読み	微	び	練習	k1-practice-specialist-r-r27-5fae	比較3バンクに同技能語なし	—	—	—	—
@@ -5984,9 +6230,12 @@
 読み	忌	き	練習	k1-practice-specialist-r-r28-5fcc	下位バンク異読のみ	—	—	い・準1級・kp1-field-onkun-02	—
 読み	忖	はか	練習	k1-practice-specialist-r-r8-5fd6	比較3バンクに同技能語なし	—	—	—	—
 読み	忖度	そんたく	練習	k1-practice-son	比較3バンクに同技能語なし	—	—	—	—
+読み	志	し	練習	k1-practice-specialist-r-r32-5fd7	比較3バンクに同技能語なし	—	—	—	—
 読み	忙	ぼう	練習	k1-practice-specialist-r-r27-5fd9	比較3バンクに同技能語なし	—	—	—	—
+読み	応	おう	練習	k1-practice-specialist-r-r32-5fdc	下位バンク異読のみ	—	—	まさ・準1級・kp1-practice-extra-outside-07	—
 読み	忝	かたじけな	練習	k1-practice-specialist-r-r11-5fdd	比較3バンクに同技能語なし	—	—	—	—
 読み	忤	さか	練習	k1-practice-specialist-r-r11-5fe4	比較3バンクに同技能語なし	—	—	—	—
+読み	快	かい	練習	k1-practice-specialist-r-r32-5feb	比較3バンクに同技能語なし	—	—	—	—
 読み	忰	せがれ	練習	k1-practice-specialist-r-r20-5ff0	比較3バンクに同技能語なし	—	—	—	—
 読み	忱	まこと	練習	k1-practice-specialist-r-r13-5ff1	比較3バンクに同技能語なし	—	—	—	—
 読み	忸	な	練習	k1-practice-specialist-r-r17-5ff8	比較3バンクに同技能語なし	—	—	—	—
@@ -6011,6 +6260,7 @@
 読み	怡	よろこ	練習	k1-practice-specialist-r-r13-6021	比較3バンクに同技能語なし	—	—	—	—
 読み	急	きゅう	練習	k1-practice-specialist-r-r30-6025	下位バンク異読のみ	—	—	いそ・2級・k2-reading-r3-direct-6025	いそ・2級・k2-sentence-writing-r3-direct-6025
 読み	怦	ほう	練習	k1-practice-specialist-r-r18-6026	比較3バンクに同技能語なし	—	—	—	—
+読み	性	しょう	練習	k1-practice-specialist-r-r32-6027	比較3バンクに同技能語なし	—	—	—	—
 読み	怨	うら	練習	k1-practice-specialist-r-r25-6028	下位バンク異読のみ	—	—	おん・2級・k2-reading-direct-finish-6028	おん・2級・k2-sentence-writing-direct-finish-6028
 読み	怩	は	練習	k1-practice-specialist-r-r17-6029	比較3バンクに同技能語なし	—	—	—	—
 読み	怪	け	練習	k1-practice-specialist-r-r28-602a	下位バンク異読のみ	—	—	あや・準2級・kp2-reading-r5-direct-602a	あや・準2級・kp2-sentence-writing-r5-direct-602a
@@ -6072,6 +6322,7 @@
 読み	悶	もん	練習	k1-practice-specialist-r-r26-60b6	比較3バンクに同技能語なし	—	—	—	—
 読み	悸	き	練習	k1-practice-specialist-r-r19-60b8	比較3バンクに同技能語なし	—	—	—	—
 読み	悽	かな	練習	k1-practice-specialist-r-r17-60bd	比較3バンクに同技能語なし	—	—	—	—
+読み	情	じょう	練習	k1-practice-specialist-r-r32-60c5	比較3バンクに同技能語なし	—	—	—	—
 読み	惆	いた	練習	k1-practice-specialist-r-r9-60c6	比較3バンクに同技能語なし	—	—	—	—
 読み	惆悵	ちゅうちょう	練習	k1-practice-specialist-r-r3-t005	比較3バンクに同技能語なし	—	—	—	—
 読み	惇	じゅん	練習	k1-practice-specialist-r-r24-60c7	比較3バンクに同技能語なし	—	—	—	—
@@ -6118,6 +6369,7 @@
 読み	慈	じ	練習	k1-practice-specialist-r-r28-6148	比較3バンクに同技能語なし	—	—	—	—
 読み	慈姑	くわい	第1回	k1-full1-ate10	下位バンク同語同読	準1級	kp1-nuance-reading-21	—	—
 読み	慊	あきた	練習	k1-practice-specialist-r-r11-614a	比較3バンクに同技能語なし	—	—	—	—
+読み	態	たい	練習	k1-practice-specialist-r-r32-614b	比較3バンクに同技能語なし	—	—	—	—
 読み	慌	こう	練習	k1-practice-specialist-r-r28-614c	下位バンク異読のみ	—	—	あわ・準2級・kp2-reading-r3-direct-614c	あわ・準2級・kp2-sentence-writing-r3-direct-614c
 読み	慍	いか	練習	k1-practice-specialist-r-r5-n153	比較3バンクに同技能語なし	—	—	—	—
 読み	慎	しん	練習	k1-practice-specialist-r-r27-614e	下位バンク異読のみ	—	—	つつし・準1級・kp1-extension-onkun-02	—
@@ -6254,6 +6506,7 @@
 読み	拔	ばつ	練習	k1-practice-specialist-r-r20-62d4	比較3バンクに同技能語なし	—	—	—	—
 読み	拗	こじ	練習・第1回	k1-full1-read30・k1-practice-pair-r-53	比較3バンクに同技能語なし	—	—	—	—
 読み	拘	こう	練習	k1-practice-specialist-r-r28-62d8	下位バンク同語同読	準2級	kp2-reading-r5-direct-62d8	—	こう・準2級・kp2-sentence-writing-r5-direct-62d8
+読み	招	しょう	練習	k1-practice-specialist-r-r32-62db	下位バンク異読のみ	—	—	まね・準2級・kp2-onkun-r4-exam-2	まね・準2級・kp2-sentence-writing-r5-direct-62db
 読み	招聘	しょうへい	第2回	k1-full2-article-read-a10	比較3バンクに同技能語なし	—	—	—	—
 読み	拜	はい	練習	k1-practice-specialist-r-r20-62dc	比較3バンクに同技能語なし	—	—	—	—
 読み	拠	きょ	練習	k1-practice-specialist-r-r26-62e0	比較3バンクに同技能語なし	—	—	—	—
@@ -6283,6 +6536,7 @@
 読み	捶	う	練習	k1-practice-specialist-r-r17-6376	比較3バンクに同技能語なし	—	—	—	—
 読み	掀	かか	練習	k1-practice-specialist-r-r17-6380	比較3バンクに同技能語なし	—	—	—	—
 読み	掃	そう	練習	k1-practice-specialist-r-r30-6383	下位バンク異読のみ	—	—	は・2級・k2-reading-direct-review-6383	は・2級・k2-sentence-writing-direct-review-6383
+読み	授	じゅ	練習	k1-practice-specialist-r-r32-6388	比較3バンクに同技能語なし	—	—	—	—
 読み	掉	ふ	練習	k1-practice-specialist-r-r11-6389	比較3バンクに同技能語なし	—	—	—	—
 読み	掉尾	ちょうび	第2回	k1-full2-r22	比較3バンクに同技能語なし	—	—	—	—
 読み	掉尾	とうび	第2回	k1-full2-r22	比較3バンクに同技能語なし	—	—	—	—
@@ -6295,6 +6549,7 @@
 読み	掠	かす	練習	k1-practice-specialist-r-r23-63a0	比較3バンクに同技能語なし	—	—	—	—
 読み	掣	ひ	練習	k1-practice-specialist-r-r17-63a3	比較3バンクに同技能語なし	—	—	—	—
 読み	掣肘	せいちゅう	第2回	k1-full2-r21	比較3バンクに同技能語なし	—	—	—	—
+読み	接	せっ	練習	k1-practice-specialist-r-r32-63a5	下位バンク異読のみ	—	—	せつ・準2級・kp2-reading-r4-direct-63a5	—
 読み	控	こう	練習	k1-practice-specialist-r-r28-63a7	下位バンク異読のみ	—	—	ひか・準2級・kp2-reading-r4-direct-63a7	ひか・準2級・kp2-sentence-writing-r4-direct-63a7
 読み	措	そ	練習	k1-practice-specialist-r-r28-63aa	下位バンク同語同読	準2級	kp2-reading-r3-direct-63aa	—	—
 読み	掫	よまわり	練習	k1-practice-specialist-r-r11-63ab	比較3バンクに同技能語なし	—	—	—	—
@@ -6305,6 +6560,7 @@
 読み	揆	はか	練習	k1-practice-specialist-r-r17-63c6	比較3バンクに同技能語なし	—	—	—	—
 読み	揉	ため	練習	k1-practice-specialist-r-r12-63c9	比較3バンクに同技能語なし	—	—	—	—
 読み	描	びょう	練習	k1-practice-specialist-r-r27-63cf	下位バンク異読のみ	—	—	えが・準2級・kp2-reading-direct-review-63cf	えが・準2級・kp2-sentence-writing-direct-review-63cf
+読み	提	てい	練習	k1-practice-specialist-r-r32-63d0	下位バンク異読のみ	—	—	さ・準2級・kp2-reading-r4-direct-63d0	—
 読み	插	そう	練習	k1-practice-specialist-r-r20-63d2	比較3バンクに同技能語なし	—	—	—	—
 読み	揚	よう	練習	k1-practice-specialist-r-r30-63da	下位バンク異読のみ	—	—	あ・準1級・kp1-precision-onkun-02	あ・2級・k2-sentence-writing-direct-review-63da
 読み	換	かん	練習	k1-practice-specialist-r-r28-63db	下位バンク異読のみ	—	—	か・準2級・kp2-reading-r4-direct-63db	か・準2級・kp2-sentence-writing-r4-direct-63db
@@ -6314,6 +6570,7 @@
 読み	援	えん	練習	k1-practice-specialist-r-r27-63f4	下位バンク同語同読	準2級	kp2-reading-r3-direct-63f4	—	—
 読み	揶	からか	練習	k1-practice-specialist-r-r11-63f6	比較3バンクに同技能語なし	—	—	—	—
 読み	搆	かま	練習	k1-practice-specialist-r-r20-6406	比較3バンクに同技能語なし	—	—	—	—
+読み	損	そん	練習	k1-practice-specialist-r-r32-640d	比較3バンクに同技能語なし	—	—	—	—
 読み	搏	はばた	練習	k1-practice-specialist-r-r17-640f	比較3バンクに同技能語なし	—	—	—	—
 読み	搓	よ	練習	k1-practice-specialist-r-r17-6413	比較3バンクに同技能語なし	—	—	—	—
 読み	搖	よう	練習	k1-practice-specialist-r-r20-6416	比較3バンクに同技能語なし	—	—	—	—
@@ -6377,6 +6634,8 @@
 読み	收	しゅう	練習	k1-practice-specialist-r-r20-6536	比較3バンクに同技能語なし	—	—	—	—
 読み	攻	こう	練習	k1-practice-specialist-r-r27-653b	下位バンク異読のみ	—	—	せ・準1級・kp1-context4-onkun-03	—
 読み	放	ほう	練習	k1-practice-specialist-r-r31-653e	下位バンク異読のみ	—	—	はな・2級・k2-reading-r3-direct-653e	はな・2級・k2-sentence-writing-r3-direct-653e
+読み	政	しょう	練習	k1-practice-specialist-r-r32-653f	比較3バンクに同技能語なし	—	—	—	—
+読み	故	こ	練習	k1-practice-specialist-r-r32-6545	下位バンク同語同読	準2級	kp2-reading-r3-direct-6545	—	こ・準2級・kp2-sentence-writing-r3-direct-6545
 読み	效	こう	練習	k1-practice-specialist-r-r20-6548	比較3バンクに同技能語なし	—	—	—	—
 読み	敍	じょ	練習	k1-practice-specialist-r-r24-654d	比較3バンクに同技能語なし	—	—	—	—
 読み	敏	びん	練習	k1-practice-specialist-r-r27-654f	比較3バンクに同技能語なし	—	—	—	—
@@ -6389,6 +6648,7 @@
 読み	散	さん	練習	k1-practice-specialist-r-r31-6563	下位バンク異読のみ	—	—	ち・準1級・kp1-precision2-onkun-04	—
 読み	数	すう	練習	k1-practice-specialist-r-r29-6570	下位バンク異読のみ	—	—	しばしば・準1級・kp1-practice-next-outside-08	—
 読み	敲	たた	練習	k1-practice-specialist-r-r11-6572	比較3バンクに同技能語なし	—	—	—	—
+読み	整	せい	練習	k1-practice-specialist-r-r32-6574	比較3バンクに同技能語なし	—	—	—	—
 読み	敷	ふ	練習	k1-practice-specialist-r-r27-6577	下位バンク異読のみ	—	—	し・準2級・kp2-reading-direct-review-6577	し・準2級・kp2-sentence-writing-direct-review-6577
 読み	數	すう	練習	k1-practice-specialist-r-r20-6578	比較3バンクに同技能語なし	—	—	—	—
 読み	斂	おさ	練習・第1回	k1-full1-onkun-shu・k1-practice-pair-r-56	比較3バンクに同技能語なし	—	—	—	—
@@ -6397,6 +6657,7 @@
 読み	斎	さい	練習	k1-practice-specialist-r-r30-658e	下位バンク同語同読	2級	k2-reading-r5-direct-658e	—	さい・2級・k2-sentence-writing-r5-direct-658e
 読み	斐	ひ	練習	k1-practice-specialist-r-r22-6590	比較3バンクに同技能語なし	—	—	—	—
 読み	斑	まだら	練習	k1-practice-pair-r-101	下位バンク同語同読	準1級	kp1-breadth-article-read-05	はん・2級・k2-reading-direct-finish-6591／むら・準1級・kp1-breadth-article-read-05	はん・2級・k2-sentence-writing-direct-finish-6591
+読み	料	りょう	練習	k1-practice-specialist-r-r32-6599	比較3バンクに同技能語なし	—	—	—	—
 読み	斛	ます	練習	k1-practice-specialist-r-r15-659b	比較3バンクに同技能語なし	—	—	—	—
 読み	斜	しゃ	練習	k1-practice-specialist-r-r27-659c	比較3バンクに同技能語なし	—	—	—	—
 読み	斟	く	練習	k1-practice-specialist-r-r11-659f	比較3バンクに同技能語なし	—	—	—	—
@@ -6423,6 +6684,7 @@
 読み	旛	はた	練習	k1-practice-specialist-r-r13-65db	比較3バンクに同技能語なし	—	—	—	—
 読み	既	き	練習	k1-practice-specialist-r-r28-65e2	下位バンク同語同読	準2級	kp2-reading-r5-direct-65e2	—	き・準2級・kp2-sentence-writing-r5-direct-65e2
 読み	日	にっ	練習	k1-practice-specialist-r-r29-65e5	比較3バンクに同技能語なし	—	—	—	—
+読み	旧	きゅう	練習	k1-practice-specialist-r-r32-65e7	比較3バンクに同技能語なし	—	—	—	きゅう・2級・k2-sentence-writing-r3-direct-65e7
 読み	旨	し	練習	k1-practice-specialist-r-r27-65e8	比較3バンクに同技能語なし	—	—	—	—
 読み	早	そう	練習	k1-practice-specialist-r-r29-65e9	比較3バンクに同技能語なし	—	—	—	—
 読み	旬	じゅん	練習	k1-practice-specialist-r-r27-65ec	比較3バンクに同技能語なし	—	—	—	—
@@ -6437,6 +6699,7 @@
 読み	昊	そら	練習	k1-practice-specialist-r-r15-660a	比較3バンクに同技能語なし	—	—	—	—
 読み	明	めい	練習	k1-practice-specialist-r-r30-660e	下位バンク異読のみ	—	—	あ・準2級・kp2-reading-r4-direct-660e	—
 読み	昏	こん	練習	k1-practice-specialist-r-r23-660f	比較3バンクに同技能語なし	—	—	—	—
+読み	易	えき	練習	k1-practice-specialist-r-r32-6613	比較3バンクに同技能語なし	—	—	—	—
 読み	昜	あ	練習	k1-practice-specialist-r-r11-661c	比較3バンクに同技能語なし	—	—	—	—
 読み	星	せい	練習	k1-practice-specialist-r-r29-661f	比較3バンクに同技能語なし	—	—	—	—
 読み	春	しゅん	練習	k1-practice-specialist-r-r29-6625	比較3バンクに同技能語なし	—	—	—	—
@@ -6504,6 +6767,7 @@
 読み	書	しょ	練習	k1-practice-specialist-r-r29-66f8	比較3バンクに同技能語なし	—	—	—	—
 読み	曼	なが	練習	k1-practice-specialist-r-r14-66fc	比較3バンクに同技能語なし	—	—	—	—
 読み	替	たい	練習	k1-practice-specialist-r-r27-66ff	下位バンク異読のみ	—	—	か・準2級・kp2-reading-r5-direct-66ff	—
+読み	最	さい	練習	k1-practice-specialist-r-r32-6700	下位バンク異読のみ	—	—	もっと・準2級・kp2-reading-r4-direct-6700	—
 読み	會	かい	練習	k1-practice-specialist-r-r21-6703	比較3バンクに同技能語なし	—	—	—	—
 読み	月	げっ	練習	k1-practice-specialist-r-r29-6708	比較3バンクに同技能語なし	—	—	—	—
 読み	有	う	練習	k1-practice-specialist-r-r31-6709	比較3バンクに同技能語なし	—	—	—	—
@@ -6512,6 +6776,7 @@
 読み	朔	さく	練習	k1-practice-specialist-r-r23-6714	比較3バンクに同技能語なし	—	—	—	—
 読み	朔日	さくじつ	第1回	k1-full1-article-read-a6	下位バンク同語同読	準1級	kp1-practical-jukujikun-03	ついたち・準1級・kp1-practical-jukujikun-03	—
 読み	朔日	ついたち	第1回	k1-full1-article-read-a6	下位バンク同語同読	準1級	kp1-practical-jukujikun-03	さくじつ・準1級・kp1-practical-jukujikun-03	—
+読み	望	ぼう	練習	k1-practice-specialist-r-r32-671b	比較3バンクに同技能語なし	—	—	—	—
 読み	朝	ちょう	練習	k1-practice-specialist-r-r29-671d	比較3バンクに同技能語なし	—	—	—	—
 読み	朞	ひとまわり	練習	k1-practice-specialist-r-r9-671e	比較3バンクに同技能語なし	—	—	—	—
 読み	期	き	練習	k1-practice-specialist-r-r30-671f	下位バンク同語同読	準2級	kp2-reading-r4-direct-671f	—	—
@@ -6520,6 +6785,7 @@
 読み	木	ぼく	練習	k1-practice-specialist-r-r29-6728	比較3バンクに同技能語なし	—	—	—	—
 読み	木槿	むくげ	練習	k1-practice-specialist-r-r3-t046	比較3バンクに同技能語なし	—	—	—	—
 読み	木耳	きくらげ	第1回	k1-full1-ate1	下位バンク同語同読	準1級	kp1-usage-jukujikun-01	—	—
+読み	末	まつ	練習	k1-practice-specialist-r-r32-672b	比較3バンクに同技能語なし	—	—	—	—
 読み	本	ほん	練習	k1-practice-specialist-r-r29-672c	比較3バンクに同技能語なし	—	—	—	—
 読み	朮	うけら	練習	k1-practice-specialist-r-r15-672e	比較3バンクに同技能語なし	—	—	—	—
 読み	朮	おけら	練習	k1-practice-specialist-r-r15-672e	比較3バンクに同技能語なし	—	—	—	—
@@ -6542,6 +6808,7 @@
 読み	杞憂	きゆう	練習	k1-practice-specialist-r-r3-t024	比較3バンクに同技能語なし	—	—	—	—
 読み	束	そく	練習	k1-practice-specialist-r-r31-675f	比較3バンクに同技能語なし	—	—	—	—
 読み	杠	こう	練習	k1-practice-specialist-r-r24-6760	比較3バンクに同技能語なし	—	—	—	—
+読み	条	じょう	練習	k1-practice-specialist-r-r32-6761	比較3バンクに同技能語なし	—	—	—	—
 読み	杣	そま	練習	k1-practice-specialist-r-soma	比較3バンクに同技能語なし	—	—	—	—
 読み	来	らい	練習	k1-practice-specialist-r-r30-6765	比較3バンクに同技能語なし	—	—	—	—
 読み	杪	こずえ	練習	k1-practice-specialist-r-r6-p035	比較3バンクに同技能語なし	—	—	—	—
@@ -6564,6 +6831,7 @@
 読み	枌	そぎ	練習	k1-practice-specialist-r-r9-678c	比較3バンクに同技能語なし	—	—	—	—
 読み	林	りん	練習	k1-practice-specialist-r-r29-6797	比較3バンクに同技能語なし	—	—	—	—
 読み	果	か	練習	k1-practice-specialist-r-r31-679c	下位バンク異読のみ	—	—	は・2級・k2-reading-r3-direct-679c	は・2級・k2-sentence-writing-r3-direct-679c
+読み	枝	し	練習	k1-practice-specialist-r-r32-679d	下位バンク異読のみ	—	—	えだ・準2級・kp2-reading-r4-direct-679d	—
 読み	枡	ます	練習	k1-practice-specialist-r-r6-p126	比較3バンクに同技能語なし	—	—	—	—
 読み	枯	こ	練習	k1-practice-specialist-r-r27-67af	下位バンク異読のみ	—	—	か・準1級・kp1-lexical4-onkun-06	—
 読み	枯槁	ここう	第3回	k1-full3-r06	比較3バンクに同技能語なし	—	—	—	—
@@ -6589,8 +6857,11 @@
 読み	柬	てがみ	練習	k1-practice-specialist-r-r11-67ec	比較3バンクに同技能語なし	—	—	—	—
 読み	柮	とつ	練習	k1-practice-specialist-r-r18-67ee	比較3バンクに同技能語なし	—	—	—	—
 読み	柯	え	練習	k1-practice-specialist-r-r9-67ef	比較3バンクに同技能語なし	—	—	—	—
+読み	柱	ちゅう	練習	k1-practice-specialist-r-r32-67f1	比較3バンクに同技能語なし	—	—	—	—
 読み	柴扉	さいひ	練習	k1-practice-format-article-read-valley-saihi	比較3バンクに同技能語なし	—	—	—	—
+読み	査	さ	練習	k1-practice-specialist-r-r32-67fb	比較3バンクに同技能語なし	—	—	—	—
 読み	柿	かき	練習	k1-practice-specialist-r-r24-67ff	下位バンク同語同読	2級	k2-reading-first-a-67ff	—	かき・2級・k2-sentence-writing-first-a-67ff
+読み	栄	えい	練習	k1-practice-specialist-r-r32-6804	比較3バンクに同技能語なし	—	—	—	—
 読み	栖	す	練習	k1-practice-specialist-r-r24-6816	比較3バンクに同技能語なし	—	—	—	—
 読み	栗	くり	練習	k1-practice-specialist-r-r24-6817	比較3バンクに同技能語なし	—	—	—	くり・準1級・kp1-practice-next-article-write-04
 読み	栞	しおり	練習	k1-practice-specialist-r-r5-n087	比較3バンクに同技能語なし	—	—	—	—
@@ -6600,6 +6871,7 @@
 読み	栫	ふさ	練習	k1-practice-specialist-r-r9-682b	比較3バンクに同技能語なし	—	—	—	—
 読み	栲	たえ	練習	k1-practice-specialist-r-r15-6832	比較3バンクに同技能語なし	—	—	—	—
 読み	根	こん	練習	k1-practice-specialist-r-r31-6839	比較3バンクに同技能語なし	—	—	—	—
+読み	格	かく	練習	k1-practice-specialist-r-r32-683c	比較3バンクに同技能語なし	—	—	—	—
 読み	桀	けつ	練習	k1-practice-specialist-r-r20-6840	比較3バンクに同技能語なし	—	—	—	—
 読み	桂	かつら	練習	k1-practice-specialist-r-r22-6842	比較3バンクに同技能語なし	—	—	—	—
 読み	桃	とう	練習	k1-practice-specialist-r-r27-6843	比較3バンクに同技能語なし	—	—	—	—
@@ -6607,6 +6879,7 @@
 読み	桎	あしかせ	練習	k1-practice-specialist-r-r8-684e	比較3バンクに同技能語なし	—	—	—	—
 読み	桑	そう	練習	k1-practice-specialist-r-r30-6851	比較3バンクに同技能語なし	—	—	—	—
 読み	桙	ほこ	練習	k1-practice-specialist-r-r10-6859	比較3バンクに同技能語なし	—	—	—	—
+読み	桜	おう	練習	k1-practice-specialist-r-r32-685c	比較3バンクに同技能語なし	—	—	—	—
 読み	桴	いかだ	練習	k1-practice-specialist-r-r15-6874	比較3バンクに同技能語なし	—	—	—	—
 読み	桶	おけ	練習	k1-practice-specialist-r-r22-6876	比較3バンクに同技能語なし	—	—	—	おけ・準1級・kp1-practice-sentence-writing-05
 読み	桷	たるき	練習	k1-practice-specialist-r-r11-6877	比較3バンクに同技能語なし	—	—	—	—
@@ -6772,6 +7045,7 @@
 読み	欒	まる	練習	k1-practice-specialist-r-r15-6b12	比較3バンクに同技能語なし	—	—	—	—
 読み	欖	らん	練習	k1-practice-specialist-r-r18-6b16	比較3バンクに同技能語なし	—	—	—	—
 読み	欠伸	あくび	練習	k1-practice-akubi	下位バンク同語同読	準1級	kp1-practice-extra-jukujikun-04	けんしん・準1級・kp1-practice-extra-jukujikun-04	—
+読み	次	じ	練習	k1-practice-specialist-r-r32-6b21	比較3バンクに同技能語なし	—	—	—	—
 読み	欧	おう	練習	k1-practice-specialist-r-r28-6b27	下位バンク同語同読	準2級	kp2-reading-r5-direct-6b27	—	おう・準2級・kp2-sentence-writing-r5-direct-6b27
 読み	欷	すすりな	練習	k1-practice-specialist-r-r15-6b37	比較3バンクに同技能語なし	—	—	—	—
 読み	欸	ああ	練習	k1-practice-specialist-r-r15-6b38	比較3バンクに同技能語なし	—	—	—	—
@@ -6794,6 +7068,7 @@
 読み	止	し	練習	k1-practice-specialist-r-r29-6b62	下位バンク異読のみ	—	—	と・2級・k2-reading-r3-direct-6b62	—
 読み	正	せい	練習	k1-practice-specialist-r-r29-6b63	下位バンク異読のみ	—	—	ただ・2級・k2-reading-r4-direct-6b63	—
 読み	此	ここ	練習	k1-practice-specialist-r-r23-6b64	比較3バンクに同技能語なし	—	—	—	—
+読み	武	ぶ	練習	k1-practice-specialist-r-r32-6b66	比較3バンクに同技能語なし	—	—	—	—
 読み	歩	あゆ	練習	k1-practice-specialist-r-r29-6b69	比較3バンクに同技能語なし	—	—	—	—
 読み	歪	ゆが	練習	k1-practice-specialist-r-r23-6b6a	比較3バンクに同技能語なし	—	—	—	—
 読み	歯	し	練習	k1-practice-specialist-r-r31-6b6f	比較3バンクに同技能語なし	—	—	—	—
@@ -6817,12 +7092,14 @@
 読み	殲	ほろ	練習	k1-practice-specialist-r-r8-6bb2	比較3バンクに同技能語なし	—	—	—	—
 読み	殴	おう	練習	k1-practice-specialist-r-r28-6bb4	下位バンク異読のみ	—	—	なぐ・準2級・kp2-reading-r5-direct-6bb4	なぐ・準2級・kp2-sentence-writing-r5-direct-6bb4
 読み	殷	にぎ	練習	k1-practice-specialist-r-r11-6bb7	比較3バンクに同技能語なし	—	—	—	—
+読み	殺	せっ	練習	k1-practice-specialist-r-r32-6bba	比較3バンクに同技能語なし	—	—	—	—
 読み	殼	かく	練習	k1-practice-specialist-r-r21-6bbc	比較3バンクに同技能語なし	—	—	—	—
 読み	殿	でん	練習	k1-practice-specialist-r-r26-6bbf	比較3バンクに同技能語なし	—	—	—	—
 読み	毀	き	練習	k1-practice-specialist-r-r21-6bc0	下位バンク同語同読	2級	k2-reading-direct-finish-6bc0	—	き・2級・k2-sentence-writing-direct-finish-6bc0
 読み	毆	おう	練習	k1-practice-specialist-r-r22-6bc6	比較3バンクに同技能語なし	—	—	—	—
 読み	毋	なか	練習	k1-practice-specialist-r-r11-6bcb	比較3バンクに同技能語なし	—	—	—	—
 読み	母	ぼ	練習	k1-practice-specialist-r-r30-6bcd	比較3バンクに同技能語なし	—	—	—	—
+読み	毒	どく	練習	k1-practice-specialist-r-r32-6bd2	比較3バンクに同技能語なし	—	—	—	—
 読み	毛	もう	練習	k1-practice-specialist-r-r30-6bdb	比較3バンクに同技能語なし	—	—	—	—
 読み	毟	むし	練習	k1-practice-kun-a・k1-practice-pair-r-60	比較3バンクに同技能語なし	—	—	—	—
 読み	毫	わず	練習	k1-practice-specialist-r-r11-6beb	比較3バンクに同技能語なし	—	—	—	—
@@ -6837,6 +7114,7 @@
 読み	水	すい	練習	k1-practice-specialist-r-r29-6c34	比較3バンクに同技能語なし	—	—	—	—
 読み	水鶏	くいな	短縮模試	k1-mock1-kuina	比較3バンクに同技能語なし	—	—	—	—
 読み	氷	ひょう	練習	k1-practice-specialist-r-r31-6c37	比較3バンクに同技能語なし	—	—	—	—
+読み	永	えい	練習	k1-practice-specialist-r-r32-6c38	比較3バンクに同技能語なし	—	—	—	—
 読み	氾濫	はんらん	第3回	k1-full3-r13	下位バンク同語同読	2級	k2-reading-first-c-6c3e	—	—
 読み	求	ぐ	練習	k1-practice-specialist-r-r31-6c42	下位バンク異読のみ	—	—	もと・2級・k2-reading-r3-direct-6c42	もと・2級・k2-sentence-writing-r3-direct-6c42
 読み	汎	はん	練習	k1-practice-specialist-r-r24-6c4e	下位バンク同語同読	2級	k2-reading-direct-finish-6c4e	—	はん・2級・k2-sentence-writing-direct-finish-6c4e
@@ -6867,6 +7145,7 @@
 読み	沢	たく	練習	k1-practice-specialist-r-r27-6ca2	比較3バンクに同技能語なし	—	—	—	—
 読み	沮	はば	練習	k1-practice-specialist-r-r15-6cae	比較3バンクに同技能語なし	—	—	—	—
 読み	沱	だ	練習	k1-practice-specialist-r-r18-6cb1	比較3バンクに同技能語なし	—	—	—	—
+読み	河	か	練習	k1-practice-specialist-r-r32-6cb3	比較3バンクに同技能語なし	—	—	—	—
 読み	油	ゆう	練習	k1-practice-specialist-r-r31-6cb9	比較3バンクに同技能語なし	—	—	—	—
 読み	沼	ぬま	練習	k1-practice-specialist-r-r27-6cbc	比較3バンクに同技能語なし	—	—	—	—
 読み	沽	こ	練習	k1-practice-specialist-r-r24-6cbd	比較3バンクに同技能語なし	—	—	—	—
@@ -6876,6 +7155,7 @@
 読み	泅	およ	練習	k1-practice-specialist-r-r5-n167	比較3バンクに同技能語なし	—	—	—	—
 読み	泊	ぱく	練習	k1-practice-specialist-r-r27-6cca	比較3バンクに同技能語なし	—	—	—	—
 読み	泓	ふち	練習	k1-practice-specialist-r-r9-6cd3	比較3バンクに同技能語なし	—	—	—	—
+読み	法	ほう	練習	k1-practice-specialist-r-r32-6cd5	比較3バンクに同技能語なし	—	—	—	—
 読み	泗	なみだ	練習	k1-practice-specialist-r-r15-6cd7	比較3バンクに同技能語なし	—	—	—	—
 読み	泛	うか	練習	k1-practice-specialist-r-r15-6cdb	比較3バンクに同技能語なし	—	—	—	—
 読み	泝	さかのぼ	練習	k1-practice-specialist-r-r15-6cdd	比較3バンクに同技能語なし	—	—	—	—
@@ -6906,6 +7186,7 @@
 読み	浩瀚	こうかん	練習	k1-practice-specialist-r-r2-koukan	比較3バンクに同技能語なし	—	—	—	—
 読み	浪	ろう	練習	k1-practice-specialist-r-r30-6d6a	比較3バンクに同技能語なし	—	—	—	—
 読み	浮	ふ	練習	k1-practice-specialist-r-r27-6d6e	比較3バンクに同技能語なし	—	—	—	—
+読み	浴	よく	練習	k1-practice-specialist-r-r32-6d74	比較3バンクに同技能語なし	—	—	—	—
 読み	海	かい	練習	k1-practice-specialist-r-r29-6d77	比較3バンクに同技能語なし	—	—	—	—
 読み	海月	くらげ	第3回	k1-full3-a08	下位バンク同語同読	準1級	kp1-practice-next-jukujikun-03	かいげつ・準1級・kp1-practice-next-jukujikun-03	—
 読み	海牛	うみうし	練習	k1-practice-umiushi	比較3バンクに同技能語なし	—	—	—	—
@@ -6922,6 +7203,7 @@
 読み	涕	なみだ	練習	k1-practice-specialist-r-r8-6d95	比較3バンクに同技能語なし	—	—	—	—
 読み	涕泣	ていきゅう	練習	k1-practice-specialist-r-teikyuu	比較3バンクに同技能語なし	—	—	—	—
 読み	涙	るい	練習	k1-practice-specialist-r-r27-6d99	比較3バンクに同技能語なし	—	—	—	—
+読み	液	えき	練習	k1-practice-specialist-r-r32-6db2	比較3バンクに同技能語なし	—	—	—	—
 読み	涵	ひた	練習	k1-practice-specialist-r-r15-6db5	比較3バンクに同技能語なし	—	—	—	—
 読み	涵養	かんよう	練習	k1-practice-specialist-r-r2-kanyou	比較3バンクに同技能語なし	—	—	—	—
 読み	涸	か	練習	k1-practice-specialist-r-r2-kareru2	比較3バンクに同技能語なし	—	—	—	—
@@ -6940,6 +7222,7 @@
 読み	深	しん	練習	k1-practice-specialist-r-r31-6df1	比較3バンクに同技能語なし	—	—	—	—
 読み	淳	じゅん	練習	k1-practice-specialist-r-r24-6df3	比較3バンクに同技能語なし	—	—	—	—
 読み	淵	えん	練習	k1-practice-specialist-r-r25-6df5	下位バンク異読のみ	—	—	ふち・準1級・kp1-contextual-article-read-04	—
+読み	混	こん	練習	k1-practice-specialist-r-r32-6df7	比較3バンクに同技能語なし	—	—	—	—
 読み	淹	ひた	練習	k1-practice-specialist-r-r9-6df9	比較3バンクに同技能語なし	—	—	—	—
 読み	淹留	えんりゅう	第1回	k1-full1-read4	比較3バンクに同技能語なし	—	—	—	—
 読み	淺	せん	練習	k1-practice-specialist-r-r21-6dfa	比較3バンクに同技能語なし	—	—	—	—
@@ -6952,6 +7235,7 @@
 読み	渙散	かんさん	第2回	k1-full2-r29	比較3バンクに同技能語なし	—	—	—	—
 読み	渚	なぎさ	練習	k1-practice-specialist-r-r24-6e1a	比較3バンクに同技能語なし	—	—	—	—
 読み	渚	みぎわ	練習	k1-practice-specialist-r-r24-6e1a	比較3バンクに同技能語なし	—	—	—	—
+読み	減	げん	練習	k1-practice-specialist-r-r32-6e1b	比較3バンクに同技能語なし	—	—	—	—
 読み	渝	か	練習	k1-practice-specialist-r-r11-6e1d	比較3バンクに同技能語なし	—	—	—	—
 読み	渟	た	練習	k1-practice-specialist-r-r11-6e1f	比較3バンクに同技能語なし	—	—	—	—
 読み	渠	きょ	練習	k1-practice-specialist-r-r22-6e20	比較3バンクに同技能語なし	—	—	—	—
@@ -6978,9 +7262,11 @@
 読み	湯	とう	練習	k1-practice-specialist-r-r31-6e6f	比較3バンクに同技能語なし	—	—	—	—
 読み	湲	かん	練習	k1-practice-specialist-r-r18-6e72	比較3バンクに同技能語なし	—	—	—	—
 読み	湿	しつ	練習	k1-practice-specialist-r-r30-6e7f	比較3バンクに同技能語なし	—	—	—	—
+読み	満	まん	練習	k1-practice-specialist-r-r32-6e80	比較3バンクに同技能語なし	—	—	—	—
 読み	溂	らつ	練習	k1-practice-specialist-r-r19-6e82	比較3バンクに同技能語なし	—	—	—	—
 読み	溌剌	はつらつ	第2回	k1-full2-r16	比較3バンクに同技能語なし	—	—	—	—
 読み	溏	いけ	練習	k1-practice-specialist-r-r15-6e8f	比較3バンクに同技能語なし	—	—	—	—
+読み	準	じゅん	練習	k1-practice-specialist-r-r32-6e96	下位バンク異読のみ	—	—	なぞら・準1級・kp1-practice-next-outside-10	—
 読み	溘	たちまち	練習	k1-practice-specialist-r-r9-6e98	比較3バンクに同技能語なし	—	—	—	—
 読み	溜	た	練習	k1-practice-specialist-r-r25-6e9c	比較3バンクに同技能語なし	—	—	—	—
 読み	溟	うみ	練習	k1-practice-specialist-r-r15-6e9f	比較3バンクに同技能語なし	—	—	—	—
@@ -7010,11 +7296,13 @@
 読み	滸	みぎわ	練習	k1-practice-specialist-r-r15-6ef8	比較3バンクに同技能語なし	—	—	—	—
 読み	滾	たぎ	練習	k1-practice-kun-d・k1-practice-pair-r-63	比較3バンクに同技能語なし	—	—	—	—
 読み	滿	まん	練習	k1-practice-specialist-r-r21-6eff	比較3バンクに同技能語なし	—	—	—	—
+読み	漁	ぎょ	練習	k1-practice-specialist-r-r32-6f01	比較3バンクに同技能語なし	—	—	—	—
 読み	漂	ひょう	練習	k1-practice-specialist-r-r30-6f02	下位バンク異読のみ	—	—	ただよ・2級・k2-reading-direct-review-6f02	ただよ・2級・k2-sentence-writing-direct-review-6f02
 読み	漆黒	しっこく	短縮模試	k1-mock1-shikkoku	比較3バンクに同技能語なし	—	—	—	—
 読み	漏	ろう	練習	k1-practice-specialist-r-r30-6f0f	下位バンク異読のみ	—	—	も・2級・k2-reading-direct-review-6f0f	も・2級・k2-sentence-writing-direct-review-6f0f
 読み	漑	がい	練習	k1-practice-specialist-r-r23-6f11	比較3バンクに同技能語なし	—	—	—	—
 読み	漓	したた	練習	k1-practice-specialist-r-r15-6f13	比較3バンクに同技能語なし	—	—	—	—
+読み	演	えん	練習	k1-practice-specialist-r-r32-6f14	比較3バンクに同技能語なし	—	—	—	—
 読み	演繹	えんえき	練習	k1-practice-specialist-r-r2-eneki	比較3バンクに同技能語なし	—	—	—	—
 読み	漕	こ	練習	k1-practice-specialist-r-r24-6f15	比較3バンクに同技能語なし	—	—	—	—
 読み	漢	かん	練習	k1-practice-specialist-r-r30-6f22	比較3バンクに同技能語なし	—	—	—	—
@@ -7025,6 +7313,7 @@
 読み	漲	みなぎ	練習	k1-practice-specialist-r-r15-6f32	比較3バンクに同技能語なし	—	—	—	—
 読み	漾	ただよ	練習	k1-practice-specialist-r-r15-6f3e	比較3バンクに同技能語なし	—	—	—	—
 読み	漿	しる	練習	k1-practice-specialist-r-r15-6f3f	比較3バンクに同技能語なし	—	—	—	—
+読み	潔	けつ	練習	k1-practice-specialist-r-r32-6f54	比較3バンクに同技能語なし	—	—	—	—
 読み	潘	しろみず	練習	k1-practice-specialist-r-r15-6f58	比較3バンクに同技能語なし	—	—	—	—
 読み	潛	せん	練習	k1-practice-specialist-r-r21-6f5b	比較3バンクに同技能語なし	—	—	—	—
 読み	潜	せん	練習	k1-practice-specialist-r-r28-6f5c	下位バンク同語同読	2級	k2-reading-r4-direct-6f5c	ひそ・準1級・kp1-meaning-onkun-18／もぐ・準2級・kp2-reading-r5-direct-6f5c	もぐ・準2級・kp2-sentence-writing-r5-direct-6f5c
@@ -7099,6 +7388,7 @@
 読み	灸	きゅう	練習	k1-practice-specialist-r-r23-7078	比較3バンクに同技能語なし	—	—	—	—
 読み	灸	やいと	練習	k1-practice-specialist-r-r23-7078	比較3バンクに同技能語なし	—	—	—	—
 読み	灼	しゃく	練習	k1-practice-specialist-r-r26-707c	下位バンク異読のみ	—	—	や・準1級・kp1-practice-next-onkun-01	—
+読み	災	さい	練習	k1-practice-specialist-r-r32-707d	比較3バンクに同技能語なし	—	—	—	—
 読み	炉	ろ	練習	k1-practice-specialist-r-r30-7089	下位バンク同語同読	準2級	kp2-reading-r3-direct-7089	—	ろ・準2級・kp2-sentence-writing-r3-direct-7089
 読み	炊	すい	練習	k1-practice-specialist-r-r28-708a	下位バンク異読のみ	—	—	た・2級・k2-reading-direct-review-708a	た・2級・k2-sentence-writing-direct-review-708a
 読み	炎	えん	練習	k1-practice-specialist-r-r28-708e	下位バンク異読のみ	—	—	ほのお・準2級・kp2-reading-r4-direct-708e	ほのお・準2級・kp2-sentence-writing-r4-direct-708e
@@ -7128,6 +7418,7 @@
 読み	焚	ふん	練習	k1-practice-specialist-r-r26-711a	比較3バンクに同技能語なし	—	—	—	—
 読み	焜	かがや	練習	k1-practice-specialist-r-r8-711c	比較3バンクに同技能語なし	—	—	—	—
 読み	焜炉	こんろ	練習	k1-practice-specialist-r-r4-v194	比較3バンクに同技能語なし	—	—	—	—
+読み	無	む	練習	k1-practice-specialist-r-r32-7121	比較3バンクに同技能語なし	—	—	—	—
 読み	無花果	いちじく	第2回	k1-full2-a09	下位バンク同語同読	準1級	kp1-formats-jukujikun-07	—	—
 読み	焦	しょう	練習	k1-practice-specialist-r-r26-7126	比較3バンクに同技能語なし	—	—	—	—
 読み	然	ぜん	練習	k1-practice-specialist-r-r31-7136	下位バンク異読のみ	—	—	しか・準1級・kp1-practice-next-outside-12	—
@@ -7196,6 +7487,7 @@
 読み	牀	ねだい	練習	k1-practice-specialist-r-r15-7240	比較3バンクに同技能語なし	—	—	—	—
 読み	牆	かき	練習	k1-practice-specialist-r-r15-7246	比較3バンクに同技能語なし	—	—	—	—
 読み	牆	へい	練習	k1-practice-specialist-r-r15-7246	比較3バンクに同技能語なし	—	—	—	—
+読み	版	はん	練習	k1-practice-specialist-r-r32-7248	比較3バンクに同技能語なし	—	—	—	—
 読み	牋	てがみ	練習	k1-practice-specialist-r-r13-724b	比較3バンクに同技能語なし	—	—	—	—
 読み	牒	ちょう	練習	k1-practice-specialist-r-r24-7252	比較3バンクに同技能語なし	—	—	—	—
 読み	牘	ふだ	練習	k1-practice-specialist-r-r11-7258	比較3バンクに同技能語なし	—	—	—	—
@@ -7205,6 +7497,8 @@
 読み	牝	ひん	練習	k1-practice-specialist-r-r23-725d	比較3バンクに同技能語なし	—	—	—	—
 読み	牟	ぼう	練習	k1-practice-specialist-r-r24-725f	比較3バンクに同技能語なし	—	—	—	—
 読み	牡	ぼ	練習	k1-practice-specialist-r-r22-7261	比較3バンクに同技能語なし	—	—	—	—
+読み	牧	ぼく	練習	k1-practice-specialist-r-r32-7267	比較3バンクに同技能語なし	—	—	—	—
+読み	物	ぶっ	練習	k1-practice-specialist-r-r32-7269	比較3バンクに同技能語なし	—	—	—	—
 読み	牴	ふ	練習	k1-practice-specialist-r-r11-7274	比較3バンクに同技能語なし	—	—	—	—
 読み	牽	けん	練習	k1-practice-specialist-r-r23-727d	比較3バンクに同技能語なし	—	—	—	—
 読み	牾	さか	練習	k1-practice-specialist-r-r11-727e	比較3バンクに同技能語なし	—	—	—	—
@@ -7217,6 +7511,7 @@
 読み	犢	こうし	練習	k1-practice-specialist-r-r11-72a2	比較3バンクに同技能語なし	—	—	—	—
 読み	犧	ぎ	練習	k1-practice-specialist-r-r21-72a7	比較3バンクに同技能語なし	—	—	—	—
 読み	犬	けん	練習	k1-practice-specialist-r-r29-72ac	比較3バンクに同技能語なし	—	—	—	—
+読み	犯	ぱん	練習	k1-practice-specialist-r-r32-72af	比較3バンクに同技能語なし	—	—	—	—
 読み	犲	やまいぬ	練習	k1-practice-specialist-r-r15-72b2	比較3バンクに同技能語なし	—	—	—	—
 読み	狂	きょう	練習	k1-practice-specialist-r-r27-72c2	下位バンク異読のみ	—	—	くる・準1級・kp1-consolidation-onkun-02	—
 読み	狃	な	練習	k1-practice-specialist-r-r11-72c3	比較3バンクに同技能語なし	—	—	—	—
@@ -7229,6 +7524,7 @@
 読み	狡猾	こうかつ	第1回	k1-full1-read12	比較3バンクに同技能語なし	—	—	—	—
 読み	狢	むじな	練習	k1-practice-specialist-r-r11-72e2	比較3バンクに同技能語なし	—	—	—	—
 読み	狩	か	練習	k1-practice-specialist-r-r26-72e9	下位バンク同語同読	準2級	kp2-reading-direct-review-72e9	—	か・準2級・kp2-sentence-writing-direct-review-72e9
+読み	独	どっ	練習	k1-practice-specialist-r-r32-72ec	比較3バンクに同技能語なし	—	—	—	—
 読み	狭	きょう	練習	k1-practice-specialist-r-r26-72ed	比較3バンクに同技能語なし	—	—	—	—
 読み	狷	けん	練習	k1-practice-specialist-r-r19-72f7	比較3バンクに同技能語なし	—	—	—	—
 読み	狷介	けんかい	第1回	k1-full1-read7	比較3バンクに同技能語なし	—	—	—	—
@@ -7263,6 +7559,7 @@
 読み	獺	かわうそ	練習	k1-practice-specialist-r-kawauso	比較3バンクに同技能語なし	—	—	—	—
 読み	獻	けん	練習	k1-practice-specialist-r-r21-737b	比較3バンクに同技能語なし	—	—	—	—
 読み	玄	げん	練習	k1-practice-specialist-r-r27-7384	比較3バンクに同技能語なし	—	—	—	—
+読み	率	そつ	練習	k1-practice-specialist-r-r32-7387	比較3バンクに同技能語なし	—	—	—	—
 読み	玉	ぎょく	練習	k1-practice-specialist-r-r29-7389	比較3バンクに同技能語なし	—	—	—	—
 読み	王	おう	練習	k1-practice-specialist-r-r29-738b	比較3バンクに同技能語なし	—	—	—	—
 読み	玖	きゅう	練習	k1-practice-specialist-r-r22-7396	下位バンク同語同読	準1級	kp1-coverage15-reading-03	—	—
@@ -7277,6 +7574,7 @@
 読み	珥	みみだま	練習	k1-practice-specialist-r-r11-73e5	比較3バンクに同技能語なし	—	—	—	—
 読み	珪	けい	練習	k1-practice-specialist-r-r26-73ea	比較3バンクに同技能語なし	—	—	—	—
 読み	珮	おびだま	練習	k1-practice-specialist-r-r11-73ee	比較3バンクに同技能語なし	—	—	—	—
+読み	現	げん	練習	k1-practice-specialist-r-r32-73fe	比較3バンクに同技能語なし	—	—	—	—
 読み	琅	ろう	練習	k1-practice-specialist-r-r18-7405	比較3バンクに同技能語なし	—	—	—	—
 読み	理	り	練習	k1-practice-specialist-r-r31-7406	比較3バンクに同技能語なし	—	—	—	—
 読み	琢	たく	練習	k1-practice-specialist-r-r23-7422	比較3バンクに同技能語なし	—	—	—	—
@@ -7339,6 +7637,7 @@
 読み	甕	かめ	練習・第2回	k1-full2-r25・k1-practice-pair-r-68	比較3バンクに同技能語なし	—	—	—	—
 読み	甘	かん	練習	k1-practice-specialist-r-r27-7518	下位バンク異読のみ	—	—	あま・準1級・kp1-forms3-onkun-05	—
 読み	生	せい	練習	k1-practice-specialist-r-r29-751f	比較3バンクに同技能語なし	—	—	—	—
+読み	産	さん	練習	k1-practice-specialist-r-r32-7523	比較3バンクに同技能語なし	—	—	—	—
 読み	甥	おい	練習	k1-practice-specialist-r-r22-7525	比較3バンクに同技能語なし	—	—	—	—
 読み	甦	よみがえ	練習	k1-practice-specialist-r-r15-7526	比較3バンクに同技能語なし	—	—	—	—
 読み	用	よう	練習	k1-practice-specialist-r-r30-7528	下位バンク異読のみ	—	—	もち・準2級・kp2-reading-r4-direct-7528	—
@@ -7359,6 +7658,7 @@
 読み	畠	はたけ	練習	k1-practice-specialist-r-r23-7560	比較3バンクに同技能語なし	—	—	—	—
 読み	畢竟	ひっきょう	第1回	k1-full1-read16	比較3バンクに同技能語なし	—	—	—	—
 読み	畤	まつりのにわ	練習	k1-practice-specialist-r-r11-7564	比較3バンクに同技能語なし	—	—	—	—
+読み	略	りゃく	練習	k1-practice-specialist-r-r32-7565	下位バンク異読のみ	—	—	ほぼ・準1級・kp1-precision2-outside-01	—
 読み	畦	あぜ	練習	k1-practice-specialist-r-r23-7566	比較3バンクに同技能語なし	—	—	—	あぜ・準1級・kp1-balanced-sentence-writing-05
 読み	番	ばん	練習	k1-practice-specialist-r-r29-756a	比較3バンクに同技能語なし	—	—	—	—
 読み	畫	が	練習	k1-practice-specialist-r-r21-756b	比較3バンクに同技能語なし	—	—	—	—
@@ -7451,6 +7751,7 @@
 読み	皙	しろ	練習	k1-practice-specialist-r-r3-t007	比較3バンクに同技能語なし	—	—	—	—
 読み	皚	しろ	練習	k1-practice-specialist-r-r8-769a	比較3バンクに同技能語なし	—	—	—	—
 読み	皚皚	がいがい	練習	k1-practice-specialist-r-r3-t015	比較3バンクに同技能語なし	—	—	—	—
+読み	皮	ひ	練習	k1-practice-specialist-r-r32-76ae	比較3バンクに同技能語なし	—	—	—	—
 読み	皰	にきび	練習	k1-practice-specialist-r-r9-76b0	比較3バンクに同技能語なし	—	—	—	—
 読み	皴	ひび	練習	k1-practice-specialist-r-r8-76b4	比較3バンクに同技能語なし	—	—	—	—
 読み	皸	あかぎれ	練習	k1-practice-specialist-r-r2-akagire	比較3バンクに同技能語なし	—	—	—	—
@@ -7460,6 +7761,7 @@
 読み	盂	はち	練習	k1-practice-specialist-r-r4-v023	比較3バンクに同技能語なし	—	—	—	—
 読み	盃	さかずき	練習	k1-practice-specialist-r-r23-76c3	比較3バンクに同技能語なし	—	—	—	—
 読み	盆	ぼん	練習	k1-practice-specialist-r-r27-76c6	比較3バンクに同技能語なし	—	—	—	—
+読み	益	えき	練習	k1-practice-specialist-r-r32-76ca	比較3バンクに同技能語なし	—	—	—	—
 読み	盍	おお	練習	k1-practice-specialist-r-r10-76cd	比較3バンクに同技能語なし	—	—	—	—
 読み	盒	ふたもの	練習	k1-practice-specialist-r-r15-76d2	比較3バンクに同技能語なし	—	—	—	—
 読み	盞	さかずき	練習	k1-practice-specialist-r-r2-sakazuki	比較3バンクに同技能語なし	—	—	—	—
@@ -7475,6 +7777,7 @@
 読み	相	しょう	練習	k1-practice-specialist-r-r31-76f8	比較3バンクに同技能語なし	—	—	—	—
 読み	盻	にら	練習	k1-practice-specialist-r-r12-76fb	比較3バンクに同技能語なし	—	—	—	—
 読み	盾	じゅん	練習	k1-practice-specialist-r-r27-76fe	比較3バンクに同技能語なし	—	—	—	—
+読み	省	せい	練習	k1-practice-specialist-r-r32-7701	下位バンク異読のみ	—	—	かえり・準2級・kp2-reading-r4-direct-7701／はぶ・準1級・kp1-field2-onkun-02	—
 読み	眄	ながしめ	練習	k1-practice-specialist-r-r9-7704	比較3バンクに同技能語なし	—	—	—	—
 読み	眇	すが	練習	k1-practice-specialist-r-r9-7707	比較3バンクに同技能語なし	—	—	—	—
 読み	眈	にら	練習	k1-practice-specialist-r-r12-7708	比較3バンクに同技能語なし	—	—	—	—
@@ -7490,6 +7793,7 @@
 読み	眩暈	めまい	練習	k1-practice-specialist-r-memai	比較3バンクに同技能語なし	—	—	—	—
 読み	眷	けん	練習	k1-practice-specialist-r-r19-7737	比較3バンクに同技能語なし	—	—	—	—
 読み	眸	ひとみ	練習	k1-practice-specialist-r-r2-hitomi	比較3バンクに同技能語なし	—	—	—	—
+読み	眼	がん	練習	k1-practice-specialist-r-r32-773c	比較3バンクに同技能語なし	—	—	—	—
 読み	眼瞼	がんけん	練習	k1-practice-specialist-r-r2-ganken	比較3バンクに同技能語なし	—	—	—	—
 読み	眼窩	がんか	練習	k1-practice-specialist-r-r3-t021	比較3バンクに同技能語なし	—	—	—	—
 読み	着	じゃく	練習	k1-practice-specialist-r-r31-7740	比較3バンクに同技能語なし	—	—	—	—
@@ -7538,6 +7842,7 @@
 読み	砦	とりで	練習	k1-practice-specialist-r-r26-7826	比較3バンクに同技能語なし	—	—	—	—
 読み	砧	きぬた	練習	k1-practice-specialist-r-r22-7827	比較3バンクに同技能語なし	—	—	—	きぬた・準1級・kp1-practice-next-sentence-writing-14
 読み	砲	ほう	練習	k1-practice-specialist-r-r27-7832	比較3バンクに同技能語なし	—	—	—	—
+読み	破	は	練習	k1-practice-specialist-r-r32-7834	比較3バンクに同技能語なし	—	—	—	—
 読み	硅	けい	練習	k1-practice-specialist-r-r18-7845	比較3バンクに同技能語なし	—	—	—	—
 読み	硬	こう	練習	k1-practice-specialist-r-r28-786c	下位バンク同語同読	準2級	kp2-reading-r5-direct-786c	—	こう・準2級・kp2-sentence-writing-r5-direct-786c
 読み	硯	すずり	練習	k1-practice-pair-r-17	比較3バンクに同技能語なし	—	—	—	—
@@ -7555,6 +7860,7 @@
 読み	碧	へき	練習	k1-practice-specialist-r-r24-78a7	比較3バンクに同技能語なし	—	—	—	—
 読み	碩	せき	練習	k1-practice-specialist-r-r24-78a9	比較3バンクに同技能語なし	—	—	—	—
 読み	碪	きぬた	練習	k1-practice-specialist-r-r11-78aa	比較3バンクに同技能語なし	—	—	—	—
+読み	確	かっ	練習	k1-practice-specialist-r-r32-78ba	比較3バンクに同技能語なし	—	—	—	—
 読み	碼	やーど	練習	k1-practice-specialist-r-r19-78bc	比較3バンクに同技能語なし	—	—	—	—
 読み	碾	ひ	練習	k1-practice-specialist-r-r4-v030	比較3バンクに同技能語なし	—	—	—	—
 読み	磅	ぽんど	練習	k1-practice-specialist-r-r18-78c5	比較3バンクに同技能語なし	—	—	—	—
@@ -7579,6 +7885,7 @@
 読み	礫	こいし	練習	k1-practice-specialist-r-r4-v035	比較3バンクに同技能語なし	—	—	—	—
 読み	礫	つぶて	練習	k1-practice-specialist-r-r4-v034	比較3バンクに同技能語なし	—	—	—	—
 読み	礬	ばん	練習	k1-practice-specialist-r-r18-792c	比較3バンクに同技能語なし	—	—	—	—
+読み	示	じ	練習	k1-practice-specialist-r-r32-793a	下位バンク異読のみ	—	—	しめ・準1級・kp1-field2-onkun-03	しめ・2級・k2-sentence-writing-r3-direct-793a
 読み	礼	らい	練習	k1-practice-specialist-r-r31-793c	下位バンク異読のみ	—	—	れい・準2級・kp2-reading-r4-direct-793c	—
 読み	社	しゃ	練習	k1-practice-specialist-r-r29-793e	比較3バンクに同技能語なし	—	—	—	—
 読み	祀	まつ	練習	k1-practice-specialist-r-r11-7940	比較3バンクに同技能語なし	—	—	—	—
@@ -7588,6 +7895,7 @@
 読み	祐	ゆう	練習	k1-practice-specialist-r-r24-7950	比較3バンクに同技能語なし	—	—	—	—
 読み	祓	はら	練習	k1-practice-specialist-r-r5-n189	比較3バンクに同技能語なし	—	—	—	—
 読み	祕	ひ	練習	k1-practice-specialist-r-r21-7955	比較3バンクに同技能語なし	—	—	—	—
+読み	祖	そ	練習	k1-practice-specialist-r-r32-7956	比較3バンクに同技能語なし	—	—	—	—
 読み	祗	つつし	練習	k1-practice-specialist-r-r6-p020	比較3バンクに同技能語なし	—	—	—	—
 読み	祚	くらい	練習	k1-practice-specialist-r-r11-795a	比較3バンクに同技能語なし	—	—	—	—
 読み	祝	しゅく	練習	k1-practice-specialist-r-r31-795d	比較3バンクに同技能語なし	—	—	—	—
@@ -7598,6 +7906,7 @@
 読み	祺	さいわい	練習	k1-practice-specialist-r-r6-p026	比較3バンクに同技能語なし	—	—	—	—
 読み	祿	ろく	練習	k1-practice-specialist-r-r21-797f	比較3バンクに同技能語なし	—	—	—	—
 読み	禀	りん	練習	k1-practice-specialist-r-r20-7980	比較3バンクに同技能語なし	—	—	—	—
+読み	禁	きん	練習	k1-practice-specialist-r-r32-7981	比較3バンクに同技能語なし	—	—	—	—
 読み	禄	ろく	練習	k1-practice-specialist-r-r24-7984	比較3バンクに同技能語なし	—	—	—	—
 読み	禅	ぜん	練習	k1-practice-specialist-r-r26-7985	下位バンク同語同読	準2級	kp2-reading-direct-finish-7985	—	ぜん・準2級・kp2-sentence-writing-direct-finish-7985
 読み	禊	みそぎ	練習	k1-practice-specialist-r-r5-n188	比較3バンクに同技能語なし	—	—	—	—
@@ -7806,6 +8115,7 @@
 読み	籾	もみ	練習	k1-practice-specialist-r-r24-7c7e	比較3バンクに同技能語なし	—	—	—	もみ・準1級・kp1-practice-sentence-writing-08
 読み	粁	きろめーとる	練習	k1-practice-specialist-r-r22-7c81	下位バンク同語同読	準1級	kp1-coverage12-reading-02	—	きろめーとる・準1級・kp1-coverage12-sentence-writing-02
 読み	粃	しいな	練習	k1-practice-specialist-r-r19-7c83	比較3バンクに同技能語なし	—	—	—	—
+読み	粉	ふん	練習	k1-practice-specialist-r-r32-7c89	比較3バンクに同技能語なし	—	—	—	—
 読み	粋	すい	練習	k1-practice-specialist-r-r28-7c8b	下位バンク同語同読	準2級	kp2-reading-r5-direct-7c8b	—	すい・準2級・kp2-sentence-writing-r5-direct-7c8b
 読み	粒	し	練習	k1-practice-specialist-r-r28-7c92	比較3バンクに同技能語なし	—	—	—	—
 読み	粕	かす	練習	k1-practice-specialist-r-r23-7c95	比較3バンクに同技能語なし	—	—	—	—
@@ -7822,6 +8132,7 @@
 読み	粳	うるち	練習	k1-practice-specialist-r-r13-7cb3	比較3バンクに同技能語なし	—	—	—	—
 読み	粹	すい	練習	k1-practice-specialist-r-r21-7cb9	比較3バンクに同技能語なし	—	—	—	—
 読み	粽	ちまき	練習	k1-practice-specialist-r-r13-7cbd	比較3バンクに同技能語なし	—	—	—	—
+読み	精	せい	練習	k1-practice-specialist-r-r32-7cbe	比較3バンクに同技能語なし	—	—	—	—
 読み	糀	こうじ	練習	k1-practice-specialist-r-r13-7cc0	比較3バンクに同技能語なし	—	—	—	—
 読み	糂	こながき	練習	k1-practice-specialist-r-r14-7cc2	比較3バンクに同技能語なし	—	—	—	—
 読み	糅	ま	練習	k1-practice-specialist-r-r13-7cc5	比較3バンクに同技能語なし	—	—	—	—
@@ -7837,6 +8148,7 @@
 読み	糶	せり	練習	k1-practice-specialist-r-r3-t094	比較3バンクに同技能語なし	—	—	—	—
 読み	糸	し	練習	k1-practice-specialist-r-r29-7cf8	下位バンク異読のみ	—	—	いと・準1級・kp1-consolidation-onkun-05	—
 読み	糺	あざな	練習	k1-practice-specialist-r-r16-7cfa	比較3バンクに同技能語なし	—	—	—	—
+読み	紀	き	練習	k1-practice-specialist-r-r32-7d00	比較3バンクに同技能語なし	—	—	—	—
 読み	紂	しりがい	練習	k1-practice-specialist-r-r16-7d02	比較3バンクに同技能語なし	—	—	—	—
 読み	紆	ま	練習・第3回	k1-full3-onkun-g・k1-practice-pair-r-111	比較3バンクに同技能語なし	—	—	—	—
 読み	紆曲	うきょく	第3回	k1-full3-onkun-g	比較3バンクに同技能語なし	—	—	—	—
@@ -7867,6 +8179,7 @@
 読み	絃	げん	練習	k1-practice-specialist-r-r24-7d43	比較3バンクに同技能語なし	—	—	—	—
 読み	絅	うすぎぬ	練習	k1-practice-specialist-r-r16-7d45	比較3バンクに同技能語なし	—	—	—	—
 読み	絆	ほだ	練習・第2回	k1-full2-r26・k1-practice-pair-r-71	比較3バンクに同技能語なし	—	—	—	—
+読み	経	きょう	練習	k1-practice-specialist-r-r32-7d4c	比較3バンクに同技能語なし	—	—	—	へ・準2級・kp2-sentence-writing-r5-direct-7d4c
 読み	絎	く	練習	k1-practice-specialist-r-r6-p142	比較3バンクに同技能語なし	—	—	—	—
 読み	絏	しば	練習	k1-practice-specialist-r-r13-7d4f	比較3バンクに同技能語なし	—	—	—	—
 読み	結	けっ	練習	k1-practice-specialist-r-r31-7d50	下位バンク異読のみ	—	—	むす・準2級・kp2-reading-r3-direct-7d50	むす・準2級・kp2-sentence-writing-r3-direct-7d50
@@ -7879,6 +8192,7 @@
 読み	絣	かすり	練習	k1-practice-specialist-r-r4-v104	比較3バンクに同技能語なし	—	—	—	—
 読み	絨	じゅう	練習	k1-practice-specialist-r-r18-7d68	比較3バンクに同技能語なし	—	—	—	—
 読み	絮	わた	練習	k1-practice-specialist-r-r16-7d6e	比較3バンクに同技能語なし	—	—	—	—
+読み	統	とう	練習	k1-practice-specialist-r-r32-7d71	比較3バンクに同技能語なし	—	—	—	—
 読み	絲	いと	練習	k1-practice-specialist-r-r21-7d72	比較3バンクに同技能語なし	—	—	—	—
 読み	絳	あか	練習	k1-practice-specialist-r-r16-7d73	比較3バンクに同技能語なし	—	—	—	—
 読み	絵	え	練習	k1-practice-specialist-r-r29-7d75	比較3バンクに同技能語なし	—	—	—	—
@@ -7908,9 +8222,11 @@
 読み	綺	あや	練習	k1-practice-specialist-r-r4-v099	比較3バンクに同技能語なし	—	—	—	—
 読み	綺羅	きら	練習	k1-practice-specialist-r-r2-kirara	比較3バンクに同技能語なし	—	—	—	—
 読み	綽	ゆる	練習	k1-practice-specialist-r-r16-7dbd	比較3バンクに同技能語なし	—	—	—	—
+読み	綿	めん	練習	k1-practice-specialist-r-r32-7dbf	比較3バンクに同技能語なし	—	—	—	—
 読み	緇	くろぎぬ	練習	k1-practice-specialist-r-r16-7dc7	比較3バンクに同技能語なし	—	—	—	—
 読み	緊	きん	練習	k1-practice-specialist-r-r28-7dca	下位バンク同語同読	準2級	kp2-reading-r4-direct-7dca	—	きん・準2級・kp2-sentence-writing-r4-direct-7dca
 読み	緋	ひ	練習	k1-practice-specialist-r-r24-7dcb	比較3バンクに同技能語なし	—	—	—	—
+読み	総	そう	練習	k1-practice-specialist-r-r32-7dcf	比較3バンクに同技能語なし	—	—	—	—
 読み	緑	りょく	練習	k1-practice-specialist-r-r31-7dd1	比較3バンクに同技能語なし	—	—	—	—
 読み	緘	と	練習	k1-practice-specialist-r-r16-7dd8	比較3バンクに同技能語なし	—	—	—	—
 読み	緘黙	かんもく	第2回	k1-full2-r08	比較3バンクに同技能語なし	—	—	—	—
@@ -7953,6 +8269,7 @@
 読み	繃	ほう	練習	k1-practice-specialist-r-r20-7e43	比較3バンクに同技能語なし	—	—	—	—
 読み	繆	たが	練習	k1-practice-specialist-r-r16-7e46	比較3バンクに同技能語なし	—	—	—	—
 読み	繍	しゅう	練習	k1-practice-specialist-r-r25-7e4d	比較3バンクに同技能語なし	—	—	—	—
+読み	織	しょく	練習	k1-practice-specialist-r-r32-7e54	下位バンク異読のみ	—	—	お・準1級・kp1-literate-onkun-07	—
 読み	繕	つくろ	練習	k1-practice-specialist-r-r25-7e55	下位バンク同語同読	準1級	kp1-breadth-onkun-24	—	つくろ・2級・k2-sentence-writing-r5-direct-7e55
 読み	繖	きぬがさ	練習	k1-practice-specialist-r-r16-7e56	比較3バンクに同技能語なし	—	—	—	—
 読み	繙	ひもと	練習・第2回	k1-full2-r15・k1-practice-pair-r-72	比較3バンクに同技能語なし	—	—	—	—
@@ -8004,6 +8321,7 @@
 読み	罨	おお	練習	k1-practice-specialist-r-r8-7f68	比較3バンクに同技能語なし	—	—	—	—
 読み	罨法	あんぽう	練習	k1-practice-specialist-r-r6-p097	比較3バンクに同技能語なし	—	—	—	—
 読み	罩	かご	練習	k1-practice-specialist-r-r10-7f69	比較3バンクに同技能語なし	—	—	—	—
+読み	罪	ざい	練習	k1-practice-specialist-r-r32-7f6a	比較3バンクに同技能語なし	—	—	—	—
 読み	罰	ばつ	練習	k1-practice-specialist-r-r28-7f70	比較3バンクに同技能語なし	—	—	—	—
 読み	罵詈	ばり	練習	k1-practice-specialist-r-r2-bari	比較3バンクに同技能語なし	—	—	—	—
 読み	罹	かか	練習	k1-practice-specialist-r-r3-t132	比較3バンクに同技能語なし	—	—	—	—
@@ -8017,12 +8335,14 @@
 読み	羊	よう	練習	k1-practice-specialist-r-r31-7f8a	比較3バンクに同技能語なし	—	—	—	—
 読み	羊歯	しだ	第3回	k1-full3-a10	下位バンク同語同読	準1級	kp1-depth3-jukujikun-02	—	—
 読み	羌	きょう	練習	k1-practice-specialist-r-r18-7f8c	比較3バンクに同技能語なし	—	—	—	—
+読み	美	び	練習	k1-practice-specialist-r-r32-7f8e	下位バンク異読のみ	—	—	うつく・準2級・kp2-reading-r4-direct-7f8e	—
 読み	羔	こひつじ	練習	k1-practice-specialist-r-r16-7f94	比較3バンクに同技能語なし	—	—	—	—
 読み	羚	かもしか	練習	k1-practice-specialist-r-r16-7f9a	比較3バンクに同技能語なし	—	—	—	—
 読み	羚羊	れいよう	練習	k1-practice-specialist-r-r2-reiyou	比較3バンクに同技能語なし	—	—	—	—
 読み	羝	おひつじ	練習	k1-practice-specialist-r-r13-7f9d	比較3バンクに同技能語なし	—	—	—	—
 読み	羞	しゅう	練習	k1-practice-specialist-r-r21-7f9e	下位バンク同語同読	2級	k2-reading-direct-finish-7f9e	—	しゅう・2級・k2-sentence-writing-direct-finish-7f9e
 読み	群	ぐん	練習	k1-practice-specialist-r-r31-7fa4	下位バンク異読のみ	—	—	む・準2級・kp2-reading-r5-direct-7fa4	—
+読み	義	ぎ	練習	k1-practice-specialist-r-r32-7fa9	比較3バンクに同技能語なし	—	—	—	—
 読み	羯	かつ	練習	k1-practice-specialist-r-r18-7faf	比較3バンクに同技能語なし	—	—	—	—
 読み	羯鼓	かっこ	練習	k1-practice-specialist-r-r6-p203	比較3バンクに同技能語なし	—	—	—	—
 読み	羲	ぎ	練習	k1-practice-specialist-r-r18-7fb2	比較3バンクに同技能語なし	—	—	—	—
@@ -8053,6 +8373,7 @@
 読み	翻	ほん	練習	k1-practice-specialist-r-r30-7ffb	下位バンク異読のみ	—	—	ひるがえ・準1級・kp1-meaning-onkun-19	ひるがえ・準2級・kp2-sentence-writing-r3-direct-7ffb
 読み	翻弄	ほんろう	練習	k1-practice-format-onkun-hon	下位バンク同語同読	2級	k2-reading-second-c-5f04	—	—
 読み	翼	よく	練習	k1-practice-specialist-r-r28-7ffc	比較3バンクに同技能語なし	—	—	—	—
+読み	老	ろう	練習	k1-practice-specialist-r-r32-8001	比較3バンクに同技能語なし	—	—	—	—
 読み	考	こう	練習	k1-practice-specialist-r-r29-8003	比較3バンクに同技能語なし	—	—	—	—
 読み	耄	ほう	練習	k1-practice-specialist-r-r9-8004	比較3バンクに同技能語なし	—	—	—	—
 読み	耄碌	もうろく	練習	k1-practice-specialist-r-r4-v152	比較3バンクに同技能語なし	—	—	—	—
@@ -8060,6 +8381,7 @@
 読み	耆宿	きしゅく	練習	k1-practice-specialist-r-r4-v151	比較3バンクに同技能語なし	—	—	—	—
 読み	耋	てつ	練習	k1-practice-specialist-r-r24-800b	比較3バンクに同技能語なし	—	—	—	—
 読み	耐	たい	練習	k1-practice-specialist-r-r28-8010	下位バンク異読のみ	—	—	た・準1級・kp1-practice4-onkun-02	—
+読み	耕	こう	練習	k1-practice-specialist-r-r32-8015	下位バンク異読のみ	—	—	たがや・準1級・kp1-application-onkun-01	たがや・2級・k2-sentence-writing-r4-direct-8015
 読み	耘	くさぎ	練習	k1-practice-specialist-r-r4-v153	比較3バンクに同技能語なし	—	—	—	—
 読み	耙	まぐわ	練習	k1-practice-specialist-r-r7-maguwa	比較3バンクに同技能語なし	—	—	—	—
 読み	耜	すき	練習	k1-practice-specialist-r-r4-v154	比較3バンクに同技能語なし	—	—	—	—
@@ -8082,6 +8404,7 @@
 読み	聳	そび	練習	k1-practice-kun-c・k1-practice-pair-r-73	比較3バンクに同技能語なし	—	—	—	—
 読み	聴	ちょう	練習	k1-practice-specialist-r-r30-8074	下位バンク異読のみ	—	—	き・準1級・kp1-paired2-onkun-01	—
 読み	聶	ささや	練習	k1-practice-specialist-r-r24-8076	比較3バンクに同技能語なし	—	—	—	—
+読み	職	しょく	練習	k1-practice-specialist-r-r32-8077	比較3バンクに同技能語なし	—	—	—	—
 読み	聽	ちょう	練習	k1-practice-specialist-r-r21-807d	比較3バンクに同技能語なし	—	—	—	—
 読み	聿	ふで	練習	k1-practice-specialist-r-r16-807f	比較3バンクに同技能語なし	—	—	—	—
 読み	肄	なら	練習	k1-practice-specialist-r-r16-8084	比較3バンクに同技能語なし	—	—	—	—
@@ -8103,6 +8426,7 @@
 読み	肱	ひじ	練習	k1-practice-specialist-r-r25-80b1	下位バンク同語同読	準1級	kp1-coverage11-reading-04	—	—
 読み	育	いく	練習	k1-practice-specialist-r-r30-80b2	比較3バンクに同技能語なし	—	—	—	—
 読み	肴	さかな	練習	k1-practice-specialist-r-r25-80b4	下位バンク同語同読	準1級	kp1-practice-next-reading-23	—	—
+読み	胃	い	練習	k1-practice-specialist-r-r32-80c3	比較3バンクに同技能語なし	—	—	—	—
 読み	胄	ちすじ	練習	k1-practice-specialist-r-r6-p140	比較3バンクに同技能語なし	—	—	—	—
 読み	胆	たん	練習	k1-practice-specialist-r-r30-80c6	比較3バンクに同技能語なし	—	—	—	—
 読み	胎	たい	練習	k1-practice-specialist-r-r25-80ce	比較3バンクに同技能語なし	—	—	—	—
@@ -8121,10 +8445,12 @@
 読み	胱	こう	練習	k1-practice-specialist-r-r19-80f1	比較3バンクに同技能語なし	—	—	—	—
 読み	胴	どう	練習	k1-practice-specialist-r-r26-80f4	比較3バンクに同技能語なし	—	—	—	—
 読み	胼	へん	練習	k1-practice-specialist-r-r19-80fc	比較3バンクに同技能語なし	—	—	—	—
+読み	能	のう	練習	k1-practice-specialist-r-r32-80fd	比較3バンクに同技能語なし	—	—	—	—
 読み	脂	し	練習	k1-practice-specialist-r-r28-8102	比較3バンクに同技能語なし	—	—	—	—
 読み	脅	きょう	練習	k1-practice-specialist-r-r28-8105	下位バンク異読のみ	—	—	おど・2級・k2-reading-direct-review-8105	おど・2級・k2-sentence-writing-direct-review-8105
 読み	脆	ぜい	練習	k1-practice-specialist-r-r26-8106	比較3バンクに同技能語なし	—	—	—	—
 読み	脆弱	ぜいじゃく	第1回	k1-full1-article-read-b7	下位バンク同語同読	準1級	kp1-formats2-article-read-01	—	—
+読み	脈	みゃく	練習	k1-practice-specialist-r-r32-8108	比較3バンクに同技能語なし	—	—	—	—
 読み	脚	きゃく	練習	k1-practice-specialist-r-r28-811a	比較3バンクに同技能語なし	—	—	—	—
 読み	脛	すね	練習	k1-practice-specialist-r-sune	比較3バンクに同技能語なし	—	—	—	—
 読み	脛骨	けいこつ	練習	k1-practice-specialist-r-keikon	比較3バンクに同技能語なし	—	—	—	—
@@ -8199,8 +8525,10 @@
 読み	舂	つ	練習	k1-practice-specialist-r-r12-8202	比較3バンクに同技能語なし	—	—	—	—
 読み	舅	しゅうと	練習	k1-practice-specialist-r-r12-8205	比較3バンクに同技能語なし	—	—	—	—
 読み	與	よ	練習	k1-practice-specialist-r-r21-8207	比較3バンクに同技能語なし	—	—	—	—
+読み	興	こう	練習	k1-practice-specialist-r-r32-8208	比較3バンクに同技能語なし	—	—	—	—
 読み	舊	きゅう	練習	k1-practice-specialist-r-r21-820a	比較3バンクに同技能語なし	—	—	—	—
 読み	舍	しゃ	練習	k1-practice-specialist-r-r21-820d	比較3バンクに同技能語なし	—	—	—	—
+読み	舎	じゃ	練習	k1-practice-specialist-r-r32-820e	比較3バンクに同技能語なし	—	—	—	—
 読み	舐	な	練習	k1-practice-specialist-r-r3-t158	比較3バンクに同技能語なし	—	—	—	—
 読み	舒	の	練習	k1-practice-specialist-r-r19-8212	比較3バンクに同技能語なし	—	—	—	—
 読み	舖	ほ	練習	k1-practice-specialist-r-r21-8216	比較3バンクに同技能語なし	—	—	—	—
@@ -8223,6 +8551,7 @@
 読み	艨	いくさぶね	練習	k1-practice-specialist-r-r12-8268	比較3バンクに同技能語なし	—	—	—	—
 読み	艪	かい	練習	k1-practice-specialist-r-r13-826a	比較3バンクに同技能語なし	—	—	—	—
 読み	艫	とも	練習	k1-practice-specialist-r-r12-826b	比較3バンクに同技能語なし	—	—	—	—
+読み	良	りょう	練習	k1-practice-specialist-r-r32-826f	比較3バンクに同技能語なし	—	—	—	—
 読み	艱	なや	練習	k1-practice-specialist-r-r12-8271	比較3バンクに同技能語なし	—	—	—	—
 読み	色	しき	練習	k1-practice-specialist-r-r29-8272	比較3バンクに同技能語なし	—	—	—	—
 読み	艷	えん	練習	k1-practice-specialist-r-r21-8277	比較3バンクに同技能語なし	—	—	—	—
@@ -8599,11 +8928,14 @@
 読み	衍	えん	練習	k1-practice-specialist-r-r24-884d	比較3バンクに同技能語なし	—	—	—	—
 読み	衒	てら	練習	k1-practice-specialist-r-r12-8852	比較3バンクに同技能語なし	—	—	—	—
 読み	衒学	げんがく	第1回	k1-full1-read8	比較3バンクに同技能語なし	—	—	—	—
+読み	術	じゅつ	練習	k1-practice-specialist-r-r32-8853	比較3バンクに同技能語なし	—	—	—	—
 読み	衙	つかさ	練習	k1-practice-specialist-r-r13-8859	比較3バンクに同技能語なし	—	—	—	—
 読み	衝	しょう	練習	k1-practice-specialist-r-r28-885d	比較3バンクに同技能語なし	—	—	—	—
 読み	衞	えい	練習	k1-practice-specialist-r-r21-885e	比較3バンクに同技能語なし	—	—	—	—
 読み	衡	こう	練習	k1-practice-specialist-r-r25-8861	下位バンク同語同読	2級	k2-reading-r4-direct-8861	—	こう・準2級・kp2-sentence-writing-direct-finish-8861
 読み	衢	わかれみち	練習	k1-practice-specialist-r-r12-8862	比較3バンクに同技能語なし	—	—	—	—
+読み	衣	い	練習	k1-practice-specialist-r-r32-8863	下位バンク異読のみ	—	—	ころも・2級・k2-reading-r3-direct-8863	ころも・2級・k2-sentence-writing-r3-direct-8863
+読み	衣	え	練習	k1-practice-specialist-r-r32-8863	下位バンク異読のみ	—	—	ころも・2級・k2-reading-r3-direct-8863	ころも・2級・k2-sentence-writing-r3-direct-8863
 読み	衫	はだぎ	練習	k1-practice-specialist-r-r13-886b	比較3バンクに同技能語なし	—	—	—	—
 読み	衰	すい	練習	k1-practice-specialist-r-r26-8870	下位バンク同語同読	2級	k2-reading-r4-direct-8870	おとろ・準2級・kp2-reading-r5-direct-8870	おとろ・準2級・kp2-sentence-writing-r5-direct-8870
 読み	衲	ころも	練習	k1-practice-specialist-r-r6-p141	比較3バンクに同技能語なし	—	—	—	—
@@ -8648,6 +8980,7 @@
 読み	裸	ら	練習	k1-practice-specialist-r-r30-88f8	比較3バンクに同技能語なし	—	—	—	—
 読み	裹	つつ	練習・第3回	k1-full3-r24・k1-practice-pair-r-90	比較3バンクに同技能語なし	—	—	—	—
 読み	裼	はだぬ	練習	k1-practice-specialist-r-r10-88fc	比較3バンクに同技能語なし	—	—	—	—
+読み	製	せい	練習	k1-practice-specialist-r-r32-88fd	比較3バンクに同技能語なし	—	—	—	—
 読み	裾	すそ	練習	k1-practice-specialist-r-r25-88fe	下位バンク同語同読	2級	k2-reading-first-b-88fe	—	すそ・2級・k2-sentence-writing-first-b-88fe
 読み	褂	うちかけ	練習	k1-practice-specialist-r-r12-8902	比較3バンクに同技能語なし	—	—	—	—
 読み	褄	つま	練習	k1-practice-specialist-r-r4-v084	比較3バンクに同技能語なし	—	—	—	—
@@ -8684,6 +9017,7 @@
 読み	襴	ひとえ	練習	k1-practice-specialist-r-r14-8974	比較3バンクに同技能語なし	—	—	—	—
 読み	襷	たすき	練習	k1-practice-specialist-r-r4-v077	比較3バンクに同技能語なし	—	—	—	—
 読み	西	さい	練習	k1-practice-specialist-r-r29-897f	比較3バンクに同技能語なし	—	—	—	—
+読み	要	よう	練習	k1-practice-specialist-r-r32-8981	比較3バンクに同技能語なし	—	—	—	—
 読み	覃	ふか	練習	k1-practice-specialist-r-r13-8983	比較3バンクに同技能語なし	—	—	—	—
 読み	覆	ふく	練習	k1-practice-specialist-r-r30-8986	下位バンク異読のみ	—	—	おお・準1級・kp1-depth4-onkun-05	おお・2級・k2-sentence-writing-direct-review-8986
 読み	覈	しら	練習	k1-practice-specialist-r-r12-8988	比較3バンクに同技能語なし	—	—	—	—
@@ -8708,6 +9042,7 @@
 読み	觚	こ	練習	k1-practice-specialist-r-r19-89da	比較3バンクに同技能語なし	—	—	—	—
 読み	觜	くちばし	練習	k1-practice-specialist-r-r12-89dc	比較3バンクに同技能語なし	—	—	—	—
 読み	觝	ふ	練習	k1-practice-specialist-r-r13-89dd	比較3バンクに同技能語なし	—	—	—	—
+読み	解	げ	練習	k1-practice-specialist-r-r32-89e3	比較3バンクに同技能語なし	—	—	—	—
 読み	触	しょっ	練習	k1-practice-specialist-r-r28-89e6	下位バンク異読のみ	—	—	ふ・準1級・kp1-context3-onkun-03	—
 読み	觴	さかずき	練習	k1-practice-specialist-r-r16-89f4	比較3バンクに同技能語なし	—	—	—	—
 読み	觸	しょく	練習	k1-practice-specialist-r-r22-89f8	比較3バンクに同技能語なし	—	—	—	—
@@ -8730,6 +9065,7 @@
 読み	訴	そ	練習	k1-practice-specialist-r-r28-8a34	比較3バンクに同技能語なし	—	—	—	—
 読み	訶	しか	練習	k1-practice-specialist-r-r12-8a36	比較3バンクに同技能語なし	—	—	—	—
 読み	註	ちゅう	練習	k1-practice-specialist-r-r25-8a3b	比較3バンクに同技能語なし	—	—	—	—
+読み	証	しょう	練習	k1-practice-specialist-r-r32-8a3c	下位バンク同語同読	2級	k2-reading-r3-direct-8a3c	あか・準1級・kp1-context4-onkun-01	—
 読み	詁	と	練習	k1-practice-specialist-r-r12-8a41	比較3バンクに同技能語なし	—	—	—	—
 読み	詆	そし	練習	k1-practice-specialist-r-r16-8a46	比較3バンクに同技能語なし	—	—	—	—
 読み	詈	ののし	練習	k1-practice-specialist-r-nonoshiru	比較3バンクに同技能語なし	—	—	—	—
@@ -8808,6 +9144,7 @@
 読み	謗	そし	練習	k1-practice-specialist-r-r8-8b17	比較3バンクに同技能語なし	—	—	—	—
 読み	謙	けん	練習	k1-practice-specialist-r-r26-8b19	下位バンク同語同読	準2級	kp2-reading-direct-finish-8b19	—	けん・準2級・kp2-sentence-writing-direct-finish-8b19
 読み	謚	し	練習	k1-practice-specialist-r-r19-8b1a	比較3バンクに同技能語なし	—	—	—	—
+読み	謝	しゃ	練習	k1-practice-specialist-r-r32-8b1d	比較3バンクに同技能語なし	—	—	—	—
 読み	謠	よう	練習	k1-practice-specialist-r-r22-8b20	比較3バンクに同技能語なし	—	—	—	—
 読み	謡	よう	練習	k1-practice-specialist-r-r28-8b21	下位バンク異読のみ	—	—	うた・準1級・kp1-meaning-onkun-06	—
 読み	謦	しわぶき	練習	k1-practice-specialist-r-r8-8b26	比較3バンクに同技能語なし	—	—	—	—
@@ -8824,6 +9161,7 @@
 読み	譎	けつ	練習	k1-practice-specialist-r-r24-8b4e	比較3バンクに同技能語なし	—	—	—	—
 読み	譏	そし	練習	k1-practice-specialist-r-r6-p067	比較3バンクに同技能語なし	—	—	—	—
 読み	譖	そし	練習	k1-practice-specialist-r-r13-8b56	比較3バンクに同技能語なし	—	—	—	—
+読み	識	しき	練習	k1-practice-specialist-r-r32-8b58	比較3バンクに同技能語なし	—	—	—	—
 読み	譚	たん	練習・短縮模試	k1-mock1-tanto・k1-practice-pair-r-82	比較3バンクに同技能語なし	—	—	—	—
 読み	譛	そし	練習	k1-practice-specialist-r-r20-8b5b	比較3バンクに同技能語なし	—	—	—	—
 読み	譜	ふ	練習	k1-practice-specialist-r-r25-8b5c	下位バンク同語同読	準2級	kp2-reading-direct-finish-8b5c	—	ふ・準2級・kp2-sentence-writing-direct-finish-8b5c
@@ -8836,6 +9174,7 @@
 読み	譲	じょう	練習	k1-practice-specialist-r-r28-8b72	下位バンク異読のみ	—	—	ゆず・準1級・kp1-formats-onkun-07	ゆず・準2級・kp2-sentence-writing-r5-direct-8b72
 読み	譴	とが	練習	k1-practice-specialist-r-r8-8b74	比較3バンクに同技能語なし	—	—	—	—
 読み	譴責	けんせき	練習	k1-practice-specialist-r-r6-p066	比較3バンクに同技能語なし	—	—	—	—
+読み	護	ご	練習	k1-practice-specialist-r-r32-8b77	比較3バンクに同技能語なし	—	—	—	—
 読み	譽	よ	練習	k1-practice-specialist-r-r21-8b7d	比較3バンクに同技能語なし	—	—	—	—
 読み	讀	とう	練習	k1-practice-specialist-r-r22-8b80	比較3バンクに同技能語なし	—	—	—	—
 読み	讃	さん	練習	k1-practice-specialist-r-r24-8b83	比較3バンクに同技能語なし	—	—	—	—
@@ -8855,6 +9194,7 @@
 読み	谿	たに	練習	k1-practice-specialist-r-r5-n185	比較3バンクに同技能語なし	—	—	—	—
 読み	豁	かつ	練習	k1-practice-specialist-r-r19-8c41	比較3バンクに同技能語なし	—	—	—	—
 読み	豈	あに	練習	k1-practice-specialist-r-r13-8c48	比較3バンクに同技能語なし	—	—	—	—
+読み	豊	ほう	練習	k1-practice-specialist-r-r32-8c4a	比較3バンクに同技能語なし	—	—	—	—
 読み	豌	えん	練習	k1-practice-specialist-r-r17-8c4c	比較3バンクに同技能語なし	—	—	—	—
 読み	豎	じゅ	練習	k1-practice-specialist-r-r23-8c4e	比較3バンクに同技能語なし	—	—	—	—
 読み	豐	ほう	練習	k1-practice-specialist-r-r21-8c50	比較3バンクに同技能語なし	—	—	—	—
@@ -8875,26 +9215,34 @@
 読み	貘	ばく	練習	k1-practice-specialist-r-r18-8c98	比較3バンクに同技能語なし	—	—	—	—
 読み	貝	かい	練習	k1-practice-specialist-r-r26-8c9d	比較3バンクに同技能語なし	—	—	—	—
 読み	負	ふ	練習	k1-practice-specialist-r-r31-8ca0	比較3バンクに同技能語なし	—	—	—	お・準2級・kp2-sentence-writing-r5-direct-8ca0
+読み	財	ざい	練習	k1-practice-specialist-r-r32-8ca1	比較3バンクに同技能語なし	—	—	—	—
+読み	貨	か	練習	k1-practice-specialist-r-r32-8ca8	比較3バンクに同技能語なし	—	—	—	—
 読み	販	はん	練習	k1-practice-specialist-r-r28-8ca9	比較3バンクに同技能語なし	—	—	—	—
 読み	貪	どん	練習	k1-practice-specialist-r-r21-8caa	比較3バンクに同技能語なし	—	—	—	むさぼ・2級・k2-sentence-writing-first-b-8caa
 読み	貪婪	たんらん	練習	k1-practice-specialist-r-r3-t103	比較3バンクに同技能語なし	—	—	—	—
 読み	貪婪	とんらん	練習	k1-practice-specialist-r-r3-t103	比較3バンクに同技能語なし	—	—	—	—
 読み	貪婪	どんらん	練習	k1-practice-specialist-r-r3-t103	比較3バンクに同技能語なし	—	—	—	—
 読み	貫	かん	練習	k1-practice-specialist-r-r28-8cab	下位バンク異読のみ	—	—	つらぬ・準1級・kp1-transfer-onkun-04	つらぬ・2級・k2-sentence-writing-r3-direct-8cab
+読み	責	しゃく	練習	k1-practice-specialist-r-r32-8cac	比較3バンクに同技能語なし	—	—	—	—
 読み	貰	もら	練習	k1-practice-specialist-r-r23-8cb0	比較3バンクに同技能語なし	—	—	—	もら・準1級・kp1-coverage13-sentence-writing-07
 読み	貲	し	練習	k1-practice-specialist-r-r24-8cb2	比較3バンクに同技能語なし	—	—	—	—
 読み	貳	に	練習	k1-practice-specialist-r-r22-8cb3	比較3バンクに同技能語なし	—	—	—	—
 読み	貶	しりぞ	練習	k1-practice-specialist-r-r13-8cb6	比較3バンクに同技能語なし	—	—	—	—
+読み	費	ひ	練習	k1-practice-specialist-r-r32-8cbb	比較3バンクに同技能語なし	—	—	—	—
 読み	貽	のこ	練習	k1-practice-specialist-r-r13-8cbd	比較3バンクに同技能語なし	—	—	—	—
 読み	賀	が	練習	k1-practice-specialist-r-r31-8cc0	比較3バンクに同技能語なし	—	—	—	—
 読み	賁	ほん	練習	k1-practice-specialist-r-r20-8cc1	比較3バンクに同技能語なし	—	—	—	—
+読み	資	し	練習	k1-practice-specialist-r-r32-8cc7	比較3バンクに同技能語なし	—	—	—	—
 読み	賈	あきな	練習	k1-practice-specialist-r-r16-8cc8	比較3バンクに同技能語なし	—	—	—	—
 読み	賑	にぎ	練習	k1-practice-specialist-r-r23-8cd1	比較3バンクに同技能語なし	—	—	—	にぎ・準1級・kp1-characters-sentence-writing-27
 読み	賚	たま	練習	k1-practice-specialist-r-r13-8cda	比較3バンクに同技能語なし	—	—	—	—
+読み	賛	さん	練習	k1-practice-specialist-r-r32-8cdb	下位バンク同語同読	準2級	kp2-reading-r4-direct-8cdb	—	—
+読み	賞	しょう	練習	k1-practice-specialist-r-r32-8cde	下位バンク同語同読	2級	k2-reading-r5-direct-8cde	—	—
 読み	賢	けん	練習	k1-practice-specialist-r-r28-8ce2	下位バンク異読のみ	—	—	かしこ・準2級・kp2-reading-r4-direct-8ce2	かしこ・準2級・kp2-sentence-writing-r4-direct-8ce2
 読み	賣	ばい	練習	k1-practice-specialist-r-r22-8ce3	比較3バンクに同技能語なし	—	—	—	—
 読み	賤	せん	練習	k1-practice-specialist-r-r23-8ce4	比較3バンクに同技能語なし	—	—	—	—
 読み	賦	ふ	練習	k1-practice-specialist-r-r28-8ce6	比較3バンクに同技能語なし	—	—	—	—
+読み	質	しつ	練習	k1-practice-specialist-r-r32-8cea	比較3バンクに同技能語なし	—	—	—	—
 読み	賺	だま	練習	k1-practice-specialist-r-r16-8cfa	比較3バンクに同技能語なし	—	—	—	—
 読み	賻	おく	練習	k1-practice-specialist-r-r16-8cfb	比較3バンクに同技能語なし	—	—	—	—
 読み	賽	さいころ	練習	k1-practice-specialist-r-r13-8cfd	比較3バンクに同技能語なし	—	—	—	—
@@ -9045,7 +9393,9 @@
 読み	輟	や	練習	k1-practice-specialist-r-r13-8f1f	比較3バンクに同技能語なし	—	—	—	—
 読み	輦	てぐるま	練習	k1-practice-specialist-r-r13-8f26	比較3バンクに同技能語なし	—	—	—	—
 読み	輩	はい	練習	k1-practice-specialist-r-r28-8f29	下位バンク異読のみ	—	—	ともがら・準1級・kp1-context3-outside-07	—
+読み	輪	りん	練習	k1-practice-specialist-r-r32-8f2a	比較3バンクに同技能語なし	—	—	—	—
 読み	輳	あつ	練習	k1-practice-specialist-r-r13-8f33	比較3バンクに同技能語なし	—	—	—	—
+読み	輸	しゅ	練習	k1-practice-specialist-r-r32-8f38	比較3バンクに同技能語なし	—	—	—	—
 読み	輹	とこしばり	練習	k1-practice-specialist-r-r16-8f39	比較3バンクに同技能語なし	—	—	—	—
 読み	輻	や	練習	k1-practice-specialist-r-r13-8f3b	比較3バンクに同技能語なし	—	—	—	—
 読み	輻輳	ふくそう	第2回	k1-full2-r18	比較3バンクに同技能語なし	—	—	—	—
@@ -9076,6 +9426,7 @@
 読み	辯	べん	練習	k1-practice-specialist-r-r21-8faf	比較3バンクに同技能語なし	—	—	—	—
 読み	辱	じょく	練習	k1-practice-specialist-r-r28-8fb1	下位バンク異読のみ	—	—	はずかし・準1級・kp1-meaning-onkun-10	—
 読み	辷	すべ	練習	k1-practice-pair-r-34	比較3バンクに同技能語なし	—	—	—	—
+読み	辺	へん	練習	k1-practice-specialist-r-r32-8fba	比較3バンクに同技能語なし	—	—	—	—
 読み	辻	つじ	練習	k1-practice-specialist-r-r23-8fbb	下位バンク同語同読	準1級	kp1-dictionary-reading-19	—	—
 読み	込	こ	練習	k1-practice-specialist-r-r28-8fbc	比較3バンクに同技能語なし	—	—	—	—
 読み	迂	う	練習	k1-practice-specialist-r-r22-8fc2	比較3バンクに同技能語なし	—	—	—	—
@@ -9090,13 +9441,17 @@
 読み	迪	みちび	練習	k1-practice-specialist-r-r16-8fea	比較3バンクに同技能語なし	—	—	—	—
 読み	迫	ぱく	練習	k1-practice-specialist-r-r28-8feb	下位バンク異読のみ	—	—	せま・準1級・kp1-forms3-onkun-03	せま・準2級・kp2-sentence-writing-r3-direct-8feb
 読み	迭	てつ	練習	k1-practice-specialist-r-r26-8fed	下位バンク同語同読	準2級	kp2-reading-direct-finish-8fed	—	てつ・準2級・kp2-sentence-writing-direct-finish-8fed
+読み	述	じゅっ	練習	k1-practice-specialist-r-r32-8ff0	比較3バンクに同技能語なし	—	—	—	—
 読み	迴	めぐ	練習	k1-practice-specialist-r-r14-8ff4	比較3バンクに同技能語なし	—	—	—	—
+読み	迷	めい	練習	k1-practice-specialist-r-r32-8ff7	比較3バンクに同技能語なし	—	—	—	—
 読み	迸	ほとばし	練習	k1-practice-specialist-r-r19-8ff8	比較3バンクに同技能語なし	—	—	—	—
 読み	迹	あと	練習	k1-practice-specialist-r-r16-8ff9	比較3バンクに同技能語なし	—	—	—	—
 読み	迺	の	練習	k1-practice-specialist-r-r23-8ffa	比較3バンクに同技能語なし	—	—	—	—
 読み	追	つい	練習	k1-practice-specialist-r-r31-8ffd	下位バンク異読のみ	—	—	お・2級・k2-reading-r3-direct-8ffd	—
+読み	送	そう	練習	k1-practice-specialist-r-r32-9001	下位バンク異読のみ	—	—	おく・準1級・kp1-context4-onkun-05	おく・2級・k2-sentence-writing-r3-direct-9001
 読み	逃	とう	練習	k1-practice-specialist-r-r28-9003	下位バンク異読のみ	—	—	に・準2級・kp2-reading-direct-review-9003	に・準2級・kp2-sentence-writing-direct-review-9003
 読み	逅	こう	練習	k1-practice-specialist-r-r18-9005	比較3バンクに同技能語なし	—	—	—	—
+読み	逆	げき	練習	k1-practice-specialist-r-r32-9006	比較3バンクに同技能語なし	—	—	—	—
 読み	逋	のが	練習	k1-practice-specialist-r-r13-900b	比較3バンクに同技能語なし	—	—	—	—
 読み	逋脱	ほだつ	第3回	k1-full3-r12	比較3バンクに同技能語なし	—	—	—	—
 読み	逍	さまよ	練習	k1-practice-specialist-r-r13-900d	比較3バンクに同技能語なし	—	—	—	—
@@ -9110,10 +9465,13 @@
 読み	通	つう	練習	k1-practice-specialist-r-r29-901a	比較3バンクに同技能語なし	—	—	—	とお・2級・k2-sentence-writing-r3-direct-901a
 読み	逝	せい	練習	k1-practice-specialist-r-r26-901d	下位バンク同語同読	準2級	kp2-reading-direct-finish-901d	—	ゆ・準2級・kp2-sentence-writing-context2-901d
 読み	逞	たくま	練習	k1-practice-specialist-r-r3-t109	比較3バンクに同技能語なし	—	—	—	—
+読み	造	ぞう	練習	k1-practice-specialist-r-r32-9020	比較3バンクに同技能語なし	—	—	—	—
 読み	逡	しりぞ	練習	k1-practice-specialist-r-r14-9021	比較3バンクに同技能語なし	—	—	—	—
 読み	逡巡	しゅんじゅん	練習	k1-practice-shun	比較3バンクに同技能語なし	—	—	—	—
+読み	連	れん	練習	k1-practice-specialist-r-r32-9023	比較3バンクに同技能語なし	—	—	—	—
 読み	逧	さこ	練習	k1-practice-specialist-r-r13-9027	比較3バンクに同技能語なし	—	—	—	—
 読み	逮	たい	練習	k1-practice-specialist-r-r30-902e	比較3バンクに同技能語なし	—	—	—	—
+読み	進	しん	練習	k1-practice-specialist-r-r32-9032	下位バンク異読のみ	—	—	すす・準2級・kp2-reading-r4-direct-9032	—
 読み	逵	おおじ	練習	k1-practice-specialist-r-r3-t113	比較3バンクに同技能語なし	—	—	—	—
 読み	逸	そ	練習	k1-practice-pair-r-35	下位バンク異読のみ	—	—	いつ・2級・k2-reading-r5-direct-9038	いつ・2級・k2-sentence-writing-r5-direct-9038
 読み	逼	ひっ	練習	k1-practice-specialist-r-r26-903c	比較3バンクに同技能語なし	—	—	—	せま・準1級・kp1-mastery-sentence-writing-01
@@ -9127,12 +9485,14 @@
 読み	遊	ゆう	練習	k1-practice-specialist-r-r31-904a	比較3バンクに同技能語なし	—	—	—	—
 読み	運	うん	練習	k1-practice-specialist-r-r30-904b	下位バンク異読のみ	—	—	はこ・2級・k2-reading-r5-direct-904b	—
 読み	遍	へん	練習	k1-practice-specialist-r-r26-904d	下位バンク同語同読	準2級	kp2-reading-direct-finish-904d	—	へん・準2級・kp2-sentence-writing-direct-finish-904d
+読み	過	か	練習	k1-practice-specialist-r-r32-904e	下位バンク異読のみ	—	—	す・準2級・kp2-reading-r3-direct-904e	す・準2級・kp2-sentence-writing-r3-direct-904e
 読み	遏	さえぎ	練習	k1-practice-specialist-r-r16-904f	比較3バンクに同技能語なし	—	—	—	—
 読み	遐	はる	練習	k1-practice-specialist-r-r16-9050	比較3バンクに同技能語なし	—	—	—	—
 読み	遑	いとま	練習	k1-practice-specialist-r-r16-9051	比較3バンクに同技能語なし	—	—	—	—
 読み	遑	ひま	練習	k1-practice-specialist-r-r16-9051	比較3バンクに同技能語なし	—	—	—	—
 読み	遒	せま	練習	k1-practice-specialist-r-r16-9052	比較3バンクに同技能語なし	—	—	—	—
 読み	道	どう	練習	k1-practice-specialist-r-r29-9053	比較3バンクに同技能語なし	—	—	—	—
+読み	達	たつ	練習	k1-practice-specialist-r-r32-9054	比較3バンクに同技能語なし	—	—	—	—
 読み	違	い	練習	k1-practice-specialist-r-r28-9055	比較3バンクに同技能語なし	—	—	—	—
 読み	遖	あっぱれ	練習	k1-practice-specialist-r-r13-9056	比較3バンクに同技能語なし	—	—	—	—
 読み	遘	こう	練習	k1-practice-specialist-r-r20-9058	比較3バンクに同技能語なし	—	—	—	—
@@ -9143,6 +9503,7 @@
 読み	遡	さかのぼ	練習	k1-practice-specialist-r-r26-9061	下位バンク同語同読	2級	k2-reading-direct-finish-9061	—	さかのぼ・2級・k2-sentence-writing-second-d-9061
 読み	遣	けん	練習	k1-practice-specialist-r-r28-9063	比較3バンクに同技能語なし	—	—	—	—
 読み	遨	あそ	練習	k1-practice-specialist-r-r13-9068	比較3バンクに同技能語なし	—	—	—	—
+読み	適	てき	練習	k1-practice-specialist-r-r32-9069	下位バンク同語同読	2級	k2-reading-r4-direct-9069	—	—
 読み	遭	そう	練習	k1-practice-specialist-r-r30-906d	下位バンク異読のみ	—	—	あ・準1級・kp1-format-round-onkun-07	—
 読み	遯	かく	練習	k1-practice-specialist-r-r14-906f	比較3バンクに同技能語なし	—	—	—	—
 読み	遲	ち	練習	k1-practice-specialist-r-r22-9072	比較3バンクに同技能語なし	—	—	—	—
@@ -9176,6 +9537,7 @@
 読み	郤	すきま	練習	k1-practice-specialist-r-r14-90e4	比較3バンクに同技能語なし	—	—	—	—
 読み	郭	かく	練習	k1-practice-specialist-r-r28-90ed	比較3バンクに同技能語なし	—	—	—	—
 読み	郷	きょう	練習	k1-practice-specialist-r-r24-90f7	比較3バンクに同技能語なし	—	—	—	—
+読み	都	と	練習	k1-practice-specialist-r-r32-90fd	比較3バンクに同技能語なし	—	—	—	—
 読み	鄂	がく	練習	k1-practice-specialist-r-r18-9102	比較3バンクに同技能語なし	—	—	—	—
 読み	鄒	すう	練習	k1-practice-specialist-r-r19-9112	比較3バンクに同技能語なし	—	—	—	—
 読み	鄙	ひな	練習	k1-practice-specialist-r-hinabiru	比較3バンクに同技能語なし	—	—	—	—
@@ -9236,7 +9598,9 @@
 読み	鉞	まさかり	練習	k1-practice-specialist-r-r4-v054	比較3バンクに同技能語なし	—	—	—	—
 読み	鉤	かぎ	練習	k1-practice-specialist-r-r23-9264	比較3バンクに同技能語なし	—	—	—	—
 読み	鉦	かね	練習	k1-practice-pair-r-117	比較3バンクに同技能語なし	—	—	—	—
+読み	鉱	こう	練習	k1-practice-specialist-r-r32-9271	比較3バンクに同技能語なし	—	—	—	—
 読み	銀	ぎん	練習	k1-practice-specialist-r-r30-9280	比較3バンクに同技能語なし	—	—	—	—
+読み	銅	ど	練習	k1-practice-specialist-r-r32-9285	比較3バンクに同技能語なし	—	—	—	—
 読み	銑	せん	練習	k1-practice-specialist-r-r25-9291	比較3バンクに同技能語なし	—	—	—	—
 読み	銓	せん	練習	k1-practice-specialist-r-r20-9293	比較3バンクに同技能語なし	—	—	—	—
 読み	銕	くろがね	練習	k1-practice-specialist-r-r14-9295	比較3バンクに同技能語なし	—	—	—	—
@@ -9267,6 +9631,7 @@
 読み	錫	すず	練習	k1-practice-specialist-r-r25-932b	比較3バンクに同技能語なし	—	—	—	—
 読み	錮	こ	練習	k1-practice-specialist-r-r21-932e	比較3バンクに同技能語なし	—	—	—	こ・2級・k2-sentence-writing-direct-finish-932e
 読み	錯	さく	練習	k1-practice-specialist-r-r28-932f	下位バンク同語同読	準2級	kp2-reading-r5-direct-932f	—	さく・準2級・kp2-sentence-writing-r5-direct-932f
+読み	録	ろく	練習	k1-practice-specialist-r-r32-9332	比較3バンクに同技能語なし	—	—	—	—
 読み	錵	にえ	練習	k1-practice-specialist-r-r13-9335	比較3バンクに同技能語なし	—	—	—	—
 読み	錺	かざり	練習	k1-practice-specialist-r-r4-v180	比較3バンクに同技能語なし	—	—	—	—
 読み	錻	ぶ	練習	k1-practice-specialist-r-r18-933b	比較3バンクに同技能語なし	—	—	—	—
@@ -9340,6 +9705,7 @@
 読み	閘	ひのくち	練習	k1-practice-specialist-r-r8-9598	比較3バンクに同技能語なし	—	—	—	—
 読み	閘門	こうもん	練習	k1-practice-specialist-r-r5-n104	比較3バンクに同技能語なし	—	—	—	—
 読み	閙	とう	練習	k1-practice-specialist-r-r24-9599	比較3バンクに同技能語なし	—	—	—	—
+読み	関	かん	練習	k1-practice-specialist-r-r32-95a2	比較3バンクに同技能語なし	—	—	—	—
 読み	閧	とき	練習	k1-practice-specialist-r-r5-n114	比較3バンクに同技能語なし	—	—	—	—
 読み	閨	ねや	練習	k1-practice-specialist-r-r5-n103	比較3バンクに同技能語なし	—	—	—	—
 読み	閭	さと	練習	k1-practice-specialist-r-r8-95ad	比較3バンクに同技能語なし	—	—	—	—
@@ -9389,6 +9755,8 @@
 読み	陲	さかい	練習	k1-practice-specialist-r-r16-9672	比較3バンクに同技能語なし	—	—	—	—
 読み	陵	りょう	練習	k1-practice-specialist-r-r30-9675	比較3バンクに同技能語なし	—	—	—	—
 読み	陶	とう	練習	k1-practice-specialist-r-r30-9676	比較3バンクに同技能語なし	—	—	—	—
+読み	陸	りく	練習	k1-practice-specialist-r-r32-9678	比較3バンクに同技能語なし	—	—	—	—
+読み	険	けん	練習	k1-practice-specialist-r-r32-967a	比較3バンクに同技能語なし	—	—	—	—
 読み	陽	よう	練習	k1-practice-specialist-r-r31-967d	比較3バンクに同技能語なし	—	—	—	—
 読み	隆	りゅう	練習	k1-practice-specialist-r-r30-9686	比較3バンクに同技能語なし	—	—	—	—
 読み	隈	くま	練習	k1-practice-specialist-r-r22-9688	比較3バンクに同技能語なし	—	—	—	くま・準1級・kp1-reinforcement-sentence-writing-07
@@ -9403,6 +9771,7 @@
 読み	隗	けわ	練習	k1-practice-specialist-r-r16-9697	比較3バンクに同技能語なし	—	—	—	—
 読み	隘	せま	練習	k1-practice-specialist-r-r16-9698	比較3バンクに同技能語なし	—	—	—	—
 読み	隘路	あいろ	練習	k1-practice-ain	比較3バンクに同技能語なし	—	—	—	—
+読み	際	さい	練習	k1-practice-specialist-r-r32-969b	比較3バンクに同技能語なし	—	—	—	—
 読み	隠	いん	練習	k1-practice-specialist-r-r28-96a0	下位バンク異読のみ	—	—	かく・準2級・kp2-reading-direct-review-96a0	かく・準2級・kp2-sentence-writing-direct-review-96a0
 読み	隣	りん	練習	k1-practice-specialist-r-r28-96a3	比較3バンクに同技能語なし	—	—	—	—
 読み	隧	みち	練習	k1-practice-specialist-r-r16-96a7	比較3バンクに同技能語なし	—	—	—	—
@@ -9478,6 +9847,7 @@
 読み	静	せい	練習	k1-practice-specialist-r-r31-9759	比較3バンクに同技能語なし	—	—	—	—
 読み	静寂	せいじゃく	第1回	k1-full1-article-read-b8	比較3バンクに同技能語なし	—	—	—	—
 読み	靜	せい	練習	k1-practice-specialist-r-r21-975c	比較3バンクに同技能語なし	—	—	—	—
+読み	非	ひ	練習	k1-practice-specialist-r-r32-975e	比較3バンクに同技能語なし	—	—	—	—
 読み	靠	もた	練習	k1-practice-specialist-r-r17-9760	比較3バンクに同技能語なし	—	—	—	—
 読み	靡	なび	練習	k1-practice-specialist-r-r3-t128	比較3バンクに同技能語なし	—	—	—	—
 読み	靤	にきび	練習	k1-practice-specialist-r-r16-9764	比較3バンクに同技能語なし	—	—	—	—
@@ -9536,9 +9906,11 @@
 読み	顆	つぶ	練習	k1-practice-specialist-r-r16-9846	比較3バンクに同技能語なし	—	—	—	—
 読み	顋	えら	練習	k1-practice-specialist-r-r16-984b	比較3バンクに同技能語なし	—	—	—	—
 読み	題跋	だいばつ	第1回	k1-full1-article-read-b9	比較3バンクに同技能語なし	—	—	—	—
+読み	額	がく	練習	k1-practice-specialist-r-r32-984d	比較3バンクに同技能語なし	—	—	—	—
 読み	顏	がん	練習	k1-practice-specialist-r-r22-984f	比較3バンクに同技能語なし	—	—	—	—
 読み	顔	がん	練習	k1-practice-specialist-r-r29-9854	比較3バンクに同技能語なし	—	—	—	—
 読み	願	がん	練習	k1-practice-specialist-r-r31-9858	比較3バンクに同技能語なし	—	—	—	—
+読み	類	るい	練習	k1-practice-specialist-r-r32-985e	比較3バンクに同技能語なし	—	—	—	—
 読み	顧	こ	練習	k1-practice-specialist-r-r28-9867	下位バンク異読のみ	—	—	かえり・準1級・kp1-formats-onkun-06	かえり・2級・k2-sentence-writing-direct-review-9867
 読み	顫	ふる	練習	k1-practice-specialist-r-r3-t144	比較3バンクに同技能語なし	—	—	—	—
 読み	顫動	せんどう	練習	k1-practice-specialist-r-r3-t143	比較3バンクに同技能語なし	—	—	—	—
