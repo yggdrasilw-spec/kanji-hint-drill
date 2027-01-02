@@ -1,3 +1,4 @@
+import {specialistRound10Practice} from '../kanken1/specialist-round10-practice.mjs';
 import {specialistRound9Practice} from '../kanken1/specialist-round9-practice.mjs';
 import {specialistRound8Practice} from '../kanken1/specialist-round8-practice.mjs';
 import {specialistRound7Practice} from '../kanken1/specialist-round7-practice.mjs';
@@ -361,7 +362,7 @@ test('1級固有語彙の第4便は既出語を再出題せず、根拠付きの
 });
 test('1級固有語彙の第5便は未出題の一字を優先して読みと書きの復習を結ぶ',()=>{
   const pairs=Map.groupBy(specialistRound5Practice,q=>q.lexicalPair);
-  const earlier=practice.filter(q=>!q.id.startsWith('k1-practice-review-') && !q.lexicalPair?.startsWith('r5-') && !q.lexicalPair?.startsWith('r7-') && !q.lexicalPair?.startsWith('r8-') && !q.lexicalPair?.startsWith('r9-'));
+  const earlier=practice.filter(q=>!q.id.startsWith('k1-practice-review-') && q.set<54);
   const earlierTargets=new Set([...mock,...full,...second,...third,...earlier].flatMap(parts)
     .map(q=>q.type==='handwriting' ? q.answer : q.target).filter(value=>typeof value==='string'));
   assert.equal(pairs.size,95);
@@ -396,7 +397,7 @@ test('1級固有語彙の第5便は未出題の一字を優先して読みと書
 });
 test('1級固有語彙の第6便は未出の配当字を直接問い、読みごとに復習をつなぐ',()=>{
   const pairs=Map.groupBy(specialistRound6Practice,q=>q.lexicalPair);
-  const earlier=practice.filter(q=>!q.id.startsWith('k1-practice-review-') && !q.lexicalPair?.startsWith('r6-') && !q.lexicalPair?.startsWith('r7-') && !q.lexicalPair?.startsWith('r8-') && !q.lexicalPair?.startsWith('r9-'));
+  const earlier=practice.filter(q=>!q.id.startsWith('k1-practice-review-') && q.set<64);
   const earlierTargets=new Set([...mock,...full,...second,...third,...earlier].flatMap(parts)
     .map(q=>q.type==='handwriting' ? q.answer : q.target).filter(value=>typeof value==='string'));
   assert.equal(pairs.size,89);
@@ -492,7 +493,7 @@ test('1級の復習は履歴より同語・同読の別文脈を優先する',()
 
 test('1級第7便は同字同読の逆技能を補い、新しい字を両技能で直接問う',()=>{
   const added = new Set(specialistRound7Practice);
-  const earlier = new Set([...practice.filter(q=>!added.has(q) && !q.lexicalPair?.startsWith('r8-') && !q.lexicalPair?.startsWith('r9-')),...mock,...full,...second,...third]
+  const earlier = new Set([...practice.filter(q=>!added.has(q) && q.set<73),...mock,...full,...second,...third]
     .flatMap(parts).map(part=>part.type==='handwriting' ? part.answer : part.target));
   const pairs = Map.groupBy(specialistRound7Practice.filter(q=>q.lexicalPair),q=>q.lexicalPair);
   assert.equal(specialistRound7Practice.length,85);
@@ -527,7 +528,7 @@ test('1級第7便は同字同読の逆技能を補い、新しい字を両技能
 
 test('1級第8便は未収録の第二水準111字を独立した文脈で直接読み書きする',()=>{
   const added = new Set(specialistRound8Practice);
-  const earlier = new Set([...practice.filter(q=>!added.has(q) && !q.lexicalPair?.startsWith('r9-')),...mock,...full,...second,...third]
+  const earlier = new Set([...practice.filter(q=>!added.has(q) && q.set<78),...mock,...full,...second,...third]
     .flatMap(parts).map(part=>part.type==='handwriting' ? part.answer : part.target));
   const pairs = Map.groupBy(specialistRound8Practice,q=>q.lexicalPair);
   assert.equal(specialistRound8Practice.length,222);
@@ -559,38 +560,42 @@ test('1級第8便は未収録の第二水準111字を独立した文脈で直接
 });
 
 
-test('1級第9便の区点順が固定され、未出題115字を別文脈で読み書きする',()=>{
-  const added = new Set(specialistRound9Practice);
-  const earlier = new Set([...practice.filter(q=>!added.has(q)),...mock,...full,...second,...third]
-    .flatMap(parts).map(part=>part.type==='handwriting' ? part.answer : part.target));
-  const pairs = Map.groupBy(specialistRound9Practice,q=>q.lexicalPair);
-  assert.equal(pairs.size,115);
-  assert.equal(specialistRound9Practice.length,230);
-  const words = new Set();
-  const contexts = new Set();
-  let lastJis = '';
-  for (const [index,[read,write]] of [...pairs.values()].entries()) {
-    assert(!earlier.has(read.target) && !words.has(read.target),read.id);
-    words.add(read.target);
-    assert.match(read.target,/^\p{Unified_Ideograph}$/u);
-    assert.equal(read.target,write.answer);
-    assert.equal(read.answer,write.reading);
-    assert.equal(read.set,90+Math.floor(index/10));
-    assert(read.practiceInOrder && write.practiceInOrder);
-    assert.equal(read.set,write.set);
-    assert.equal(write.jis,read.jis);
-    assert.match(read.jis,/^2-(?:4[89]|[5-7][0-9]|8[0-4])-[0-9]{2}$/u);
-    assert(read.jis>lastJis,read.id);
-    lastJis=read.jis;
-    assert.match(read.sources[0],/^https:\/\/www\.kanjipedia\.jp\/kanji\/\d{10}$/u);
-    assert(!questionContent(write).includes(write.answer),write.id);
-    for (const exercise of [read,write]) {
-      const context=normalized(exercise.before+exercise.after);
-      assert(!contexts.has(context),exercise.id);
-      contexts.add(context);
+for (const [round,bank,firstSet,count,alternate,answers] of [
+  [9,specialistRound9Practice,90,115,'鮠',['はえ']],
+  [10,specialistRound10Practice,102,103,'皹',['ひび']],
+]) {
+  test('1級第'+round+'便の区点順が固定され、未出題'+count+'字を別文脈で読み書きする',()=>{
+    const earlier = new Set([...practice.filter(q=>q.set<firstSet),...mock,...full,...second,...third]
+      .flatMap(parts).map(part=>part.type==='handwriting' ? part.answer : part.target));
+    const pairs = Map.groupBy(bank,q=>q.lexicalPair);
+    assert.equal(pairs.size,count);
+    assert.equal(bank.length,count*2);
+    const words = new Set();
+    const contexts = new Set();
+    let lastJis = '';
+    for (const [index,[read,write]] of [...pairs.values()].entries()) {
+      assert(!earlier.has(read.target) && !words.has(read.target),read.id);
+      words.add(read.target);
+      assert.match(read.target,/^\p{Unified_Ideograph}$/u);
+      assert.equal(read.target,write.answer);
+      assert.equal(read.answer,write.reading);
+      assert.equal(read.set,firstSet+Math.floor(index/10));
+      assert(read.practiceInOrder && write.practiceInOrder);
+      assert.equal(read.set,write.set);
+      assert.equal(write.jis,read.jis);
+      assert.match(read.jis,/^2-(?:4[89]|[5-7][0-9]|8[0-4])-[0-9]{2}$/u);
+      assert(read.jis>lastJis,read.id);
+      lastJis=read.jis;
+      assert.match(read.sources[0],/^https:\/\/www\.kanjipedia\.jp\/kanji\/\d{10}$/u);
+      assert(!questionContent(write).includes(write.answer),write.id);
+      for (const exercise of [read,write]) {
+        const context=normalized(exercise.before+exercise.after);
+        assert(!contexts.has(context),exercise.id);
+        contexts.add(context);
+      }
+      assert.equal(counterpartPractice(counterpartTarget(read),practice),write);
+      assert.equal(counterpartPractice(counterpartTarget(write),practice),read);
     }
-    assert.equal(counterpartPractice(counterpartTarget(read),practice),write);
-    assert.equal(counterpartPractice(counterpartTarget(write),practice),read);
-  }
-  assert.deepEqual(specialistRound9Practice.find(q=>q.target==='鮠').acceptedReadings,['はえ']);
-});
+    assert.deepEqual(bank.find(q=>q.target===alternate).acceptedReadings,answers);
+  });
+}
