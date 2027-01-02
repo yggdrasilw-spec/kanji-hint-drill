@@ -2710,6 +2710,8 @@ const rows = `
 6||r|律|りつ|笛が かなでる せん□に 合わせて 歌った。|reading-context-6
 6||r|臨|のぞ|準備を 終えた 班は、自信を 持って 発表に □んだ。|reading-context-6
 6||r|朗|ろう|教科書の 詩を □読して、言葉の ひびきを 味わった。|reading-context-6
+5|5|r|易|やす|地図の字が大きいと、読み□いですね。|corrected-2027
+5|5|r|易|やす|この本は短い文が多く、内容を理解し□い。|corrected-2027-2
 `.trim().split('\n');
 
 export const elementarySharedReview = rows.map(line=>{

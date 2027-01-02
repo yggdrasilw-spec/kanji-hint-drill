@@ -1,4 +1,4 @@
-import {startKanken} from './shared/kanken-app.mjs?v=elementary-context-reading';
+import {startKanken} from './shared/kanken-app.mjs?v=elementary-completion';
 import {elementaryLanguageContexts} from './shared/elementary-language-contexts.mjs?v=elementary-writing-review';
 
 async function download(path) {
@@ -32,7 +32,7 @@ try {
     grade >= 5 && grade <= 8 ? import('./shared/elementary-writing-sources.mjs?v=elementary-repeat-contexts-6').then(module => module.sharedWritingSourceReferences).catch(()=>[]) : [],
     grade >= 5 && grade <= 8 ? import('./shared/elementary-reading-detail.mjs').then(module => module.elementaryReadingDetail(grade)).catch(()=>[]) : [],
     grade >= 5 && grade <= 9 ? import('./shared/grade7-word-reading.mjs?v=elementary-word-review-2').then(module => module.elementaryWordReadingReview(grade)) : [],
-    import('./shared/elementary-shared-review.mjs?v=elementary-repeat-contexts-6'),
+    import('./shared/elementary-shared-review.mjs?v=elementary-completion'),
     grade<=8 ? import('./shared/elementary-homophone-contexts.mjs').then(module=>module.elementaryHomophoneContexts) : null
   ]);
   const shell = new DOMParser().parseFromString(markup,'text/html');

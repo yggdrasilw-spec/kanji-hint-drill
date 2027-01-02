@@ -175,7 +175,7 @@ export function radicalSlotReviewSource(q,part) {
     return {key:type+'/'+q.items[0].answer,label:[...q.target].join('・')+'の'+label};
   }
   if (q.sectionId === 'radical-writing' && q.radical && part.type === 'handwriting') {
-    return {key:'write/'+q.radical+'/'+part.answer,label:q.radicalName+'を手がかりに「'+part.answer+'」を書く'};
+    return {key:'write/'+q.radical+'/'+part.answer,label:(q.radicalName || '「'+q.radical+'」')+'を手がかりに「'+part.answer+'」を書く'};
   }
   return null;
 }

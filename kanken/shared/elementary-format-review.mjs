@@ -2,6 +2,7 @@ import {normalizeReading} from '../../reading.mjs';
 import {approvedElementaryRelation,elementaryRelationTarget} from './elementary-relation-review.mjs';
 import {approvedElementaryFormation,elementaryFormationTarget} from './elementary-word-formation.mjs';
 import {elementaryReadingUseTarget,elementaryWordSlotTarget} from './elementary-context-reading-review.mjs';
+import {elementaryCompletionTarget} from './elementary-completion-review.mjs';
 import {assessmentMark} from './kanken-assessment.mjs';
 import {kanjiReviewVersion} from './kanji-review.mjs';
 import {exposureIndex,questionFingerprints} from './kanken-unseen.mjs';
@@ -10,6 +11,9 @@ const labels = {
   homophone:'同じ読みの漢字',
   antonym:'反対のことば',
   relations:'ことばの関係',
+  'four-kanji':'四字熟語の一字書き取り',
+  'three-kanji':'三字熟語の一字書き取り',
+  'sec4-kana':'ひらがなの書き方',
   onkun:'音読みと訓読み',
   'sec3-onkun':'同じ字の読み分け',
   'sec6-word-write':'ことばの中の書き取り',
@@ -50,6 +54,8 @@ function reviewPart(q,p) {
   if (formation) return formation;
   const contextReading=elementaryReadingUseTarget(q,p)||elementaryWordSlotTarget(q,p);
   if (contextReading) return contextReading;
+  const completion=elementaryCompletionTarget(q,p);
+  if (completion) return completion;
   if (section!=='structure' && section!=='sound-pair') return null;
   const word=wordOf(p);
   if (!word || !(p.choices || []).includes(p.answer)) return null;
@@ -83,6 +89,8 @@ function hasWord(target,next) {
 }
 
 function otherWord(target,next) {
+  if (target.kind==='completion') return next.kind===target.kind && next.word!==target.word;
+  if (target.kind==='kana-spelling') return next.kind===target.kind && next.skill===target.skill && next.answer!==target.answer;
   if (target.kind==='word-slot') return next.answer===target.answer && next.word!==target.word;
   if (['reading-use','reading-contrast'].includes(target.kind)) return next.kind===target.kind && next.word!==target.word;
   if (target.left) return next.kind===target.kind && ![next.left,next.right].some(word=>[target.left,target.right].includes(word));

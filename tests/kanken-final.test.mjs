@@ -621,3 +621,116 @@ test('elementary reading-use and word-slot mistakes have independent direct prac
     }
   }
 });
+
+
+test('elementary one-character completions and kana spelling link all mock targets to reviewed practice', async ()=>{
+  const {elementaryFormatCandidates,elementaryFormatErrors,elementaryFormatPractice}=await import('../kanken/shared/elementary-format-review.mjs');
+  const {elementaryCompletionTarget,elementaryKanaSpellingPractice}=await import('../kanken/shared/elementary-completion-review.mjs');
+  const {assignedElementaryPractice}=await import('../kanken/shared/elementary-shared-review.mjs');
+  for (const [grade,section,count] of [[5,'four-kanji',38],[6,'three-kanji',36],[10,'sec4-kana',26]]) {
+    const dir='kanken'+grade+'/data/';
+    const raw=read(dir+(grade===10?'kanken10-questions':'questions')+'.json');
+    raw.questions.push(...read(dir+'unit-practice.json'),...assignedElementaryPractice(grade),
+      ...(grade===10?read(dir+'whole-practice.json'):[]));
+    const bank=[addPracticeContent,expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections]
+      .reduce((current,expand)=>expand(current,curriculum),raw);
+    const active=bank.questions.filter(q=>!q.practiceOnly&&!q.examLegacy&&!q.retired);
+    const legal=active.filter(q=>q.sectionId===section);
+    const byId=new Map(legal.map(q=>[q.id,q]));
+    const extra=elementaryKanaSpellingPractice(bank);
+    const pool=elementaryFormatCandidates([...bank.questions,...extra],active);
+    const errors=elementaryFormatErrors({mock:true,kanjiReviewVersion:1,reviewedBank:true,reviewRevision:999,
+      rows:legal.map(q=>({id:q.id,sectionId:section,marks:[{status:'wrong'}]}))},byId);
+    assert.equal(errors.length,count);
+    assert.equal(new Set(errors.map(e=>e.target.word)).size,count);
+    for (const {id,target} of errors) {
+      const original=byId.get(id);
+      assert.equal(target.answer,original.answer,id);
+      assert.ok(target.explanation,id);
+      if(target.kind==='completion'){
+        assert.equal([...target.word][target.index],target.answer,id);
+        assert.ok(target.explanation.reading && target.explanation.meaning,id);
+        for(const c of target.explanation.meaning.match(/\p{Unified_Ideograph}/gu)||[]){
+          assert.ok(curriculum.glyphs[c]?.grade<=bank.schoolGrade,id+' '+c);
+        }
+      }else if(id==='k10-s4-677')assert.equal(target.skill,'long-mark');
+      const repeat=elementaryFormatPractice(pool,target,'other',3);
+      assert.equal(repeat.length,3,id);
+      for(const q of repeat){
+        assert.ok(q.practiceOnly&&!byId.has(q.id),q.id);
+        if(grade!==10)assert.ok(bank.questions.includes(q),q.id);
+        const next=elementaryCompletionTarget(q,q);
+        assert.equal(next.kind,target.kind,id);
+        assert.notEqual(next.word,target.word,id);
+        if(next.kind==='kana-spelling'){
+          assert.equal(next.skill,target.skill,id);
+          assert.equal(q.choices.filter(c=>c===q.answer).length,1,q.id);
+          for(const c of (q.word+q.explanation).match(/\p{Unified_Ideograph}/gu)||[]){
+            assert.ok(curriculum.glyphs[c]?.grade<=bank.schoolGrade,q.id+' '+c);
+          }
+        }
+      }
+    }
+    for (const seed of [8,17,93]) {
+      assert.deepEqual(mockQuestions({...bank,questions:[...bank.questions,...extra]},rng(seed)),mockQuestions(bank,rng(seed)));
+    }
+  }
+});
+
+test('grade nine radical and stroke-end reviews retain slot identity and migrate only the wrong reading', async ()=>{
+  const {elementaryGrade9RadicalPractice}=await import('../kanken/shared/elementary-grade9-radical-review.mjs');
+  const {elementaryStrokeErrors,strokeEndingExamples,strokePracticeGlyphs,strokePracticeQuestion}=await import('../kanken/shared/elementary-stroke-review.mjs');
+  const {radicalSlotReviewSource,distinctPracticeQuestions,reviewQuestionFingerprints}=await import('../kanken/shared/kanji-review.mjs');
+  const {migrateElementaryRevisions}=await import('../kanken/shared/elementary-homophone-revision.mjs');
+  const raw=read('kanken9/data/questions.json');
+  raw.questions.push(...read('kanken9/data/unit-practice.json'),...read('kanken9/data/whole-practice.json'));
+  const bank=[addPracticeContent,expandMockBank,expandGradePools,expandWritingPools,expandFinalQuestions,expandDedicatedSections]
+    .reduce((current,expand)=>expand(current,curriculum),raw);
+  const byId=new Map(bank.questions.map(q=>[q.id,q]));
+  const practice=elementaryGrade9RadicalPractice(bank,curriculum);
+  const slots=new Map(practice.map(q=>[q.slotReviewKey,q]));
+  assert.equal(slots.size,35);
+  const groups=bank.questions.filter(q=>q.sectionId==='radical-writing'&&q.radical&&!q.examLegacy&&!q.retired&&!q.practiceOnly);
+  assert.equal(groups.flatMap(parts).length,88);
+  for(const q of groups)for(const p of parts(q)){
+    const {key,label}=radicalSlotReviewSource(q,p);
+    assert.ok(!label.includes('undefined'));
+    const exercise=slots.get(key);
+    assert.ok(exercise,key);
+    assert.equal(exercise.answer,p.answer);
+    assert.equal(exercise.radical,q.radical);
+    assert.ok(byId.get(exercise.sourceId)?.examLegacy);
+    assert.deepEqual(distinctPracticeQuestions([exercise],[[q.id,reviewQuestionFingerprints(q)]],1),[exercise]);
+  }
+  for(const id of ['k9-radical-pair-池海','k9-radical-pair-池活','k9-radical-pair-池汽']){
+    const previous=byId.get(id),newId=id+'-r2',revised=byId.get(newId);
+    assert.equal(previous.items[0].reading,'いけ');
+    assert.equal(revised.items[0].reading,'ち');
+    assert.equal(revised.items[0].answer,previous.items[0].answer);
+    assert.equal(revised.items[1],previous.items[1]);
+    assert.ok(previous.examLegacy&&previous.archiveNote);
+    const session={ids:[id],assessmentMode:'unseen',deadline:5678,answers:{[id]:['first','second']},
+      kanaInk:{[id]:['first-ink','second-ink']},choices:{[id]:[null,null]}};
+    assert.ok(migrateElementaryRevisions(session,byId));
+    assert.deepEqual(session.ids,[newId]);
+    assert.deepEqual(session.answers,{[newId]:[null,'second']});
+    assert.deepEqual(session.kanaInk,{[newId]:[null,'second-ink']});
+    assert.equal(session.deadline,5678);
+    assert.equal(session.assessmentMode,'retry');
+  }
+  const endings=strokeEndingExamples(bank.questions);
+  assert.equal(endings.length,14);
+  const glyphs=strokePracticeGlyphs(curriculum,bank.schoolGrade);
+  const result={mock:true,kanjiReviewVersion:1,rows:endings.map(target=>{
+    const source=bank.questions.find(q=>q.sectionId==='stroke-ending'&&q.char===target.char&&q.stroke===target.stroke);
+    return {id:source.id,sectionId:source.sectionId,marks:[{status:'wrong'}]};
+  })};
+  const mistakes=elementaryStrokeErrors(result,byId);
+  assert.equal(mistakes.length,14);
+  for(const {target} of mistakes){
+    const q=strokePracticeQuestion(target,glyphs,'other',0,endings);
+    assert.notEqual(q.char,target.char);
+    assert.ok(q.options.includes(q.answer));
+    assert.ok(q.stroke<=curriculum.glyphs[q.char].paths.length);
+  }
+});

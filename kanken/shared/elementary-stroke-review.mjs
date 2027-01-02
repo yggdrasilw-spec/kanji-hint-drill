@@ -2,6 +2,11 @@ import {assessmentMark} from './kanken-assessment.mjs';
 import {kanjiReviewVersion} from './kanji-review.mjs';
 
 export function strokeReviewTarget(part) {
+  if (part?.type==='exam-ink' && part.inkKind==='ending' && part.char && Number.isInteger(part.stroke) &&
+      part.stroke>0 && ['とめ','はね','はらい'].includes(part.answer)) {
+    const {char,stroke,answer}=part;
+    return {char,stroke,answer,kind:'ending',key:char+'/ending/'+stroke};
+  }
   if (part?.type!=='stroke-order' || !part.char || !Number.isInteger(part.totalStrokes) || part.totalStrokes<1) return null;
   const {char,totalStrokes:count,highlightStroke:stroke,answer}=part;
   if (part.subtype==='total-strokes' || stroke==null) {
@@ -37,7 +42,19 @@ export function strokePracticeGlyphs(curriculum,schoolGrade) {
     .map(([char,g])=>({char,grade:g.grade,count:g.paths.length}));
 }
 
-export function strokePracticeQuestion(target,glyphs,mode,round=0) {
+export function strokeEndingExamples(questions) {
+  return [...questions].filter(q=>q.sectionId==='stroke-ending' && !q.retired && !q.examLegacy && !q.practiceOnly)
+    .map(strokeReviewTarget).filter(q=>q?.kind==='ending');
+}
+
+export function strokePracticeQuestion(target,glyphs,mode,round=0,endingExamples=[]) {
+  if (target.kind==='ending') {
+    if (mode==='same') return null;
+    const alternatives=endingExamples.filter(q=>q.char!==target.char && glyphs.some(g=>g.char===q.char && g.count>=q.stroke));
+    const example=alternatives[round%alternatives.length];
+    if (!example) return null;
+    return {...example,options:['とめ','はね','はらい']};
+  }
   const source=glyphs.find(g=>g.char===target.char && g.count===target.count);
   if (!source) return null;
   const same=mode==='same';
