@@ -104,7 +104,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     bank = expandWritingPools(expandGradePools(expandMockBank(addPracticeContent(bank,curriculum),curriculum),curriculum),curriculum);
     bank = expandFinalQuestions(bank,curriculum);
   }
-  const storage = createStorage(bank.kankenGrade,() => {
+  const storage = createStorage(prototype?.storageGrade ?? bank.kankenGrade,() => {
     $('storage-message').textContent = 'この ブラウザーに ほぞん できません。';
     $('storage-message').hidden = false;
   },{trackReviewedProgress:prototype?.trackReviewedProgress});
@@ -1358,7 +1358,32 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         ((q.pair || q.items) ? (partCount(q) > 2 ? '〜' : '・') + (number + (splitCounts ? section.mockCount : partCount(q) - 1)) : '') + '　' + row.marks.map(statusText).join(' ');
       const summary = element('summary',summaryText());
       const followup = !result.mock && !reviewOrigin && prototype?.practiceReview?.(q);
-      const nextExercise = followup && button('同じ形式の別問を解く',()=>begin([followup],false,undefined,result));
+      const loadFollowup = result.mock && prototype?.mockReview;
+      const nextExercise = (followup || loadFollowup) && button('同じ形式の別問を解く',async ()=>{
+        if (followup) {
+          begin([followup],false,undefined,result);
+          return;
+        }
+        const origin = result;
+        nextExercise.disabled = true;
+        reviewNotice.textContent = '別問を読み込んでいます。';
+        try {
+          const candidate = await loadFollowup(q);
+          if (!nextExercise.isConnected || result !== origin || $('result').hidden) return;
+          if (!candidate) {
+            reviewNotice.textContent = '同じ形式の別問は準備中です。';
+            return;
+          }
+          byId.set(candidate.id,candidate);
+          begin([candidate],false,undefined,origin);
+        } catch {
+          reviewNotice.textContent = '別問を読み込めませんでした。再試行できます。';
+        } finally {
+          nextExercise.disabled = false;
+        }
+      });
+      const reviewNotice = loadFollowup && element('p');
+      if (reviewNotice) reviewNotice.role = 'status';
       const refreshNextExercise = () => {
         if (nextExercise) nextExercise.hidden = !row.marks.some(mark=>
           mark.manual === false || (mark.manual === undefined && mark.status === 'wrong'));
@@ -1439,6 +1464,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       if (nextExercise) {
         refreshNextExercise();
         review.append(nextExercise);
+        if (reviewNotice) review.append(reviewNotice);
       }
       prototype?.formatPrompt?.(review);
       $('review').append(review);
@@ -1716,7 +1742,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       persistTest();
       home();
     } else if (linkedReview) confirm('練習を終えますか？','模試の結果へ戻る',returnToMockReview);
-    else if (prototype?.practiceReview && reviewOrigin) confirm('別問の練習を終了しますか？','振り返りに戻る',returnToReviewOrigin);
+    else if ((prototype?.practiceReview || prototype?.mockReview) && reviewOrigin) confirm('別問の練習を終了しますか？','振り返りに戻る',returnToReviewOrigin);
     else if (elementaryReviewSlot && reviewOrigin) confirm('練習を終えますか？','模試の結果へ戻る',returnToReviewOrigin);
     else confirm('れんしゅうを おえる？','ホームへ',home);
   };

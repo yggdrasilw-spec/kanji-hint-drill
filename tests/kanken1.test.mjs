@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {sections} from '../kanken1/build.mjs';
 import {questions as practice} from '../kanken1/practice-bank.mjs';
 import {questions as mock} from '../kanken1/mock-bank.mjs';
+import {questions as full} from '../kanken1/full-bank.mjs';
 import {formatPractice} from '../kanken1/format-practice.mjs';
 import {nextFormatQuestion} from '../kanken1/practice-review.mjs';
 import {confirmWriting} from '../kanken-pre1/writing-policy.mjs';
@@ -77,4 +78,43 @@ test('新しい練習の採点欄数は公開例の各分野にそろい、短�
     }
   }
   assert.equal(nextFormatQuestion(formatPractice[0],[formatPractice[0]]),undefined);
+});
+
+test('1級完全形式は公開例に対応する9区分・130欄・200点で独立している',()=>{
+  assert.equal(new Set(sections.map(section=>section.sectionNo)).size,9);
+  const previous = [...practice,...mock];
+  const all = [...previous,...full];
+  assert.equal(new Set(all.map(q=>q.id)).size,all.length);
+  const term = q=>q.idiomWord || (q.type==='handwriting' ? q.answer : q.target);
+  const priorTerms = new Set(previous.flatMap(q=>parts(q).map(term)).filter(Boolean));
+  const priorPrompts = new Set(previous.map(q=>normalized(questionContent(q))));
+  for (const q of full) {
+    assert.equal(q.gradeId,'1');
+    assert(q.explanation);
+    assert(!priorPrompts.has(normalized(questionContent(q))),q.id);
+    for (const part of parts(q)) {
+      assert(!priorTerms.has(term(part)),q.id);
+      if (part.type==='handwriting') {
+        assert.equal([...part.answer].length,part.boxes);
+        assert(!questionContent(part).includes(part.answer),q.id);
+      } else {
+        assert(part.requireHiragana);
+        assert.match(part.answer,/^[ぁ-ゖ]+$/u);
+      }
+    }
+    assert(nextFormatQuestion(q,practice),q.id);
+  }
+  assert.equal(full.flatMap(parts).length,130);
+  for (const section of sections) {
+    assert.equal(full.filter(q=>q.sectionId===section.id).flatMap(parts).length,section.officialCount,section.id);
+  }
+  const writing = full.filter(q=>q.reviewKind==='国字');
+  assert.deepEqual(writing.map(q=>q.answer),['凩','裃']);
+  assert(writing.every(q=>q.boxes===1 && nextFormatQuestion(q,practice).reviewKind==='国字'));
+  const onkun = full.filter(q=>q.sectionId==='onkun');
+  assert.equal(onkun.length,5);
+  assert(onkun.every(q=>q.items[0].target.includes(q.items[1].target)));
+  const distinctTexts = new Set(full.filter(q=>q.passageId).map(q=>q.passageId));
+  assert.equal(distinctTexts.size,2);
+  assert.deepEqual(full.find(q=>q.target==='朔日').acceptedReadings,['さくじつ']);
 });

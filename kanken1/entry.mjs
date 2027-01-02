@@ -1,13 +1,14 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=grade1-format-review';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=grade1-full-paper';
 import {confirmWriting} from '../kanken-pre1/writing-policy.mjs';
 import {sections} from './build.mjs';
 import {nextFormatQuestion} from './practice-review.mjs';
 
 const $ = id => document.getElementById(id);
 const mock = document.body.hasAttribute('data-kanken1-mock');
+const full = document.body.hasAttribute('data-kanken1-full');
 try {
   const [bank,markup] = await Promise.all([
-    mock ? import('./mock-bank.mjs') : import('./practice-bank.mjs'),
+    full ? import('./full-bank.mjs') : mock ? import('./mock-bank.mjs') : import('./practice-bank.mjs'),
     fetch(new URL('../kanken/grade-page.html',import.meta.url)).then(response=>{
       if (!response.ok) throw Error('問題画面を読み込めませんでした。');
       return response.text();
@@ -20,29 +21,30 @@ try {
   document.body.append(clone('grade-dialogs'));
 
   const paper = mock ? {
-    id:'k1-preview-mock-1',label:'試作短縮模試・第1回',questions:bank.questions,
+    id:full ? 'k1-full-mock-1' : 'k1-preview-mock-1',
+    label:full ? '完全形式模試・第1回' : '試作短縮模試・第1回',questions:bank.questions,
   } : undefined;
-  const listed = mock
+  const listed = mock && !full
     ? [...new Set(bank.questions.map(question=>question.sectionId))]
         .map(id=>sections.find(section=>section.id===id))
     : sections;
   const counts = listed.map((section,index)=>({
-    ...section,sectionNo:mock ? index+1 : section.sectionNo,
+    ...section,sectionNo:mock && !full ? index+1 : section.sectionNo,
     mockCount:bank.questions.filter(question=>question.sectionId===section.id)
       .reduce((sum,question)=>sum+(question.items?.length || 1),0),
   }));
   const maxScore = counts.reduce((sum,section)=>sum+section.mockCount*section.pointsPerQuestion,0);
-  const timeLimitMinutes = 25;
-  const title = mock ? '漢検1級 試作短縮模試' : '漢検1級 試作練習';
+  const timeLimitMinutes = full ? 60 : 25;
+  const title = full ? '漢検1級 完全形式模試' : mock ? '漢検1級 試作短縮模試' : '漢検1級 試作練習';
   $('grade-title').textContent = title;
-  $('grade-scope').textContent = mock
+  $('grade-scope').textContent = full ? '公開例の配点に合わせた独自模試です。得点は目安で、公式の合否は判定しません。' : mock
     ? '独自問題の短縮版です。得点はこのセット内の参考点です。本番の合否判定には使えません。'
     : '公開例の9区分を、独自問題で分野別に練習できます。';
   const notice = document.createElement('p');
-  notice.textContent = '手書きは提出後に解答例で自己確認します。許容字体の全面照合と筆順例は準備中です。';
+  notice.textContent = '手書きは提出後に解答例で自己確認します。手書き認識では細かな字形と許容字体を判別できません。未照合の字体は自動採点せず、迷った欄は保留できます。';
   $('grade-scope').after(notice);
   const outline = $('exam-outline').closest('details');
-  outline.querySelector('summary').textContent = mock ? '短縮模試の構成' : 'この練習の範囲';
+  outline.querySelector('summary').textContent = full ? '完全形式模試の構成' : mock ? '短縮模試の構成' : 'この練習の範囲';
   const outlineNote = outline.querySelector('p');
   outlineNote.textContent = mock ? '練習とは別の問題です。2回目以降は同じ問題に再挑戦できます。' : '分野ごとに収録欄数と、2026年度第1回の公開例の欄数を表示します。';
   $('kana-mode').querySelectorAll('option:not([value="keyboard"])').forEach(option=>option.remove());
@@ -52,10 +54,10 @@ try {
   $('start-weak').textContent = '間違えた問題を解き直す';
   document.querySelector(mock ? '.practice-card' : '.mock-card').hidden = true;
   if (mock) {
-    document.querySelector('.mock-card h2').textContent = '試作短縮模試';
+    document.querySelector('.mock-card h2').textContent = full ? '完全形式模試' : '試作短縮模試';
     document.querySelector('.mock-card p:not([id])').textContent = '全1回。再挑戦では同じ問題が出ます。';
     $('mock-format').replaceChildren(new Option(paper.label,paper.id));
-    $('start-mock').textContent = '短縮模試を始める';
+    $('start-mock').textContent = full ? '完全形式模試を始める' : '短縮模試を始める';
   } else {
     document.querySelector('.practice-card h2').textContent = '分野別の練習';
     $('section').labels[0].firstChild.data = '分野';
@@ -73,12 +75,17 @@ try {
     }))}},
     newCharacters:[],newCharacterLabel:'試作で扱う漢字',priorCharacterGroups:[],paths:()=>[],
     keepLastMockResult:true,trackReviewedProgress:true,judgeWriting:confirmWriting,
-    loadWritingRecognizer:false,acceptedForms:{},printFixedMock:false,countPracticeParts:true,
+    loadWritingRecognizer:false,acceptedForms:{},printFixedMock:full,countPracticeParts:true,
+    storageGrade:full ? '1-full' : undefined,
+    mockReview:full ? async question=>{
+      const practice = await import('./practice-bank.mjs');
+      return nextFormatQuestion(question,practice.questions);
+    } : undefined,
     practiceReview:mock ? undefined : question=>nextFormatQuestion(question,bank.questions),
     papers:paper ? new Map([[paper.id,paper]]) : undefined,
   }});
   if (mock) {
-    $('mock-details').textContent = bank.questions.length+'採点欄・'+timeLimitMinutes+'分・'+maxScore+'点';
+    $('mock-details').textContent = counts.reduce((sum,section)=>sum+section.mockCount,0)+'採点欄・'+timeLimitMinutes+'分・'+maxScore+'点';
   } else {
     $('exam-outline').replaceChildren(...counts.map(section=>{
       const item = document.createElement('li');
