@@ -1,3 +1,4 @@
+import {specialistRound26Practice} from '../kanken1/specialist-round26-practice.mjs';
 import {specialistRound25Practice} from '../kanken1/specialist-round25-practice.mjs';
 import {specialistRound24Practice} from '../kanken1/specialist-round24-practice.mjs';
 import {specialistRound23Practice} from '../kanken1/specialist-round23-practice.mjs';
@@ -594,6 +595,7 @@ for (const [round,bank,firstSet,count,alternate,answers,firstLevelCount=0] of [
   [23,specialistRound23Practice,339,164,'攪',['こう'],119],
   [24,specialistRound24Practice,356,166,'渚',['みぎわ'],135],
   [25,specialistRound25Practice,373,164,'眦',undefined,146],
+  [26,specialistRound26Practice,390,168,'巌',['いわ'],167],
 ]) {
   test('1級第'+round+'便の区点順が固定され、未出題'+count+'字を別文脈で読み書きする',()=>{
     const earlier = new Set([...practice.filter(q=>q.set<firstSet),...mock,...full,...second,...third]
@@ -653,4 +655,28 @@ test('1級の練習は文中の読みと一字の音を区別し、訂正前の�
     }
     assert.equal(counterpartPractice(counterpartTarget(reading),practice),writing);
   }
+});
+
+test('1級第26便の語全体の読み、下線の読み、例文を出典台帳に照合する',async ()=>{
+  const tsv = await readFile(new URL('../kanken1/round26-reading-review.tsv',import.meta.url),'utf8');
+  const entries = tsv.trimEnd().split(/\r?\n/u).slice(1).map(line=>line.split('\t'));
+  const set = Map.groupBy(specialistRound26Practice,q=>q.specialistAnchor);
+  assert.equal(entries.length,set.size);
+  assert.equal(new Set(entries.map(([char])=>char)).size,set.size);
+  for (const [char,word,full,prefix,answer,suffix,characterSource,wordSource] of entries) {
+    const [read,write] = set.get(char);
+    assert.equal(read.answer,answer,char);
+    assert.equal(write.reading,answer,char);
+    assert.equal(prefix+answer+suffix,full,char);
+    assert((read.before+read.target+read.after).includes(word),char);
+    assert((write.before+write.answer+write.after).includes(word),char);
+    assert.equal(read.sources[0],characterSource,char);
+    assert.match(wordSource,/^https:\/\/(?:www\.kanjipedia\.jp\/|kotobank\.jp\/|www\.quint-j\.co\.jp\/)/u,char);
+  }
+  for (const [char,answer] of [['鉄','てっ'],['滑','かっ'],['箔','ぱく'],['胞','ぼう'],['冊','さっ']]) {
+    assert.equal(set.get(char)[0].answer,answer,char);
+  }
+  const legacy = specialistRound18Practice.find(q=>q.type==='reading-choice' && q.target==='弑');
+  assert.equal(legacy.answer,'しい');
+  assert.deepEqual(legacy.acceptedReadings,['し']);
 });
