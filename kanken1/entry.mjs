@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=grade1-preview';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=grade1-format-review';
 import {confirmWriting} from '../kanken-pre1/writing-policy.mjs';
 import {sections} from './build.mjs';
 import {nextFormatQuestion} from './practice-review.mjs';

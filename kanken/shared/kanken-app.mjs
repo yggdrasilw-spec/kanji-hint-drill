@@ -389,6 +389,9 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     const passes = Number.isFinite(bank.passScore) ? state.history.filter(row => row.score >= bank.passScore).length : null;
     $('summary').textContent = state.history.length ? 'さいこう ' + best + '/' + bank.maxScore + 'てん' + (passes === null ? '' : ' ・ ごうかくの めやすに ' + passes + 'かい とうたつ') :
       prototype && !fixedPapers ? '練習を終えると、分野ごとの記録が残ります。' : 'もぎテストを おえると、ここに てんすうが のこるよ。';
+    if (prototype?.practiceReview && !fixedPapers) {
+      $('summary').textContent = '分野ごとの練習記録です。試作短縮模試の結果は模試ページで確認できます。';
+    }
     if (elementaryAssessment) {
       const unseen = state.history.filter(row=>row.assessmentMode==='unseen' && row.pending===0);
       const bestUnseen = unseen.length ? Math.max(...unseen.map(row=>row.score))+' / '+bank.maxScore+'点' : '確定結果なし';
@@ -1406,7 +1409,7 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
         if (part.type === 'exam-ink') review.append(examInkComparison(part,userValue,paths));
         else if (part.type === 'correction') review.append(comparison(answer,userValue?.[1]));
         else [...answer].forEach((char,position) => review.append(comparison(char,userValue?.[position])));
-        if (!q.supersededBy && (result.mock || result.confirmedProgress || prototype?.practiceReview) && ['review','unavailable'].includes(mark.status)) {
+        if (!q.supersededBy && (result.mock || result.confirmedProgress) && ['review','unavailable'].includes(mark.status)) {
           const label = element('label',prototype?.trackReviewedProgress ? '解答例で自己確認' : '先生や おうちの 人と たしかめる');
           const select = document.createElement('select');
           const autoLabel = prototype?.trackReviewedProgress ? '確認を保留' : 'じどうの てんすう';
