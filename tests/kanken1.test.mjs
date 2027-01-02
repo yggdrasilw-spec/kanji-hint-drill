@@ -69,6 +69,9 @@ const parts = question=>question.items || [question];
 const questionContent = question=>parts(question).map(part=>part.before || part.target || part.after ?
   [part.before,part.target,part.after].join('') : part.word).join(' ');
 const normalized = text=>text.normalize('NFKC').replace(/[\p{P}\s]/gu,'');
+// Set numbers are local to each format. Compare historical vocabulary launches
+// against their original bank before later format-specific exercises.
+const vocabularyBank = practice.slice(0,practice.indexOf(formatDepthPractice[0]));
 
 test('1級試作は専用IDと独立した語・文脈を持つ',()=>{
   const all = [...practice,...mock];
@@ -326,7 +329,7 @@ test('1級固有語彙の第3便は根拠・語義・表記の区別を保ち別
   assert.equal(pairs.size,108);
   assert.equal(revisionIds.size,round3Authored.length);
   assert.equal(revisionIds.size,Object.keys(round3Evidence).length);
-  const previous=[...mock,...full,...second,...third,...practice.filter(q=>!q.lexicalPair?.startsWith('r3-'))];
+  const previous=[...mock,...full,...second,...third,...vocabularyBank.filter(q=>!q.lexicalPair?.startsWith('r3-'))];
   const readingKeys=new Set(previous.flatMap(parts).filter(p=>p.target && p.answer)
     .map(p=>p.target+'/'+p.answer));
   for(const row of round3Authored){
@@ -394,7 +397,7 @@ test('1級固有語彙の第4便は既出語を再出題せず、根拠付きの
 });
 test('1級固有語彙の第5便は未出題の一字を優先して読みと書きの復習を結ぶ',()=>{
   const pairs=Map.groupBy(specialistRound5Practice,q=>q.lexicalPair);
-  const earlier=practice.filter(q=>!q.id.startsWith('k1-practice-review-') && q.set<54);
+  const earlier=vocabularyBank.filter(q=>!q.id.startsWith('k1-practice-review-') && q.set<54);
   const earlierTargets=new Set([...mock,...full,...second,...third,...earlier].flatMap(parts)
     .map(q=>q.type==='handwriting' ? q.answer : q.target).filter(value=>typeof value==='string'));
   assert.equal(pairs.size,95);
@@ -429,7 +432,7 @@ test('1級固有語彙の第5便は未出題の一字を優先して読みと書
 });
 test('1級固有語彙の第6便は未出の配当字を直接問い、読みごとに復習をつなぐ',()=>{
   const pairs=Map.groupBy(specialistRound6Practice,q=>q.lexicalPair);
-  const earlier=practice.filter(q=>!q.id.startsWith('k1-practice-review-') && q.set<64);
+  const earlier=vocabularyBank.filter(q=>!q.id.startsWith('k1-practice-review-') && q.set<64);
   const earlierTargets=new Set([...mock,...full,...second,...third,...earlier].flatMap(parts)
     .map(q=>q.type==='handwriting' ? q.answer : q.target).filter(value=>typeof value==='string'));
   assert.equal(pairs.size,89);
@@ -525,7 +528,7 @@ test('1級の復習は履歴より同語・同読の別文脈を優先する',()
 
 test('1級第7便は同字同読の逆技能を補い、新しい字を両技能で直接問う',()=>{
   const added = new Set(specialistRound7Practice);
-  const earlier = new Set([...practice.filter(q=>!added.has(q) && q.set<73),...mock,...full,...second,...third]
+  const earlier = new Set([...vocabularyBank.filter(q=>!added.has(q) && q.set<73),...mock,...full,...second,...third]
     .flatMap(parts).map(part=>part.type==='handwriting' ? part.answer : part.target));
   const pairs = Map.groupBy(specialistRound7Practice.filter(q=>q.lexicalPair),q=>q.lexicalPair);
   assert.equal(specialistRound7Practice.length,85);
@@ -560,7 +563,7 @@ test('1級第7便は同字同読の逆技能を補い、新しい字を両技能
 
 test('1級第8便は未収録の第二水準111字を独立した文脈で直接読み書きする',()=>{
   const added = new Set(specialistRound8Practice);
-  const earlier = new Set([...practice.filter(q=>!added.has(q) && q.set<78),...mock,...full,...second,...third]
+  const earlier = new Set([...vocabularyBank.filter(q=>!added.has(q) && q.set<78),...mock,...full,...second,...third]
     .flatMap(parts).map(part=>part.type==='handwriting' ? part.answer : part.target));
   const pairs = Map.groupBy(specialistRound8Practice,q=>q.lexicalPair);
   assert.equal(specialistRound8Practice.length,222);
@@ -627,7 +630,7 @@ for (const [round,bank,firstSet,count,alternate,answers,firstLevelCount=0] of [
   [40,specialistRound40Practice,638,6,'狒',undefined,0],
 ]) {
   test('1級第'+round+'便の区点順が固定され、未出題'+count+'字を別文脈で読み書きする',()=>{
-    const earlier = new Set([...practice.filter(q=>q.set<firstSet),...mock,...full,...second,...third]
+    const earlier = new Set([...vocabularyBank.filter(q=>q.set<firstSet),...mock,...full,...second,...third]
       .flatMap(parts).map(part=>part.type==='handwriting' ? part.answer : part.target));
     const pairs = Map.groupBy(bank,q=>q.lexicalPair);
     assert.equal(pairs.size,count);
