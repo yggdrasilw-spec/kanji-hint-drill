@@ -172,7 +172,7 @@ const rows = [
   {"id":"932e","word":"錮","kana":"こ","anchor":"錮","sense":"禁錮は旧来の刑名。錮は堅くふさぐ意。","readContext":"旧資料に禁□刑の区分と歴史がまとめられている。","writeContext":"2025年の刑法改正前、刑事施設に拘置する刑名の一つを、禁□と書いた。金偏に固を添える。","note":"禁錮は旧来の刑名。錮は堅くふさぐ意。","sources":["https://www.kanjipedia.jp/kanji/0002077200"],"jis":"2-78-94"},
   {"id":"945b","word":"鑛","kana":"こう","anchor":"鑛","sense":"鑛は鉱の旧字。","readContext":"鉄道の支線は、山から□石を搬出する目的で造られた。","writeContext":"鉱物を掘り出す鉱山を指す二字を、鉱の旧字で□山と書く。","note":"鑛は鉱の旧字。","sources":["https://www.kanjipedia.jp/kanji/0002294400"],"jis":"2-79-42"},
   {"id":"975c","word":"靜","kana":"せい","anchor":"靜","sense":"靜は静の旧字。","readContext":"火急の報にも隊長は冷□な態度を保った。","writeContext":"波が治まり海面が静かになることを、静の旧字で□穏と記す。","note":"靜は静の旧字。","sources":["https://www.kanjipedia.jp/kanji/0003924700"],"jis":"2-80-48"},
-  {"id":"9ea5","word":"麥","kana":"ばく","anchor":"麥","sense":"麥は麦の旧字。","readContext":"食品の成分表で小□粉が先頭に書かれていた。","writeContext":"餅などに加える大麦の粉を、麦の旧字を用いて大□粉と記す。","note":"麥は麦の旧字。","sources":["https://www.kanjipedia.jp/kanji/0005647900"],"jis":"2-83-46"},
+  {"id":"9ea5","word":"麥","kana":"ばく","anchor":"麥","sense":"麥は麦の旧字。","readContext":"古い農業誌に、燕□の収穫量を年ごとに比較した表があった。","writeContext":"発芽した麦を「□芽」と書く。下線の箇所に麦の旧字を使う。","note":"麥は麦の旧字。燕麥はエンバク、麥芽はバクガ。小麥はコムギ、大麥はオオムギと読む。","sources":["https://www.kanjipedia.jp/kanji/0005647900","https://www.kanjipedia.jp/kotoba/0000487800"],"jis":"2-83-46"},
 ];
 
 const prefix = 'r21-';

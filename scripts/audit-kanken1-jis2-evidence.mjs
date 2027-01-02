@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {questions} from '../kanken1/practice-bank.mjs';
 
-const kanjipedia = /^https:\/\/www\.kanjipedia\.jp\/kanji\/\d{10}$/u;
+const dictionaryEntry = /^https:\/\/(?:www\.kanjipedia\.jp\/kanji\/\d{10}|kanji\.jitenon\.jp\/kanji[a-z]*\/\d+)$/u;
 const singleKanji = /^\p{Unified_Ideograph}$/u;
 const jis2 = /^2-(?:4[89]|[5-7]\d|8[0-4])-(?:0[1-9]|[1-8]\d|9[0-4])$/u;
 const readTsv = name => readFileSync(new URL('../kanken1/'+name,import.meta.url),'utf8')
@@ -10,7 +10,7 @@ const readTsv = name => readFileSync(new URL('../kanken1/'+name,import.meta.url)
 const evidence = new Map();
 const positions = new Map();
 function addEvidence(char,position,source,hold='') {
-  if (!singleKanji.test(char) || !jis2.test(position) || !kanjipedia.test(source)) {
+  if (!singleKanji.test(char) || !jis2.test(position) || !dictionaryEntry.test(source)) {
     throw new Error('Invalid JIS level 2 evidence for '+char);
   }
   const previous = evidence.get(char);
@@ -26,7 +26,7 @@ for (const [char,position,source,hold] of readTsv('jis2-candidate-review.tsv')) 
   addEvidence(char,position,source,hold === '—' ? '' : hold);
 }
 for (const {target,jis,sources} of questions) {
-  const source = sources?.find(link=>kanjipedia.test(link));
+  const source = sources?.find(link=>dictionaryEntry.test(link));
   if (singleKanji.test(target) && source && jis2.test(jis)) addEvidence(target,jis,source);
 }
 

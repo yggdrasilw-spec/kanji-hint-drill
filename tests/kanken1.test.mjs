@@ -1,3 +1,4 @@
+import {specialistRound25Practice} from '../kanken1/specialist-round25-practice.mjs';
 import {specialistRound24Practice} from '../kanken1/specialist-round24-practice.mjs';
 import {specialistRound23Practice} from '../kanken1/specialist-round23-practice.mjs';
 import {specialistRound22Practice} from '../kanken1/specialist-round22-practice.mjs';
@@ -592,6 +593,7 @@ for (const [round,bank,firstSet,count,alternate,answers,firstLevelCount=0] of [
   [22,specialistRound22Practice,322,162,'茄',['なすび'],101],
   [23,specialistRound23Practice,339,164,'攪',['こう'],119],
   [24,specialistRound24Practice,356,166,'渚',['みぎわ'],135],
+  [25,specialistRound25Practice,373,164,'眦',undefined,146],
 ]) {
   test('1級第'+round+'便の区点順が固定され、未出題'+count+'字を別文脈で読み書きする',()=>{
     const earlier = new Set([...practice.filter(q=>q.set<firstSet),...mock,...full,...second,...third]
@@ -616,7 +618,7 @@ for (const [round,bank,firstSet,count,alternate,answers,firstLevelCount=0] of [
       assert.match(read.jis,/^(?:1-(?:1[6-9]|[23][0-9]|4[0-7])|2-(?:4[89]|[5-7][0-9]|8[0-4]))-(?:0[1-9]|[1-8][0-9]|9[0-4])$/u);
       assert(read.jis>lastJis,read.id);
       lastJis=read.jis;
-      assert.match(read.sources[0],/^https:\/\/www\.kanjipedia\.jp\/kanji\/\d{10}$/u);
+      assert.match(read.sources[0],/^https:\/\/(?:www\.kanjipedia\.jp\/kanji\/\d{10}|kanji\.jitenon\.jp\/kanji[a-z]*\/\d+)$/u);
       assert(!questionContent(write).includes(write.answer),write.id);
       for (const exercise of [read,write]) {
         const context=normalized(exercise.before+exercise.after);
@@ -629,3 +631,26 @@ for (const [round,bank,firstSet,count,alternate,answers,firstLevelCount=0] of [
     assert.deepEqual(bank.find(q=>q.target===alternate).acceptedReadings,answers);
   });
 }
+
+test('1級の練習は文中の読みと一字の音を区別し、訂正前の問題IDを保つ',()=>{
+  const cases = [
+    ['r21-9ea5','燕麥','ばく','麥芽'],
+    ['r18-59b2','単独の音読み','だつ','妲己'],
+    ['r18-9903','漢語読み','こう','餃子'],
+    ['r24-5859','突き出た塙','はなわ',null],
+    ['r24-51fd','函渠','かん','投函'],
+    ['r25-55ab','喫茶店','きっ','喫茶'],
+    ['r25-808b','肋骨','ろっ','肋骨'],
+  ];
+  for (const [pair,readingText,answer,writingText] of cases) {
+    const reading = practice.find(q=>q.id==='k1-practice-specialist-r-'+pair);
+    const writing = practice.find(q=>q.id==='k1-practice-specialist-w-'+pair);
+    assert(questionContent(reading).includes(readingText),pair);
+    assert.equal(reading.answer,answer,pair);
+    assert.equal(writing.reading,answer,pair);
+    if (writingText) {
+      assert((writing.before+writing.answer+writing.after).includes(writingText),pair);
+    }
+    assert.equal(counterpartPractice(counterpartTarget(reading),practice),writing);
+  }
+});

@@ -2,7 +2,7 @@
 
 Run from any directory, e.g. python -X utf8 scripts/prepare-kanken1-fixed-round.py 10 102 < reviewed.tsv
 Fields: kanji, kana stem, dictionary suffix, reading sentence, writing sentence,
-original explanation, alternate kana stems separated by 、, Kanjipedia entry ID.
+original explanation, alternate kana stems separated by 、, individual dictionary entry URL (or a Kanjipedia entry ID).
 Use against the preceding round's coverage.tsv. Check dictionary evidence and
 review the examples before preparing the round.
 """
@@ -51,13 +51,18 @@ def prepare(input_lines, prior_targets, include_first_level=False):
             if sentence.count("□") != 1 or word in sentence or context in contexts:
                 raise ValueError(f"Row {line_number}: invalid, revealing or duplicate example")
             contexts.add(context)
-        if not note.strip() or not re.fullmatch(r"[0-9]{10}", source):
-            raise ValueError(f"Row {line_number}: missing explanation or Kanjipedia ID")
+        if re.fullmatch(r"[0-9]{10}", source):
+            source = f"https://www.kanjipedia.jp/kanji/{source}"
+        if not note.strip() or not re.fullmatch(
+            r"https://(?:www\.kanjipedia\.jp/kanji/[0-9]{10}|kanji\.jitenon\.jp/kanji[a-z]*/[0-9]+)",
+            source,
+        ):
+            raise ValueError(f"Row {line_number}: missing explanation or individual dictionary entry URL")
         row_key = f"{encoded[0]-0xA0:02d}-{encoded[1]-0xA0:02d}"
         rows[word] = {
             "id": f"{ord(word):x}", "word": word, "kana": kana, "anchor": word,
             "sense": note, "readContext": read, "writeContext": write, "note": note,
-            "sources": [f"https://www.kanjipedia.jp/kanji/{source}"],
+            "sources": [source],
             "jis": f"{level}-{row_key}",
         }
         if aliases:
@@ -83,7 +88,7 @@ def main():
     except ValueError as error:
         parser.error(str(error))
     print("import {buildSpecialistPractice} from './specialist-practice.mjs';")
-    print("\n// 漢字ペディアで確認した一字をJIS水準と区点の順に並べる。")
+    print("\n// 辞典の個別項目で確認した一字をJIS水準と区点の順に並べる。")
     print("const rows = [")
     for row in rows:
         print("  " + json.dumps(row, ensure_ascii=False, separators=(",", ":")) + ",")
