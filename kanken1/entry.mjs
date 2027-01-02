@@ -4,11 +4,15 @@ import {sections} from './build.mjs';
 import {counterpartTarget} from './practice-review.mjs';
 
 const $ = id => document.getElementById(id);
+const formatSetLabels = {
+  ateji: ['基本セット','水辺の生き物と海の語','野山・庭の植物','陸の生き物と暮らしの語'],
+  proverbs: ['基本セット','人と交わり','判断と行動','学びと心構え'],
+};
 const mock = document.body.hasAttribute('data-kanken1-mock');
 const full = document.body.hasAttribute('data-kanken1-full');
 const number = Number(document.body.dataset.kanken1Full) || 1;
 let loader;
-const loadPractice = () => loader ??= import('./practice-loader.mjs?v=specialist-round40')
+const loadPractice = () => loader ??= import('./practice-loader.mjs?v=format-depth-1')
   .then(({createPracticeLoader})=>createPracticeLoader()).catch(error=>{
     loader = undefined;
     throw error;
@@ -92,7 +96,7 @@ try {
       const target=counterpartTarget(question);
       return target && {...target,load:async ()=>(await loadPractice()).counterpart(target)};
     } : undefined,
-    practiceSetLabel:(set,section)=>section==='four-kanji' ? (set===2 ? '読みの候補から二字補充' : '意味を手がかりに二字補充') : set>=13 ? '1級固有語彙 '+(set-12) : set>1 ? '一字の読み書き '+(set-1) : '基本セット',
+    practiceSetLabel:(set,section)=>formatSetLabels[section]?.[set-1] ?? (section==='four-kanji' ? (set===2 ? '読みの候補から二字補充' : '意味を手がかりに二字補充') : set>=13 ? '1級固有語彙 '+(set-12) : set>1 ? '一字の読み書き '+(set-1) : '基本セット'),
     practiceReview:practice && ((question,recent)=>practice.followup(question,recent)),
     papers:paper ? new Map([[paper.id,paper]]) : undefined,
   }});

@@ -1,3 +1,4 @@
+import {formatDepthPractice} from '../kanken1/format-depth-practice.mjs';
 import {specialistRound40Practice} from '../kanken1/specialist-round40-practice.mjs';
 import {specialistRound39Practice} from '../kanken1/specialist-round39-practice.mjs';
 import {specialistRound38Practice} from '../kanken1/specialist-round38-practice.mjs';
@@ -752,4 +753,44 @@ test('異体字や慣用の読みを伴う既存練習のIDと読みを保持す
   assert(questionContent(fathom).includes('訓で読む'));
   assert(!questionContent(fathom).includes('百仞'));
   assert.equal(counterpartPractice(counterpartTarget(fathom),practice).id,'k1-practice-specialist-w-r14-4ede');
+});
+
+test('1級の熟字訓と故事の新セットは各10欄で、出典と模試との独立性を検証できる',async ()=>{
+  const ledger = (await readFile(new URL('../kanken1/format-depth-review.tsv',import.meta.url),'utf8'))
+    .trimEnd().split(/\r?\n/).slice(1).map(line=>line.split('\t'));
+  const fixed = [...mock,...full,...second,...third].flatMap(parts);
+  const fixedTerms = new Set(fixed.map(q=>q.type==='handwriting' ? q.answer : q.target).filter(Boolean));
+  const fixedPrompts = new Set(fixed.map(q=>normalized(questionContent(q))));
+  assert.equal(formatDepthPractice.length,60);
+  assert.equal(ledger.length,60);
+  assert.equal(new Set(ledger.map(([id])=>id)).size,60);
+  for (const [section,questions] of Map.groupBy(formatDepthPractice,q=>q.sectionId)) {
+    assert.deepEqual([...Map.groupBy(questions,q=>q.set)].map(([set,items])=>[set,items.length]),[[2,10],[3,10],[4,10]]);
+    const seen = new Set(practice.filter(q=>q.sectionId===section && q.set===1)
+      .map(q=>q.type==='handwriting' ? q.answer : q.target));
+    for (const q of questions) {
+      const [,label,set,name,target,kana,aliases,source]=ledger.find(([id])=>id===q.id);
+      const written=q.type==='handwriting';
+      assert(q.id.startsWith('k1-practice-format-depth-'+section+'-'),q.id);
+      assert.equal(label,written?'故事・成語・諺':'熟字訓・当て字');
+      assert.equal(Number(set),q.set);
+      assert.equal(written?q.answer:q.target,target);
+      assert(name.includes(target),q.id);
+      assert.equal(written?q.reading:q.answer,kana);
+      assert.deepEqual(q.acceptedReadings || [],aliases==='—'?[]:aliases.split('、'));
+      assert.match(source,/^https:\/\/(?:www\.kanjipedia\.jp\/kotoba\/\d+|kotobank\.jp\/word\/|yoji\.jitenon\.jp\/yoji[a-z]*\/\d+)/);
+      assert(!seen.has(target) && !fixedTerms.has(target),q.id);
+      assert(!fixedPrompts.has(normalized(questionContent(q))),q.id);
+      seen.add(target);
+      if (written) {
+        assert(!questionContent(q).includes(target),q.id);
+        assert.equal(q.boxes,[...target].length,q.id);
+      } else assert(q.requireHiragana,q.id);
+    }
+    const inMock = [...full,...second,...third].filter(q=>q.sectionId===section);
+    assert.equal(inMock.length,30);
+    const picked=new Set(inMock.map(q=>nextFormatQuestion(q,practice)?.id));
+    assert(picked.size>15,section);
+    assert(!picked.has(undefined),section);
+  }
 });
