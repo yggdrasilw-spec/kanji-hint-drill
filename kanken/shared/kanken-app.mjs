@@ -290,9 +290,10 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
     if (prototype) {
       const select = $('unit');
       const previous = select.value;
-      const sets = [...new Set(bank.questions.filter(q => q.sectionId === $('section').value).map(q => q.set))];
-      const batches = prototype.practiceBatches?.[$('section').value] || [];
-      select.replaceChildren(...sets.map(set => new Option(prototype.practiceSetLabel?.(set) ?? 'セット '+set,set)),
+      const section = $('section').value;
+      const sets = [...new Set(bank.questions.filter(q => q.sectionId === section).map(q => q.set))];
+      const batches = prototype.practiceBatches?.[section] || [];
+      select.replaceChildren(...sets.map(set => new Option(prototype.practiceSetLabel?.(set,section) ?? 'セット '+set,set)),
         ...batches.map((_,i)=>new Option('本番量セット '+(i+1),'batch-'+(i+1))));
       if ([...select.options].some(option=>option.value===previous)) select.value = previous;
       select.closest('label').hidden = select.options.length < 2;
@@ -1357,12 +1358,11 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
       const summaryText = () => 'だいもん ' + section.sectionNo + ' ・ ' + number +
         ((q.pair || q.items) ? (partCount(q) > 2 ? '〜' : '・') + (number + (splitCounts ? section.mockCount : partCount(q) - 1)) : '') + '　' + row.marks.map(statusText).join(' ');
       const summary = element('summary',summaryText());
-      const followup = !result.mock && !reviewOrigin && prototype?.practiceReview?.(q);
-      const loadFollowup = result.mock && prototype?.mockReview;
+      const loadFollowup = !reviewOrigin && (result.mock ? prototype?.mockReview : prototype?.practiceReview);
       const counterpart = !reviewOrigin && prototype?.characterReview?.(q);
       const reviewNotice = (loadFollowup || counterpart) && element('p');
       if (reviewNotice) reviewNotice.role = 'status';
-      const lazyPractice = (label,load) => button(label,async event=>{
+      const lazyPractice = (label,load,rememberSelection = false) => button(label,async event=>{
         const control = event.currentTarget;
         const origin = result;
         control.disabled = true;
@@ -1374,6 +1374,11 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
             reviewNotice.textContent = '対象の別問は準備中です。';
             return;
           }
+          if (rememberSelection) {
+            const recent = state.formatReviewRecent || [];
+            state.formatReviewRecent = [...recent.filter(id=>id!==candidate.id),candidate.id].slice(-100);
+            storage.save();
+          }
           byId.set(candidate.id,candidate);
           begin([candidate],false,undefined,origin);
         } catch {
@@ -1382,14 +1387,30 @@ export function startKanken(bank,curriculum,{unitDedicated = false,prototype,rev
           control.disabled = false;
         }
       });
-      const nextExercise = followup ? button('同じ形式の別問を解く',()=>begin([followup],false,undefined,result)) :
-        loadFollowup && lazyPractice('同じ形式の別問を解く',()=>loadFollowup(q));
-      const pairedExercise = counterpart && lazyPractice(counterpart.label,counterpart.load);
+      const nextExercise = loadFollowup && lazyPractice('同じ形式の別問を解く',
+        ()=>loadFollowup(q,state.formatReviewRecent || []),true);
+      let matchedCounterpart;
+      let resolvingCounterpart = false;
+      const pairedExercise = counterpart && button(counterpart.label,()=>{
+        byId.set(matchedCounterpart.id,matchedCounterpart);
+        begin([matchedCounterpart],false,undefined,result);
+      });
       const wrong = mark=>mark.manual === false || (mark.manual === undefined && mark.status === 'wrong');
       const refreshNextExercise = () => {
         if (nextExercise) nextExercise.hidden = !row.marks.some(wrong);
-        if (pairedExercise) pairedExercise.hidden = !wrong(row.marks[counterpart.index]);
+        if (!pairedExercise) return;
+        const needsReview = wrong(row.marks[counterpart.index]);
+        pairedExercise.hidden = !needsReview || !matchedCounterpart;
+        if (!needsReview || !review.open || resolvingCounterpart || matchedCounterpart !== undefined) return;
+        resolvingCounterpart = true;
+        counterpart.load().then(candidate=>{
+          matchedCounterpart = candidate || null;
+          refreshNextExercise();
+        }).catch(()=>{
+          if (review.isConnected) reviewNotice.textContent = '別問を読み込めませんでした。振り返りを開き直すと再試行できます。';
+        }).finally(()=>{ resolvingCounterpart = false; });
       };
+      if (pairedExercise) review.addEventListener('toggle',refreshNextExercise);
       review.append(summary);
       if (teacherEnabled) {
         summary.addEventListener('focusin',()=>teacherFocus(q,rowIndex+1,partCount(q)===1 ? 1 : undefined));

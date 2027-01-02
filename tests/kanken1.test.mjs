@@ -27,7 +27,7 @@ import {specialistRound3Practice} from '../kanken1/specialist-round3-practice.mj
 import {questions as second} from '../kanken1/full2-bank.mjs';
 import {questions as full} from '../kanken1/full-bank.mjs';
 import {formatPractice} from '../kanken1/format-practice.mjs';
-import {counterpartPractice,counterpartTarget,nextFormatQuestion} from '../kanken1/practice-review.mjs';
+import {counterpartPractice,counterpartTarget,nextFormatQuestion,reviewFormat} from '../kanken1/practice-review.mjs';
 import {confirmWriting} from '../kanken-pre1/writing-policy.mjs';
 
 const parts = question=>question.items || [question];
@@ -52,7 +52,7 @@ test('短縮模試の構成と独自配点を保持する',()=>{
   assert.equal(mock.reduce((sum,q)=>sum+points.get(q.sectionId),0),36);
   for (const question of [...practice,...mock]) {
     assert(points.has(question.sectionId));
-    if (!question.practiceWord) assert.equal(question.set,1);
+    if (mock.includes(question)) assert.equal(question.set,1);
     assert(question.explanation);
     for (const part of parts(question)) {
       if (part.type==='reading-choice') {
@@ -358,7 +358,7 @@ test('1級固有語彙の第4便は既出語を再出題せず、根拠付きの
 });
 test('1級固有語彙の第5便は未出題の一字を優先して読みと書きの復習を結ぶ',()=>{
   const pairs=Map.groupBy(specialistRound5Practice,q=>q.lexicalPair);
-  const earlier=practice.filter(q=>!q.lexicalPair?.startsWith('r5-'));
+  const earlier=practice.filter(q=>!q.id.startsWith('k1-practice-review-') && !q.lexicalPair?.startsWith('r5-'));
   const earlierTargets=new Set([...mock,...full,...second,...third,...earlier].flatMap(parts)
     .map(q=>q.type==='handwriting' ? q.answer : q.target).filter(value=>typeof value==='string'));
   assert.equal(pairs.size,95);
@@ -393,7 +393,7 @@ test('1級固有語彙の第5便は未出題の一字を優先して読みと書
 });
 test('1級固有語彙の第6便は未出の配当字を直接問い、読みごとに復習をつなぐ',()=>{
   const pairs=Map.groupBy(specialistRound6Practice,q=>q.lexicalPair);
-  const earlier=practice.filter(q=>!q.lexicalPair?.startsWith('r6-'));
+  const earlier=practice.filter(q=>!q.id.startsWith('k1-practice-review-') && !q.lexicalPair?.startsWith('r6-'));
   const earlierTargets=new Set([...mock,...full,...second,...third,...earlier].flatMap(parts)
     .map(q=>q.type==='handwriting' ? q.answer : q.target).filter(value=>typeof value==='string'));
   assert.equal(pairs.size,89);
@@ -430,4 +430,58 @@ test('1級固有語彙の第6便は未出の配当字を直接問い、読みご
   assert.equal(specialistRound6Practice.find(q=>q.target==='冑').answer,'かぶと');
   assert.equal(specialistRound6Practice.find(q=>q.target==='胄').answer,'ちすじ');
   assert.equal(specialistRound6Practice.find(q=>q.target==='蟾蜍').answer,'せんじょ');
+});
+test('1級の練習と固定模試は同形式の別問へ分散する',()=>{
+  for (const bank of [practice,full,second,third]) {
+    for (const question of bank) {
+      const next=nextFormatQuestion(question,practice);
+      assert(next,question.id);
+      assert.equal(reviewFormat(next),reviewFormat(question),question.id);
+      assert.notEqual(next.id,question.id);
+      assert.notEqual(normalized(questionContent(next)),normalized(questionContent(question)),question.id);
+    }
+  }
+  for (const section of ['reading','sentence-writing']) {
+    const sources=practice.filter(q=>q.sectionId===section && !q.reviewKind);
+    const picks=Map.groupBy(sources,q=>nextFormatQuestion(q,practice).id);
+    assert(picks.size>sources.length/2,section);
+    assert(Math.max(...[...picks.values()].map(group=>group.length))<=sources.length*.02,section);
+  }
+  const mockCompletions=[...full,...second,...third].filter(q=>q.sectionId==='four-kanji');
+  assert.equal(mockCompletions.length,30);
+  const picks=mockCompletions.map(q=>nextFormatQuestion(q,practice));
+  assert.equal(new Set(picks.map(q=>q.id)).size,10);
+  for (const question of picks) {
+    assert.equal(question.boxes,2);
+    assert.equal(question.kanaBank.length,10);
+    assert.equal(new Set(question.kanaBank).size,10);
+    assert.equal(question.after,'');
+  }
+  const first=mockCompletions[0];
+  assert.notEqual(nextFormatQuestion(first,practice,[picks[0].id]),picks[0]);
+  assert.equal(nextFormatQuestion(first,practice.filter(q=>!q.kanaBank)),undefined);
+});
+
+test('1級の復習は履歴より同語・同読の別文脈を優先する',()=>{
+  for (const id of ['k1-practice-specialist-r-r5-n024','k1-practice-specialist-w-r5-n024']) {
+    const source=practice.find(q=>q.id===id);
+    const same=nextFormatQuestion(source,practice);
+    assert.equal(same.practiceWord,'鯰');
+    assert.equal(same.type==='handwriting' ? same.reading : same.answer,'なまず');
+    assert.equal(nextFormatQuestion(source,practice,[same.id]),same);
+    const clone={...source,id:'cloned-context'};
+    assert.equal(nextFormatQuestion(source,[clone]),undefined);
+  }
+  for (const [id,word,sound] of [
+    ['k1-full2-p01','臍','ほぞ'],['k1-full2-p05','膾','なます'],
+    ['k1-full2-p07','罔','くら'],['k1-full3-p04','兎','うさぎ'],
+  ]) {
+    const source=[...second,...third].find(question=>question.id===id);
+    const target=counterpartTarget(source);
+    const reading=counterpartPractice(target,practice);
+    assert.equal(reading.target,word);
+    assert.equal(reading.answer,sound);
+    assert.match(reading.dictionary,/^https:\/\/www\.kanjipedia\.jp\//u);
+    assert.equal(counterpartPractice(target,practice.filter(q=>q!==reading)),undefined);
+  }
 });

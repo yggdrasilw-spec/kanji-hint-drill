@@ -706,7 +706,7 @@
 書き	鯊	はぜ	練習	k1-practice-specialist-w-r5-n023	比較3バンクに同技能語なし	—	—	—	—
 書き	鯏	あさり	練習	k1-practice-specialist-w-r5-n032	比較3バンクに同技能語なし	—	—	—	—
 書き	鯒	こち	練習	k1-practice-specialist-w-r5-n036	比較3バンクに同技能語なし	—	—	—	—
-書き	鯰	なまず	練習	k1-practice-specialist-w-r5-n024	比較3バンクに同技能語なし	—	—	—	—
+書き	鯰	なまず	練習	k1-practice-review-namazu-write・k1-practice-specialist-w-r5-n024	比較3バンクに同技能語なし	—	—	—	—
 書き	鰆	さわら	練習	k1-practice-specialist-w-r5-n025	比較3バンクに同技能語なし	—	—	—	—
 書き	鰈	かれい	練習	k1-practice-specialist-w-r5-n028	比較3バンクに同技能語なし	—	—	—	—
 書き	鰊	にしん	練習	k1-practice-specialist-w-r5-n033	比較3バンクに同技能語なし	—	—	—	—
@@ -773,6 +773,7 @@
 読み	僭越	せんえつ	第2回	k1-full2-r20	比較3バンクに同技能語なし	—	—	—	—
 読み	儺	おにやらい	練習	k1-practice-specialist-r-r5-n136	比較3バンクに同技能語なし	—	—	—	—
 読み	儼然	げんぜん	練習	k1-practice-specialist-r-r4-v139	比較3バンクに同技能語なし	—	—	—	—
+読み	兎	うさぎ	練習	k1-practice-review-usagi	比較3バンクに同技能語なし	—	—	—	—
 読み	公孫樹	いちょう	第3回	k1-full3-a07	比較3バンクに同技能語なし	—	—	—	—
 読み	冑	かぶと	練習	k1-practice-specialist-r-r6-p139	比較3バンクに同技能語なし	—	—	—	—
 読み	凩	こがらし	練習	k1-practice-pair-r-0	比較3バンクに同技能語なし	—	—	—	—
@@ -1236,6 +1237,7 @@
 読み	纏	まと	練習	k1-practice-pair-r-24	比較3バンクに同技能語なし	—	—	—	まとい・準1級・kp1-practice-next-sentence-writing-24
 読み	纜	ともづな	練習	k1-practice-specialist-r-r4-v094	比較3バンクに同技能語なし	—	—	—	—
 読み	罌	もたい	練習	k1-practice-specialist-r-r5-n162	比較3バンクに同技能語なし	—	—	—	—
+読み	罔	くら	練習	k1-practice-review-kura	比較3バンクに同技能語なし	—	—	—	—
 読み	罠	わな	練習	k1-practice-specialist-r-r2-wana	比較3バンクに同技能語なし	—	—	—	—
 読み	罨法	あんぽう	練習	k1-practice-specialist-r-r6-p097	比較3バンクに同技能語なし	—	—	—	—
 読み	罵詈	ばり	練習	k1-practice-specialist-r-r2-bari	比較3バンクに同技能語なし	—	—	—	—
@@ -1273,8 +1275,10 @@
 読み	脾臓	ひぞう	練習	k1-practice-specialist-r-r3-t162	比較3バンクに同技能語なし	—	—	—	—
 読み	腥	なまぐさ	練習	k1-practice-specialist-r-r3-t160	比較3バンクに同技能語なし	—	—	—	—
 読み	腱鞘	けんしょう	練習	k1-practice-specialist-r-r3-t137	比較3バンクに同技能語なし	—	—	—	—
+読み	膾	なます	練習	k1-practice-review-namasu	比較3バンクに同技能語なし	—	—	—	—
 読み	膾炙	かいしゃ	短縮模試	k1-mock1-kaisha	比較3バンクに同技能語なし	—	—	—	—
 読み	臍	へそ	練習	k1-practice-specialist-r-heso	比較3バンクに同技能語なし	—	—	—	—
+読み	臍	ほぞ	練習	k1-practice-review-hozo	比較3バンクに同技能語なし	—	—	—	—
 読み	臍帯	さいたい	練習	k1-practice-specialist-r-r2-saitai	比較3バンクに同技能語なし	—	—	—	—
 読み	舐	な	練習	k1-practice-specialist-r-r3-t158	比較3バンクに同技能語なし	—	—	—	—
 読み	艾	もぐさ	練習	k1-practice-specialist-r-r5-n081	比較3バンクに同技能語なし	—	—	—	—
@@ -1568,7 +1572,7 @@
 読み	鯊	はぜ	練習	k1-practice-specialist-r-r5-n023	比較3バンクに同技能語なし	—	—	—	—
 読み	鯏	あさり	練習	k1-practice-specialist-r-r5-n032	比較3バンクに同技能語なし	—	—	—	—
 読み	鯒	こち	練習	k1-practice-specialist-r-r5-n036	比較3バンクに同技能語なし	—	—	—	—
-読み	鯰	なまず	練習	k1-practice-specialist-r-r5-n024	比較3バンクに同技能語なし	—	—	—	—
+読み	鯰	なまず	練習	k1-practice-review-namazu-read・k1-practice-specialist-r-r5-n024	比較3バンクに同技能語なし	—	—	—	—
 読み	鰆	さわら	練習	k1-practice-specialist-r-r5-n025	比較3バンクに同技能語なし	—	—	—	—
 読み	鰈	かれい	練習	k1-practice-specialist-r-r5-n028	比較3バンクに同技能語なし	—	—	—	—
 読み	鰊	にしん	練習	k1-practice-specialist-r-r5-n033	比較3バンクに同技能語なし	—	—	—	—

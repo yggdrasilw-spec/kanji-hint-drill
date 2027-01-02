@@ -1,4 +1,4 @@
-import {startKanken} from '../kanken/shared/kanken-app.mjs?v=grade1-paired-review';
+import {startKanken} from '../kanken/shared/kanken-app.mjs?v=grade1-review-rotation';
 import {confirmWriting} from '../kanken-pre1/writing-policy.mjs';
 import {sections} from './build.mjs';
 import {counterpartPractice,counterpartTarget,nextFormatQuestion} from './practice-review.mjs';
@@ -78,9 +78,9 @@ try {
     keepLastMockResult:true,trackReviewedProgress:true,judgeWriting:confirmWriting,
     loadWritingRecognizer:false,acceptedForms:{},printFixedMock:full,countPracticeParts:true,
     storageGrade:number > 1 ? '1-full-'+number : full ? '1-full' : undefined,
-    mockReview:full ? async question=>{
+    mockReview:full ? async (question,recent)=>{
       const practice = await import('./practice-bank.mjs');
-      return nextFormatQuestion(question,practice.questions);
+      return nextFormatQuestion(question,practice.questions,recent);
     } : undefined,
     characterReview:full || !mock ? question=>{
       const target=counterpartTarget(question);
@@ -89,8 +89,8 @@ try {
         return counterpartPractice(target,practice.questions);
       }};
     } : undefined,
-    practiceSetLabel:set=>set>=13 ? '1級固有語彙 '+(set-12) : set>1 ? '一字の読み書き '+(set-1) : '基本セット',
-    practiceReview:mock ? undefined : question=>nextFormatQuestion(question,bank.questions),
+    practiceSetLabel:(set,section)=>section==='four-kanji' ? (set===2 ? '読みの候補から二字補充' : '意味を手がかりに二字補充') : set>=13 ? '1級固有語彙 '+(set-12) : set>1 ? '一字の読み書き '+(set-1) : '基本セット',
+    practiceReview:mock ? undefined : (question,recent)=>nextFormatQuestion(question,bank.questions,recent),
     papers:paper ? new Map([[paper.id,paper]]) : undefined,
   }});
   if (mock) {
