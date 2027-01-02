@@ -1,3 +1,4 @@
+import {formatChoicePractice} from './format-choice-practice.mjs';
 import {formatDepthPractice} from './format-depth-practice.mjs';
 import {specialistRound40Practice} from './specialist-round40-practice.mjs';
 import {specialistRound39Practice} from './specialist-round39-practice.mjs';
@@ -91,4 +92,5 @@ export const questions = [
   ...specialistRound39Practice,
   ...specialistRound40Practice,
   ...formatDepthPractice,
+  ...formatChoicePractice,
 ];

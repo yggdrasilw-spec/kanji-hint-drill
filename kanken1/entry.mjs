@@ -5,6 +5,8 @@ import {counterpartTarget} from './practice-review.mjs';
 
 const $ = id => document.getElementById(id);
 const formatSetLabels = {
+  'idiom-meaning': ['基本セット','人への態度','知識と見聞','危機と状況','行動と心構え'],
+  'word-choice': ['基本セット','言葉と文書','人と心の動き','動きと状況','補いと改め'],
   ateji: ['基本セット','水辺の生き物と海の語','野山・庭の植物','陸の生き物と暮らしの語'],
   proverbs: ['基本セット','人と交わり','判断と行動','学びと心構え'],
 };
@@ -12,7 +14,7 @@ const mock = document.body.hasAttribute('data-kanken1-mock');
 const full = document.body.hasAttribute('data-kanken1-full');
 const number = Number(document.body.dataset.kanken1Full) || 1;
 let loader;
-const loadPractice = () => loader ??= import('./practice-loader.mjs?v=format-depth-1')
+const loadPractice = () => loader ??= import('./practice-loader.mjs?v=idiom-word-choice-1')
   .then(({createPracticeLoader})=>createPracticeLoader()).catch(error=>{
     loader = undefined;
     throw error;

@@ -1,4 +1,4 @@
-import {catalog} from './practice-catalog.mjs?v=format-depth-1';
+import {catalog} from './practice-catalog.mjs?v=idiom-word-choice-1';
 import {counterpartPractice,nextFormatQuestion} from './practice-review.mjs';
 
 export function createPracticeLoader({

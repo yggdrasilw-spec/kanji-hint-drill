@@ -1,3 +1,4 @@
+import {formatChoicePractice} from '../kanken1/format-choice-practice.mjs';
 import {formatDepthPractice} from '../kanken1/format-depth-practice.mjs';
 import {specialistRound40Practice} from '../kanken1/specialist-round40-practice.mjs';
 import {specialistRound39Practice} from '../kanken1/specialist-round39-practice.mjs';
@@ -795,5 +796,71 @@ test('1級の熟字訓と故事の新セットは各10欄で、出典と模試�
     const picked=new Set(inMock.map(q=>nextFormatQuestion(q,practice)?.id));
     assert(picked.size>15,section);
     assert(!picked.has(undefined),section);
+  }
+});
+
+
+test('1級の語選択と四字熟語の部分読みは各5問×4セットで独立し、模試から形式を保って復習できる',async ()=>{
+  const ledger=(await readFile(new URL('../kanken1/format-choice-review.tsv',import.meta.url),'utf8'))
+    .trimEnd().split(/\r?\n/).slice(1).map(line=>line.split('\t'));
+  const fixed=[...mock,...full,...second,...third].flatMap(parts);
+  const fixedTerms=new Set(fixed.flatMap(q=>[q.idiomWord,q.type==='handwriting'?q.answer:q.target]).filter(Boolean));
+  const fixedPrompts=new Set(fixed.map(q=>normalized(questionContent(q))));
+  const terms=new Set(practice.filter(q=>['idiom-meaning','word-choice'].includes(q.sectionId) && q.set===1)
+    .map(q=>q.idiomWord || q.answer));
+  const prompts=new Set();
+  assert.equal(formatChoicePractice.length,40);
+  assert.equal(ledger.length,64);
+  assert.equal(new Set(ledger.map(([id])=>id)).size,64);
+
+  for (const [section,questions] of Map.groupBy(formatChoicePractice,q=>q.sectionId)) {
+    const sets=Map.groupBy(questions,q=>q.set);
+    assert.deepEqual([...sets].map(([set,rows])=>[set,rows.length]),[[2,5],[3,5],[4,5],[5,5]]);
+    for (const rows of sets.values()) {
+      const expectedBank=[];
+      for (const q of rows) {
+        const [,kind,set,term,reading,marked,answer,,source]=ledger.find(([id])=>id===q.id);
+        assert.equal(kind,section);
+        assert.equal(Number(set),q.set);
+        assert.equal(q.answer,answer);
+        assert.match(source,/^https:\/\/(?:www\.kanjipedia\.jp\/kotoba\/\d+|kotobank\.jp\/word\/|yoji\.jitenon\.jp\/yoji[a-z]*\/\d+)/);
+        assert(!fixedTerms.has(term) && !terms.has(term),term);
+        terms.add(term);
+        const prompt=normalized(questionContent(q));
+        assert(!fixedPrompts.has(prompt) && !prompts.has(prompt),q.id);
+        prompts.add(prompt);
+        if (section==='idiom-meaning') {
+          assert.equal(q.idiomWord,term);
+          assert(q.requireHiragana);
+          assert.equal(marked.length,2);
+          assert(reading.startsWith(answer) || reading.endsWith(answer),q.id);
+          assert.match(q.instruction,/内だけをひらがな/);
+          expectedBank.push(term.replace(marked,'〈'+marked+'〉'));
+        } else {
+          assert.equal(q.type,'handwriting');
+          assert(q.blankWithoutReading);
+          assert.equal(q.boxes,term.length);
+          assert(!q.before.includes(term));
+          expectedBank.push(reading);
+        }
+      }
+      const extras=ledger.filter(([id,kind,set])=>id.startsWith('distractor-') && kind===section && Number(set)===rows[0].set);
+      assert.equal(extras.length,3);
+      const answers=new Set(rows.map(q=>q.answer));
+      assert.equal(answers.size,5);
+      for (const [, , ,term,reading,marked,answer,,source] of extras) {
+        assert.match(source,/^https:\/\//);
+        assert(!answers.has(answer),term);
+        expectedBank.push(section==='idiom-meaning'?term.replace(marked,'〈'+marked+'〉'):reading);
+      }
+      assert.equal(new Set(expectedBank).size,8);
+      expectedBank.sort();
+      for (const q of rows) assert.deepEqual(q.kanaBank,expectedBank,q.id);
+    }
+    const fixedRows=[...full,...second,...third].filter(q=>q.sectionId===section);
+    assert.equal(fixedRows.length,15);
+    const reviews=fixedRows.map(q=>nextFormatQuestion(q,practice));
+    assert(reviews.every(q=>q?.sectionId===section));
+    assert(new Set(reviews.map(q=>q.id)).size>=8,section);
   }
 });
