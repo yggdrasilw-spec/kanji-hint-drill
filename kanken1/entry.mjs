@@ -40,7 +40,7 @@ try {
   $('grade-title').textContent = title;
   $('grade-scope').textContent = full ? '公開例の配点に合わせた独自模試です。得点は目安で、公式の合否は判定しません。' : mock
     ? '独自問題の短縮版です。得点はこのセット内の参考点です。本番の合否判定には使えません。'
-    : '公開例の9区分を、独自問題で分野別に練習できます。読み・書きの「一字の読み書き」は両方で同じ字を練習できます。';
+    : '公開例の9区分を、独自問題で分野別に練習できます。読み・書きの「一字の読み書き」「1級固有語彙」は、同じ番号のセットで同じ字や語を両方の技能で練習できます。';
   const notice = document.createElement('p');
   notice.textContent = '手書きは提出後に解答例で自己確認します。手書き認識では細かな字形と許容字体を判別できません。未照合の字体は自動採点せず、迷った欄は保留できます。';
   $('grade-scope').after(notice);
@@ -89,7 +89,7 @@ try {
         return counterpartPractice(target,practice.questions);
       }};
     } : undefined,
-    practiceSetLabel:set=>set>1 ? '一字の読み書き '+(set-1) : '基本セット',
+    practiceSetLabel:set=>set>=13 ? '1級固有語彙 '+(set-12) : set>1 ? '一字の読み書き '+(set-1) : '基本セット',
     practiceReview:mock ? undefined : question=>nextFormatQuestion(question,bank.questions),
     papers:paper ? new Map([[paper.id,paper]]) : undefined,
   }});

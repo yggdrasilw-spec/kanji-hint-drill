@@ -16,15 +16,17 @@ export function counterpartTarget(question) {
     const wrote=part.type==='handwriting';
     const character=wrote ? part.answer : part.target;
     const reading=wrote ? part.reading : part.answer;
-    if (!/^\p{Unified_Ideograph}$/u.test(character) || !reading) continue;
+    const word=Boolean(part.lexicalPair);
+    if (!(word || /^\p{Unified_Ideograph}$/u.test(character)) || !reading) continue;
     const sectionId=wrote ? 'reading' : 'sentence-writing';
-    const label=wrote ? '同じ字の読みを練習' : '同じ字の書き取りを練習';
-    return {character,reading,sectionId,label,index};
+    const unit=word && [...character].length>1 ? '語' : '字';
+    const label='同じ'+unit+(wrote ? 'の読みを練習' : 'の書き取りを練習');
+    return {character,reading,sectionId,label,index,lexicalPair:part.lexicalPair};
   }
 }
 
 export function counterpartPractice(target,pool) {
   return pool.find(candidate=>candidate.practiceWord===target.character &&
-    candidate.sectionId===target.sectionId &&
+    candidate.sectionId===target.sectionId && (!target.lexicalPair || candidate.lexicalPair===target.lexicalPair) &&
     (candidate.type==='handwriting' ? candidate.reading : candidate.answer)===target.reading);
 }

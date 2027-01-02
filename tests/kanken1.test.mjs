@@ -5,6 +5,9 @@ import {sections} from '../kanken1/build.mjs';
 import {questions as practice} from '../kanken1/practice-bank.mjs';
 import {questions as mock} from '../kanken1/mock-bank.mjs';
 import {questions as third} from '../kanken1/full3-bank.mjs';
+import {specialistPractice} from '../kanken1/specialist-practice.mjs';
+import {authored} from '../kanken1/specialist-source.mjs';
+import {scopeEvidence,dictionaryEvidence,holdWords} from '../kanken1/specialist-evidence.mjs';
 import {pairedCharacters} from '../kanken1/paired-characters.mjs';
 import {questions as second} from '../kanken1/full2-bank.mjs';
 import {questions as full} from '../kanken1/full-bank.mjs';
@@ -201,4 +204,33 @@ test('一字対象の読みと書きを異なる独立例文で練習できる',
     assert.equal(counterpartPractice(counterpartTarget(pair[0]),practice),pair[1]);
     assert.equal(counterpartPractice(counterpartTarget(pair[1]),practice),pair[0]);
   }
+});
+
+test('1級固有語彙の各対は根拠を持ち、独立文脈から双方向に復習できる',()=>{
+  const known = new Map(authored.map(row=>[row.id,row]));
+  const pairs = Map.groupBy(specialistPractice,q=>q.lexicalPair);
+  assert.equal(specialistPractice.length,124);
+  assert.equal(pairs.size,62);
+  const terms=new Set();
+  for (const [id,[read,write,...extra]] of pairs) {
+    const row=known.get(id);
+    assert(row && !Object.hasOwn(holdWords,row.word),id);
+    assert.equal(extra.length,0,id);
+    assert.equal(read.target,write.answer,id);
+    assert.equal(read.answer,write.reading,id);
+    assert.equal(counterpartPractice(counterpartTarget(read),specialistPractice),write);
+    assert.equal(counterpartPractice(counterpartTarget(write),specialistPractice),read);
+    assert(!questionContent(write).includes(write.answer),id);
+    assert.notEqual(read.before+read.after,write.before+write.after,id);
+    const key=[row.word,row.kana,row.sense].join('/');
+    assert(!terms.has(key),id);
+    terms.add(key);
+    assert.equal(dictionaryEvidence[id].jis.length,[...row.anchor].length,id);
+    for (const char of row.anchor) {
+      assert.equal(scopeEvidence[char].grade,'1級',id);
+      assert.match(scopeEvidence[char].url,/^https:\/\/www\.kanjipedia\.jp\/kanji\//u);
+    }
+  }
+  assert(specialistPractice.every(q=>q.set>=13));
+  for (const word of Object.keys(holdWords)) assert(!specialistPractice.some(q=>q.practiceWord===word));
 });
