@@ -242,8 +242,8 @@ test('第3回の130欄は短縮・第1回・第2回から独立し全欄に復�
   assert.deepEqual(third.filter(q=>q.reviewKind==='国字').map(q=>q.answer),['畑','鰯']);
 });
 
-test('一字対象の読みと書きを異なる独立例文で練習できる',()=>{
-  const legacy=practice.filter(q=>!q.practiceWord);
+test('初期収録の一字対象と固定模試は読み書きを異なる独立例文で練習できる',()=>{
+  const legacy=vocabularyBank.filter(q=>!q.practiceWord);
   const direct=new Set(['reading','sentence-writing','onkun','ateji','article-read','article-write']);
   const all=[...legacy,...mock,...full,...second,...third].filter(q=>direct.has(q.sectionId));
   const pairs=Map.groupBy(pairedCharacters,q=>q.practiceWord);
