@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {sections} from '../kanken1/build.mjs';
 import {questions as practice} from '../kanken1/practice-bank.mjs';
 import {questions as mock} from '../kanken1/mock-bank.mjs';
+import {questions as second} from '../kanken1/full2-bank.mjs';
 import {questions as full} from '../kanken1/full-bank.mjs';
 import {formatPractice} from '../kanken1/format-practice.mjs';
 import {nextFormatQuestion} from '../kanken1/practice-review.mjs';
@@ -117,4 +118,41 @@ test('1級完全形式は公開例に対応する9区分・130欄・200点で独
   const distinctTexts = new Set(full.filter(q=>q.passageId).map(q=>q.passageId));
   assert.equal(distinctTexts.size,2);
   assert.deepEqual(full.find(q=>q.target==='朔日').acceptedReadings,['さくじつ']);
+});
+
+test('第2回は全130欄を独立して出題し、どの誤答も既存練習に接続する',()=>{
+  const earlier = [...practice,...mock,...full];
+  const identities = new Set(earlier.map(q=>q.id));
+  const term = q=>q.idiomWord || (q.type==='handwriting' ? q.answer : q.target);
+  const vocabulary = new Set(earlier.flatMap(q=>parts(q).map(term)).filter(Boolean));
+  const prompts = new Set(earlier.map(q=>normalized(questionContent(q))));
+  for (const q of second) {
+    assert(!identities.has(q.id),q.id);
+    identities.add(q.id);
+    assert(!prompts.has(normalized(questionContent(q))),q.id);
+    assert(q.explanation);
+    const next = nextFormatQuestion(q,practice);
+    assert(next,q.id);
+    assert.equal(next.sectionId,q.sectionId);
+    assert.equal(next.reviewKind,q.reviewKind);
+    if (q.passageId) assert.notEqual(q.passageId,next.passageId);
+    for (const part of parts(q)) {
+      assert(!vocabulary.has(term(part)),q.id);
+      if (part.type==='handwriting') {
+        assert.equal([...part.answer].length,part.boxes);
+        assert(!questionContent(part).includes(part.answer),q.id);
+      } else assert.match(part.answer,/^[ぁ-ゖ]+$/u);
+    }
+  }
+  let points=0;
+  for (const section of sections) {
+    const count=second.filter(q=>q.sectionId===section.id).flatMap(parts).length;
+    assert.equal(count,section.officialCount,section.id);
+    points+=count*section.pointsPerQuestion;
+  }
+  assert.equal(points,200);
+  assert.equal(second.flatMap(parts).length,130);
+  assert.deepEqual(second.filter(q=>q.reviewKind==='国字').map(q=>q.answer),['雫','辷']);
+  assert.deepEqual(second.find(q=>q.target==='暁闇').acceptedReadings,['あかつきやみ']);
+  assert.deepEqual(second.find(q=>q.target==='掉尾').acceptedReadings,['ちょうび']);
 });

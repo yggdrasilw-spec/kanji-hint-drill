@@ -6,9 +6,11 @@ import {nextFormatQuestion} from './practice-review.mjs';
 const $ = id => document.getElementById(id);
 const mock = document.body.hasAttribute('data-kanken1-mock');
 const full = document.body.hasAttribute('data-kanken1-full');
+const second = document.body.dataset.kanken1Full === '2';
+const number = second ? 2 : 1;
 try {
   const [bank,markup] = await Promise.all([
-    full ? import('./full-bank.mjs') : mock ? import('./mock-bank.mjs') : import('./practice-bank.mjs'),
+    second ? import('./full2-bank.mjs') : full ? import('./full-bank.mjs') : mock ? import('./mock-bank.mjs') : import('./practice-bank.mjs'),
     fetch(new URL('../kanken/grade-page.html',import.meta.url)).then(response=>{
       if (!response.ok) throw Error('問題画面を読み込めませんでした。');
       return response.text();
@@ -21,8 +23,8 @@ try {
   document.body.append(clone('grade-dialogs'));
 
   const paper = mock ? {
-    id:full ? 'k1-full-mock-1' : 'k1-preview-mock-1',
-    label:full ? '完全形式模試・第1回' : '試作短縮模試・第1回',questions:bank.questions,
+    id:full ? 'k1-full-mock-'+number : 'k1-preview-mock-1',
+    label:full ? '完全形式模試・第'+number+'回' : '試作短縮模試・第1回',questions:bank.questions,
   } : undefined;
   const listed = mock && !full
     ? [...new Set(bank.questions.map(question=>question.sectionId))]
@@ -35,7 +37,7 @@ try {
   }));
   const maxScore = counts.reduce((sum,section)=>sum+section.mockCount*section.pointsPerQuestion,0);
   const timeLimitMinutes = full ? 60 : 25;
-  const title = full ? '漢検1級 完全形式模試' : mock ? '漢検1級 試作短縮模試' : '漢検1級 試作練習';
+  const title = full ? '漢検1級 完全形式模試 第'+number+'回' : mock ? '漢検1級 試作短縮模試' : '漢検1級 試作練習';
   $('grade-title').textContent = title;
   $('grade-scope').textContent = full ? '公開例の配点に合わせた独自模試です。得点は目安で、公式の合否は判定しません。' : mock
     ? '独自問題の短縮版です。得点はこのセット内の参考点です。本番の合否判定には使えません。'
@@ -55,7 +57,7 @@ try {
   document.querySelector(mock ? '.practice-card' : '.mock-card').hidden = true;
   if (mock) {
     document.querySelector('.mock-card h2').textContent = full ? '完全形式模試' : '試作短縮模試';
-    document.querySelector('.mock-card p:not([id])').textContent = '全1回。再挑戦では同じ問題が出ます。';
+    document.querySelector('.mock-card p:not([id])').textContent = full ? '第'+number+'回の問題です。中断・成績は回ごとに保存されます。' : '再挑戦では同じ問題が出ます。';
     $('mock-format').replaceChildren(new Option(paper.label,paper.id));
     $('start-mock').textContent = full ? '完全形式模試を始める' : '短縮模試を始める';
   } else {
@@ -76,7 +78,7 @@ try {
     newCharacters:[],newCharacterLabel:'試作で扱う漢字',priorCharacterGroups:[],paths:()=>[],
     keepLastMockResult:true,trackReviewedProgress:true,judgeWriting:confirmWriting,
     loadWritingRecognizer:false,acceptedForms:{},printFixedMock:full,countPracticeParts:true,
-    storageGrade:full ? '1-full' : undefined,
+    storageGrade:second ? '1-full-2' : full ? '1-full' : undefined,
     mockReview:full ? async question=>{
       const practice = await import('./practice-bank.mjs');
       return nextFormatQuestion(question,practice.questions);
